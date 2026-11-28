@@ -53,7 +53,14 @@ def main():
                 api[(r["task"], r["id"])] = r["label"]
 
     # warm-up: the first request loads the model into memory and is not timed
-    cl.chat.completions.create(model=a.model, messages=[{"role": "user", "content": "Say OK."}], max_tokens=3)
+    try:
+        cl.chat.completions.create(model=a.model, messages=[{"role": "user", "content": "Say OK."}], max_tokens=3)
+    except Exception as e:  # noqa: BLE001 - explain the usual causes instead of a traceback
+        msg = str(e)
+        if "not found" in msg.lower():
+            sys.exit(f"Model '{a.model}' is not available on the local server. Download it first:\n"
+                     f"    ollama pull {a.model}")
+        sys.exit(f"Could not reach the local model server ({e}). Is Ollama running?")
     rows = []
     t_start = time.time()
     for task in a.tasks:
