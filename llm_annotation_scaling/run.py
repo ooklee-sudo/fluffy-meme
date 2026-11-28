@@ -1,0 +1,103 @@
+"""Run every model on every annotation task; replies are cached per (model, task, item) so runs resume.
+
+    python run.py --n 200                       # all tasks, all models (OpenRouter)
+    python run.py --models gemma3-4b --tasks irony hate --n 50
+    LLM_BASE_URL=http://localhost:11434/v1 python run.py --models local=gemma3:4b   # Ollama on an 8 GB GPU
+
+Results: results/replies.jsonl (one line per call: model, task, id, gold, reply, label).
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+from openai import OpenAI
+
+import tasks as T
+
+# name -> (OpenRouter model id, family, parameters in billions; None = undisclosed)
+MODELS = {
+    "gemma3-4b": ("google/gemma-3-4b-it", "Gemma 3", 4),
+    "gemma3-12b": ("google/gemma-3-12b-it", "Gemma 3", 12),
+    "gemma3-27b": ("google/gemma-3-27b-it", "Gemma 3", 27),
+    "llama-3b": ("meta-llama/llama-3.2-3b-instruct", "Llama 3", 3),
+    "llama-8b": ("meta-llama/llama-3.1-8b-instruct", "Llama 3", 8),
+    "llama-70b": ("meta-llama/llama-3.1-70b-instruct", "Llama 3", 70),
+    "qwen3-14b": ("qwen/qwen3-14b", "Qwen3", 14),
+    "qwen3-32b": ("qwen/qwen3-32b", "Qwen3", 32),
+    "large-ref": ("qwen/qwen3.6-plus", "reference", None),
+}
+OUT = Path(__file__).parent / "results" / "replies.jsonl"
+_lock = threading.Lock()
+
+
+def client():
+    return OpenAI(base_url=os.environ.get("LLM_BASE_URL", "https://openrouter.ai/api/v1"),
+                  api_key=os.environ.get("LLM_API_KEY", "sk-or-dummy"), timeout=120)
+
+
+def ask(cl, model_id: str, system: str, user: str, local: bool) -> str:
+    extra = {} if local else {"reasoning": {"enabled": False}}
+    for attempt in range(4):
+        try:
+            r = cl.chat.completions.create(model=model_id, temperature=0, max_tokens=24, seed=0,
+                                           messages=[{"role": "system", "content": system},
+                                                     {"role": "user", "content": user}],
+                                           **({"extra_body": extra} if extra else {}))
+            return (r.choices[0].message.content or "").strip()
+        except Exception as e:  # noqa: BLE001 - retry transport/provider errors
+            err = e
+            time.sleep(2 * (attempt + 1))
+    return f"ERROR: {err}"
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--models", nargs="+", default=list(MODELS),
+                    help="names from MODELS, or name=model_id for a local/other model")
+    ap.add_argument("--tasks", nargs="+", default=T.TASKS, choices=T.TASKS)
+    ap.add_argument("--n", type=int, default=200)
+    ap.add_argument("--workers", type=int, default=8)
+    a = ap.parse_args()
+
+    OUT.parent.mkdir(exist_ok=True)
+    done = set()
+    if OUT.exists():
+        for l in OUT.read_text(encoding="utf-8").splitlines():
+            r = json.loads(l)
+            if not r["reply"].startswith("ERROR"):
+                done.add((r["model"], r["task"], r["id"]))
+    cl = client()
+    jobs = []
+    for spec in a.models:
+        name, mid, local = (spec.split("=", 1) + [True]) if "=" in spec else (spec, MODELS[spec][0], False)
+        for task in a.tasks:
+            for it in T.load(task, a.n):
+                if (name, task, it["id"]) not in done:
+                    jobs.append((name, mid, bool(local), task, it))
+    print(f"{len(jobs)} calls to make ({len(done)} cached)")
+
+    def run(job):
+        name, mid, local, task, it = job
+        system, user = T.prompt(task, it["text"])
+        reply = ask(cl, mid, system, user, local)
+        rec = {"model": name, "task": task, "id": it["id"], "gold": it["gold"], "reply": reply,
+               "label": T.parse(task, reply)}
+        with _lock, OUT.open("a", encoding="utf-8") as f:
+            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+
+    t0 = time.time()
+    with ThreadPoolExecutor(a.workers) as ex:
+        for k, _ in enumerate(ex.map(run, jobs), 1):
+            if k % 500 == 0:
+                print(f"  {k}/{len(jobs)} ({time.time() - t0:.0f}s)")
+    print(f"done in {time.time() - t0:.0f}s -> {OUT}")
+
+
+if __name__ == "__main__":
+    main()
