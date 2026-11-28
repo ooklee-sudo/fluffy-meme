@@ -1,0 +1,37 @@
+Agreement with the majority of the other human annotators (macro-F1, mean over random hold-outs)
+
+hh_hate  (200 items, 4.2 annotators per item, Krippendorff's alpha among humans 0.63)
+  one human vs others       0.91   [0.87, 0.94] over hold-outs
+  gemma3-4b                 0.72
+  gemma3-12b                0.77
+  gemma3-27b                0.80
+  llama-3b                  0.70
+  llama-8b                  0.82
+  llama-70b                 0.78
+  qwen3-14b                 0.78
+  qwen3-32b                 0.74
+  large-ref                 0.77
+
+hh_emotion  (200 items, 3.3 annotators per item, Krippendorff's alpha among humans 0.40)
+  one human vs others       0.58   [0.53, 0.64] over hold-outs
+  gemma3-4b                 0.49
+  gemma3-12b                0.63  >= human
+  gemma3-27b                0.63  >= human
+  llama-3b                  0.54  within 0.05
+  llama-8b                  0.47
+  llama-70b                 0.54  within 0.05
+  qwen3-14b                 0.63  >= human
+  qwen3-32b                 0.59  >= human
+  large-ref                 0.61  >= human
+
+hh_irony  (200 items, 4.9 annotators per item, Krippendorff's alpha among humans 0.27)
+  one human vs others       0.75   [0.69, 0.80] over hold-outs
+  gemma3-4b                 0.38
+  gemma3-12b                0.68
+  gemma3-27b                0.64
+  llama-3b                  0.32
+  llama-8b                  0.57
+  llama-70b                 0.71  within 0.05
+  qwen3-14b                 0.62
+  qwen3-32b                 0.75  within 0.05
+  large-ref                 0.66
