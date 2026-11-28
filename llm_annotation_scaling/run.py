@@ -1,10 +1,13 @@
 """Run every model on every annotation task; replies are cached per (model, task, item) so runs resume.
 
     python run.py --n 200                       # all tasks, all models (OpenRouter)
+    python run.py --variants minimal paraphrase fewshot      # prompt-robustness conditions
+    python run.py --tasks hh_hate hh_emotion hh_irony        # human-baseline tasks
     python run.py --models gemma3-4b --tasks irony hate --n 50
     LLM_BASE_URL=http://localhost:11434/v1 python run.py --models local=gemma3:4b   # Ollama on an 8 GB GPU
 
-Results: results/replies.jsonl (one line per call: model, task, id, gold, reply, label).
+Results: results/replies.jsonl (one line per call: model, task, variant, id, gold, reply, label).
+Records without a variant come from the first run and are the "definition" condition.
 """
 from __future__ import annotations
 
@@ -60,7 +63,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--models", nargs="+", default=list(MODELS),
                     help="names from MODELS, or name=model_id for a local/other model")
-    ap.add_argument("--tasks", nargs="+", default=T.TASKS, choices=T.TASKS)
+    ap.add_argument("--tasks", nargs="+", default=T.TASKS, choices=T.TASKS + list(T.HH_TASKS))
+    ap.add_argument("--variants", nargs="+", default=["definition"], choices=T.VARIANTS)
     ap.add_argument("--n", type=int, default=200)
     ap.add_argument("--workers", type=int, default=8)
     a = ap.parse_args()
@@ -71,23 +75,30 @@ def main():
         for l in OUT.read_text(encoding="utf-8").splitlines():
             r = json.loads(l)
             if not r["reply"].startswith("ERROR"):
-                done.add((r["model"], r["task"], r["id"]))
+                done.add((r["model"], r["task"], r.get("variant", "definition"), r["id"]))
     cl = client()
     jobs = []
     for spec in a.models:
         name, mid, local = (spec.split("=", 1) + [True]) if "=" in spec else (spec, MODELS[spec][0], False)
         for task in a.tasks:
-            for it in T.load(task, a.n):
-                if (name, task, it["id"]) not in done:
-                    jobs.append((name, mid, bool(local), task, it))
+            items = T.load(task, a.n)
+            for variant in a.variants:
+                if task in T.HH_TASKS and variant != "definition":
+                    continue  # human-baseline tasks use the main prompt only
+                for it in items:
+                    if (name, task, variant, it["id"]) not in done:
+                        jobs.append((name, mid, bool(local), task, variant, it))
+    for task, variant in {(j[3], j[4]) for j in jobs}:  # prepare few-shot examples before the threads start
+        if variant == "fewshot":
+            T.fewshot_examples(task)
     print(f"{len(jobs)} calls to make ({len(done)} cached)")
 
     def run(job):
-        name, mid, local, task, it = job
-        system, user = T.prompt(task, it["text"])
+        name, mid, local, task, variant, it = job
+        system, user = T.prompt(task, it["text"], variant)
         reply = ask(cl, mid, system, user, local)
-        rec = {"model": name, "task": task, "id": it["id"], "gold": it["gold"], "reply": reply,
-               "label": T.parse(task, reply)}
+        rec = {"model": name, "task": task, "variant": variant, "id": it["id"], "gold": it["gold"],
+               "reply": reply, "label": T.parse(task, reply)}
         with _lock, OUT.open("a", encoding="utf-8") as f:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
 

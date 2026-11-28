@@ -48,11 +48,13 @@ def main():
     rows = [json.loads(l) for l in (RES / "replies.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
     # keep the last reply per (model, task, id)
     last = {}
-    for r in rows:
-        last[(r["model"], r["task"], r["id"])] = r
+    for r in rows:  # main condition only: the "definition" prompt on the main tasks
+        if r.get("variant", "definition") == "definition" and r["task"] in T.TASKS:
+            last[(r["model"], r["task"], r["id"])] = r
     by = defaultdict(list)
     for (m, t, _), r in last.items():
         by[(m, t)].append(r)
+    by = {k: v for k, v in by.items() if len(v) >= 150}  # ignore smoke-test fragments
     models = [m for m in MODELS if any(k[0] == m for k in by)] + sorted({k[0] for k in by} - set(MODELS))
     tasks = [t for t in T.TASKS if any(k[1] == t for k in by)]
     rng = np.random.default_rng(0)

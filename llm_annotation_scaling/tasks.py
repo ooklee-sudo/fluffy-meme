@@ -1,13 +1,22 @@
-"""Annotation tasks with public human gold labels, and their prompts.
+"""Annotation tasks with public human gold labels, prompt variants, and human-baseline tasks.
 
-Each task returns items {"id", "text", "gold"} and has a fixed label set. Data are downloaded once from
-Hugging Face parquet conversions pinned by commit (so results are reproducible) into data/.
+Main tasks (`TASKS`) return items {"id", "text", "gold"}. Human-baseline tasks (`HH_TASKS`) also carry
+"annotators": every annotator's own label, so that one human can be scored against the others.
+Data are downloaded once from Hugging Face parquet files pinned by commit into data/.
+
+Prompt variants (`VARIANTS`):
+  definition  task definition paraphrasing the original annotation guideline (the main condition)
+  minimal     label list only, no definition
+  paraphrase  reworded definition and labels listed in reverse order
+  fewshot     definition plus one labelled example per label, taken from the training split
 """
 from __future__ import annotations
 
 import ast
 import random
+import threading
 import urllib.request
+from collections import Counter
 from pathlib import Path
 
 import pandas as pd
@@ -15,82 +24,101 @@ import pandas as pd
 HF = "https://huggingface.co/datasets"
 TWEET_EVAL = f"{HF}/cardiffnlp/tweet_eval/resolve/516d99f5a6ce0bea9960fe3079f25a7907f3f544"
 SCIFACT = f"{HF}/allenai/scifact/resolve/62f5afb47a6d7f9b228d51eaeffc1d7ed0a87e65"
-PUBHEALTH = f"{HF}/bigbio/pubhealth/resolve/8c7e1932b279adc2676e1a06a5b354480d56ca71/pubhealth_source/test/0000.parquet"
+PUBHEALTH_BASE = f"{HF}/bigbio/pubhealth/resolve/8c7e1932b279adc2676e1a06a5b354480d56ca71/pubhealth_source"
+PUBHEALTH = f"{PUBHEALTH_BASE}/test/0000.parquet"
+MHS = f"{HF}/ucberkeley-dlab/measuring-hate-speech/resolve/a7b458d56b461fda00c940a7222d9909e0b08a27/default/train/0000.parquet"
+GOEMO = f"{HF}/google-research-datasets/go_emotions/resolve/8bc92813f1fe1e029bbef32f58c507350111f851/raw/train/0000.parquet"
+EPIC = f"{HF}/Multilingual-Perspectivist-NLU/EPIC/resolve/e7acef204af77842ff29712745205be120a578ef/default/train/0000.parquet"
 DATA = Path(__file__).parent / "data"
+VARIANTS = ["definition", "minimal", "paraphrase", "fewshot"]
+
+
+_dl_lock = threading.Lock()
 
 
 def _get(url: str, name: str) -> pd.DataFrame:
     path = DATA / name
-    if not path.exists():
-        DATA.mkdir(exist_ok=True)
-        urllib.request.urlretrieve(url, path)
+    with _dl_lock:  # parallel callers must not download the same file at once
+        if not path.exists():
+            DATA.mkdir(exist_ok=True)
+            tmp = path.with_suffix(".part")
+            urllib.request.urlretrieve(url, tmp)
+            tmp.rename(path)
     return pd.read_parquet(path)
 
 
-# name: (label names in dataset order, instruction). Instructions paraphrase the original annotation tasks.
+# name: (label names in dataset order, definition, paraphrased definition)
 TWEET_TASKS = {
     "sentiment": (["negative", "neutral", "positive"],
-                  "Classify the overall sentiment the author of the tweet expresses."),
+                  "Classify the overall sentiment the author of the tweet expresses.",
+                  "Is the writer's attitude in this tweet negative, neutral or positive overall?"),
     "emotion": (["anger", "joy", "optimism", "sadness"],
-                "Classify the main emotion the author of the tweet expresses."),
+                "Classify the main emotion the author of the tweet expresses.",
+                "Which single feeling does the person who wrote this tweet mostly convey?"),
     "offensive": (["non-offensive", "offensive"],
                   "Decide whether the tweet contains offensive language: insults, threats, profanity or a targeted "
-                  "attack, whether veiled or direct."),
+                  "attack, whether veiled or direct.",
+                  "Does this tweet use language that is insulting, threatening, profane or attacking towards someone, "
+                  "openly or in a hidden way?"),
     "irony": (["non-irony", "irony"],
               "Decide whether the tweet is ironic, i.e. it means something different from, often the opposite of, "
-              "what it literally says (including sarcasm)."),
+              "what it literally says (including sarcasm).",
+              "Is the writer saying something other than what the words literally mean, for example being "
+              "sarcastic or meaning the opposite?"),
     "hate": (["non-hate", "hate"],
              "Decide whether the tweet is hate speech against immigrants or women: it attacks, demeans or incites "
              "violence against people because of these characteristics. Merely offensive or vulgar language that "
-             "does not target these groups is non-hate."),
+             "does not target these groups is non-hate.",
+             "Does this tweet attack, belittle or call for violence against immigrants or women as a group or because "
+             "they belong to that group? Rude language aimed at other things does not count."),
     "stance_abortion": (["none", "against", "favor"],
                         "Decide the tweet author's stance on legalization of abortion: 'favor' (supports legal "
                         "abortion / pro-choice), 'against' (opposes it / pro-life), or 'none' (neither, or cannot be "
-                        "inferred)."),
+                        "inferred).",
+                        "What position does the writer take on whether abortion should be legal? 'favor' means "
+                        "pro-choice, 'against' means pro-life, 'none' means no position can be read from the tweet."),
 }
 SCIFACT_LABELS = ["supports", "contradicts", "not enough info"]
 PUBHEALTH_LABELS = ["true", "false", "mixture", "unproven"]
 PUBHEALTH_SRC = ["true", "false", "unproven", "mixture"]  # label order in the bigbio loader
-
+DOC_DEFS = {
+    "scifact": ("Judge whether the abstract supports the claim, contradicts it, or does not contain enough "
+                "information to decide. Use only the abstract.",
+                "Using only what the abstract reports, does it back the claim up, go against it, or say too little "
+                "to tell?"),
+    "pubhealth": ("Based only on the fact-check article, label the claim: 'true' (accurate), 'false' (inaccurate), "
+                  "'mixture' (partly true and partly false), or 'unproven' (not enough evidence to decide).",
+                  "According to the fact-check article alone, is the claim accurate ('true'), wrong ('false'), "
+                  "partly right and partly wrong ('mixture'), or impossible to settle with the evidence ('unproven')?"),
+}
 TASKS = list(TWEET_TASKS) + ["scifact", "pubhealth"]
+
+# Human-baseline tasks: annotator-level labels from three public datasets.
+HH_TASKS = {
+    "hh_hate": (["non-hate", "hate"],
+                "Decide whether the comment is hate speech: it attacks, demeans, dehumanizes or incites violence "
+                "against people because of a protected characteristic such as race, ethnicity, religion, national "
+                "origin, gender, sexual orientation or disability. Offensive language that does not target a group "
+                "for such a characteristic is non-hate."),
+    "hh_emotion": (["anger", "joy", "optimism", "sadness", "other"],
+                   "Classify the main emotion the author of the comment expresses. Use 'other' if the main emotion is "
+                   "none of anger, joy, optimism or sadness, or if no emotion is expressed."),
+    "hh_irony": (["non-irony", "irony"],
+                 "Decide whether the reply is ironic, i.e. it means something different from, often the opposite "
+                 "of, what it literally says (including sarcasm). The post it replies to is given as context."),
+}
+GOEMO_TARGET = ["anger", "joy", "optimism", "sadness"]
 
 
 def labels(task: str) -> list[str]:
     if task in TWEET_TASKS:
         return TWEET_TASKS[task][0]
+    if task in HH_TASKS:
+        return HH_TASKS[task][0]
     return SCIFACT_LABELS if task == "scifact" else PUBHEALTH_LABELS
 
 
-def load(task: str, n: int, seed: int = 0) -> list[dict]:
-    """Up to n items, as balanced across gold labels as the data allow."""
-    if task in TWEET_TASKS:
-        df = _get(f"{TWEET_EVAL}/{task}/test/0000.parquet", f"tweet_eval_{task}.parquet")
-        names = TWEET_TASKS[task][0]
-        items = [{"id": f"{task}-{i}", "text": r.text, "gold": names[int(r.label)]} for i, r in enumerate(df.itertuples())]
-    elif task == "scifact":
-        claims = _get(f"{SCIFACT}/claims/validation/0000.parquet", "scifact_claims_dev.parquet")
-        corpus = _get(f"{SCIFACT}/corpus/train/0000.parquet", "scifact_corpus.parquet")
-        abstracts = {str(r.doc_id): (r.title, " ".join(ast.literal_eval(r.abstract) if isinstance(r.abstract, str)
-                                                      else list(r.abstract))) for r in corpus.itertuples()}
-        items, seen = [], set()
-        for r in claims.itertuples():
-            lab = {"SUPPORT": "supports", "CONTRADICT": "contradicts"}.get(r.evidence_label or "", "not enough info")
-            doc = str(r.evidence_doc_id) if r.evidence_doc_id else (str(r.cited_doc_ids[0]) if len(r.cited_doc_ids) else "")
-            key = (r.id, doc)
-            if not doc or doc not in abstracts or key in seen:
-                continue
-            seen.add(key)
-            title, abst = abstracts[doc]
-            items.append({"id": f"scifact-{r.id}-{doc}", "gold": lab,
-                          "text": f"CLAIM: {r.claim}\n\nABSTRACT ({title}): {abst[:2500]}"})
-    elif task == "pubhealth":
-        df = _get(PUBHEALTH, "pubhealth_test.parquet")
-        df = df[df["label"].astype(str).isin(["0", "1", "2", "3"])]
-        items = [{"id": f"pubhealth-{r.claim_id}", "gold": PUBHEALTH_SRC[int(r.label)],
-                  "text": f"CLAIM: {r.claim}\n\nFACT-CHECK ARTICLE: {' '.join(str(r.main_text).split()[:400])}"}
-                 for r in df.itertuples()]
-    else:
-        raise KeyError(task)
+def _balanced(items: list[dict], n: int, seed: int) -> list[dict]:
     rng = random.Random(seed)
     by = {}
     for it in items:
@@ -101,35 +129,164 @@ def load(task: str, n: int, seed: int = 0) -> list[dict]:
         pool = by[lab]
         rng.shuffle(pool)
         out += pool[:per]
-    rest = [it for it in items if it not in out]
+    chosen = {id(x) for x in out}
+    rest = [it for it in items if id(it) not in chosen]
     rng.shuffle(rest)
     out += rest[: max(0, n - len(out))]
     rng.shuffle(out)
     return out
 
 
-def prompt(task: str, text: str) -> tuple[str, str]:
-    labs = labels(task)
-    opts = ", ".join(f'"{l}"' for l in labs)
+def _tweet_items(task: str, split: str) -> list[dict]:
+    df = _get(f"{TWEET_EVAL}/{task}/{split}/0000.parquet", f"tweet_eval_{task}{'' if split == 'test' else '_' + split}.parquet")
+    names = TWEET_TASKS[task][0]
+    return [{"id": f"{task}-{i}", "text": r.text, "gold": names[int(r.label)]} for i, r in enumerate(df.itertuples())]
+
+
+def _scifact_items(split: str) -> list[dict]:
+    claims = _get(f"{SCIFACT}/claims/{split}/0000.parquet",
+                  "scifact_claims_dev.parquet" if split == "validation" else f"scifact_claims_{split}.parquet")
+    corpus = _get(f"{SCIFACT}/corpus/train/0000.parquet", "scifact_corpus.parquet")
+    abstracts = {str(r.doc_id): (r.title, " ".join(ast.literal_eval(r.abstract) if isinstance(r.abstract, str)
+                                                  else list(r.abstract))) for r in corpus.itertuples()}
+    items, seen = [], set()
+    for r in claims.itertuples():
+        lab = {"SUPPORT": "supports", "CONTRADICT": "contradicts"}.get(r.evidence_label or "", "not enough info")
+        doc = str(r.evidence_doc_id) if r.evidence_doc_id else (str(r.cited_doc_ids[0]) if len(r.cited_doc_ids) else "")
+        key = (r.id, doc)
+        if not doc or doc not in abstracts or key in seen:
+            continue
+        seen.add(key)
+        title, abst = abstracts[doc]
+        items.append({"id": f"scifact-{r.id}-{doc}", "gold": lab,
+                      "text": f"CLAIM: {r.claim}\n\nABSTRACT ({title}): {abst[:2500]}"})
+    return items
+
+
+def _pubhealth_items(split: str, words: int = 400) -> list[dict]:
+    df = _get(f"{PUBHEALTH_BASE}/{split}/0000.parquet", "pubhealth_test.parquet" if split == "test" else f"pubhealth_{split}.parquet")
+    df = df[df["label"].astype(str).isin(["0", "1", "2", "3"])]
+    return [{"id": f"pubhealth-{r.claim_id}", "gold": PUBHEALTH_SRC[int(r.label)],
+             "text": f"CLAIM: {r.claim}\n\nFACT-CHECK ARTICLE: {' '.join(str(r.main_text).split()[:words])}"}
+            for r in df.itertuples()]
+
+
+def _majority(labels_: list[str]) -> str | None:
+    c = Counter(labels_).most_common()
+    return c[0][0] if len(c) == 1 or c[0][1] > c[1][1] else None
+
+
+def _hh_items(task: str) -> list[dict]:
+    items = []
+    if task == "hh_hate":
+        df = _get(MHS, "mhs.parquet")
+        df = df[df["hatespeech"].isin([0.0, 2.0])]
+        for cid, g in df.groupby("comment_id"):
+            anns = ["hate" if v == 2.0 else "non-hate" for v in g["hatespeech"]][:10]
+            if len(anns) >= 4:
+                items.append({"id": f"mhs-{cid}", "text": g["text"].iloc[0], "annotators": anns})
+    elif task == "hh_emotion":
+        df = _get(GOEMO, "goemo_raw.parquet")
+        df = df[~df["example_very_unclear"]]
+        for cid, g in df.groupby("id"):
+            if len(g) < 3:
+                continue
+            anns = []
+            for r in g[GOEMO_TARGET].itertuples(index=False):
+                marked = [e for e, v in zip(GOEMO_TARGET, r) if v == 1]
+                anns.append(marked[0] if len(marked) == 1 else "other")
+            items.append({"id": f"goemo-{cid}", "text": g["text"].iloc[0], "annotators": anns})
+    elif task == "hh_irony":
+        df = _get(EPIC, "epic.parquet")
+        df = df[df["Language_instance"] == "en"]
+        for cid, g in df.groupby("id_original"):
+            anns = ["irony" if v == "iro" else "non-irony" for v in g["label"]]
+            if len(anns) >= 4:
+                items.append({"id": f"epic-{cid}", "annotators": anns,
+                              "text": f"POST: {g['parent_text'].iloc[0]}\n\nREPLY: {g['text'].iloc[0]}"})
+    for it in items:
+        it["gold"] = _majority(it["annotators"])
+    return [it for it in items if it["gold"] is not None]
+
+
+def load(task: str, n: int, seed: int = 0) -> list[dict]:
+    """Up to n test items, as balanced across (majority) gold labels as the data allow."""
     if task in TWEET_TASKS:
-        instr = TWEET_TASKS[task][1]
-        body = f"TWEET:\n{text}"
+        items = _tweet_items(task, "test")
     elif task == "scifact":
-        instr = ("Judge whether the abstract supports the claim, contradicts it, or does not contain enough "
-                 "information to decide. Use only the abstract.")
-        body = text
+        items = _scifact_items("validation")
+    elif task == "pubhealth":
+        items = _pubhealth_items("test")
+    elif task in HH_TASKS:
+        items = _hh_items(task)
     else:
-        instr = ("Based only on the fact-check article, label the claim: 'true' (accurate), 'false' (inaccurate), "
-                 "'mixture' (partly true and partly false), or 'unproven' (not enough evidence to decide).")
-        body = text
+        raise KeyError(task)
+    return _balanced(items, n, seed)
+
+
+_FEWSHOT: dict[str, list[dict]] = {}
+
+
+def fewshot_examples(task: str, seed: int = 0) -> list[dict]:
+    """One example per label from the training split (never from the evaluation items)."""
+    if task not in _FEWSHOT:
+        if task in TWEET_TASKS:
+            pool = _tweet_items(task, "train")
+        elif task == "scifact":
+            pool = _scifact_items("train")
+            for it in pool:  # keep examples short
+                it["text"] = it["text"][:900] + " ..."
+        elif task == "pubhealth":
+            pool = _pubhealth_items("validation", words=120)
+        else:
+            raise KeyError(f"no few-shot examples for {task}")
+        rng = random.Random(seed)
+        ex = []
+        for lab in labels(task):
+            cand = [p for p in pool if p["gold"] == lab and len(p["text"].split()) > 3]
+            ex.append(rng.choice(cand))
+        rng.shuffle(ex)
+        _FEWSHOT[task] = ex
+    return _FEWSHOT[task]
+
+
+def prompt(task: str, text: str, variant: str = "definition") -> tuple[str, str]:
+    labs = labels(task)
+    if variant == "paraphrase":
+        labs = labs[::-1]
+    opts = ", ".join(f'"{l}"' for l in labs)
+    kind = "TWEET" if task in TWEET_TASKS else ("COMMENT" if task in ("hh_hate", "hh_emotion") else None)
+    if task in TWEET_TASKS:
+        definition, paraphrase = TWEET_TASKS[task][1], TWEET_TASKS[task][2]
+    elif task in DOC_DEFS:
+        definition, paraphrase = DOC_DEFS[task]
+    else:
+        definition = paraphrase = HH_TASKS[task][1]
+    if variant == "minimal":
+        instr = f"Label this {'text' if kind is None else kind.lower()}."
+    elif variant == "paraphrase":
+        instr = paraphrase
+    else:
+        instr = definition
+    body = f"{kind}:\n{text}" if kind else text
+    shots = ""
+    if variant == "fewshot":
+        lines = []
+        for ex in fewshot_examples(task):
+            exb = f"{kind}:\n{ex['text']}" if kind else ex["text"]
+            lines.append(f"{exb}\nLABEL: {ex['gold']}")
+        shots = "Examples:\n\n" + "\n\n".join(lines) + "\n\nNow label this one.\n\n"
     system = "You are a careful annotator. Answer with one label only."
-    user = f"{instr}\nAllowed labels: {opts}.\n\n{body}\n\nReply with exactly one of the allowed labels and nothing else."
+    user = (f"{instr}\nAllowed labels: {opts}.\n\n{shots}{body}\n\n"
+            "Reply with exactly one of the allowed labels and nothing else.")
     return system, user
 
 
 def parse(task: str, reply: str) -> str | None:
     """Map a free-text reply to a label (longest match first, so 'non-hate' wins over 'hate')."""
     r = reply.strip().lower().strip(" .\"'*`")
+    if r.startswith("label:"):
+        r = r[6:].strip()
     labs = sorted(labels(task), key=len, reverse=True)
     for l in labs:
         if r == l:
@@ -137,7 +294,7 @@ def parse(task: str, reply: str) -> str | None:
     for l in labs:
         if l in r.replace("_", "-"):
             return l
-    if task == "irony" and r.startswith("non"):
+    if task in ("irony", "hh_irony") and r.startswith("non"):
         return "non-irony"
     # misspellings and truncations ("mixure", "mix"): closest label, or a unique label the reply is a prefix of
     import difflib
