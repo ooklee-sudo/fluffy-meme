@@ -66,3 +66,35 @@ another human does, so the ceiling is the construct. Where humans agree (hate in
 models fall short of a single human. Items were sampled by the full-panel majority, which includes the
 held-out annotator, so the human figure is somewhat optimistic; models and humans are scored on the same
 references.
+
+## Local 8 GB GPU (Ollama, 4-bit, one request at a time)
+
+Measured by the author on a Windows PC with an 8 GB GPU (`local_bench.py`, 50 items per task, main prompt).
+
+| | Llama 3.1 8B (`llama3.1:8b`) | Gemma 3 12B (`gemma3:12b`) |
+| --- | --- | --- |
+| Median seconds per item | 0.08 | 0.51 |
+| Items per hour | ~32,600 | ~5,800 |
+| Agreement with the same model via API | 74–98% | 86–98% |
+
+| Task (macro-F1, 50 items) | Llama 3.1 8B | Gemma 3 12B |
+| --- | --- | --- |
+| sentiment | 0.74 | 0.70 |
+| emotion | 0.78 | 0.83 |
+| offensive | 0.65 | 0.64 |
+| irony | 0.64 | 0.58 |
+| hate | 0.74 | 0.68 |
+| stance_abortion | 0.75 | 0.70 |
+| scifact | 0.44 | 0.74 |
+| pubhealth | 0.42 | 0.50 |
+
+* Llama 3.1 8B is about six times faster; Gemma 3 12B (about 8 GB at 4-bit) probably spills partly to the
+  CPU on an 8 GB card.
+* On short-text classification the two are comparable; on tasks that require reading a document
+  (SciFact, PUBHEALTH) the 8B model falls well behind, and its labels also differ more from the
+  full-precision API version of the same model (74–82% agreement), so quantization matters more for
+  long inputs.
+* Cost is not the argument for local annotation (the same models cost a few cents per thousand items
+  through an API). Privacy, fixed weights (one model used here, Qwen2.5 7B, was withdrawn from the API
+  during the study) and adequate throughput are.
+* With 50 items per task, differences below about 0.1 macro-F1 are within sampling error.
