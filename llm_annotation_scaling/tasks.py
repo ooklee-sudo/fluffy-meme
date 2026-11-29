@@ -30,7 +30,7 @@ MHS = f"{HF}/ucberkeley-dlab/measuring-hate-speech/resolve/a7b458d56b461fda00c94
 GOEMO = f"{HF}/google-research-datasets/go_emotions/resolve/8bc92813f1fe1e029bbef32f58c507350111f851/raw/train/0000.parquet"
 EPIC = f"{HF}/Multilingual-Perspectivist-NLU/EPIC/resolve/e7acef204af77842ff29712745205be120a578ef/default/train/0000.parquet"
 DATA = Path(__file__).parent / "data"
-VARIANTS = ["definition", "minimal", "paraphrase", "fewshot"]
+VARIANTS = ["definition", "minimal", "paraphrase", "fewshot", "boundary"]  # boundary: hate population only
 
 
 _dl_lock = threading.Lock()
@@ -133,7 +133,20 @@ HH_TASKS = {
 }
 GOEMO_TARGET = ["anger", "joy", "optimism", "sadness"]
 # Population samples for downstream-inference analyses: random (not balanced) items, coded like their base task.
-POP_TASKS = {"mhs_pop": "hh_hate"}
+# mhs_pop: random Measuring Hate Speech comments; sent_pop: random TweetEval sentiment test tweets;
+# stance_pop: random tweets pooled over the five stance test sets (each item keeps its own target in "base").
+POP_TASKS = {"mhs_pop": "hh_hate", "sent_pop": "sentiment", "stance_pop": "stance"}
+STANCE_TASKS = ["stance_abortion", "stance_atheism", "stance_climate", "stance_feminist", "stance_hillary"]
+# Boundary prompt (hate only): the Measuring Hate Speech definition with its exclusions spelled out, written from the
+# corpus codebook before looking at any model reply on the population sample.
+HATE_BOUNDARY = ("Decide whether the comment is hate speech. Hate speech requires BOTH (1) a target that is a group, or "
+                 "a person as a member of a group, defined by a protected characteristic such as race, ethnicity, "
+                 "religion, national origin, gender, sexual orientation or disability, AND (2) an attack on that "
+                 "target because of the characteristic: dehumanizing, demeaning, threatening or inciting violence or "
+                 "discrimination. Label as non-hate: profanity or insults aimed at an individual for reasons other "
+                 "than group membership; rudeness, anger or vulgarity without such a target; criticism of ideas, "
+                 "political positions, governments or religions as belief systems; and comments that quote, report "
+                 "or condemn hate speech. When in doubt whether both conditions hold, choose non-hate.")
 
 
 def labels(task: str) -> list[str]:
@@ -142,7 +155,7 @@ def labels(task: str) -> list[str]:
     if task in HH_TASKS:
         return HH_TASKS[task][0]
     if task in POP_TASKS:
-        return HH_TASKS[POP_TASKS[task]][0]
+        return labels(POP_TASKS[task]) if POP_TASKS[task] != "stance" else TWEET_TASKS["stance_abortion"][0]
     return SCIFACT_LABELS if task == "scifact" else PUBHEALTH_LABELS
 
 
@@ -248,7 +261,13 @@ def load(task: str, n: int, seed: int = 0) -> list[dict]:
     elif task in HH_TASKS:
         items = _hh_items(task)
     elif task in POP_TASKS:  # random sample at natural prevalence, ids prefixed so caches stay separate
-        pool = _hh_items(POP_TASKS[task])
+        base = POP_TASKS[task]
+        if base == "stance":
+            pool = [dict(it, base=t) for t in STANCE_TASKS for it in _tweet_items(t, "test")]
+        elif base in TWEET_TASKS:
+            pool = [dict(it, base=base) for it in _tweet_items(base, "test")]
+        else:
+            pool = [dict(it, base=base) for it in _hh_items(base)]
         rng = random.Random(seed + 1)
         rng.shuffle(pool)
         return [dict(it, id=f"{task}-{it['id']}") for it in pool[:n]]
@@ -300,6 +319,8 @@ def prompt(task: str, text: str, variant: str = "definition") -> tuple[str, str]
         instr = f"Label this {'text' if kind is None else kind.lower()}."
     elif variant == "paraphrase":
         instr = paraphrase
+    elif variant == "boundary":
+        instr = HATE_BOUNDARY
     else:
         instr = definition
     body = f"{kind}:\n{text}" if kind else text

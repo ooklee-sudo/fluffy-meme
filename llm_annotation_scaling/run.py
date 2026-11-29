@@ -34,7 +34,12 @@ MODELS = {
     "qwen3-14b": ("qwen/qwen3-14b", "Qwen3", 14),
     "qwen3-32b": ("qwen/qwen3-32b", "Qwen3", 32),
     "large-ref": ("qwen/qwen3.6-plus", "reference", None),
+    # Added after review: widely used proprietary coders (downstream and main-prompt analyses).
+    "gpt": ("openai/gpt-6.2-sol", "reference", None),
+    "claude": ("anthropic/claude-sonnet-5.5", "reference", None),
 }
+# endpoints that refuse to switch reasoning off: lowest effort instead, with room for the reasoning tokens
+MINIMAL_REASONING = {"openai/gpt-6.2-sol", "anthropic/claude-sonnet-5.5"}
 OUT = Path(__file__).parent / "results" / "replies.jsonl"
 _lock = threading.Lock()
 
@@ -46,9 +51,12 @@ def client():
 
 def ask(cl, model_id: str, system: str, user: str, local: bool) -> str:
     extra = {} if local else {"reasoning": {"enabled": False}}
+    max_tokens = 24
+    if model_id in MINIMAL_REASONING:
+        extra, max_tokens = {"reasoning": {"effort": "minimal"}}, 600
     for attempt in range(4):
         try:
-            r = cl.chat.completions.create(model=model_id, temperature=0, max_tokens=24, seed=0,
+            r = cl.chat.completions.create(model=model_id, temperature=0, max_tokens=max_tokens, seed=0,
                                            messages=[{"role": "system", "content": system},
                                                      {"role": "user", "content": user}],
                                            **({"extra_body": extra} if extra else {}))
@@ -83,8 +91,10 @@ def main():
         for task in a.tasks:
             items = T.load(task, a.n)
             for variant in a.variants:
-                if (task in T.HH_TASKS or task in T.POP_TASKS) and variant != "definition":
-                    continue  # human-baseline tasks use the main prompt only
+                if variant == "boundary" and task != "mhs_pop":
+                    continue  # the boundary prompt exists for the hate population sample only
+                if (task in T.HH_TASKS or task in T.POP_TASKS) and variant not in ("definition", "boundary"):
+                    continue  # human-baseline and population tasks use the main prompt only
                 for it in items:
                     if (name, task, variant, it["id"]) not in done:
                         jobs.append((name, mid, bool(local), task, variant, it))
@@ -95,10 +105,11 @@ def main():
 
     def run(job):
         name, mid, local, task, variant, it = job
-        system, user = T.prompt(task, it["text"], variant)
+        base = it.get("base", task) if task in T.POP_TASKS else task
+        system, user = T.prompt(base, it["text"], variant)
         reply = ask(cl, mid, system, user, local)
         rec = {"model": name, "task": task, "variant": variant, "id": it["id"], "gold": it["gold"],
-               "reply": reply, "label": T.parse(task, reply)}
+               "reply": reply, "label": T.parse(base, reply)}
         with _lock, OUT.open("a", encoding="utf-8") as f:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
 

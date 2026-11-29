@@ -10,6 +10,8 @@ llama-70b        0.02      0.07      0.07      0.03      0.06      0.29      0.6
 qwen3-14b        0.04      0.06      0.04      0.09      0.08      0.22      0.47      0.26      0.17      0.18      0.14      0.10    0.15
 qwen3-32b        0.05      0.03      0.04      0.15      0.02      0.21      0.47      0.28      0.08      0.20      0.05      0.04    0.14
 large-ref        0.01      0.04      0.05      0.05      0.15      0.19      0.53      0.29      0.17      0.20      0.03      0.04    0.14
+gpt                                                                                                                                
+claude                                                                                                                             
 
 median range over all (model, task): 0.15
 
@@ -25,6 +27,8 @@ llama-70b          0.75        0.59        0.75        0.75
 qwen3-14b          0.68        0.58        0.67        0.69
 qwen3-32b          0.68        0.58        0.69        0.69
 large-ref          0.74        0.64        0.74        0.74
+gpt                0.75         nan         nan         nan
+claude             0.76         nan         nan         nan
 
 Small-model safe (within 0.05 of large-ref under the same variant): number of variants out of 4; '!' = safe under the definition prompt but not under all
 
@@ -37,5 +41,7 @@ llama-8b          2/4!       3/4!       4/4        0/4        3/4!       3/4!   
 llama-70b         4/4        4/4        4/4        0/4        3/4!       3/4!       3/4!       4/4        4/4        3/4!       3/4!       4/4        6
 qwen3-14b         4/4        2/4        4/4        0/4        3/4!       0/4        1/4        2/4!       1/4!       0/4        1/4        4/4        3
 qwen3-32b         4/4        3/4!       4/4        0/4        3/4!       1/4        1/4        4/4        1/4        0/4        0/4        4/4        4
+gpt                                                                                                                                       0
+claude                                                                                                                                    0
 
 (model, task) pairs safe under the definition prompt but not under every variant: 28
