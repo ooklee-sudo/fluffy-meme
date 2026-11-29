@@ -102,7 +102,8 @@ def main():
         matplotlib.use("Agg")
         import matplotlib.pyplot as plt
         import matplotlib.ticker
-        fig, axes = plt.subplots(2, 4, figsize=(13, 6.2), sharey=True)
+        rows_ = (len(tasks) + 3) // 4
+        fig, axes = plt.subplots(rows_, 4, figsize=(13, 3.1 * rows_), sharey=True)
         colors = {"Gemma 3": "tab:blue", "Llama 3": "tab:orange", "Qwen3": "tab:green"}
         for ax, t in zip(axes.flat, tasks):
             for fam, c in colors.items():
@@ -118,7 +119,7 @@ def main():
             ax.set_xscale("log"); ax.set_xticks([3, 8, 14, 27, 70]); ax.set_xticklabels(["3", "8", "14", "27", "70"])
             ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
             ax.set_title(t); ax.set_ylim(0, 1); ax.grid(alpha=.3)
-        for ax in axes[1]:
+        for ax in axes[-1]:
             ax.set_xlabel("parameters (B, log scale)")
         for ax in axes[:, 0]:
             ax.set_ylabel("macro-F1 vs human")
