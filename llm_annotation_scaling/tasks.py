@@ -77,7 +77,31 @@ TWEET_TASKS = {
                         "inferred).",
                         "What position does the writer take on whether abortion should be legal? 'favor' means "
                         "pro-choice, 'against' means pro-life, 'none' means no position can be read from the tweet."),
+    # Added in the second wave: the other SemEval-2016 stance targets in TweetEval.
+    "stance_atheism": (["none", "against", "favor"],
+                       "Decide the tweet author's stance toward atheism: 'favor' (supports atheism or rejects "
+                       "religious belief), 'against' (opposes atheism, for example by expressing religious faith), or "
+                       "'none' (neither, or cannot be inferred).",
+                       "What position does the writer take on atheism? 'favor' means pro-atheism or anti-religion, "
+                       "'against' means religious or opposed to atheism, 'none' means no position can be read."),
+    "stance_climate": (["none", "against", "favor"],
+                       "Decide the tweet author's stance toward the claim that climate change is a real concern: "
+                       "'favor' (agrees it is a real concern), 'against' (denies or dismisses it), or 'none' "
+                       "(neither, or cannot be inferred).",
+                       "Does the writer treat climate change as a real problem ('favor'), deny or downplay it "
+                       "('against'), or take no readable position ('none')?"),
+    "stance_feminist": (["none", "against", "favor"],
+                        "Decide the tweet author's stance toward the feminist movement: 'favor' (supports it), "
+                        "'against' (opposes or mocks it), or 'none' (neither, or cannot be inferred).",
+                        "What position does the writer take on feminism as a movement? 'favor' means supportive, "
+                        "'against' means opposed or mocking, 'none' means no position can be read."),
+    "stance_hillary": (["none", "against", "favor"],
+                       "Decide the tweet author's stance toward Hillary Clinton: 'favor' (supports her), 'against' "
+                       "(opposes or criticizes her), or 'none' (neither, or cannot be inferred).",
+                       "What position does the writer take on Hillary Clinton? 'favor' means supportive, 'against' "
+                       "means opposed or critical, 'none' means no position can be read."),
 }
+WAVE2 = ["stance_atheism", "stance_climate", "stance_feminist", "stance_hillary"]
 SCIFACT_LABELS = ["supports", "contradicts", "not enough info"]
 PUBHEALTH_LABELS = ["true", "false", "mixture", "unproven"]
 PUBHEALTH_SRC = ["true", "false", "unproven", "mixture"]  # label order in the bigbio loader
@@ -108,6 +132,8 @@ HH_TASKS = {
                  "of, what it literally says (including sarcasm). The post it replies to is given as context."),
 }
 GOEMO_TARGET = ["anger", "joy", "optimism", "sadness"]
+# Population samples for downstream-inference analyses: random (not balanced) items, coded like their base task.
+POP_TASKS = {"mhs_pop": "hh_hate"}
 
 
 def labels(task: str) -> list[str]:
@@ -115,6 +141,8 @@ def labels(task: str) -> list[str]:
         return TWEET_TASKS[task][0]
     if task in HH_TASKS:
         return HH_TASKS[task][0]
+    if task in POP_TASKS:
+        return HH_TASKS[POP_TASKS[task]][0]
     return SCIFACT_LABELS if task == "scifact" else PUBHEALTH_LABELS
 
 
@@ -219,6 +247,11 @@ def load(task: str, n: int, seed: int = 0) -> list[dict]:
         items = _pubhealth_items("test")
     elif task in HH_TASKS:
         items = _hh_items(task)
+    elif task in POP_TASKS:  # random sample at natural prevalence, ids prefixed so caches stay separate
+        pool = _hh_items(POP_TASKS[task])
+        rng = random.Random(seed + 1)
+        rng.shuffle(pool)
+        return [dict(it, id=f"{task}-{it['id']}") for it in pool[:n]]
     else:
         raise KeyError(task)
     return _balanced(items, n, seed)
@@ -251,6 +284,7 @@ def fewshot_examples(task: str, seed: int = 0) -> list[dict]:
 
 
 def prompt(task: str, text: str, variant: str = "definition") -> tuple[str, str]:
+    task = POP_TASKS.get(task, task)
     labs = labels(task)
     if variant == "paraphrase":
         labs = labs[::-1]
@@ -284,6 +318,7 @@ def prompt(task: str, text: str, variant: str = "definition") -> tuple[str, str]
 
 def parse(task: str, reply: str) -> str | None:
     """Map a free-text reply to a label (longest match first, so 'non-hate' wins over 'hate')."""
+    task = POP_TASKS.get(task, task)
     r = reply.strip().lower().strip(" .\"'*`")
     if r.startswith("label:"):
         r = r[6:].strip()

@@ -63,7 +63,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--models", nargs="+", default=list(MODELS),
                     help="names from MODELS, or name=model_id for a local/other model")
-    ap.add_argument("--tasks", nargs="+", default=T.TASKS, choices=T.TASKS + list(T.HH_TASKS))
+    ap.add_argument("--tasks", nargs="+", default=T.TASKS, choices=T.TASKS + list(T.HH_TASKS) + list(T.POP_TASKS))
     ap.add_argument("--variants", nargs="+", default=["definition"], choices=T.VARIANTS)
     ap.add_argument("--n", type=int, default=200)
     ap.add_argument("--workers", type=int, default=8)
@@ -83,7 +83,7 @@ def main():
         for task in a.tasks:
             items = T.load(task, a.n)
             for variant in a.variants:
-                if task in T.HH_TASKS and variant != "definition":
+                if (task in T.HH_TASKS or task in T.POP_TASKS) and variant != "definition":
                     continue  # human-baseline tasks use the main prompt only
                 for it in items:
                     if (name, task, variant, it["id"]) not in done:
