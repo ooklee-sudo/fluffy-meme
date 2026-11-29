@@ -69,7 +69,7 @@ references.
 
 ## Local 8 GB GPU (Ollama, 4-bit, one request at a time)
 
-Measured by the author on a Windows PC with an 8 GB GPU (`local_bench.py`, 50 items per task, main prompt).
+Measured by the author on a Windows laptop with an NVIDIA GeForce RTX 5070 Laptop GPU (8,151 MiB) (`local_bench.py`, 50 items per task, main prompt).
 
 | | Llama 3.1 8B (`llama3.1:8b`) | Gemma 3 12B (`gemma3:12b`) |
 | --- | --- | --- |
