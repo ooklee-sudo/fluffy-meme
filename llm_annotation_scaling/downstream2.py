@@ -1,6 +1,6 @@
 """Downstream inference for three constructs at natural prevalence, with prediction-powered correction.
 
-Constructs (1,000 random items each, coded by the human labels and by every LLM coder under the main prompt):
+Constructs (1,000 random items each; complaint = customer complaints (Preotiuc-Pietro et al. 2019), misinfo = COVID-19 misinformation (Patwa et al. 2021), coded by the human labels and by every LLM coder under the main prompt):
   hate       Measuring Hate Speech comments; outcome hate (1/0); cue = profanity keyword; groups = platform
   sentiment  TweetEval sentiment test tweets; outcome negative (1/0); cue = negation word; controls: hashtag, '!'
   stance     TweetEval stance test tweets (5 targets); outcome against (1/0); cue = tweet names the target;
@@ -41,15 +41,18 @@ RES = Path(__file__).parent / "results"
 NEGATION = re.compile(r"\b(?:not|no|never|nothing|nobody|none|nor|cannot)\b|n't\b", re.I)
 TARGET_WORDS = {"stance_abortion": r"abortion", "stance_atheism": r"atheis", "stance_climate": r"climate|global warming",
                 "stance_feminist": r"feminis", "stance_hillary": r"hillary|clinton"}
-POSITIVE = {"hate": "hate", "sentiment": "negative", "stance": "against"}
-TASK = {"hate": "mhs_pop", "sentiment": "sent_pop", "stance": "stance_pop"}
+POSITIVE = {"hate": "hate", "sentiment": "negative", "stance": "against", "complaint": "complaint",
+            "misinfo": "misinformation"}
+TASK = {"hate": "mhs_pop", "sentiment": "sent_pop", "stance": "stance_pop", "complaint": "complaint_pop",
+        "misinfo": "covid_pop"}
 
 
-def text_controls(texts):
-    return np.column_stack([np.log1p([len(t.split()) for t in texts]),
-                            [1.0 if "!" in t else 0.0 for t in texts],
-                            [1.0 if "?" in t else 0.0 for t in texts],
-                            [1.0 if re.search(r"\byou\b|\byour\b", t, re.I) else 0.0 for t in texts]])
+def text_controls(texts, question=True):
+    cols = [np.log1p([len(t.split()) for t in texts]), [1.0 if "!" in t else 0.0 for t in texts]]
+    if question:
+        cols.append([1.0 if "?" in t else 0.0 for t in texts])
+    cols.append([1.0 if re.search(r"\byou\b|\byour\b", t, re.I) else 0.0 for t in texts])
+    return np.column_stack(cols)
 
 
 def fe(groups, base):
@@ -72,19 +75,27 @@ def designs(construct, items):
         g = [it["base"] for it in items]
         cue = np.array([1.0 if re.search(TARGET_WORDS[it["base"]], it["text"], re.I) else 0.0 for it in items])[:, None]
         base, focus = "stance_hillary", "stance_abortion"
+    elif construct == "complaint":
+        g = [it["domain"] for it in items]
+        cue = np.array([1.0 if "?" in t else 0.0 for t in texts])[:, None]
+        base, focus = "random_reply", "transport"
     else:
         g = None
-        cue = np.array([1.0 if NEGATION.search(t) else 0.0 for t in texts])[:, None]
+        if construct == "misinfo":
+            cue = np.array([1.0 if "http" in t else 0.0 for t in texts])[:, None]
+        else:
+            cue = np.array([1.0 if NEGATION.search(t) else 0.0 for t in texts])[:, None]
     if g is None:
         ctrl = np.column_stack([[1.0 if "#" in t else 0.0 for t in texts], [1.0 if "!" in t else 0.0 for t in texts]])
-        out["cue"] = (np.hstack([one, cue, logw, ctrl]), 1, "negation")
+        out["cue"] = (np.hstack([one, cue, logw, ctrl]), 1, "link" if construct == "misinfo" else "negation")
         return out
     F, levels = fe(g, base)
-    out["cue"] = (np.hstack([one, cue, logw, F]), 1, "profanity" if construct == "hate" else "names target")
+    name = {"hate": "profanity", "stance": "names target", "complaint": "question"}[construct]
+    out["cue"] = (np.hstack([one, cue, logw, F]), 1, name)
     inter = F * cue
-    X = np.hstack([one, cue, F, inter, text_controls(texts)])
+    X = np.hstack([one, cue, F, inter, text_controls(texts, question=construct != "complaint")])
     j = 2 + len(levels) + levels.index(focus)
-    out["interaction"] = (X, j, f"cue x {'platform ' + str(focus) if construct == 'hate' else 'abortion'}")
+    out["interaction"] = (X, j, f"cue x {focus}")
     return out
 
 

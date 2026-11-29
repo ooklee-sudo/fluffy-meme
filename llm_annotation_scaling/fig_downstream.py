@@ -1,4 +1,4 @@
-"""Figure: estimated prevalence by coder for three constructs, uncorrected and corrected with 100 human labels (PPI++).
+"""Figure: estimated prevalence by coder for five constructs, uncorrected and corrected with 100 human labels (PPI++).
 
 One fixed random draw of 100 human-labelled items (seed 0) is used for every coder within a construct, so the
 corrected estimates are comparable; intervals are 95% intervals (bootstrap for the uncorrected estimate, plug-in
@@ -27,14 +27,16 @@ LABEL = {"gemma3-4b": "Gemma 3 4B", "gemma3-12b": "Gemma 3 12B", "gemma3-27b": "
          "qwen3-14b": "Qwen3 14B", "qwen3-32b": "Qwen3 32B", "large-ref": "Qwen3.6-Plus",
          "gpt": "GPT-6.2 Sol", "claude": "Claude Sonnet 5.5"}
 TITLE = {"hate": "Hate speech (MHS comments)", "sentiment": "Negative sentiment (tweets)",
-         "stance": "Stance 'against' (tweets)"}
+         "stance": "Stance 'against' (tweets)", "complaint": "Customer complaint (tweets)",
+         "misinfo": "COVID-19 misinformation (posts)"}
 BLUE, ORANGE, INK, MUTED = "#257de0", "#f47230", "#1f1f1f", "#6b6b6b"
 
 
 def main():
     recs = [json.loads(l) for l in (RES / "replies.jsonl").read_text(encoding="utf-8").splitlines()]
     order = sorted([m for m in MODELS], key=lambda m: (MODELS[m][2] or 1e9, list(MODELS).index(m)))
-    fig, axes = plt.subplots(1, 3, figsize=(10, 4.6), sharey=True)
+    fig, axs = plt.subplots(2, 3, figsize=(10, 8.4), sharey=True)
+    axes = axs.ravel()
     for ax, (construct, task) in zip(axes, TASK.items()):
         items = T.load(task, 1000)
         ids = [it["id"] for it in items]
@@ -72,12 +74,14 @@ def main():
             ax.spines[s].set_visible(False)
         ax.spines["bottom"].set_color("#bdbdbd")
         ax.tick_params(colors=MUTED, length=0, labelsize=8)
-    axes[1].set_xlabel("estimated share of items", fontsize=9, color=INK)
+    for ax in axes[2:5]:
+        ax.set_xlabel("estimated share of items", fontsize=9, color=INK)
+    axes[5].axis("off")
     h1 = plt.Line2D([], [], color=BLUE, marker="o", ms=7, lw=2, label="LLM codes, uncorrected")
     h2 = plt.Line2D([], [], color=ORANGE, marker="D", mfc="white", ms=6, lw=2,
-                    label="corrected with 100 random human codes (PPI++)")
-    fig.legend(handles=[h1, h2], loc="lower center", ncol=2, fontsize=8.5, frameon=False)
-    fig.tight_layout(rect=(0, 0.06, 1, 1))
+                    label="corrected with 100 random\nhuman codes (PPI++)")
+    fig.tight_layout()
+    axes[5].legend(handles=[h1, h2], loc="center left", bbox_to_anchor=(-0.05, 0.5), fontsize=9, frameon=False)
     fig.savefig(RES / "fig_downstream.png", dpi=200)
     print("wrote", RES / "fig_downstream.png")
 

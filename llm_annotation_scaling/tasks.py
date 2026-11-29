@@ -29,6 +29,11 @@ PUBHEALTH = f"{PUBHEALTH_BASE}/test/0000.parquet"
 MHS = f"{HF}/ucberkeley-dlab/measuring-hate-speech/resolve/a7b458d56b461fda00c940a7222d9909e0b08a27/default/train/0000.parquet"
 GOEMO = f"{HF}/google-research-datasets/go_emotions/resolve/8bc92813f1fe1e029bbef32f58c507350111f851/raw/train/0000.parquet"
 EPIC = f"{HF}/Multilingual-Perspectivist-NLU/EPIC/resolve/e7acef204af77842ff29712745205be120a578ef/default/train/0000.parquet"
+# Customer complaints on Twitter (Preotiuc-Pietro, Gaman and Aletras 2019, ACL); file md5 861c07a4d71f4f48e77c23c475e6b59d
+COMPLAINTS = "https://raw.githubusercontent.com/danielpreotiuc/complaints-social-media/master/complaints-data.csv"
+COMPLAINTS_MD5 = "861c07a4d71f4f48e77c23c475e6b59d"
+# Constraint@AAAI2021 COVID-19 fake news (Patwa et al. 2021), test split
+COVID = f"{HF}/nanyy1025/covid_fake_news/resolve/079d310163b36c9a72fe327d905cf21a21b8d5a6/test.csv"
 DATA = Path(__file__).parent / "data"
 VARIANTS = ["definition", "minimal", "paraphrase", "fewshot", "boundary"]  # boundary: hate population only
 
@@ -132,10 +137,24 @@ HH_TASKS = {
                  "of, what it literally says (including sarcasm). The post it replies to is given as context."),
 }
 GOEMO_TARGET = ["anger", "joy", "optimism", "sadness"]
+# Constructs used only in the downstream analyses (added after review): name -> (labels, definition)
+EXTRA_TASKS = {
+    "complaint": (["not complaint", "complaint"],
+                  "Decide whether the tweet is a complaint: the author describes a situation that breaches their "
+                  "expectations about a product, service or company, such as a problem, failure, delay or "
+                  "dissatisfaction. Questions, requests for information, praise and neutral statements that do not "
+                  "express such a breach are not complaints."),
+    "covid_misinfo": (["accurate", "misinformation"],
+                      "Decide whether the social media post about COVID-19 spreads misinformation: it states or "
+                      "implies a claim that is false or misleading according to the scientific and official evidence "
+                      "available at the time (2020). Posts that report verified facts, official statistics or public "
+                      "health guidance are accurate."),
+}
 # Population samples for downstream-inference analyses: random (not balanced) items, coded like their base task.
 # mhs_pop: random Measuring Hate Speech comments; sent_pop: random TweetEval sentiment test tweets;
 # stance_pop: random tweets pooled over the five stance test sets (each item keeps its own target in "base").
-POP_TASKS = {"mhs_pop": "hh_hate", "sent_pop": "sentiment", "stance_pop": "stance"}
+POP_TASKS = {"mhs_pop": "hh_hate", "sent_pop": "sentiment", "stance_pop": "stance",
+             "complaint_pop": "complaint", "covid_pop": "covid_misinfo"}
 STANCE_TASKS = ["stance_abortion", "stance_atheism", "stance_climate", "stance_feminist", "stance_hillary"]
 # Boundary prompt (hate only): the Measuring Hate Speech definition with its exclusions spelled out, written from the
 # corpus codebook before looking at any model reply on the population sample.
@@ -154,6 +173,8 @@ def labels(task: str) -> list[str]:
         return TWEET_TASKS[task][0]
     if task in HH_TASKS:
         return HH_TASKS[task][0]
+    if task in EXTRA_TASKS:
+        return EXTRA_TASKS[task][0]
     if task in POP_TASKS:
         return labels(POP_TASKS[task]) if POP_TASKS[task] != "stance" else TWEET_TASKS["stance_abortion"][0]
     return SCIFACT_LABELS if task == "scifact" else PUBHEALTH_LABELS
@@ -212,6 +233,29 @@ def _pubhealth_items(split: str, words: int = 400) -> list[dict]:
             for r in df.itertuples()]
 
 
+def _extra_items(task: str) -> list[dict]:
+    if task == "complaint":
+        path = DATA / "complaints.csv"
+        with _dl_lock:
+            if not path.exists():
+                DATA.mkdir(exist_ok=True)
+                urllib.request.urlretrieve(COMPLAINTS, path)
+        import hashlib
+        if hashlib.md5(path.read_bytes()).hexdigest() != COMPLAINTS_MD5:
+            raise RuntimeError("complaints-data.csv differs from the version used in the paper")
+        df = pd.read_csv(path, header=None, names=["tweet_id", "text", "label", "domain"], dtype={"tweet_id": str})
+        return [{"id": f"complaint-{r.tweet_id}", "text": r.text, "domain": r.domain,
+                 "gold": "complaint" if int(r.label) == 1 else "not complaint"} for r in df.itertuples()]
+    path = DATA / "covid_test.csv"
+    with _dl_lock:
+        if not path.exists():
+            DATA.mkdir(exist_ok=True)
+            urllib.request.urlretrieve(COVID, path)
+    df = pd.read_csv(path)
+    return [{"id": f"covid-{r.id}", "text": r.tweet, "gold": "misinformation" if r.label == "fake" else "accurate"}
+            for r in df.itertuples()]
+
+
 def _majority(labels_: list[str]) -> str | None:
     c = Counter(labels_).most_common()
     return c[0][0] if len(c) == 1 or c[0][1] > c[1][1] else None
@@ -262,7 +306,9 @@ def load(task: str, n: int, seed: int = 0) -> list[dict]:
         items = _hh_items(task)
     elif task in POP_TASKS:  # random sample at natural prevalence, ids prefixed so caches stay separate
         base = POP_TASKS[task]
-        if base == "stance":
+        if base in EXTRA_TASKS:
+            pool = [dict(it, base=base) for it in _extra_items(base)]
+        elif base == "stance":
             pool = [dict(it, base=t) for t in STANCE_TASKS for it in _tweet_items(t, "test")]
         elif base in TWEET_TASKS:
             pool = [dict(it, base=base) for it in _tweet_items(base, "test")]
@@ -308,8 +354,11 @@ def prompt(task: str, text: str, variant: str = "definition") -> tuple[str, str]
     if variant == "paraphrase":
         labs = labs[::-1]
     opts = ", ".join(f'"{l}"' for l in labs)
-    kind = "TWEET" if task in TWEET_TASKS else ("COMMENT" if task in ("hh_hate", "hh_emotion") else None)
-    if task in TWEET_TASKS:
+    kind = "TWEET" if task in TWEET_TASKS or task == "complaint" else (
+        "COMMENT" if task in ("hh_hate", "hh_emotion") else ("POST" if task == "covid_misinfo" else None))
+    if task in EXTRA_TASKS:
+        definition = paraphrase = EXTRA_TASKS[task][1]
+    elif task in TWEET_TASKS:
         definition, paraphrase = TWEET_TASKS[task][1], TWEET_TASKS[task][2]
     elif task in DOC_DEFS:
         definition, paraphrase = DOC_DEFS[task]
