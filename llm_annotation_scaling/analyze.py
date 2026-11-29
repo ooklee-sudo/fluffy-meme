@@ -46,10 +46,12 @@ def main():
     ap.add_argument("--boot", type=int, default=1000)
     a = ap.parse_args()
     rows = [json.loads(l) for l in (RES / "replies.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+    global EVAL_IDS
+    EVAL_IDS = {t: {it["id"] for it in T.load(t, 200)} for t in T.TASKS}  # drop items from smoke tests
     # keep the last reply per (model, task, id)
     last = {}
     for r in rows:  # main condition only: the "definition" prompt on the main tasks
-        if r.get("variant", "definition") == "definition" and r["task"] in T.TASKS:
+        if r.get("variant", "definition") == "definition" and r["task"] in T.TASKS and r["id"] in EVAL_IDS[r["task"]]:
             last[(r["model"], r["task"], r["id"])] = r
     by = defaultdict(list)
     for (m, t, _), r in last.items():

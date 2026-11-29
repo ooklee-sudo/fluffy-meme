@@ -28,13 +28,14 @@ def main():
     ap.add_argument("--margin", type=float, default=0.05)
     ap.add_argument("--reference", default="large-ref")
     a = ap.parse_args()
+    eval_ids = {t: {it["id"] for it in T.load(t, 200)} for t in T.TASKS}  # drop items from smoke tests
     last = {}
     for l in (RES / "replies.jsonl").read_text(encoding="utf-8").splitlines():
         r = json.loads(l)
         last[(r["model"], r["task"], r.get("variant", "definition"), r["id"])] = r
     by = defaultdict(list)
     for (m, t, v, _), r in last.items():
-        if t in T.TASKS:
+        if t in T.TASKS and r["id"] in eval_ids[t]:
             by[(m, t, v)].append(r)
     f1 = {}
     for (m, t, v), rs in by.items():
