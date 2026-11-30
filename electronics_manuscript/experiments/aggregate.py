@@ -13,6 +13,7 @@ import numpy as np
 HERE = Path(__file__).parent
 T975 = {1: 12.706, 2: 4.303, 3: 3.182, 4: 2.776, 5: 2.571, 6: 2.447, 7: 2.365, 8: 2.306, 9: 2.262}
 MODELS = ["pythia-70m", "pythia-160m", "pythia-410m", "qwen2.5-0.5b"]
+NAMES = {"pythia-70m": "Pythia-70M", "pythia-160m": "Pythia-160M", "pythia-410m": "Pythia-410M", "qwen2.5-0.5b": "Qwen2.5-0.5B"}
 
 
 def msd(xs):
@@ -90,8 +91,8 @@ def plot(runs):
                 y = y - y[:, :1]                       # staleness = error minus the error at t = 0
                 mk, ls = styles[model]
                 ax.plot(t, y.mean(0), ls=ls, marker=mk, ms=2.8, markevery=4, color=color, lw=1.0, mfc="white",
-                        label=f"{model}{'' if cond == 'no_retrieval' else ', retrieval'}")
-        ax.set_xlabel(f"{'Days' if w == 'synthetic' else 'Months since 1 January 2020'} since deployment")
+                        label=f"{NAMES[model]}{'' if cond == 'no_retrieval' else ', retrieval'}")
+        ax.set_xlabel("Days since deployment" if w == "synthetic" else "Months since deployment (1 January 2020)")
         ax.set_ylabel("Staleness (pp)")
         ax.set_title("(a) Synthetic world" if w == "synthetic" else "(b) Wikidata world", fontsize=8.5)
         ax.grid(True, lw=0.3, color="0.85")
