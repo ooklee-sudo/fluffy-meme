@@ -1,0 +1,415 @@
+---
+title: "Price commitment, rejection costs, and capacity in AI inference markets: Implications for switching and routing policy"
+---
+
+# Abstract {.unnumbered}
+
+Open-weight large language models are served by many independent hosts that post per-token prices and are reached through routers that send a request to another host when the first one is full. Policy toward cloud and AI markets has focused on switching costs. We ask how switching, the frequency of repricing, and routers' treatment of capacity errors shape prices and investment when capacity takes time to install and cannot be shed for free. We model two hosts that post prices and adjust discrete serving capacity with a one-period lag and sunk costs while demand moves among three regimes, and we compute Markov perfect equilibria with logit payoff shocks. Three results hold in every setting we solve. When installed capacity falls short of demand, the reservation price strictly dominates lower prices, so frictionless switching does not discipline prices during scarcity. Equilibrium capacity under price competition is never below the efficient level, which in this market coincides with the joint-profit level. When hosts commit to prices between revisions, prices and industry profit rise at every capacity we solve. Whether commitment also raises capacity depends on the cost a host bears when it turns away requests that its price attracted: when that cost is zero, the capacity effect disappears. Routers' rules for demoting hosts that return capacity errors are therefore a lever on investment, not only on service quality. We discuss implications for switching remedies, repricing and price-transparency rules, and capacity disclosure, and we separate the implications the model supports from those it only suggests.
+
+**Keywords:** artificial intelligence; cloud computing; switching costs; capacity investment; price competition; Edgeworth cycles; digital platforms
+
+# 1. Introduction
+
+Most discussion of competition in artificial intelligence (AI) concerns the frontier: who trains the most capable models, and whether the cloud providers that finance them can tie developers to their infrastructure (Competition and Markets Authority [CMA], 2025; Federal Trade Commission [FTC], 2025). A second market has grown underneath it. Once a model's weights are published, anyone with graphics processing units (GPUs) can serve it, and models such as Llama 3.3 70B and the DeepSeek families are now offered by dozens of independent hosts through near-identical application programming interfaces (APIs). Developers reach these hosts directly or through routers that list each host's per-token price and, when the chosen host rejects a request for lack of capacity, forward it to another (OpenRouter, 2026). The product is the same across hosts, the price is posted, and switching is automated. On its face this is close to the textbook conditions for price competition to work.
+
+Two features complicate that picture. First, capacity is lumpy and slow. A host serves a model on replicas, each a fixed bundle of GPUs, and adding one means securing hardware, deploying, and testing, while releasing one early forfeits part of a reservation contract. Second, posted prices are revised far less often than demand moves. In a community-maintained record of hosts' API list prices, the average monthly rate of recorded price changes is about 1.3%, and about a third of hosts show essentially no recorded changes between September 2023 and October 2026 (BerriAI, 2026). The record is noisy, but it is consistent with prices that stay fixed for long stretches. Prices that stay in force between revisions are, in effect, commitments.
+
+These features bear directly on current policy. The European Union (EU) Data Act removes switching charges between data processing services from January 2027 (Regulation (EU) 2023/2854), the CMA (2025) found that technical and commercial barriers to switching weaken competition in cloud services, and the FTC (2025) examined how cloud providers' investments in AI developers may raise switching costs. All three treat switching as the main lever. Whether easier switching lowers prices, however, depends on whether rival capacity exists to switch to, and that capacity is itself an equilibrium choice that responds to how prices are set.
+
+We study this interaction in a dynamic game between two hosts. In each period a host posts a price from a finite grid and chooses whether to add a replica, retire one, or hold. Requests go to the cheaper host until its capacity binds and then spill to the rival, which is the router's fallback. A host that turns away requests its price attracted incurs a rejection cost, which we interpret as the loss of routing priority that routers impose on hosts that return capacity errors. Capacity arrives with a one-period lag and changing it costs a sunk amount. We compute stationary Markov perfect equilibria (MPE) with extreme-value payoff shocks, first with simultaneous pricing in every period and then with prices committed between alternating revisions, as in Maskin and Tirole (1988).
+
+The paper makes three contributions to the policy debate.
+
+First, frictionless switching does not discipline prices when aggregate capacity is short of demand. When the two hosts together cannot serve the market, the reservation price strictly dominates every lower price, because undercutting wins no extra volume (Proposition 2). The logic is that of Kreps and Scheinkman (1983), but its policy reading is specific: portability rules help customers only in states in which rival capacity is idle.
+
+Second, price competition does not lead hosts to underinvest. Because demand is inelastic up to the reservation price, the capacity that maximizes joint profit is also the capacity that maximizes total surplus, and equilibrium capacity under price competition is at least that large in every setting we solve. Competition transfers surplus to customers without starving the market of capacity, and when it overshoots, the cost is modest (about 4% of total surplus in the base case).
+
+Third, and most important for policy design, how often hosts reprice and how routers treat capacity errors interact. Committing to prices between revisions raises prices and industry profit at every fixed capacity we solve. Commitment raises capacity only when turning away directed requests is costly to the host that turns them away. When the rejection cost is zero, the capacity effect disappears entirely (Section 6.4). Routers' demotion rules, which are private governance choices made for reliability reasons, therefore determine whether slow repricing comes with more capacity or only with higher prices.
+
+We are explicit about what the paper does not do. Parameters are illustrative, not estimated; the comparison with data is qualitative; results that depend on the coarseness of the price grid are reported as such and are not used for policy conclusions; and the analytical results on committed pricing hold in a two-price benchmark whose conditions are not met in the numerical settings, so they illustrate a mechanism rather than establish the numerical findings (Section 5.3).
+
+The paper proceeds as follows. Section 2 describes the market, and Section 3 relates the paper to the literature and the policy debate. Section 4 presents the model and Section 5 the analytical results. Section 6 reports the numerical results. Section 7 discusses policy implications, Section 8 limitations, and Section 9 concludes.
+
+# 2. The market for open-weight model inference
+
+## 2.1. Providers, customers, transactions, and capacity
+
+We study serverless API inference for open-weight language models. Table 1 maps each element of the model to this market.
+
+**Table 1.** The model and the market for open-weight model inference.
+
+| Model element | Market counterpart |
+|---|---|
+| Providers | Independent hosts serving the same open-weight model through an API (specialist inference providers and, for some models, cloud platforms) |
+| Customers | Developers and firms sending inference requests, directly or through a router |
+| Transaction | One request served at the posted per-token price of the host that serves it |
+| Homogeneous service | Identical model weights; differences in quantization, latency, and context length are abstracted from (Section 8) |
+| Posted price | Per-million-token list price, published by the host and by routers |
+| Capacity unit (node) | One model replica, a fixed bundle of GPUs with a throughput of κ requests per period |
+| Provisioning lag | Securing GPUs, deploying, and load-testing a new replica |
+| Contraction cost | Forfeited share of a GPU reservation released before its term |
+| Overflow routing | Router fallback to another host when the first returns a rate-limit or capacity error |
+| Rejection cost ψ | Loss of routing priority after capacity errors; service credits owed to contracted customers |
+| Duopoly | The two hosts that carry most traffic for a given model family (Section 8) |
+
+We do not model GPU rental markets, in which the traded unit is hardware time rather than a served request, or hyperscalers' capital expenditure, which serves many products at once. Open-weight inference is the segment of AI infrastructure in which the assumptions of a homogeneous good and costless overflow are most defensible, because the weights are identical across hosts and routing between them is automated.
+
+## 2.2. Prices and repricing
+
+[[DATA-1: Replace with a short descriptive paragraph from the LiteLLM price panel (BerriAI, 2026): for two or three model families, the median host price and the cross-host interquartile range at the start and end of the sample, and the share of host-months with a price change. Suggested figure: Fig. 1, host prices over time for one family. Use only descriptive statistics; the repricing regression of the earlier version is removed.]]
+
+Two patterns in these data motivate the model. Prices for the same model fall as more hosts serve it, and they are revised infrequently. Prices also remain dispersed across hosts, which a homogeneous-good model cannot explain; we return to this in Section 8.
+
+## 2.3. Routing and capacity errors
+
+When a host is saturated it returns a rate-limit error, and a router retries the request at another host. Routers rank hosts by price and by recent reliability, so a host that rejects requests loses priority on later requests [[VERIFY against current OpenRouter documentation on provider routing and fallbacks; cite the page and access date]]. The rejection is costly to the host that rejects even when another host eventually serves the request, because the router, not the customer, imposes the cost. This is the reason the model charges the rejection cost on directed demand that the host could not serve, whether or not the rival serves it. Section 6.4 reports an alternative in which only requests that no host serves are penalized.
+
+# 3. Related literature and policy debates
+
+*Switching costs and cloud competition policy.* Recent interventions in cloud markets target switching frictions. The CMA (2025) found that egress fees and licensing practices weaken competition between the leading cloud providers; the EU Data Act sets out a timetable for removing switching charges; and the FTC (2025) staff report examined AI partnerships. Our model sits at the frictionless end of this spectrum and asks what frictionless switching can and cannot achieve when capacity is endogenous. [[LIT-1: add 3–5 Telecommunications Policy papers on cloud competition, interoperability, and switching (e.g., on cloud market concentration, egress fees, or data portability). Search the journal's archive; do not cite papers you have not read.]]
+
+*Pricing and capacity of computing services.* An established literature in information systems and operations treats computing as a service facility whose users bear delay costs (Dewan & Mendelson, 1990; Mendelson, 1985), extends the analysis to competing providers (Allon & Federgruen, 2007; Cachon & Harker, 2002), and designs markets for computing resources (Bapna et al., 2008). These papers are mostly static or consider one decision-maker. We add dynamic capacity investment under adjustment frictions among strategic rivals.
+
+*Capacity-constrained price competition.* Capacity limits can destroy pure-strategy price equilibria (Levitan & Shubik, 1972; Osborne & Pitchik, 1986), and when capacity precedes prices the outcome can be Cournot (Kreps & Scheinkman, 1983), depending on the rationing rule (Davidson & Deneckere, 1986). Our stage game uses efficient rationing, which corresponds to router fallback, and Propositions 2 and 3 restate this logic for our setting. We present them as preliminaries, not as contributions.
+
+*Dynamic oligopoly with lumpy capacity.* Ericson and Pakes (1995) and Pakes and McGuire (1994) provide the framework for computing MPE with investment, Besanko and Doraszelski (2004) apply it to capacity and show how size asymmetries arise endogenously, and Doraszelski and Satterthwaite (2010) show how extreme-value shocks ensure existence. Besanko et al. (2010a) study lumpy capacity investment and disinvestment and show that such games generate preemption races and multiple equilibria [[VERIFY: confirm the bibliographic details of Besanko, Doraszelski, Lu, & Satterthwaite (2010), Operations Research, and the form of product-market competition they assume, before submission]]. Besanko et al. (2010b) document multiple equilibria in related models. We take this framework as given and ask a question it does not address: how the timing of price commitments and the cost of rejecting demand interact in shaping investment. Maskin and Tirole (1988) show that committed prices under alternating moves can sustain supra-competitive prices and Edgeworth cycles at fixed capacities; we add capacity choice to that protocol.
+
+# 4. Model
+
+## 4.1. State, demand, and timing
+
+Two hosts, *i* ∈ {*A*, *B*}, operate in discrete time. Host *i* runs *m~i~* ∈ {0, 1, …, *M* − 1} replicas, each serving κ requests per period, so its capacity is *K~i~* = κ*m~i~*. Aggregate demand is λ ∈ {10, 25, 45} requests per period (low, medium, high), and the regime follows a Markov chain with transition matrix *P*~λ~. The payoff-relevant state is
+
+*S* = (*m~A~*, *m~B~*, λ). (1)
+
+In each period both hosts observe *S* and simultaneously choose *a~i~* = (*p~i~*, *k~i~*), where *p~i~* is a posted price from a finite grid 𝒫 whose largest value, *p̄*, is customers' reservation price, and *k~i~* ∈ {0, 1, 2} means hold, add a replica, or retire one. Capacity evolves as
+
+*m~i~*′ = max{0, min{*M* − 1, *m~i~* + **1**[*k~i~* = 1] − **1**[*k~i~* = 2]}}, (2)
+
+so a replica added in period *t* serves requests from *t* + 1. Adding a replica costs *FC~i~* and retiring one costs 0.3*FC~i~*, paid in the period of the decision.
+
+## 4.2. Allocation and payoffs
+
+Customers are homogeneous and inelastic up to the reservation price. Directed demand is *d~i~* = λ if *p~i~* < *p~j~*, λ/2 if *p~i~* = *p~j~*, and 0 otherwise. Each host serves directed demand up to its capacity, and requests it rejects are routed to the rival:
+
+*q~i~* = min{*K~i~*, *d~i~* + max(0, *d~j~* − *K~j~*)}. (3)
+
+Period profit is
+
+Π~*i*~ = (*p~i~* − *c*)*q~i~* − ψ max(0, *d~i~* − *K~i~*) − *P~k~m~i~* − *AC~i~*(*k~i~*), (4)
+
+where *c* is the marginal serving cost, ψ is the rejection cost per directed request the host could not serve, *P~k~* is the holding cost of a replica, and *AC~i~* is the adjustment cost. Section 2.3 explains why ψ is charged whether or not the rival serves the request. Because ψ shapes incentives directly, we treat it as a parameter of interest and report results as functions of ψ (Section 6.4).
+
+## 4.3. Equilibrium
+
+Each host receives an additive payoff shock ε~*i*~(*a*) for each action, drawn independently from a type I extreme-value distribution with scale ρ. A stationary MPE consists of strategies σ~*i*~(*a* | *S*) and value functions *V~i~*(*S*) such that, with discount factor β,
+
+*v~i~*(*a* | *S*) = Σ~*a~j~*~ σ~*j*~(*a~j~* | *S*) [Π~*i*~(*S*, *a*, *a~j~*) + β Σ~λ′~ *P*~λ~(λ′ | λ) *V~i~*(*m~i~*′, *m~j~*′, λ′)], (5)
+
+σ~*i*~(*a* | *S*) = exp(*v~i~*(*a* | *S*)/ρ) / Σ~*a*′~ exp(*v~i~*(*a*′ | *S*)/ρ), *V~i~*(*S*) = ρ[γ + ln Σ~*a*~ exp(*v~i~*(*a* | *S*)/ρ)], (6)
+
+where γ is Euler's constant. The logit form guarantees existence in states in which the pricing stage has no pure-strategy equilibrium, and as ρ shrinks behavior approaches best responses.
+
+## 4.4. Benchmark and parameters
+
+We compare equilibria with one benchmark. A single decision-maker chooses both hosts' prices and capacity actions, without payoff shocks, to maximize joint profit. Because demand is inelastic up to *p̄*, the joint-profit outcome charges *p̄* and extracts all surplus, so joint profit equals total surplus minus rejection costs. We also solve the problem of a planner that maximizes total surplus, valuing a served request at *p̄* − *c* and routing internally. In the base scenario both choose the same capacity, 45.0 request-units on average, with total surplus of 23.79 per period under joint-profit maximization and 24.41 under the planner (the difference is the rejection cost the joint-profit solution incurs). We therefore refer to this capacity as the efficient capacity. [[RUN-0: report the same comparison for every scenario in Table 3; `planner_benchmark.py` covers the scenarios that vary β, c, FC, ψ, and the price grid.]] The earlier version's market-share benchmark, in which demand was split in proportion to capacity, has been removed because it generates overinvestment by construction.
+
+**Table 2.** Parameters of the base scenario.
+
+| Parameter | Symbol | Value |
+|---|---|---|
+| Requests served per replica per period | κ | 15 |
+| Demand regimes (low, medium, high) | λ | 10, 25, 45 |
+| Regime transition matrix (rows: from low, medium, high) | *P*~λ~ | (0.7, 0.2, 0.1), (0.2, 0.6, 0.2), (0.1, 0.3, 0.6) |
+| Price grid / reservation price | 𝒫 / *p̄* | {0.4, 0.8, 1.2, 1.5} / 1.5 |
+| Marginal serving cost | *c* | 0.3 |
+| Replica holding cost per period | *P~k~* | 2 |
+| Expansion cost (A, B); contraction share | *FC~A~*, *FC~B~* | 12, 15; 0.3 |
+| Rejection cost per directed-but-unserved request | ψ | 0.3 |
+| Discount factor | β | 0.95 |
+| Scale of payoff shocks | ρ | 1 |
+| Replicas per host | *M* − 1 | 4 (so 0 to 4) |
+
+*Note.* The model has 75 states (5 × 5 replica pairs × 3 demand regimes). Each host has 12 actions (4 prices × 3 capacity actions). Parameters are illustrative; Section 6 varies each of them.
+
+# 5. Analytical results
+
+## 5.1. Separation of pricing and capacity
+
+**Proposition 1** (Separation). Every logit MPE has the product form σ~*i*~(*p*, *k* | *S*) = σ~*i*~^P^(*p* | *S*) σ~*i*~^K^(*k* | *S*). The pricing component is a logit quantal-response equilibrium of the static game with payoffs Π~*i*~(*S*, *p~i~*, *p~j~*) in each state, and the capacity component is a logit MPE of a dynamic game in which host *i* has flow payoff −*AC~i~*(*k~i~*) plus the pricing component's inclusive value.
+
+Proposition 1 follows from two maintained properties of the model: prices do not affect the transition of the state, and the capacity action affects current profit only through its own adjustment cost. We use it as a computational device, not as a substantive finding. It reduces a 12 × 12 game in each state to a 4 × 4 pricing game, solved once, and a 3 × 3 capacity game, solved inside value iteration. The proof is in Appendix A.
+
+## 5.2. The pricing stage at scarcity and abundance
+
+**Proposition 2** (Scarcity). Suppose *K~A~* + *K~B~* ≤ λ and *K~i~* > 0. Then the reservation price *p̄* strictly dominates every lower price for host *i* in the stage game. Consequently, *p̄* is host *i*'s modal price in the logit equilibrium, and its probability tends to one as ρ → 0.
+
+**Proposition 3** (Abundance). Suppose *K~A~* ≥ λ and *K~B~* ≥ λ, and let *p*~min~ > *c* be the lowest grid price. The pure-strategy Nash equilibria of the stage game are exactly the symmetric pairs (*p*, *p*) in which either *p* = *p*~min~ or the next lower grid price *p*^−^ satisfies *p*^−^ − *c* ≤ (*p* − *c*)/2. Any pure-strategy equilibrium price above *p*~min~ therefore has a margin of at most twice the local step of the grid.
+
+Proposition 2 restates the logic of Kreps and Scheinkman (1983) for our setting: when the market cannot be served by both hosts together, undercutting wins no extra volume, so the high price costs nothing. Proposition 3 is the Bertrand paradox on a discrete grid. Together they say that, in the simultaneous-move stage game, margins above the grid bound arise only in states in which total capacity falls short of demand. The policy content of Proposition 2 is developed in Section 7.1.
+
+## 5.3. Committed prices: a two-price benchmark
+
+To isolate the mechanism behind committed pricing, we strip the model down to two prices *L* < *H* with margins *m~L~* = *L* − *c* and *m~H~* = *H* − *c*, constant demand *D*, zero rejection cost, and fixed capacities. Let *l* = *m~L~D*/2 and *h* = *m~H~D*/2 be each host's per-period profit when both post *L* and when both post *H*, and let *r* = *h*/*l* = *m~H~*/*m~L~* with 1 < *r* < 2, so that undercutting is statically profitable. Hosts alternate: in each period one host, the mover, sets a price that stays in force until its next move two periods later. Two Markov strategies matter: always-*L*, and matching, which plays the rival's committed price.
+
+**Proposition 4** (Commitment). Let both hosts have ample capacity (*K~i~* ≥ *D*) and 1 < *r* < 2. (a) Always-*L* is an MPE for every β. (b) Matching is an MPE if and only if 2 − *r* ≤ β ≤ 1/*r*, and each host then earns *h* per period. (c) Always-*H* and the profile that plays *H* against *L* and *L* against *H* are not equilibria, so no symmetric pure profile generates a price cycle.
+
+The lower bound in part (b) is the familiar patience condition. The upper bound is specific to Markov strategies: a very patient host facing a rival at *L* prefers to restore *H*, because the matching rival follows one move later, so matching is not credible. Part (b) shows that committed prices can sustain the high price without explicit threats, but only on a narrow range: the condition is equivalent to *r* ∈ [2 − β, 1/β], an interval of width (1 − β)²/β.
+
+Now let each host choose once whether to be *scarce*, with capacity *D*/2, or *ample*, with capacity *D* at an extra holding cost φ > 0 per period. Table 3 gives the per-period payoffs.
+
+**Table 3.** Per-period payoffs from capacity choices in the two-price benchmark (first entry: row host).
+
+| Capacities | Simultaneous pricing | Alternating (committed) pricing |
+|---|---|---|
+| (scarce, scarce) | *h*, *h* | *h*, *h* |
+| (ample, scarce) | *h* − φ, *l* | *h* − φ, *l* (profile E1) |
+| (ample, ample) | *l* − φ, *l* − φ | *h* − φ, *h* − φ (matching) |
+
+*Note.* 1 < *r* < 2. In the mixed pair, profile E1 has the scarce host always post *L* and the ample host post *H* against *L* and *L* against *H*. The alternating-pricing column requires max(2 − *r*, *r* − 1) ≤ β ≤ min(1/*r*, (2 − *r*)/(*r* − 1)).
+
+**Proposition 5** (Capacity as a strategic complement). Suppose 1 < *r* ≤ (1 + √5)/2 and max(2 − *r*, *r* − 1) ≤ β ≤ min(1/*r*, (2 − *r*)/(*r* − 1)). (a) With simultaneous pricing, scarce capacity is strictly dominant, and (scarce, scarce) is the unique equilibrium of the capacity game. (b) With alternating pricing, with matching played in (ample, ample) and E1 in the mixed pairs, (scarce, scarce) is an equilibrium, (ample, ample) is an equilibrium if and only if φ ≤ *h* − *l*, and the mixed pairs are not equilibria. (c) If φ > *h* − *l*, (ample, ample) is not an equilibrium outcome under any pricing continuation whose outcome settles on constant prices.
+
+Under simultaneous pricing an ample host gains nothing against an ample rival, so hosts stay scarce. Under committed pricing the margin preserved by matching is worth defending, so one host's expansion makes the other's more attractive. Proposition 5 shows that a high-capacity equilibrium can exist under committed pricing; it does not show that it is selected, and it relies on the pricing subgames being played on the stated profiles.
+
+**What the benchmark does and does not establish.** The conditions of Propositions 4(b) and 5 are restrictive, and we check whether they hold in the numerical settings of Section 6. Table 4 reports, for each grid and parameter combination, the number of pairs of grid prices that satisfy them.
+
+**Table 4.** Pairs of grid prices (*L*, *H*) with 1 < *r* < 2 that satisfy the conditions of Propositions 4(b) and 5.
+
+| Price grid | *c* | β = 0.90 | β = 0.95 | β = 0.98 |
+|---|---|---|---|---|
+| 4 points (base) | 0.3 | 0 / 0 | 0 / 0 | 0 / 0 |
+| 8 points | 0.3 | 0 / 0 | 0 / 0 | 0 / 0 |
+| 16 points | 0.3 | 1 / 1 | 0 / 0 | 0 / 0 |
+| 8 points, floor 0.465 | 0.3 | 0 / 0 | 0 / 0 | 0 / 0 |
+| 8 points | 0.1, 0.2, 0.4 | 0 / 0 | 0 / 0 | 0 / 0 |
+
+*Note.* Entries are the number of pairs satisfying Proposition 4(b) / Proposition 5. The grids span 0.4 to 1.5 in equal steps unless stated. The single pair on the 16-point grid is (0.987, 1.060). The conditions require *r* ∈ [2 − β, 1/β], whose width is 0.011 at β = 0.90, 0.0026 at β = 0.95, and 0.0004 at β = 0.98.
+
+The conditions fail in every numerical setting except one, which we do not solve. Propositions 4 and 5 therefore do not establish the numerical results of Section 6. They isolate a channel, namely that committed prices preserve a margin that makes additional capacity worth defending, which we then examine numerically. In the numerical model, as Section 6.4 shows, this channel operates only when the rejection cost is positive.
+
+# 6. Numerical results
+
+## 6.1. Computation
+
+We solve the model by nested fixed point (Appendix B). The pricing game in each of the 75 states is solved as a logit quantal-response equilibrium, and the capacity game is solved inside value iteration with damping. A reference implementation that solves the full 12 × 12 game directly reproduces the decoupled solution to five decimals in the base scenario. Because equilibria may be multiple, we solve each scenario from one uniform and [[RUN-1: N ≥ 50]] random starting points and report each distinct outcome with the share of starting points that reach it. Statistics are ergodic averages under each equilibrium. [[RUN-1: the earlier version used three random starts per scenario; replace all ranges in Tables 5–7 with results from ≥ 50 starts and report basin shares.]]
+
+## 6.2. Simultaneous pricing: what is robust
+
+Table 5 summarizes the base scenario. Prices follow Propositions 2 and 3: the expected price sits at the reservation price whenever total capacity is short of current demand and falls to about 0.8 once both hosts can serve the current regime alone.
+
+**Table 5.** Stationary averages in the base scenario.
+
+| | Equilibrium 1 (capacity-heavy) | Equilibrium 2 (capacity-scarce) | Joint-profit / efficient benchmark |
+|---|---|---|---|
+| Average transaction price | 1.13 | 1.25 | 1.50 |
+| Industry profit per period | 12.91 | 17.15 | 23.79 |
+| Consumer surplus per period | 9.48 | 6.25 | 0.00 |
+| Total surplus per period | 22.38 | 23.40 | 23.79 (planner: 24.41) |
+| Mean installed capacity | 59.8 | 45.0 | 45.0 |
+| Mean replicas (A / B) | 2.0 / 2.0 | 2.0 / 1.0 | 2.0 / 1.0 |
+
+*Note.* Consumer surplus is (*p̄* − *p*)*q* summed over hosts. The planner values a served request at *p̄* − *c* and routes internally, so it incurs no rejection cost. [[RUN-1: add the share of starting points reaching each equilibrium.]] The earlier version reported 1.5 / 1.5 replicas for the joint-profit benchmark; a re-solution gives 2.0 / 1.0 with the same total, because host A's expansion cost is lower.
+
+Across the scenarios of Table 6, three results hold without exception.
+
+*Scarcity pricing.* The condition of Proposition 2 holds in every state we checked in every scenario, and the reservation price is the modal price in all of them.
+
+*No underinvestment.* Equilibrium capacity under price competition is at least the efficient capacity in all 20 scenarios. Price competition transfers surplus to customers (consumer surplus of 6.25 to 9.48 per period in the base case, against zero at the benchmark) without leaving the market short of capacity.
+
+*Profit dissipation.* Industry profit under price competition is between 44% and 87% of the joint-profit level.
+
+**Table 6.** Equilibrium outcomes across scenarios, simultaneous pricing.
+
+| Scenario | Distinct outcomes | Avg. price | Mean capacity | Efficient capacity | Consumer surplus | Profit, % of joint |
+|---|---|---|---|---|---|---|
+| Base | 2 | 1.13–1.25 | 45.0–59.8 | 45.0 | 6.25–9.48 | 54–72 |
+| β = 0.98 | 2 | 1.12–1.25 | 45.0–59.9 | 45.0 | 6.25–9.51 | 54–72 |
+| β = 0.9 | 2 | 1.15–1.25 | 45.0–57.2 | 45.0 | 6.25–8.91 | 57–72 |
+| Demand: growth-skewed | 2 | 1.31–1.38 | 45.0–60.0 | 45.0 | 3.99–6.42 | 78–87 |
+| Demand: i.i.d. | 2 | 1.18–1.29 | 45.0–60.0 | 45.0 | 5.72–8.62 | 61–76 |
+| Demand: persistent | 1 | 1.39 | 39.2 | 34.4 | 2.84 | 86 |
+| *FC* equal (13.5, 13.5) | 2 | 1.13–1.25 | 45.0–59.9 | 45.0 | 6.25–9.50 | 54–72 |
+| *FC* × 0.5 | 3 | 1.17–1.25 | 45.5–53.9 | 45.0 | 6.39–8.25 | 60–71 |
+| *FC* × 2 | 2^a^ | 1.17–1.25 | 45.0–54.4 | 45.0 | 6.25–8.29 | 61–72 |
+| Price grid: 8 points | 1 | 1.22 | 45.0 | 45.0 | 7.14 | 68 |
+| Price grid: 16 points | 1 | 1.20 | 45.0 | 45.0 | 7.53 | 66 |
+| Price grid: 8 points, floor 0.465 | 1 | 1.22 | 45.0 | 45.0 | 7.16 | 68 |
+| *c* = 0.1 | 1 | 1.20 | 45.0 | 45.0 | 7.57–7.59 | 72 |
+| *c* = 0.2 | 2 | 1.08–1.22 | 45.0–59.9 | 45.0 | 7.03–10.65 | 54–72 |
+| *c* = 0.4 | 1 | 1.30 | 45.0 | 45.0 | 5.08 | 74 |
+| ρ = 0.5 | 2^a^ | 1.14–1.25 | 45.0–60.0 | 45.0 | 6.42–9.20 | 56–71 |
+| ρ = 2 | 2 | 1.21–1.23 | 47.3–49.6 | 45.0 | 6.74–7.47 | 64–68 |
+| ρ = 4 | 1 | 1.10 | 55.6 | 45.0 | 10.00 | 44 |
+| ψ = 0 | 1 | 1.26 | 45.0 | 45.0 | 6.21 | 75 |
+| ψ = 0.6 | 1 | 1.13 | 60.0 | 45.0 | 9.46 | 56 |
+
+*Note.* Ranges are over the equilibria found. Demand scenarios change the stationary mean of λ (base 25.3; persistent 26.5; i.i.d. 26.7; growth-skewed 33.2), so their levels are not comparable with the base. ^a^ At least one run did not meet the convergence tolerance (*FC* × 2: 1 of 4 runs; ρ = 0.5: 2 of 4 runs). The efficient capacity column reports the joint-profit capacity of the earlier version; [[RUN-0: confirm with `planner_benchmark.py` and fill in the demand scenarios once their transition matrices are restated in Appendix B]].
+
+## 6.3. Simultaneous pricing: what is not robust
+
+Two features of the base scenario do not survive changes in the setting, and we do not draw policy conclusions from them.
+
+First, the capacity-heavy equilibrium is an artifact of the coarse price grid. It disappears when the grid is refined to eight or sixteen points, when the price floor is set to the observed ratio of 0.31 of the ceiling, when marginal cost is very low or high, and when the rejection cost is zero. The grid result is what Proposition 3 leads one to expect: with ample capacity on both sides, the margin that makes an extra replica worthwhile is a product of coarse price steps. Equilibrium multiplicity, and with it the ranking of equilibria by consumer and total surplus that the earlier version emphasized, therefore rests on discretization. On the finer grids, price competition yields exactly the efficient capacity. [[RUN-1: with ≥ 50 starts, confirm that the 8- and 16-point grids have a single outcome; if multiplicity reappears, report it with basin shares.]]
+
+Second, the expected price falls weakly as the rival adds capacity in 14 of 20 scenarios but not in the other six (finer grids, large payoff shocks, and a high rejection cost), so we treat it as a regularity of the base case rather than a result.
+
+## 6.4. Committed pricing and the role of the rejection cost
+
+We now let hosts alternate and commit to a price until their next move. The mover's state includes the rival's committed price, and its choice-specific value is
+
+*v~q~*(*p*, *k* | *S*, *p~r~*) = Π~*q*~(*m*, *p*, *p~r~*) − *AC~q~*(*k*) + β Σ~λ′~ *P*~λ~(λ′ | λ) *V~q~*^*r*^(*m*′, λ′, *p*), (7)
+
+where *V~i~*^*s*^ is host *i*'s value when host *s* is about to move. The operator is not a contraction, and value iteration converges only for moderate payoff noise, so we report ρ = 2 with an eight-point grid and compare with simultaneous pricing at the same ρ and grid (Appendix B).
+
+*Prices at fixed capacities.* Holding capacities fixed, committed pricing yields a higher average price than simultaneous pricing at every capacity pair we solve (Table 7). The difference is small when capacity is scarce (1.41 against 1.35 with one replica each at ρ = 1) and largest when it is ample (0.95 against 0.54 with three replicas each at ρ = 0.1). Customers are better off under simultaneous pricing at every capacity pair, and hosts are better off under committed pricing.
+
+**Table 7.** Committed (alternating) versus simultaneous pricing at fixed capacities.
+
+| Replicas (*m~A~*, *m~B~*) | ρ | Avg. price: committed | Avg. price: simult. | Profit: committed | Profit: simult. | Cons. surplus: committed | Cons. surplus: simult. |
+|---|---|---|---|---|---|---|---|
+| (1, 1) | 1.0 | 1.41 | 1.35 | 18.02 | 16.77 | 1.87 | 3.16 |
+| (2, 2) | 1.0 | 1.27 | 0.92 | 16.23 | 6.90 | 5.83 | 14.73 |
+| (3, 3) | 1.0 | 0.95 | 0.53 | 4.56 | −6.05 | 13.86 | 24.46 |
+| (1, 3) | 1.0 | 1.29 | 1.13 | 15.33 | 11.45 | 5.36 | 9.37 |
+| (1, 1) | 0.1 | 1.41 | 1.32 | 17.91 | 16.43 | 1.97 | 3.77 |
+| (3, 3) | 0.1 | 0.95 | 0.54 | 4.36 | −6.01 | 14.05 | 24.42 |
+| (1, 3) | 0.1 | 1.30 | 1.09 | 15.34 | 10.55 | 5.18 | 10.44 |
+
+*Note.* Averages are over the ergodic distribution of the demand regime and prices. Profit is net of holding costs (2 per replica). The case (2, 2) did not converge below ρ ≈ 0.32 and is shown at ρ = 1 only. Equilibrium price paths at ρ = 0.1 show undercutting cycles in some cases; they depend on the demand process and are reported in Appendix C.
+
+*Capacity.* When hosts also choose capacity, committed pricing yields more capacity than every simultaneous-pricing equilibrium in 11 of the 13 converged scenarios (Table 8). The two exceptions are informative. With growth-skewed demand the committed outcome (60.0) equals the highest simultaneous outcome. With ψ = 0 the two protocols give the same capacity (44.9–45.0 in both), while committed pricing still raises industry profit (18.9 against 16.8). The rejection cost is therefore necessary for the capacity effect in our settings, while the price effect does not depend on it.
+
+**Table 8.** Joint capacity and pricing: committed versus simultaneous pricing (ρ = 2, eight-point grid unless varied).
+
+| Scenario | Capacity: committed | Capacity: simult. | Profit: committed | Profit: simult. | Cons. surplus: committed | Cons. surplus: simult. |
+|---|---|---|---|---|---|---|
+| Base | 58.0 | 45.0–45.7 | 14.0 | 15.6–16.1 | 7.8 | 7.1–7.4 |
+| ψ = 0 | 44.9–45.0 | 44.9–45.0 | 18.9 | 16.8 | 5.5 | 7.6 |
+| ψ = 0.6 | 59.8–59.9 | 45.1–59.2 | 13.7 | 8.9–15.2 | 7.9 | 7.0–12.6 |
+| ρ = 3 | 55.9 | 53.7 | 13.4 | 10.4 | 8.2 | 11.0 |
+| *c* = 0.4 | 57.3 | 45.0–45.8 | 12.2 | 13.6–14.1 | 7.2 | 6.5–6.9 |
+| *FC* × 0.5 | 56.3 | 49.7–50.0 | 14.4 | 12.4–12.5 | 7.3 | 9.4–9.6 |
+| *FC* × 2 | 58.5 | 45.0 | 14.0 | 16.1 | 8.0 | 7.1 |
+| Demand: persistent | 41.9 | 36.9–41.6 | 20.9 | 15.8–19.9 | 3.4 | 4.8–7.6 |
+| Demand: i.i.d. | 60.0 | 45.0–48.6 | 15.7 | 16.1–18.2 | 7.5 | 6.5–8.1 |
+| Demand: growth-skewed | 60.0 | 45.1–60.0 | 25.4 | 17.4–27.4 | 5.6 | 4.6–12.7 |
+| Price grid: 16 points | 58.7 | 45.0–47.5 | 14.2 | 13.8–15.5 | 7.4 | 7.5–8.7 |
+| β = 0.9 | 56.0 | 45.0–45.5 | 14.4 | 15.7–16.0 | 7.4 | 7.1–7.4 |
+| β = 0.98 | 59.0 | 45.0–45.8 | 13.8 | 15.5–16.1 | 8.0 | 7.1–7.5 |
+
+*Note.* Ranges are over starting points. Four scenarios in which the committed-pricing runs did not converge (ρ = 1.7, *c* = 0.1, *c* = 0.2, four-point grid) are omitted; Appendix B reports them. [[RUN-1: restate the number of starting points; the earlier version gave inconsistent counts (nine in the text, two and three in the table note).]]
+
+The capacity effect survives the refinement of the grid (58.7 against 45.0–47.5 with sixteen points), unlike the capacity-heavy equilibrium of simultaneous pricing. It is therefore not a discretization artifact, but it depends on ψ.
+
+*Timing of capacity decisions.* The alternating protocol changes two things at once: prices are committed, and each host adjusts capacity only every second period. To separate them we solve two further designs with simultaneous pricing every period, in which capacity is adjusted in alternation (C1) or by both hosts every second period (C1s). Staggering or synchronizing capacity decisions changes mean capacity by between −2.4 and 2.4 request-units across six scenarios, whereas adding price commitment to staggered capacity raises it by 11.0 to 14.9 in five of the six and by 2.0 at ρ = 3 (Appendix B, Table B.1). The capacity effect comes from price commitment, not from the pace of investment.
+
+*How the capacity effect depends on the rejection cost.* [[RUN-2: This subsection is the core of the revision. Solve the simultaneous (C0) and committed (C2) designs for ψ ∈ {0, 0.05, 0.1, 0.2, 0.3, 0.45, 0.6} under two specifications of the rejection cost — the baseline, charged on all directed-but-unserved requests, and an unserved-only variant, ψ max(0, *d~i~* − *K~i~* − max(0, *K~j~* − *d~j~*)), charged only on requests no host serves — on the 8- and 16-point grids. Report Fig. 2: capacity under C2 minus capacity under C0 against ψ, four lines. Then write one paragraph according to the outcome: (i) if the effect is positive under both specifications for ψ above a threshold, state the threshold; (ii) if it appears only under the baseline specification, state that the effect requires a cost that falls on the rejecting host even when the rival serves, which is the router-demotion case of Section 2.3; (iii) if it disappears under both, drop the capacity claim from the abstract and Section 7.3 and keep only the price effect.]]
+
+The mechanism, as far as the model reveals it, is as follows. When a host undercuts a committed rival price, its price attracts all requests for as long as it stays in force. If its capacity cannot carry them, it pays the rejection cost on the excess for that whole period. An additional replica protects the margin earned from undercutting. Under simultaneous pricing the same undercut is answered at once, so the margin to protect is smaller. When ψ = 0 the excess carries no cost, and capacity returns to the efficient level under both protocols.
+
+# 7. Policy implications
+
+The model is stylized, and its implications are conditional. We separate those the computed results support (Sections 7.1–7.3) from those they only suggest (Section 7.4).
+
+## 7.1. Switching and portability help most when capacity is ample
+
+Switching remedies such as the removal of switching charges under the EU Data Act and the measures considered by the CMA (2025) lower the cost of moving demand between providers. Our model sits at the frictionless end: rejected requests move to the rival at no cost. Even so, when aggregate capacity is short of demand, the reservation price strictly dominates lower prices (Proposition 2), and frictionless switching does nothing to lower prices, because there is no idle capacity to switch to. When capacity is ample, switching is what drives prices toward the grid bound of Proposition 3. Portability therefore helps customers in states of abundance and does little in states of scarcity. This is a statement about the frictionless benchmark, not an evaluation of a specific rule, which would require a model with switching costs. For authorities, the implication is that switching remedies and measures that affect aggregate capacity relative to peak demand, such as access to GPUs and power, are complements rather than substitutes.
+
+## 7.2. Price competition does not starve the market of capacity
+
+A concern sometimes raised about intense price competition in infrastructure markets is that it erodes the margins that finance investment. In our model this does not happen. Equilibrium capacity under price competition is at least the efficient level in every scenario, and on finer price grids it equals it. Policies that intensify price competition among hosts, for example by lowering the cost for developers of listing several hosts, are therefore unlikely to reduce capacity below the efficient level in this market, although they lower hosts' profit substantially (to 44%–87% of the joint-profit level).
+
+## 7.3. Repricing frequency and routing rules interact
+
+Committed prices raise prices and industry profit at every capacity we solve. Whether they also raise capacity depends on the rejection cost (Section 6.4). Two policy-relevant levers follow.
+
+*Repricing frequency and price transparency.* Rules or platform features that let hosts reprice more often, or that make price changes visible faster, shorten the period over which prices are committed. In the model this lowers prices for customers. Where the rejection cost is high, it may also lower capacity toward the efficient level; where it is low, capacity is unaffected. [[RUN-2: tighten this paragraph to the outcome of Section 6.4.]]
+
+*Router governance.* Routers' rules for demoting hosts that return capacity errors are private governance choices made for reliability. In the model they set ψ, and ψ determines whether committed prices come with extra capacity. A router that penalizes capacity errors more heavily induces hosts that price above the rival to hold more spare capacity, which customers value for reliability but which costs the industry profit. Because routers increasingly intermediate access to AI inference, their ranking and fallback rules deserve the same attention that competition authorities have given to ranking rules on other digital platforms. The model does not say what ψ should be; it says that ψ is a lever on investment.
+
+## 7.4. Suggestive, not tested: capacity disclosure
+
+With a coarse price grid, the model has multiple equilibria under simultaneous pricing, and public information on rivals' capacity and utilization could act as a coordination device. Because this multiplicity disappears on finer grids (Section 6.3), we do not draw conclusions about mandatory capacity disclosure from it. We note only that disclosure rules considered for transparency reasons could, in markets where multiplicity is present, facilitate coordination on scarce capacity.
+
+# 8. Limitations and extensions
+
+Several limitations deserve emphasis. Demand is inelastic up to a reservation price and service is homogeneous, which is why the model cannot explain the persistent price dispersion across hosts serving the same model; differentiation by latency, reliability, quantization, and data residency is the most important extension. We study two hosts with symmetric information and no entry, although entry has been important in this market and many model families have more than two active hosts. [[DATA-2: if the price panel or router data show traffic shares, report the share carried by the top two hosts for the families in Section 2.2, to support or qualify the duopoly assumption.]] Marginal cost is constant, whereas the cost per token has fallen quickly with new hardware and smaller models; capacity does not depreciate. The rejection cost is a reduced form for routers' demotion rules, and a model in which routing priority is a state variable would let its size be derived rather than assumed. The analytical results on committed pricing hold in a two-price benchmark whose conditions are not met in the numerical settings, and the committed-pricing extension is solved only at moderate payoff noise. Equilibria are found by iteration from a finite number of starting points, so we cannot rule out other equilibria or confirm uniqueness. Parameters are illustrative, and the price data discipline only the ratio between the lowest and highest grid price.
+
+The extensions we consider most valuable are an estimated version using panel data on host prices, capacity, and utilization (Aguirregabiria & Mira, 2007; Bajari et al., 2007), to which Proposition 1 applies by allowing the pricing stage to be taken to data separately; a model with differentiated hosts and switching costs that could evaluate specific portability rules; and a model of router governance in which ψ is chosen by the router.
+
+# 9. Conclusion
+
+We have studied price competition and capacity investment among hosts serving open-weight AI models, where capacity arrives with a lag and at a sunk cost and routers move requests between hosts. Three conclusions are robust in the settings we solve. Frictionless switching does not discipline prices when aggregate capacity is short of demand. Price competition does not lead to underinvestment relative to the efficient level. Committing to prices between revisions raises prices and profit, and it raises capacity only when turning away requests is costly to the host that does so. For policy, switching remedies are most effective in combination with measures that affect aggregate capacity, and routers' rules on capacity errors are a lever on investment that has so far received little attention. These conclusions come from a stylized model, and the comparison with data is qualitative.
+
+# Data availability {.unnumbered}
+
+The code, parameter files, and result files that reproduce all tables and figures are available at [[REPOSITORY: deposit an anonymized copy for review (e.g., an anonymous OSF or Zenodo link), and the permanent DOI after acceptance]]. The price panel is constructed from the public git history of the LiteLLM price file (BerriAI, 2026).
+
+# Declaration of generative AI and AI-assisted technologies in the manuscript preparation process {.unnumbered}
+
+During the preparation of this work the author(s) used [[NAME OF TOOL/SERVICE]] to [[REASON, e.g., restructure the manuscript for a different journal and check numerical consistency]]. After using this tool/service, the author(s) reviewed and edited the content as needed and take(s) full responsibility for the content of the published article.
+
+# References {.unnumbered}
+
+Aguirregabiria, V., & Mira, P. (2007). Sequential estimation of dynamic discrete games. *Econometrica, 75*(1), 1–53. https://doi.org/10.1111/j.1468-0262.2007.00731.x
+
+Allon, G., & Federgruen, A. (2007). Competition in service industries. *Operations Research, 55*(1), 37–55. https://doi.org/10.1287/opre.1060.0329
+
+Bajari, P., Benkard, C. L., & Levin, J. (2007). Estimating dynamic models of imperfect competition. *Econometrica, 75*(5), 1331–1370. https://doi.org/10.1111/j.1468-0262.2007.00796.x
+
+Bapna, R., Das, S., Garfinkel, R., & Stallaert, J. (2008). A market design for grid computing. *INFORMS Journal on Computing, 20*(1), 100–111. https://doi.org/10.1287/ijoc.1070.0225
+
+[dataset] BerriAI. (2026). *LiteLLM model prices and context window file* [Git history]. GitHub. Retrieved from https://github.com/BerriAI/litellm. Accessed October 13, 2026.
+
+Besanko, D., & Doraszelski, U. (2004). Capacity dynamics and endogenous asymmetries in firm size. *RAND Journal of Economics, 35*(1), 23–49. https://doi.org/10.2307/1593728
+
+Besanko, D., Doraszelski, U., Lu, L. X., & Satterthwaite, M. (2010a). Lumpy capacity investment and disinvestment dynamics. *Operations Research, 58*(4), 1178–1193. https://doi.org/10.1287/opre.1100.0823 [[VERIFY all details]]
+
+Besanko, D., Doraszelski, U., Kryukov, Y., & Satterthwaite, M. (2010b). Learning-by-doing, organizational forgetting, and industry dynamics. *Econometrica, 78*(2), 453–508. https://doi.org/10.3982/ECTA6994
+
+Cachon, G. P., & Harker, P. T. (2002). Competition and outsourcing with scale economies. *Management Science, 48*(10), 1314–1333. https://doi.org/10.1287/mnsc.48.10.1314.271
+
+Competition and Markets Authority. (2025). *Cloud services market investigation: Final decision*. United Kingdom. [[ADD URL and access date]]
+
+Davidson, C., & Deneckere, R. (1986). Long-run competition in capacity, short-run competition in price, and the Cournot model. *RAND Journal of Economics, 17*(3), 404–415. https://doi.org/10.2307/2555720
+
+Dewan, S., & Mendelson, H. (1990). User delay costs and internal pricing for a service facility. *Management Science, 36*(12), 1502–1517. https://doi.org/10.1287/mnsc.36.12.1502
+
+Doraszelski, U., & Satterthwaite, M. (2010). Computable Markov-perfect industry dynamics. *RAND Journal of Economics, 41*(2), 215–243. https://doi.org/10.1111/j.1756-2171.2010.00099.x
+
+Ericson, R., & Pakes, A. (1995). Markov-perfect industry dynamics: A framework for empirical work. *Review of Economic Studies, 62*(1), 53–82. https://doi.org/10.2307/2297841
+
+European Parliament and Council. (2023). Regulation (EU) 2023/2854 on harmonised rules on fair access to and use of data (Data Act). *Official Journal of the European Union*, L, 22 December 2023.
+
+Federal Trade Commission. (2025). *Staff report on AI partnerships and investments 6(b) study*. Washington, DC. [[ADD URL and access date]]
+
+Kreps, D. M., & Scheinkman, J. A. (1983). Quantity precommitment and Bertrand competition yield Cournot outcomes. *Bell Journal of Economics, 14*(2), 326–337. https://doi.org/10.2307/3003636
+
+Levitan, R., & Shubik, M. (1972). Price duopoly and capacity constraints. *International Economic Review, 13*(1), 111–122. https://doi.org/10.2307/2525908
+
+Maskin, E., & Tirole, J. (1988). A theory of dynamic oligopoly, II: Price competition, kinked demand curves, and Edgeworth cycles. *Econometrica, 56*(3), 571–599. https://doi.org/10.2307/1911701
+
+McKelvey, R. D., & Palfrey, T. R. (1995). Quantal response equilibria for normal form games. *Games and Economic Behavior, 10*(1), 6–38. https://doi.org/10.1006/game.1995.1023
+
+Mendelson, H. (1985). Pricing computer services: Queueing effects. *Communications of the ACM, 28*(3), 312–321. https://doi.org/10.1145/3166.3171
+
+OpenRouter. (2026). *Model endpoints API* [Documentation]. Retrieved from https://openrouter.ai/docs. Accessed October 13, 2026.
+
+Osborne, M. J., & Pitchik, C. (1986). Price competition in a capacity-constrained duopoly. *Journal of Economic Theory, 38*(2), 238–260. https://doi.org/10.1016/0022-0531(86)90117-1
+
+Pakes, A., & McGuire, P. (1994). Computing Markov-perfect Nash equilibria: Numerical implications of a dynamic differentiated product model. *RAND Journal of Economics, 25*(4), 555–589. https://doi.org/10.2307/2555975
+
+Rust, J. (1987). Optimal replacement of GMC bus engines: An empirical model of Harold Zurcher. *Econometrica, 55*(5), 999–1033. https://doi.org/10.2307/1911259
+
+# Appendix A. Proofs {.unnumbered}
+
+[[Carry over the proofs of Propositions 1–5 from the earlier version unchanged, renumbering displayed equations as Eq. (A.1), Eq. (A.2), and so on. Add one line after the proof of Proposition 4: "The condition in part (b) is equivalent to *r* ∈ [2 − β, 1/β], whose width is 1/β − 2 + β = (1 − β)²/β."]]
+
+# Appendix B. Computation {.unnumbered}
+
+[[Carry over Appendix B of the earlier version. Add: (i) the transition matrices of the persistent, i.i.d., and growth-skewed demand scenarios; (ii) the number of starting points per scenario, consistently; (iii) Table B.1, the timing experiment (Table 8 of the earlier version); (iv) the four committed-pricing scenarios that did not converge; (v) the planner benchmark (`planner_benchmark.py`); (vi) the check of the conditions of Propositions 4 and 5 (`check_prop_conditions.py`).]]
+
+# Appendix C. Price paths under committed pricing {.unnumbered}
+
+[[Move Figure 3 of the earlier version here, with its caveat that the cycles depend on the demand process and are not a general result.]]
