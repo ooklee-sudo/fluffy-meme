@@ -12,7 +12,7 @@ Decisions are made once per unit (day in the synthetic world, month in the Wikid
 State X = total error above the floor, on a grid of STEP. Loss alpha * X per unit.
 Each event raises X by one grid step unless retrieval (when on) absorbs it.
 
-Policies (Monte Carlo, 50 runs x 10 years, common random numbers):
+Policies (Monte Carlo, 50 runs x 10 years (synthetic) or 100 years (Wikidata, monthly decisions), common random numbers):
   MDP-optimal over the measured menu (relative value iteration, Section 6), and over {no-op, full}
   closed-form threshold s* of (12); calendar every 1, 3, 12 months (7/30/90 days) and best period;
   drift alarm after k logged events (70% logged), best k.
@@ -49,7 +49,8 @@ def calibrate(world, model, accounting="cost5"):
         cost[m] = float(np.mean([np.mean([x[accounting] for x in r["mechanisms"][m]]) for r in rs]))
     return {"world": world, "model": model, "n_seeds": len(rs), "unit": rs[0]["unit"], "lam": float(lam),
             "slope": float(slope), "step": float(slope / lam), "absorb": float(np.mean([r["absorbed_share"] for r in rs])),
-            "floor": float(floor), "rho": rho, "cost": cost, "units_per_year": 365 if world == "synthetic" else 12}
+            "floor": float(floor), "rho": rho, "cost": cost, "units_per_year": 365 if world == "synthetic" else 12,
+            "horizon_years": 10 if world == "synthetic" else 100}   # >= 40 maintenance cycles in both worlds
 
 
 class Model:
@@ -99,11 +100,12 @@ class Model:
         labels = [(a, m) for a in actions for m, _ in modes]
         return 0.5 * (lo + hi), [labels[i] for i in Q.argmin(0)]
 
-    def simulate(self, policy, alpha, seeds=50, years=10, counts=None, seed=12345):
+    def simulate(self, policy, alpha, seeds=50, years=None, counts=None, seed=12345):
         """counts: optional (units, seeds) array of drift-event counts (replayed real drift)."""
+        years = years or self.p["horizon_years"]
         units = years * self.p["units_per_year"]
         rng = np.random.default_rng(seed)
-        K = rng.poisson(self.lam, (units, seeds)) if counts is None else counts[:units]
+        K = rng.poisson(self.lam, (units, seeds)) if counts is None else counts[:units, :seeds]
         x = np.zeros(seeds, dtype=int); since = np.zeros(seeds, dtype=int); logged = np.zeros(seeds, dtype=int)
         total = np.zeros(seeds); n = {a: np.zeros(seeds) for a in MENU}
         for t in range(units):
@@ -135,7 +137,8 @@ class Model:
         return lambda x, s, l: np.where({"x": x, "since": s, "logged": l}[var] >= thr, action, "noop").astype(object)
 
     def best(self, var, grid, alpha, counts=None, action="full"):
-        res = [(g, self.simulate(self.rule(var, g, action), alpha, seeds=20, years=5, counts=counts, seed=999)["mean"]) for g in grid]
+        res = [(g, self.simulate(self.rule(var, g, action), alpha, seeds=20, years=self.p["horizon_years"] // 2,
+                                 counts=counts, seed=999)["mean"]) for g in grid]
         return min(res, key=lambda r: r[1])[0]
 
     def refine(self, var, coarse, alpha, counts=None, action="full"):
@@ -144,7 +147,7 @@ class Model:
         return self.best(var, list(range(max(1, g - d), g + d + 1)), alpha, counts, action)
 
 
-def real_counts(seeds=50, units=120, seed=2024):
+def real_counts(seeds=50, units=1200, seed=2024):
     """Monthly Wikidata change counts 2020-2024, resampled in 12-month blocks."""
     import sys
     sys.path.insert(0, str(HERE / "experiments"))
@@ -182,7 +185,7 @@ def evaluate(p, alphas=ALPHAS, counts=None, rag=True, verbose=True):
             T = M.refine("since", T_grid, alpha, counts, a)
             k = M.refine("logged", k_grid, alpha, counts, a)
             s = math.sqrt(2 * M.cost[a] * p["slope"] / alpha) / M.step
-            sim = lambda pol: M.simulate(pol, alpha, seeds=20, years=5, counts=counts, seed=999)["mean"]
+            sim = lambda pol: M.simulate(pol, alpha, seeds=20, years=p["horizon_years"] // 2, counts=counts, seed=999)["mean"]
             base[a] = {"T": T, "k": k, "s": s, "score": sim(M.rule("since", T, a))}
             if counts is not None:
                 base[a]["x"] = M.refine("x", x_grid, alpha, counts, a)
