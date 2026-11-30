@@ -1,39 +1,119 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="800" viewBox="0 0 1600 800">
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="820" viewBox="0 0 1600 820">
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
 <path d="M0,0 L10,5 L0,10 z" fill="#52606d"/></marker></defs>
-<rect width="1600" height="800" fill="white"/>
-<text x="40" y="60" font-family="DejaVu Sans, Arial, sans-serif" font-size="30" font-weight="700" fill="#1f2933">Price commitment, rejection costs, and capacity in AI inference markets</text>
-<text x="40" y="120" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#52606d">The market</text>
-<rect x="40" y="150" width="220" height="90" rx="10" fill="#f1f3f5" stroke="#9aa5b1" stroke-width="2"/>
-<text x="150.0" y="202.35" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" font-weight="400" fill="#1f2933">Developers</text>
-<rect x="330" y="150" width="220" height="90" rx="10" fill="#f1f3f5" stroke="#9aa5b1" stroke-width="2"/>
-<text x="440.0" y="202.35" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" font-weight="400" fill="#1f2933">Router</text>
-<rect x="620" y="120" width="230" height="70" rx="10" fill="#f1f3f5" stroke="#9aa5b1" stroke-width="2"/>
-<text x="735.0" y="162.35" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" font-weight="400" fill="#1f2933">Host A</text>
-<rect x="620" y="220" width="230" height="70" rx="10" fill="#f1f3f5" stroke="#9aa5b1" stroke-width="2"/>
-<text x="735.0" y="262.35" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" font-weight="400" fill="#1f2933">Host B</text>
-<line x1="260" y1="195" x2="324" y2="195" stroke="#52606d" stroke-width="2.5" marker-end="url(#ah)"/>
-<line x1="550" y1="185" x2="614" y2="160" stroke="#52606d" stroke-width="2.5" marker-end="url(#ah)"/>
-<line x1="550" y1="205" x2="614" y2="250" stroke="#52606d" stroke-width="2.5" marker-end="url(#ah)"/>
-<text x="40" y="335" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" fill="#1f2933">Hosts serve the same open-weight model, post per-token prices,</text>
-<text x="40" y="362" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" fill="#1f2933">and add capacity with a lag. If A is full, the router retries at B.</text>
-<text x="40" y="420" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#52606d">The model</text>
-<text x="40" y="460" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" fill="#1f2933">• Dynamic duopoly: prices, lumpy capacity, demand regimes</text>
-<text x="40" y="492" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" fill="#1f2933">• Simultaneous vs committed (alternating) pricing</text>
-<text x="40" y="524" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" fill="#1f2933">• Two router rules for rejected requests</text>
-<text x="920" y="120" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#52606d">Findings</text>
-<rect x="920" y="145" width="640" height="105" rx="10" fill="#f1f3f5" stroke="#9aa5b1" stroke-width="2"/>
-<text x="1240.0" y="191.2" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" font-weight="400" fill="#1f2933">Switching does not lower prices</text>
-<text x="1240.0" y="218.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" font-weight="400" fill="#1f2933">when total capacity is short of demand</text>
-<rect x="920" y="270" width="640" height="105" rx="10" fill="#f1f3f5" stroke="#9aa5b1" stroke-width="2"/>
-<text x="1240.0" y="316.20000000000005" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" font-weight="400" fill="#1f2933">Price competition does not cause</text>
-<text x="1240.0" y="343.50000000000006" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" font-weight="400" fill="#1f2933">underinvestment in capacity</text>
-<rect x="920" y="395" width="640" height="105" rx="10" fill="#fdf0e3" stroke="#b45309" stroke-width="2"/>
-<text x="1240.0" y="441.20000000000005" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" font-weight="400" fill="#1f2933">If routers penalize every rejection,</text>
-<text x="1240.0" y="468.50000000000006" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" font-weight="400" fill="#1f2933">committed prices can trigger overbuilding</text>
-<rect x="920" y="520" width="640" height="105" rx="10" fill="#e8effd" stroke="#1d4ed8" stroke-width="2"/>
-<text x="1240.0" y="566.2" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" font-weight="400" fill="#1f2933">If only failed requests are penalized,</text>
-<text x="1240.0" y="593.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" font-weight="400" fill="#1f2933">capacity stays near the efficient level</text>
-<text x="40" y="700" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#1f2933">Policy: pair switching remedies with capacity, make repricing easy,</text>
-<text x="40" y="735" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#1f2933">and design router rules that penalize failures, not absorbed rejections.</text>
+<rect width="1600" height="820" fill="white"/>
+<text x="40" y="58" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="30" font-weight="700" fill="#1f2933">Price commitment, rejection costs, and capacity in AI inference markets</text>
+<text x="40" y="118" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#52606d">The market</text>
+<rect x="40" y="140" width="150" height="70" rx="10" fill="#f1f3f5" stroke="#9aa5b1" stroke-width="2"/>
+<text x="115.0" y="181.65" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="400" fill="#1f2933">Developers</text>
+<rect x="230" y="140" width="130" height="70" rx="10" fill="#f1f3f5" stroke="#9aa5b1" stroke-width="2"/>
+<text x="295.0" y="181.65" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="400" fill="#1f2933">Router</text>
+<rect x="400" y="120" width="130" height="50" rx="10" fill="#f1f3f5" stroke="#9aa5b1" stroke-width="2"/>
+<text x="465.0" y="151.3" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="400" fill="#1f2933">Host A</text>
+<rect x="400" y="185" width="130" height="50" rx="10" fill="#f1f3f5" stroke="#9aa5b1" stroke-width="2"/>
+<text x="465.0" y="216.3" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="400" fill="#1f2933">Host B</text>
+<line x1="190" y1="175" x2="224" y2="175" stroke="#52606d" stroke-width="2.5" marker-end="url(#ah)"/>
+<line x1="360" y1="165" x2="394" y2="148" stroke="#52606d" stroke-width="2.5" marker-end="url(#ah)"/>
+<line x1="360" y1="185" x2="394" y2="205" stroke="#52606d" stroke-width="2.5" marker-end="url(#ah)"/>
+<text x="40" y="272" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="400" fill="#1f2933">Many hosts serve the same open-weight model</text>
+<text x="40" y="300" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="400" fill="#1f2933">and post per-token prices they rarely revise.</text>
+<text x="40" y="328" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="400" fill="#1f2933">Capacity is lumpy and arrives with a lag.</text>
+<text x="40" y="356" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="400" fill="#1f2933">If Host A is full, the router retries at Host B.</text>
+<text x="40" y="412" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#52606d">The question</text>
+<text x="40" y="446" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="400" fill="#1f2933">Does switching discipline prices, and how do</text>
+<text x="40" y="474" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="400" fill="#1f2933">price commitment and the router's treatment</text>
+<text x="40" y="502" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="400" fill="#1f2933">of rejected requests shape investment?</text>
+<text x="40" y="570" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#52606d">The approach</text>
+<text x="40" y="604" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="400" fill="#1f2933">• Dynamic duopoly (Markov perfect equilibrium)</text>
+<text x="40" y="632" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="400" fill="#1f2933">• Simultaneous vs committed (alternating) prices</text>
+<text x="40" y="660" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="400" fill="#1f2933">• Two router rules for rejected requests</text>
+<text x="580" y="118" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#52606d">Mean installed capacity vs rejection cost ψ</text>
+<text x="580" y="142" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#52606d">Base scenario, ρ = 2, eight-point price grid (Table 8)</text>
+<line x1="640" y1="600.0" x2="1120" y2="600.0" stroke="#e4e7eb" stroke-width="1"/>
+<text x="630" y="606.0" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#52606d">40</text>
+<line x1="640" y1="500.0" x2="1120" y2="500.0" stroke="#e4e7eb" stroke-width="1"/>
+<text x="630" y="506.0" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#52606d">45</text>
+<line x1="640" y1="400.0" x2="1120" y2="400.0" stroke="#e4e7eb" stroke-width="1"/>
+<text x="630" y="406.0" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#52606d">50</text>
+<line x1="640" y1="300.0" x2="1120" y2="300.0" stroke="#e4e7eb" stroke-width="1"/>
+<text x="630" y="306.0" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#52606d">55</text>
+<line x1="640" y1="200.0" x2="1120" y2="200.0" stroke="#e4e7eb" stroke-width="1"/>
+<text x="630" y="206.0" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#52606d">60</text>
+<text x="640.0" y="626" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#52606d">0</text>
+<text x="720.0" y="626" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#52606d">0.1</text>
+<text x="800.0" y="626" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#52606d">0.2</text>
+<text x="880.0" y="626" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#52606d">0.3</text>
+<text x="960.0" y="626" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#52606d">0.4</text>
+<text x="1040.0" y="626" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#52606d">0.5</text>
+<text x="1120.0" y="626" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#52606d">0.6</text>
+<line x1="640" y1="600" x2="1120" y2="600" stroke="#9aa5b1" stroke-width="1.5"/>
+<text x="880.0" y="656" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="400" fill="#52606d">Rejection cost ψ per turned-away request</text>
+<text transform="translate(588,380.0) rotate(-90)" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" fill="#52606d">Capacity (request-units)</text>
+<line x1="880.0" y1="160" x2="880.0" y2="600" stroke="#9aa5b1" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="886.0" y="174" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#52606d">base ψ</text>
+<line x1="640.0" y1="500.0" x2="680.0" y2="500.0" stroke="#257de0" stroke-width="3" stroke-linecap="round"/>
+<line x1="680.0" y1="500.0" x2="720.0" y2="500.0" stroke="#257de0" stroke-width="3" stroke-linecap="round"/>
+<line x1="720.0" y1="500.0" x2="800.0" y2="500.0" stroke="#257de0" stroke-width="3" stroke-linecap="round"/>
+<line x1="800.0" y1="500.0" x2="880.0" y2="500.0" stroke="#257de0" stroke-width="3" stroke-linecap="round"/>
+<line x1="880.0" y1="500.0" x2="1000.0" y2="500.0" stroke="#257de0" stroke-width="3" stroke-linecap="round"/>
+<line x1="1000.0" y1="500.0" x2="1120.0" y2="500.0" stroke="#257de0" stroke-width="3" stroke-linecap="round"/>
+<circle cx="640.0" cy="500.0" r="6" fill="#257de0" stroke="white" stroke-width="2"/>
+<circle cx="680.0" cy="500.0" r="6" fill="#257de0" stroke="white" stroke-width="2"/>
+<circle cx="720.0" cy="500.0" r="6" fill="#257de0" stroke="white" stroke-width="2"/>
+<circle cx="800.0" cy="500.0" r="6" fill="#257de0" stroke="white" stroke-width="2"/>
+<circle cx="880.0" cy="500.0" r="6" fill="#257de0" stroke="white" stroke-width="2"/>
+<circle cx="1000.0" cy="500.0" r="6" fill="#257de0" stroke="white" stroke-width="2"/>
+<circle cx="1120.0" cy="500.0" r="6" fill="#257de0" stroke="white" stroke-width="2"/>
+<line x1="640.0" y1="500.0" x2="680.0" y2="500.0" stroke="#00b894" stroke-width="3" stroke-linecap="round"/>
+<line x1="680.0" y1="500.0" x2="720.0" y2="500.0" stroke="#00b894" stroke-width="3" stroke-linecap="round"/>
+<line x1="720.0" y1="500.0" x2="800.0" y2="498.0" stroke="#00b894" stroke-width="3" stroke-linecap="round"/>
+<line x1="800.0" y1="498.0" x2="880.0" y2="485.99999999999994" stroke="#00b894" stroke-width="3" stroke-linecap="round"/>
+<line x1="880.0" y1="485.99999999999994" x2="1000.0" y2="314.00000000000006" stroke="#00b894" stroke-width="3" stroke-linecap="round"/>
+<line x1="1000.0" y1="314.00000000000006" x2="1120.0" y2="215.99999999999994" stroke="#00b894" stroke-width="3" stroke-linecap="round"/>
+<circle cx="640.0" cy="500.0" r="6" fill="#00b894" stroke="white" stroke-width="2"/>
+<circle cx="680.0" cy="500.0" r="6" fill="#00b894" stroke="white" stroke-width="2"/>
+<circle cx="720.0" cy="500.0" r="6" fill="#00b894" stroke="white" stroke-width="2"/>
+<circle cx="800.0" cy="498.0" r="6" fill="#00b894" stroke="white" stroke-width="2"/>
+<circle cx="880.0" cy="485.99999999999994" r="6" fill="#00b894" stroke="white" stroke-width="2"/>
+<circle cx="1000.0" cy="314.00000000000006" r="6" fill="#00b894" stroke="white" stroke-width="2"/>
+<circle cx="1120.0" cy="215.99999999999994" r="6" fill="#00b894" stroke="white" stroke-width="2"/>
+<line x1="640.0" y1="500.0" x2="680.0" y2="500.0" stroke="#f47230" stroke-width="3" stroke-linecap="round"/>
+<line x1="680.0" y1="500.0" x2="800.0" y2="270.0" stroke="#f47230" stroke-width="3" stroke-dasharray="3 5" stroke-linecap="round"/>
+<line x1="800.0" y1="270.0" x2="880.0" y2="240.0" stroke="#f47230" stroke-width="3" stroke-linecap="round"/>
+<line x1="880.0" y1="240.0" x2="1000.0" y2="212.0" stroke="#f47230" stroke-width="3" stroke-linecap="round"/>
+<line x1="1000.0" y1="212.0" x2="1120.0" y2="204.00000000000006" stroke="#f47230" stroke-width="3" stroke-linecap="round"/>
+<circle cx="640.0" cy="500.0" r="6" fill="#f47230" stroke="white" stroke-width="2"/>
+<circle cx="680.0" cy="500.0" r="6" fill="#f47230" stroke="white" stroke-width="2"/>
+<circle cx="800.0" cy="270.0" r="6" fill="#f47230" stroke="white" stroke-width="2"/>
+<circle cx="880.0" cy="240.0" r="6" fill="#f47230" stroke="white" stroke-width="2"/>
+<circle cx="1000.0" cy="212.0" r="6" fill="#f47230" stroke="white" stroke-width="2"/>
+<circle cx="1120.0" cy="204.00000000000006" r="6" fill="#f47230" stroke="white" stroke-width="2"/>
+<line x1="652" y1="174.0" x2="674" y2="174.0" stroke="#f47230" stroke-width="4" stroke-linecap="round"/>
+<text x="682" y="180.0" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#1f2933">Penalize every rejection,</text>
+<text x="682" y="202.0" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#1f2933">committed prices</text>
+<line x1="928.0" y1="370.0" x2="950.0" y2="370.0" stroke="#00b894" stroke-width="4" stroke-linecap="round"/>
+<text x="958.0" y="376.0" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#1f2933">Penalize every rejection,</text>
+<text x="958.0" y="398.0" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#1f2933">simultaneous prices</text>
+<line x1="832.0" y1="542.0" x2="854.0" y2="542.0" stroke="#257de0" stroke-width="4" stroke-linecap="round"/>
+<text x="862.0" y="548.0" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#1f2933">Penalize only failed requests,</text>
+<text x="862.0" y="570.0" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#1f2933">both protocols (= efficient, 45)</text>
+<text x="640" y="684" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="400" fill="#52606d">Simultaneous pricing: highest equilibrium found. Dotted: no convergence at ψ = 0.1.</text>
+<text x="1185" y="118" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#52606d">Findings</text>
+<rect x="1185" y="140" width="375" height="108" rx="10" fill="#f1f3f5" stroke="#9aa5b1" stroke-width="2"/>
+<text x="1372.5" y="176.9" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="400" fill="#1f2933">Switching does not lower</text>
+<text x="1372.5" y="200.3" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="400" fill="#1f2933">prices when total capacity</text>
+<text x="1372.5" y="223.70000000000002" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="400" fill="#1f2933">is short of demand</text>
+<rect x="1185" y="265" width="375" height="108" rx="10" fill="#f1f3f5" stroke="#9aa5b1" stroke-width="2"/>
+<text x="1372.5" y="313.6" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="400" fill="#1f2933">Price competition does not</text>
+<text x="1372.5" y="337.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="400" fill="#1f2933">cause underinvestment</text>
+<rect x="1185" y="390" width="375" height="108" rx="10" fill="#fdf0e3" stroke="#b45309" stroke-width="2"/>
+<text x="1372.5" y="426.90000000000003" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="400" fill="#1f2933">Penalizing every rejection</text>
+<text x="1372.5" y="450.3" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="400" fill="#1f2933">can trigger overbuilding</text>
+<text x="1372.5" y="473.70000000000005" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="400" fill="#1f2933">under committed prices</text>
+<rect x="1185" y="515" width="375" height="108" rx="10" fill="#e8effd" stroke="#1d4ed8" stroke-width="2"/>
+<text x="1372.5" y="551.9" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="400" fill="#1f2933">Penalizing only failed</text>
+<text x="1372.5" y="575.3" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="400" fill="#1f2933">requests keeps capacity</text>
+<text x="1372.5" y="598.6999999999999" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="400" fill="#1f2933">near the efficient level</text>
+<text x="40" y="752" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" font-weight="700" fill="#1f2933">Policy: pair switching remedies with capacity, make repricing easy, and design router rules</text>
+<text x="40" y="782" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" font-weight="700" fill="#1f2933">that penalize failed requests rather than rejections that another host absorbs.</text>
 </svg>
