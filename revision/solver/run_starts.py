@@ -14,9 +14,24 @@ SCEN = {
 }
 SEEDS = [None] + list(range(1, 21))
 
+class Timeout(Exception):
+    pass
+
+def _alarm(signum, frame):
+    raise Timeout()
+
+TIME_LIMIT = 300  # seconds per solve; runs that hit it are recorded as not converged
+
 def job(a):
+    import signal
     name, seed = a
-    r = solve(params(**SCEN[name]), seed=seed, maxit=12000)
+    signal.signal(signal.SIGALRM, _alarm); signal.alarm(TIME_LIMIT)
+    try:
+        r = solve(params(**SCEN[name]), seed=seed, maxit=12000)
+    except Timeout:
+        return dict(scenario=name, seed=seed, converged=False, timed_out=True)
+    finally:
+        signal.alarm(0)
     return dict(scenario=name, seed=seed, pricing_fallback_states=r["pricing_fallback_states"], **{k: float(r[k]) for k in ("cap", "avg_price", "profit", "cs", "total")},
                 nodes=[float(x) for x in r["nodes"]], converged=r["converged"])
 
@@ -29,7 +44,8 @@ if __name__ == "__main__":
         for l in open("../starts_run_part1.log"):
             if l.startswith("{"):
                 r = json.loads(l)
-                if r["scenario"] not in AFFECTED: done.add((r["scenario"], r["seed"]))
+                if r["scenario"] not in AFFECTED or "pricing_fallback_states" in r:
+                    done.add((r["scenario"], r["seed"]))
     jobs = [j for j in jobs if j not in done]
     print("remaining", len(jobs), flush=True)
     out = []
