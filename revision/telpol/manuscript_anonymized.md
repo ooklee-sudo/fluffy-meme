@@ -173,7 +173,7 @@ Appendix C formalizes the first part of this argument in a two-price benchmark w
 
 ## 6.1. Computation
 
-We solve the model as a nested fixed point; Appendix B describes the algorithm, how we verified it, and how starting points are drawn. Because there may be several equilibria, we solve each scenario from [[RUN-1: N]] starting points and report each distinct outcome together with the share of starting points that lead to it. All statistics are ergodic averages under the equilibrium in question.
+We solve the model as a nested fixed point; Appendix B describes the algorithm, how we verified it, and how starting points are drawn. Because there may be several equilibria, we solve each scenario from 21 starting points (the uniform start and 20 random draws) and report each distinct outcome together with the share of starting points that lead to it. All statistics are ergodic averages under the equilibrium in question.
 
 ## 6.2. Simultaneous pricing: what is robust
 
@@ -190,7 +190,7 @@ Table 4 summarizes the base scenario. Prices behave as Propositions 2 and 3 pred
 | Mean installed capacity | 59.8 | 45.0 | 45.0 |
 | Mean replicas (A / B) | 2.0 / 2.0 | 2.0 / 1.0 | 2.0 / 1.0 |
 
-*Note.* Consumer surplus is (*p̄* − *p*)*q* summed over hosts. The planner values a served request at *p̄* − *c* and allocates requests directly, so it incurs no rejection cost. Host A holds more replicas than host B in the benchmark because its expansion cost is lower. [[RUN-1: add the share of starting points reaching each equilibrium.]]
+*Note.* Consumer surplus is (*p̄* − *p*)*q* summed over hosts. The planner values a served request at *p̄* − *c* and allocates requests directly, so it incurs no rejection cost. Host A holds more replicas than host B in the benchmark because its expansion cost is lower. Of the 21 starting points, 16 lead to the capacity-heavy equilibrium and 5 to the capacity-scarce one.
 
 Three results hold in every scenario of Table 5.
 
@@ -198,39 +198,35 @@ Three results hold in every scenario of Table 5.
 
 *No underinvestment.* Equilibrium capacity under price competition is never below the efficient level. Price competition shifts surplus to customers (6.25 to 9.48 per period in the base case, compared with zero under the benchmark) without leaving the market short of capacity.
 
-*Profit dissipation.* Industry profit under price competition ranges from [[RUN-1]]% to [[RUN-1]]% of the joint-profit level.
+*Profit dissipation.* Industry profit under price competition ranges from 44% to 75% of the joint-profit level.
 
 **Table 5.** Equilibrium outcomes across scenarios, simultaneous pricing.
 
-| Scenario | Distinct outcomes | Avg. price | Mean capacity | Efficient capacity | Consumer surplus | Profit, % of joint |
+| Scenario | Outcomes (starts reaching each) | Avg. price | Mean capacity | Efficient capacity | Consumer surplus | Profit, % of joint |
 |---|---|---|---|---|---|---|
-| Base | 2 | 1.13–1.25 | 45.0–59.8 | 45.0 | 6.25–9.48 | 54–72 |
-| β = 0.98 | 2 | 1.12–1.25 | 45.0–59.9 | 45.0 | 6.25–9.51 | 54–72 |
-| β = 0.9 | 2 | 1.15–1.25 | 45.0–57.2 | 45.0 | 6.25–8.91 | 57–72 |
-| *FC* equal (13.5, 13.5) | 2 | 1.13–1.25 | 45.0–59.9 | 45.0 | 6.25–9.50 | 54–72 |
-| *FC* × 0.5 | 3 | 1.17–1.25 | 45.5–53.9 | 45.0 | 6.39–8.25 | 60–71 |
-| *FC* × 2 | 2^a^ | 1.17–1.25 | 45.0–54.4 | 45.0 | 6.25–8.29 | 61–72 |
-| Price grid: 8 points | 1 | 1.22 | 45.0 | 45.0 | 7.14 | 68 |
-| Price grid: 16 points | 1 | 1.20 | 45.0 | 45.0 | 7.53 | 66 |
-| Price grid: 8 points, floor 0.465 | 1 | 1.22 | 45.0 | 45.0 | 7.16 | 68 |
-| *c* = 0.1 | 1 | 1.20 | 45.0 | 45.0 | 7.57–7.59 | 72 |
-| *c* = 0.2 | 2 | 1.08–1.22 | 45.0–59.9 | 45.0 | 7.03–10.65 | 54–72 |
-| *c* = 0.4 | 1 | 1.30 | 45.0 | 45.0 | 5.08 | 74 |
-| ρ = 0.5 | 2^a^ | 1.14–1.25 | 45.0–60.0 | 45.0 | 6.42–9.20 | 56–71 |
-| ρ = 2 | 2 | 1.21–1.23 | 47.3–49.6 | 45.0 | 6.74–7.47 | 64–68 |
-| ρ = 4 | 1 | 1.10 | 55.6 | 45.0 | 10.00 | 44 |
-| ψ = 0 | 1 | 1.26 | 45.0 | 45.0 | 6.21 | 75 |
-| ψ = 0.6 | 1 | 1.13 | 60.0 | 45.0 | 9.46 | 56 |
+| Base | 2 (5, 16) | 1.13–1.25 | 45.0–59.8 | 45.0 | 6.25–9.48 | 54–72 |
+| β = 0.98 | 2 (5, 16) | 1.12–1.25 | 45.0–59.9 | 45.0 | 6.25–9.51 | 54–72 |
+| β = 0.9 | 2 (6, 15) | 1.15–1.25 | 45.0–57.2 | 45.0 | 6.25–8.91 | 57–72 |
+| *FC* equal (13.5, 13.5) | 2 (7, 14) | 1.13–1.25 | 45.0–59.9 | 45.0 | 6.25–9.50 | 54–72 |
+| *FC* × 0.5 | 3 (1, 2, 12)^a^ | 1.17–1.25 | 45.5–53.9 | 45.0 | 6.39–8.25 | 60–71 |
+| *FC* × 2 | 2 (5, 11)^a^ | 1.22–1.25 | 45.0–49.0 | 45.0 | 6.25–7.11 | 67–72 |
+| Price grid: 8 points | 1 (21) | 1.22 | 45.0 | 45.0 | 7.14 | 68 |
+| Price grid: 16 points | 1 (21) | 1.20 | 45.0 | 45.0 | 7.53 | 66 |
+| Price grid: 8 points, floor 0.465 | 1 (21) | 1.22 | 45.0 | 45.0 | 7.16 | 68 |
+| *c* = 0.1 | 1 (21) | 1.20 | 45.0 | 45.0 | 7.59 | 72 |
+| *c* = 0.2 | 2 (5, 16) | 1.08–1.22 | 45.0–59.9 | 45.0 | 7.03–10.65 | 54–72 |
+| *c* = 0.4 | 1 (21) | 1.30 | 45.0 | 45.0 | 5.08 | 74 |
+| ρ = 0.5 | 1 (17)^a^ | 1.14 | 60.0 | 45.0 | 9.20 | 56 |
+| ρ = 2 | 4 (4, 2, 5, 10) | 1.21–1.26 | 45.0–49.6 | 45.0 | 6.03–7.47 | 64–73 |
+| ρ = 4 | 1 (21) | 1.10 | 55.6 | 45.0 | 10.00 | 44 |
+| ψ = 0 | 1 (20)^a^ | 1.26 | 45.0 | 45.0 | 6.21 | 75 |
+| ψ = 0.6 | 2 (3, 16)^a^ | 1.13–1.25 | 45.0–60.0 | 45.0 | 6.27–9.46 | 56–70 |
 
-*Note.* Ranges are over the equilibria found. ^a^ At least one run did not meet the convergence tolerance (*FC* × 2: 1 of 4 runs; ρ = 0.5: 2 of 4 runs). The efficient capacity column reports the planner's capacity, computed without payoff shocks.
+*Note.* Each scenario is solved from 21 starting points. Distinct outcomes are equilibria whose mean capacity differs by at least one request-unit; the numbers in parentheses are the starting points that reach each, in order of increasing capacity. Ranges are over the distinct outcomes. ^a^ Some runs did not converge within 12,000 iterations or five minutes (*FC* × 0.5: 6; *FC* × 2: 5; ρ = 0.5: 4; ψ = 0: 1; ψ = 0.6: 2). The efficient capacity is the planner's, computed without payoff shocks. Code: `run_starts.py`; results: `results_starts.json`.
 
 ## 6.3. Simultaneous pricing: what is not robust
 
-Two features of the base scenario do not survive changes in the setting, and we draw no policy conclusions from them.
-
-The first is the capacity-heavy equilibrium, which turns out to be an artefact of the coarse price grid. It disappears when the grid is refined to eight or sixteen points, when the price floor is set at the observed ratio of 0.31 of the ceiling, when marginal cost is very low or very high, and when the rejection cost is zero. The effect of the grid is what Proposition 3 would lead one to expect: when both hosts have ample capacity, the margin that makes an extra replica worthwhile exists only because price steps are coarse. The multiplicity of equilibria, and with it the ranking of equilibria by consumer and total surplus, therefore depends on discretization. On the finer grids, price competition delivers exactly the efficient capacity. [[RUN-1: confirm with the multi-start results.]]
-
-The second is the tendency of the expected price to fall as the rival adds capacity. This holds in most scenarios but not in all of them, so we treat it as a feature of the base case rather than as a result. [[RUN-1: recount.]]
+One feature of the base scenario does not survive changes in the setting, and we draw no policy conclusions from it: the capacity-heavy equilibrium, which turns out to be an artefact of the coarse price grid. It disappears when the grid is refined to eight or sixteen points, when the price floor is set at the observed ratio of 0.31 of the ceiling, when marginal cost is very low or very high, and when the rejection cost is zero. The effect of the grid is what Proposition 3 would lead one to expect: when both hosts have ample capacity, the margin that makes an extra replica worthwhile exists only because price steps are coarse. The multiplicity of equilibria, and with it the ranking of equilibria by consumer and total surplus, therefore depends on discretization. On the finer grids, all 21 starting points lead to exactly the efficient capacity. The capacity-heavy equilibrium is nonetheless common on the coarse grid: it is reached from most starting points in the base scenario and is the only outcome we find at ρ = 0.5. This is why we rest no conclusion on its absence.
 
 ## 6.4. Committed pricing and the role of the rejection cost
 
@@ -471,7 +467,7 @@ Nonemptiness of the interval for β. The four inequalities that must hold are 2 
 
 *B.2. Verification.* In the base scenario, the solver gives an average transaction price of 1.12607, industry profit of 12.9059, consumer surplus of 9.47719, and mean capacity of 59.77984 from the uniform start. A solver that solves the full 12 × 12 game in each state without using Proposition 1 gives the same values to five decimals.
 
-*B.3. Starting points.* Start 0 uses uniform capacity strategies and zero values. Random starts draw each state's capacity strategies from a Dirichlet(1, 1, 1) distribution and initial values uniformly from [0, 150]; the draws are seeded and reproducible. Tables 5 and B.2 use 51 starts per scenario (start 0 and 50 random starts); Table 8 uses five starts for simultaneous and three for committed pricing (zero values and two draws of initial values from [0, 150]).
+*B.3. Starting points.* Start 0 uses uniform capacity strategies and zero values. Random starts draw each state's capacity strategies from a Dirichlet(1, 1, 1) distribution and initial values uniformly from [0, 150]; the draws are seeded and reproducible. Table 5 uses 21 starts per scenario (start 0 and 20 random starts), and each run is stopped after 12,000 iterations or five minutes; Table 8 uses five starts for simultaneous and three for committed pricing (zero values and two draws of initial values from [0, 150]).
 
 *B.4. Committed (alternating-move) pricing.* The value functions *V~i~*^*s*^(*m~A~*, *m~B~*, λ, *p~r~*), for host *i* when host *s* is about to move, are four arrays with 600 entries each on the eight-point grid (2,400 unknowns). The mover *q* faces the rival's committed price *p~r~*, and its choice-specific value is
 
