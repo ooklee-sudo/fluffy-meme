@@ -1,85 +1,174 @@
 {
+ "calibration": {
+  "world": "synthetic",
+  "model": "qwen2.5-0.5b",
+  "n_seeds": 3,
+  "unit": "day",
+  "lam": 3.1444444444444444,
+  "slope": 0.5460638127304792,
+  "step": 0.17365986977294393,
+  "absorb": 0.5776334879047874,
+  "floor": 0.4166666666666667,
+  "rho": {
+   "edit": -0.2752059233891821,
+   "lora": 0.9707995294186986
+  },
+  "cost": {
+   "noop": 0.0,
+   "full": 1000.0,
+   "edit": 195.3544931689428,
+   "lora": 518.9424274238314
+  },
+  "units_per_year": 365,
+  "horizon_years": 10
+ },
  "bursty": {
-  "Best error threshold": {
-   "mean": 55.419251852055176,
-   "ci95": 0.6243433511839073,
-   "excess_pct": 0.0,
-   "excess_ci95_pct": 0.0,
-   "full_per_year": 10.464
+  "mean_rate": 3.136630136986301,
+  "dispersion": 6.037122341461033,
+  "policies": {
+   "MDP-optimal, measured menu": {
+    "mean": 41.658559550807716,
+    "ci95": 0.4323442892468212,
+    "per_year": {
+     "noop": 350.892,
+     "edit": 0.0,
+     "lora": 14.108,
+     "full": 0.0
+    },
+    "excess_pct": 0.0,
+    "excess_ci95_pct": 0.0
+   },
+   "MDP-optimal, no-op/full only": {
+    "mean": 56.57635592307095,
+    "ci95": 0.6166860895840598,
+    "per_year": {
+     "noop": 354.842,
+     "edit": 0.0,
+     "lora": 0.0,
+     "full": 10.158
+    },
+    "excess_pct": 35.840582288872824,
+    "excess_ci95_pct": 0.9254920357209511
+   },
+   "Closed-form threshold (12)": {
+    "mean": 41.82524551103379,
+    "ci95": 0.4641341921176953,
+    "per_year": {
+     "noop": 351.04,
+     "edit": 0.0,
+     "lora": 13.959999999999999,
+     "full": 0.0
+    },
+    "excess_pct": 0.4076726540784439,
+    "excess_ci95_pct": 0.5213213604331935
+   },
+   "Calendar, weekly": {
+    "mean": 80.90133038568382,
+    "ci95": 0.1331731188774697,
+    "per_year": {
+     "noop": 312.9,
+     "edit": 0.0,
+     "lora": 52.1,
+     "full": 0.0
+    },
+    "excess_pct": 94.43057541810612,
+    "excess_ci95_pct": 1.7420417640583958
+   },
+   "Calendar, monthly": {
+    "mean": 44.03275906879325,
+    "ci95": 0.5470139391761427,
+    "per_year": {
+     "noop": 352.9,
+     "edit": 0.0,
+     "lora": 12.1,
+     "full": 0.0
+    },
+    "excess_pct": 5.6878879028987654,
+    "excess_ci95_pct": 0.5630426741227487
+   },
+   "Calendar, quarterly": {
+    "mean": 83.67729101465642,
+    "ci95": 1.7008853865374332,
+    "per_year": {
+     "noop": 361.0,
+     "edit": 0.0,
+     "lora": 4.0,
+     "full": 0.0
+    },
+    "excess_pct": 100.66591430819601,
+    "excess_ci95_pct": 2.4450544219341563
+   },
+   "Calendar, best period": {
+    "mean": 43.0823142740925,
+    "ci95": 0.41777645965798804,
+    "per_year": {
+     "noop": 350.5,
+     "edit": 0.0,
+     "lora": 14.5,
+     "full": 0.0
+    },
+    "excess_pct": 3.440757264636872,
+    "excess_ci95_pct": 0.46724242792713444
+   },
+   "Drift alarm, best trigger": {
+    "mean": 41.732822405485656,
+    "ci95": 0.4450715684455448,
+    "per_year": {
+     "noop": 350.192,
+     "edit": 0.0,
+     "lora": 14.808000000000002,
+     "full": 0.0
+    },
+    "excess_pct": 0.19172910585099334,
+    "excess_ci95_pct": 0.5166003423170339
+   },
+   "Error threshold, best": {
+    "mean": 41.57225152952645,
+    "ci95": 0.4812547929382608,
+    "per_year": {
+     "noop": 349.796,
+     "edit": 0.0,
+     "lora": 15.203999999999999,
+     "full": 0.0
+    },
+    "excess_pct": -0.20833671489236383,
+    "excess_ci95_pct": 0.4878742201259425
+   }
   },
-  "Closed-form threshold (12)": {
-   "mean": 55.41498315068514,
-   "ci95": 0.6624557608892852,
-   "excess_pct": 0.008099986732348352,
-   "excess_ci95_pct": 0.6393645339771641,
-   "full_per_year": 9.904000000000002
+  "rvi_gain_menu": 42.8474898010094,
+  "rvi_gain_two": 57.80420902407167,
+  "actions_used": [
+   "lora",
+   "noop"
+  ],
+  "thresholds_pp": {
+   "edit": null,
+   "lora": 13.71912971206257,
+   "full": null
   },
-  "Best calendar period (36 d)": {
-   "mean": 56.9093723068502,
-   "ci95": 0.5916398480564437,
-   "excess_pct": 2.7221778159440655,
-   "excess_ci95_pct": 0.5849876589127261,
-   "full_per_year": 10.1
-  },
-  "Best drift alarm (80 logged events)": {
-   "mean": 55.696536235616556,
-   "ci95": 0.6183009993726752,
-   "excess_pct": 0.5190539028615757,
-   "excess_ci95_pct": 0.5094650691565538,
-   "full_per_year": 9.374
-  },
-  "Calendar, monthly (30 d)": {
-   "mean": 57.65783364931601,
-   "ci95": 0.4951128969099416,
-   "excess_pct": 4.090281420108402,
-   "excess_ci95_pct": 0.5093206760857212,
-   "full_per_year": 12.1
-  }
+  "threshold_two_pp": 18.755265935477944,
+  "s_fluid_pp": 13.744712450167091,
+  "T_best": 25,
+  "k_best": 51,
+  "baseline_action": "lora",
+  "T_sqrt_rule": 25.170524267923007
  },
- "edit_cost": {
-  "240.0": {
-   "g_menu": 56.32765813953449,
-   "g_two": 56.327658139534606,
-   "saving_pct": 2.018312876420169e-13,
-   "actions": [
-    "full",
-    "noop"
-   ],
-   "edit_threshold_pp": null,
-   "full_threshold_pp": 18.338
-  },
-  "14.0": {
-   "g_menu": 15.79787985598,
-   "g_two": 56.327658139534606,
-   "saving_pct": 71.95360081037708,
-   "actions": [
-    "edit",
-    "noop"
-   ],
-   "edit_threshold_pp": 2.595,
-   "full_threshold_pp": 135.978
-  }
- },
- "rag_off_region_pp": [
-  5.7090000000000005,
-  16.608
- ],
- "rag_full_threshold_pp": 16.781000000000002,
  "harm": {
+  "break_even_upkeep": 20.039771847422102,
   "0.0": {
-   "g_joint": 51.761261406819735,
-   "g_always_on": 55.850383682902574,
-   "g_off": 56.32765813953449
+   "g_joint": 42.11102737655203,
+   "g_always_on": 47.51463229166569,
+   "g_off": 42.8474898010094
   },
-  "0.3": {
-   "g_joint": 54.54355625872249,
-   "g_always_on": 60.14548064455924,
-   "g_off": 56.32765813953449
+  "0.1": {
+   "g_joint": 42.847489801077586,
+   "g_always_on": 50.902098549797415,
+   "g_off": 42.8474898010094
   },
-  "0.6": {
-   "g_joint": 56.153145349496995,
-   "g_always_on": 64.02716874220827,
-   "g_off": 56.32765813953449
+  "0.2": {
+   "g_joint": 42.8474898010094,
+   "g_always_on": 53.867063311411925,
+   "g_off": 42.8474898010094
   }
  }
 }
