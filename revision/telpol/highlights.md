@@ -1,7 +1,7 @@
 # Highlights
 
-- Frictionless switching does not lower AI inference prices when capacity is scarce
-- Price competition among model hosts does not lead to underinvestment in capacity
-- Committed prices transfer surplus from customers to hosts at efficient capacity
-- Router penalties for rejections a rival absorbs can induce overbuilding
-- Faster repricing benefits customers under every rejection-penalty rule studied
+- Many hosts serve the same open-weight AI models at prices they rarely revise
+- Switching does not lower inference prices when total capacity is short of demand
+- Price competition among hosts does not lead to underinvestment in capacity
+- Router rules that penalize rejections a rival absorbs can trigger overbuilding
+- Penalizing only failed requests keeps capacity near efficient in all cases tested
