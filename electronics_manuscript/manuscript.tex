@@ -39,10 +39,10 @@
 
 %=================================================================
 % Full title of the paper (Capitalized)
-\Title{Mathematical Modeling of Large Language Model Maintenance: A Stochastic Maintenance-Scheduling Framework for Retraining, Knowledge Retention, and Alignment Preservation}
+\Title{A Stochastic Maintenance-Scheduling Framework for Deployed Large Language Models}
 
 % MDPI internal command: Title for citation in the left column
-\TitleCitation{Mathematical Modeling of Large Language Model Maintenance}
+\TitleCitation{A Stochastic Maintenance-Scheduling Framework for Deployed Large Language Models}
 
 % Author Orchid ID: enter ID or remove command
 %\newcommand{\orcidauthorA}{0000-0000-0000-000X} % Add \orcidA{} behind the author's name
@@ -147,6 +147,30 @@ A further cost dimension specific to LLMs is alignment maintenance. Ouyang et al
 \subsection{Synthesis and Gap}
 
 Table~\ref{tab:strands} summarizes how the four strands of literature reviewed above map onto the components of the maintenance problem formalized in Section~\ref{sec:formal}. Continual learning and knowledge editing address \textit{how} an update should be executed once a decision to update has been made; concept-drift research addresses \textit{when} an update should be triggered for classical, comparatively cheap-to-retrain models; scaling-laws and alignment research quantify \textit{how costly} an update is once its size and scope are fixed. No single strand jointly optimizes the when, how much, and by which mechanism decisions under a shared cost objective that includes both forgetting risk and monetary cost, which is precisely the integration this paper undertakes.
+
+Table~\ref{tab:closest} compares the framework with the studies closest to it. Each prior study answers part of the maintenance question: cost-aware and budget-constrained retraining policies decide when to retrain a model with a single update mechanism and no forgetting cost; empirical cadence studies compare schedules without an optimization model; continual learning controls forgetting within an update without deciding when to update; and condition-based maintenance supplies threshold policies for physical systems. The contribution of this paper beyond combining these tools is the set of results that only arise once they are joined for LLMs: forgetting priced as imperfect-repair damage with a one-off and a flow cost, which yields the break-even conditions of Section~\ref{sec:partial}; retrieval modeled both as a rate-reducing compensator with a closed-form test and as an action; the conditions under which a graduated menu of update mechanisms has a threshold policy, stated as measurable properties of the mechanisms; and the finding that the optimal scheduler waits while the near-term drift hazard is high. These results are then tested on measured inputs from four models and two worlds, one of them built from real changes of facts, and in closed loop against the calendar and drift-alarm heuristics used in practice.
+
+\begin{table}[H]
+\caption{Comparison with the closest studies.\label{tab:closest}}
+\small
+\begin{tabularx}{\textwidth}{p{3.0cm}LLLL}
+\toprule
+\textbf{Study} & \textbf{Decision Modeled} & \textbf{Update Mechanisms and Forgetting} & \textbf{Retrieval} & \textbf{Evaluation}\\
+\midrule
+Mahadevan and Mathioudakis~\cite{Mahadevan2023} & When to retrain, cost-aware & One (retraining); no forgetting cost & Not modeled & Empirical, data streams\\
+\midrule
+Beytur et al.~\cite{Beytur2025} & When to train under a budget & One (training); no forgetting cost & Not modeled & Analytical structure of optimal policies\\
+\midrule
+Williams et al.~\cite{Williams2026} & Fixed cadences compared & One (retraining) & Not modeled & Empirical, clinical model\\
+\midrule
+Continual learning and EWC~\cite{Kirkpatrick2017,Shi2024,Wu2024} & How to update, not when & Several; forgetting as a regularizer & Not modeled & Benchmarks of forgetting\\
+\midrule
+CBM via MDPs~\cite{Zhao2025,Wang2002} & When and how to maintain physical systems & Several; imperfect repair & Not applicable & Analytical and numerical\\
+\midrule
+This paper & When, how much, and by which mechanism & Menu of edit, PEFT, retraining; forgetting priced once and as a flow & Compensator and action & Analytical; 4 models, 2 worlds, 5 seeds; closed loop against heuristics\\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 \begin{table}[H]
 \caption{Literature strands mapped to the components of the maintenance problem.\label{tab:strands}}
