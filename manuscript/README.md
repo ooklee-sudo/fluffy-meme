@@ -25,3 +25,10 @@
 - A1을 "메시지 종류는 관측, 거짓 여부는 모름"으로 수정(3절, 4절 Remark).
 - 가정: 인계 후 사람이 정확히 해결, 거짓 메시지 비중은 시나리오(10%/30%), 고객서비스만.
 - 남은 일: 새 저널(DSS/JMIS 등)에 맞춰 커버레터·초록 재작성.
+
+## POM 형식 (현재 투고처)
+- 산출물: `WhenToEscalate_POM_main.docx`(본문, 1.5배 줄간격·11pt·여백 1인치, LibreOffice 기준 26쪽; 수식이 빠진 값이므로 Word에서 32쪽 이내인지 확인), `WhenToEscalate_POM_E-Companion.docx`(부록 A–D, 별도 파일로 업로드, 파일 지정 "E-Companion"), `CoverLetter_POM.docx`.
+- 빌드: `python3 -I sim/build_manuscript.py` (manuscript_main.md / E-Companion.md 생성 후 docx 변환; 중간 docx는 삭제하고 위 이름으로 복사).
+- 제목 25단어 이내, 초록 350단어 이내(약 290), 키워드 6개, 이중맹검(저자명·사사 없음). 1쪽은 제목+초록만.
+- 참고문헌은 POM 예시 형식(Hayes, R. H., G. P. Pisano. 1996. …)으로 변환. 본문 인용은 저자·연도.
+- 제출 전 확인: 커버레터의 [ ] 항목(부서 편집장, AI 사용 고지, 관련 연구), 이중맹검을 위해 공개된 초안·GitHub 저장소 비공개 처리, Allen(1990)/Whitt(1993) 서지 재확인, AI 사용 고지 정책.

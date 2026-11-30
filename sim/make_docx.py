@@ -17,6 +17,7 @@ from docx.shared import Inches, Pt, RGBColor
 ROOT = Path(__file__).resolve().parent.parent
 M = ROOT / "manuscript"
 FONT = "Times New Roman"
+BODY_PT = 11            # Production and Operations Management: 1.5 spacing, 11 pt, 1-inch margins
 
 
 def set_font(style, size=None, bold=None, italic=None, color=True):
@@ -42,13 +43,13 @@ def make_reference(path):
     byname = {x.name: x for x in st}          # pandoc's reference uses capitalised built-in names that python-docx does not map
     for name in ("Normal", "Body Text", "First Paragraph", "Compact", "Block Text"):
         if name in byname:
-            s = byname[name]; set_font(s, 12)
+            s = byname[name]; set_font(s, BODY_PT)
             pf = s.paragraph_format
-            pf.line_spacing_rule = WD_LINE_SPACING.DOUBLE
+            pf.line_spacing_rule = WD_LINE_SPACING.ONE_POINT_FIVE
             pf.space_before = Pt(0); pf.space_after = Pt(0)
             if name in ("Body Text", "First Paragraph"): pf.first_line_indent = Inches(0.5)
             if name == "Compact": pf.line_spacing_rule = WD_LINE_SPACING.SINGLE
-    for name, size, it in (("Title", 16, False), ("Heading 1", 14, False), ("Heading 2", 13, False), ("Heading 3", 12, False), ("Heading 4", 12, True)):
+    for name, size, it in (("Title", 15, False), ("Heading 1", 13, False), ("Heading 2", 12, False), ("Heading 3", 11, False), ("Heading 4", 11, True)):
         if name in byname:
             s = byname[name]; set_font(s, size, bold=True, italic=it)
             s.paragraph_format.space_before = Pt(12); s.paragraph_format.space_after = Pt(6)
@@ -56,7 +57,7 @@ def make_reference(path):
             s.paragraph_format.keep_with_next = True
     if "Title" in byname: byname["Title"].paragraph_format.alignment = WD_ALIGN_PARAGRAPH.CENTER
     for name in ("Author", "Date", "Abstract", "Image Caption", "Table Caption", "Figure", "Captioned Figure"):
-        if name in byname: set_font(byname[name], 11)
+        if name in byname: set_font(byname[name], 10.5)
     sec = d.sections[0]
     sec.page_width, sec.page_height = Inches(8.5), Inches(11)
     for a in ("left_margin", "right_margin", "top_margin", "bottom_margin"): setattr(sec, a, Inches(1))
@@ -129,8 +130,8 @@ def style_paragraphs(doc):
         if CAP.match(txt):                                   # captions: single spaced, no indent, smaller
             pf = p.paragraph_format
             pf.line_spacing_rule = WD_LINE_SPACING.SINGLE; pf.first_line_indent = Inches(0)
-            pf.space_before = Pt(3); pf.space_after = Pt(12)
-            for r in p.runs: r.font.size = Pt(10); r.font.name = FONT
+            pf.space_before = Pt(3); pf.space_after = Pt(8)
+            for r in p.runs: r.font.size = Pt(9.5); r.font.name = FONT
             continue
         if in_refs and txt:                                  # references: hanging indent, single spaced
             pf = p.paragraph_format

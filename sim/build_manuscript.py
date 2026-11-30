@@ -46,10 +46,21 @@ def build():
     return text, out
 
 
+def split_pom(text):
+    """POM: main manuscript (title page, abstract, text, references; at most 32 pages) and a separate E-Companion."""
+    main, ec = text.split("## Appendix A.", 1)
+    main = re.sub(r"(?<!E-Companion )Appendix ([A-D])\b", r"E-Companion Appendix \1", main)
+    ec = "# E-Companion\n\n*E-Companion to \"When to Escalate? Reviewer Capacity and the Design of Human Oversight for AI Agents\"*\n\n## Appendix A." + ec
+    ec = ec.replace("\n## Appendix", "\n## Appendix")
+    (M / "manuscript_main.md").write_text(main.rstrip() + "\n")
+    (M / "E-Companion.md").write_text(ec.rstrip() + "\n")
+    return M / "manuscript_main.md", M / "E-Companion.md"
+
+
 def checks(text):
     problems = []
     if "{{" in text: problems.append("unresolved placeholders: " + ", ".join(sorted(set(re.findall(r"\{\{(\w+)\}\}", text)))))
-    for bad in ("0.39", "Manuscript (total", "ISR", "submitted manuscript"):
+    for bad in ("0.39", "Manuscript (total", "ISR", "submitted manuscript", "M&SOM", "INFORMS", "Manufacturing & Service"):
         if bad in text: problems.append(f"stale string present: {bad!r}")
     for must in ("80,036", "11,352", "0.40", "0.74"):
         if must not in text: problems.append(f"missing key number {must}")
@@ -86,7 +97,8 @@ if __name__ == "__main__":
     for p in pr: print("  -", p)
     import make_docx
     try:
-        make_docx.build(out, M / "manuscript_draft.docx"); ok = True
+        mm, ee = split_pom(text)
+        make_docx.build(mm, M / "manuscript_main.docx"); make_docx.build(ee, M / "E-Companion.docx"); ok = True
     except Exception as ex:
         ok = False; print("docx error:", str(ex)[:300])
     print("docx:", "ok" if ok else "failed")

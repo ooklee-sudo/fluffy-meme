@@ -4,9 +4,13 @@ title: "When to Escalate? Reviewer Capacity and the Design of Human Oversight fo
 
 ## Abstract
 
-Firms increasingly let AI agents carry out multistep tasks while keeping a limited pool of human reviewers ready to take over. Work reaches those reviewers from two directions: from the firm, through a rule such as "hand off after N errors," and from the agent itself, which can transfer a task to a person. We ask how these two sources should be combined with output verification and with reviewer capacity. In our model an error may lead to a wrong output, which is costly to repair, or to a transfer by the agent, which adds to the reviewers' load. The firm's best rule counts each type of error by how likely it is to produce a wrong output. Verification and escalation substitute for one another, and verification is worth most when reviewers are hardest to reach. A rule calibrated to the observed average wait hands off too often. We test the model with 80,036 public agent trajectories and with randomized fault-injection experiments involving five agents (11,352 runs). Transient failures did not affect the two commercial models. A misleading tool message raised GPT-6.1-terra's transfer rate from 0.40 to 0.74, mostly in retail tasks, without increasing wrong outcomes, whereas it pushed Claude Sonnet 5.5 toward wrong outputs in retail (about 0.15 to 0.18 per message). We detect no such effect in the 50 airline tasks. Replaying the recorded runs under counting rules shows that the threshold prescribed by the model avoids the losses of naive rules, but that the gains are modest, because for the stronger agents most wrong outputs are not preceded by any observed error. What an error leads to matters more than how many errors occur, and the accuracy of an agent's tools bears on how many reviewers a firm needs.
+Firms increasingly let AI agents carry out multistep tasks while keeping a limited pool of human reviewers ready to take over. Work reaches those reviewers from two directions: from the firm, through a rule such as "hand off after a set number of errors," and from the agent itself, which can transfer a task to a person. We ask how these two sources should be combined with output verification and with reviewer capacity. In our model an error may lead to a wrong output, which is costly to repair, or to a transfer by the agent, which adds to the reviewers' load. The firm's best rule counts each type of error by how likely it is to produce a wrong output. Verification and escalation substitute for one another, and verification is worth most when reviewers are hardest to reach. A rule calibrated to the observed average wait hands off too often. We test the model with 80,036 public agent trajectories and with randomized fault-injection experiments involving five agents (11,352 runs). Transient failures did not affect the two commercial models. A misleading tool message raised GPT-6.1-terra's transfer rate from 0.40 to 0.74, mostly in retail tasks, without increasing wrong outcomes, whereas it pushed Claude Sonnet 5.5 toward wrong outputs in retail (about 0.15 to 0.18 per message). We detect no such effect in the 50 airline tasks. Replaying the recorded runs under counting rules shows that the threshold prescribed by the model avoids the losses of naive rules, but that the gains are modest, because for the stronger agents most wrong outputs are not preceded by any observed error. What an error leads to matters more than how many errors occur, and the accuracy of an agent's tools bears on how many reviewers a firm needs.
 
 **Keywords:** AI agents; human oversight; escalation; reviewer capacity; optimal stopping; randomized experiment
+
+```{=openxml}
+<w:p><w:r><w:br w:type="page"/></w:r></w:p>
+```
 
 ## 1. Introduction
 
@@ -331,67 +335,65 @@ Firms that deploy AI agents must decide when to take a task back, who should dec
 
 ## References
 
-Alves JV, Leitão D, Jesus S, Sampaio MOP, Liébana J, Saleiro P, Figueiredo MAT, Bizarro P (2024) Cost-sensitive learning to defer to multiple experts with workload constraints. *Transactions on Machine Learning Research*, July 2024 (arXiv:2403.06906).
+Allen, A. O. 1990. *Probability, Statistics, and Queueing Theory with Computer Science Applications*, 2nd ed. (Academic Press).
 
-Apgar D (2026) Chargebacks: The case for coordination. White paper, Javelin Strategy & Research, sponsored by Mastercard, January 29.
+Alves, J. V., D. Leitão, S. Jesus, M. O. P. Sampaio, J. Liébana, P. Saleiro, M. A. T. Figueiredo, P. Bizarro. 2024. Cost-sensitive learning to defer to multiple experts with workload constraints. *Transactions on Machine Learning Research*, July 2024 (arXiv:2403.06906).
 
-Baird A, Maruping LM (2021) The next generation of research on IS use: A theoretical framework of delegation to and from agentic IS artifacts. *MIS Quarterly* 45(1):315–341.
+Apgar, D. 2026. Chargebacks: The case for coordination. White paper, Javelin Strategy & Research, sponsored by Mastercard, January 29.
 
-Barres V, Dong H, Ray S, Si X, Narasimhan K (2025) $\tau^2$-Bench: Evaluating conversational agents in a dual-control environment. Preprint, submitted June 9, https://arxiv.org/abs/2506.07982.
+Baird, A., L. M. Maruping. 2021. The next generation of research on IS use: A theoretical framework of delegation to and from agentic IS artifacts. *MIS Quarterly* 45(1):315–341.
 
-Berente N, Gu B, Recker J, Santhanam R (2021) Managing artificial intelligence. *MIS Quarterly* 45(3):1433–1450.
+Barres, V., H. Dong, S. Ray, X. Si, K. Narasimhan. 2025. $\tau^2$-Bench: Evaluating conversational agents in a dual-control environment. Preprint, submitted June 9, https://arxiv.org/abs/2506.07982.
 
-Blackwell D (1953) Equivalent comparisons of experiments. *Annals of Mathematical Statistics* 24(2):265–272.
+Berente, N., B. Gu, J. Recker, R. Santhanam. 2021. Managing artificial intelligence. *MIS Quarterly* 45(3):1433–1450.
 
-Chow YS, Robbins H, Siegmund D (1971) *Great Expectations: The Theory of Optimal Stopping* (Houghton Mifflin, Boston).
+Blackwell, D. 1953. Equivalent comparisons of experiments. *Annals of Mathematical Statistics* 24(2):265–272.
 
-Fügener A, Grahl J, Gupta A, Ketter W (2022) Cognitive challenges in human–artificial intelligence collaboration: Investigating the path toward productive delegation. *Information Systems Research* 33(2):678–696.
+Chow, Y. S., H. Robbins, D. Siegmund. 1971. *Great Expectations: The Theory of Optimal Stopping* (Houghton Mifflin, Boston).
 
-Grassmann W (1983) The convexity of the mean queue size of the M/M/c queue with respect to the traffic intensity. *Journal of Applied Probability* 20(4):916–919.
+Fügener, A., J. Grahl, A. Gupta, W. Ketter. 2022. Cognitive challenges in human–artificial intelligence collaboration: Investigating the path toward productive delegation. *Information Systems Research* 33(2):678–696.
 
-Hawkes AG (1971) Spectra of some self-exciting and mutually exciting point processes. *Biometrika* 58(1):83–90.
+Grassmann, W. 1983. The convexity of the mean queue size of the M/M/c queue with respect to the traffic intensity. *Journal of Applied Probability* 20(4):916–919.
 
-Heckman JJ (1981) Heterogeneity and state dependence. Rosen S, ed. *Studies in Labor Markets* (University of Chicago Press, Chicago), 91–140.
+Hawkes, A. G. 1971. Spectra of some self-exciting and mutually exciting point processes. *Biometrika* 58(1):83–90.
 
-Holmström B (1979) Moral hazard and observability. *Bell Journal of Economics* 10(1):74–91.
+Heckman, J. J. 1981. Heterogeneity and state dependence. In S. Rosen, ed., *Studies in Labor Markets* (University of Chicago Press, Chicago), 91–140.
 
-Kirsch LJ (1997) Portfolios of control modes and IS project management. *Information Systems Research* 8(3):215–239.
+Holmström, B. 1979. Moral hazard and observability. *Bell Journal of Economics* 10(1):74–91.
 
-Lee HL, Cohen MA (1983) A note on the convexity of performance measures of M/M/c queueing systems. *Journal of Applied Probability* 20(4):920–923.
+Kirsch, L. J. 1997. Portfolios of control modes and IS project management. *Information Systems Research* 8(3):215–239.
 
-Lin R, Zhang J (2026) When should AI review precede human approval of agent-generated code? Preprint, arXiv:2603.13870 (v2). [first version titled "When to Screen, When to Bypass"]
+Lee, H. L., M. A. Cohen. 1983. A note on the convexity of performance measures of M/M/c queueing systems. *Journal of Applied Probability* 20(4):920–923.
 
-Lykouris T, Weng W (2024) Learning to defer in congested systems: The AI–human interplay. Preprint, arXiv:2402.12237 (v4, 2025).
+Lin, R., J. Zhang. 2026. When should AI review precede human approval of agent-generated code? Preprint, arXiv:2603.13870 (v2).
 
-Milgrom P, Shannon C (1994) Monotone comparative statics. *Econometrica* 62(1):157–180.
+Lykouris, T., W. Weng. 2024. Learning to defer in congested systems: The AI–human interplay. Preprint, arXiv:2402.12237 (v4, 2025).
 
-Naor P (1969) The regulation of queue size by levying tolls. *Econometrica* 37(1):15–24.
+Milgrom, P., C. Shannon. 1994. Monotone comparative statics. *Econometrica* 62(1):157–180.
 
-Nebius (2024) SWE-agent trajectories. Dataset, Hugging Face, https://huggingface.co/datasets/nebius/SWE-agent-trajectories.
+Naor, P. 1969. The regulation of queue size by levying tolls. *Econometrica* 37(1):15–24.
 
-Puterman ML (1994) *Markov Decision Processes: Discrete Stochastic Dynamic Programming* (Wiley, New York).
+Nebius. 2024. SWE-agent trajectories. Dataset, Hugging Face, https://huggingface.co/datasets/nebius/SWE-agent-trajectories.
 
-Shiryaev AN (1963) On optimum methods in quickest detection problems. *Theory of Probability and Its Applications* 8(1):22–46.
+Puterman, M. L. 1994. *Markov Decision Processes: Discrete Stochastic Dynamic Programming* (Wiley, New York).
 
-Topkis DM (1978) Minimizing a submodular function on a lattice. *Operations Research* 26(2):305–321.
+Shiryaev, A. N. 1963. On optimum methods in quickest detection problems. *Theory of Probability and Its Applications* 8(1):22–46.
 
-Turan E (2026) Oversight has a capacity: Calibrating agent guards to a subjective, fatiguing human. Preprint, arXiv:2606.08919.
+Topkis, D. M. 1978. Minimizing a submodular function on a lattice. *Operations Research* 26(2):305–321.
 
-Wald A (1947) *Sequential Analysis* (Wiley, New York).
+Turan, E. 2026. Oversight has a capacity: Calibrating agent guards to a subjective, fatiguing human. Preprint, arXiv:2606.08919.
 
-Wang Z, Rachev ST (2026) Operating imperfect AI: Reliability drift and human congestion. Preprint, arXiv:2601.22295.
+Wald, A. 1947. *Sequential Analysis* (Wiley, New York).
 
-Widyasari R, Sim SQ, Lok C, Qi H, Phan J, Tay Q, Tan C, et al. (2020) BugsInPy: A database of existing bugs in Python programs to enable controlled testing and debugging studies. *Proc. 28th ACM Joint Meeting European Software Engineering Conference and Symposium on the Foundations of Software Engineering* (ACM, New York), 1556–1560.
+Wang, Z., S. T. Rachev. 2026. Operating imperfect AI: Reliability drift and human congestion. Preprint, arXiv:2601.22295.
 
-Yang J, Jimenez CE, Wettig A, Lieret K, Yao S, Narasimhan K, Press O (2024) SWE-agent: Agent-computer interfaces enable automated software engineering. *Advances in Neural Information Processing Systems* 37.
+Whitt, W. 1993. Approximations for the GI/G/m queue. *Production and Operations Management* 2(2):114–161.
 
-Yao S, Shinn N, Razavi P, Narasimhan K (2024) $\tau$-bench: A benchmark for tool-agent-user interaction in real-world domains. Preprint, submitted June 17, https://arxiv.org/abs/2406.12045.
+Widyasari, R., S. Q. Sim, C. Lok, H. Qi, J. Phan, Q. Tay, C. Tan, et al. 2020. BugsInPy: A database of existing bugs in Python programs to enable controlled testing and debugging studies. *Proc. 28th ACM Joint Meeting European Software Engineering Conference and Symposium on the Foundations of Software Engineering* (ACM, New York), 1556–1560.
 
-Allen AO (1990) *Probability, Statistics, and Queueing Theory with Computer Science Applications*, 2nd ed. (Academic Press). [The first edition is from 1978; the approximation is attributed to Allen and Cunneen, and the 1978 edition and Cunneen's original source were not checked.]
+Yang, J., C. E. Jimenez, A. Wettig, K. Lieret, S. Yao, K. Narasimhan, O. Press. 2024. SWE-agent: Agent-computer interfaces enable automated software engineering. *Advances in Neural Information Processing Systems* 37.
 
-Whitt W (1993) Approximations for the GI/G/m queue. *Production and Operations Management* 2(2):114–161.
-
-*Not used and removed from the earlier version:* Jovanovic (1979) and Wang and Strong (1996).
+Yao, S., N. Shinn, P. Razavi, K. Narasimhan. 2024. $\tau$-bench: A benchmark for tool-agent-user interaction in real-world domains. Preprint, submitted June 17, https://arxiv.org/abs/2406.12045.
 
 ## Appendix A. Proofs
 
