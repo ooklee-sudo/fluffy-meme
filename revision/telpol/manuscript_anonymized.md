@@ -125,7 +125,7 @@ where γ is Euler's constant. The logit form guarantees existence in states in w
 
 ## 4.4. Benchmark and parameters
 
-We compare equilibria with one benchmark. A single decision-maker chooses both hosts' prices and capacity actions, without payoff shocks, to maximize joint profit. Because demand is inelastic up to *p̄*, the joint-profit outcome charges *p̄* and extracts all surplus, so joint profit equals total surplus minus rejection costs. We also solve the problem of a planner that maximizes total surplus, valuing a served request at *p̄* − *c* and routing internally. In the base scenario both choose the same capacity, 45.0 request-units on average, with total surplus of 23.79 per period under joint-profit maximization and 24.41 under the planner (the difference is the rejection cost the joint-profit solution incurs). We therefore refer to this capacity as the efficient capacity. The same holds in every scenario of Table 7 that we can solve: joint-profit maximization and the planner choose a mean capacity of 45.0 in all 17 scenarios that do not change the demand process, and they differ only by the rejection cost the joint-profit solution incurs (Appendix B; code `planner_all.py`). The earlier version's market-share benchmark, in which demand was split in proportion to capacity, has been removed because it generates overinvestment by construction.
+We compare equilibria with one benchmark. A single decision-maker chooses both hosts' prices and capacity actions, without payoff shocks, to maximize joint profit. Because demand is inelastic up to *p̄*, the joint-profit outcome charges *p̄* and extracts all surplus, so joint profit equals total surplus minus rejection costs. We also solve the problem of a planner that maximizes total surplus, valuing a served request at *p̄* − *c* and routing internally. In the base scenario both choose the same capacity, 45.0 request-units on average, with total surplus of 23.79 per period under joint-profit maximization and 24.41 under the planner (the difference is the rejection cost the joint-profit solution incurs). We therefore refer to this capacity as the efficient capacity. The same holds in every scenario of Table 7 that we can solve: joint-profit maximization and the planner choose a mean capacity of 45.0 in all 17 scenarios that do not change the demand process, and they differ only by the rejection cost the joint-profit solution incurs (Appendix B; code `planner_all.py`). We do not use a market-share benchmark, in which demand is split in proportion to capacity, because such a rule generates overinvestment by construction.
 
 **Table 3.** Parameters of the base scenario.
 
@@ -222,7 +222,7 @@ Table 6 summarizes the base scenario. Prices follow Propositions 2 and 3: the ex
 | Mean installed capacity | 59.8 | 45.0 | 45.0 |
 | Mean replicas (A / B) | 2.0 / 2.0 | 2.0 / 1.0 | 2.0 / 1.0 |
 
-*Note.* Consumer surplus is (*p̄* − *p*)*q* summed over hosts. The planner values a served request at *p̄* − *c* and routes internally, so it incurs no rejection cost. [[RUN-1: add the share of starting points reaching each equilibrium.]] The earlier version reported 1.5 / 1.5 replicas for the joint-profit benchmark; a re-solution gives 2.0 / 1.0 with the same total, because host A's expansion cost is lower.
+*Note.* Consumer surplus is (*p̄* − *p*)*q* summed over hosts. The planner values a served request at *p̄* − *c* and routes internally, so it incurs no rejection cost. [[RUN-1: add the share of starting points reaching each equilibrium.]]0 with the same total, because host A's expansion cost is lower.
 
 Across the scenarios of Table 7, three results hold without exception.
 
@@ -263,7 +263,7 @@ Across the scenarios of Table 7, three results hold without exception.
 
 Two features of the base scenario do not survive changes in the setting, and we do not draw policy conclusions from them.
 
-First, the capacity-heavy equilibrium is an artifact of the coarse price grid. It disappears when the grid is refined to eight or sixteen points, when the price floor is set to the observed ratio of 0.31 of the ceiling, when marginal cost is very low or high, and when the rejection cost is zero. The grid result is what Proposition 3 leads one to expect: with ample capacity on both sides, the margin that makes an extra replica worthwhile is a product of coarse price steps. Equilibrium multiplicity, and with it the ranking of equilibria by consumer and total surplus that the earlier version emphasized, therefore rests on discretization. On the finer grids, price competition yields exactly the efficient capacity. [[RUN-1: with ≥ 50 starts, confirm that the 8- and 16-point grids have a single outcome; if multiplicity reappears, report it with basin shares.]]
+First, the capacity-heavy equilibrium is an artifact of the coarse price grid. It disappears when the grid is refined to eight or sixteen points, when the price floor is set to the observed ratio of 0.31 of the ceiling, when marginal cost is very low or high, and when the rejection cost is zero. The grid result is what Proposition 3 leads one to expect: with ample capacity on both sides, the margin that makes an extra replica worthwhile is a product of coarse price steps. Equilibrium multiplicity, and with it the ranking of equilibria by consumer and total surplus, therefore rests on discretization. On the finer grids, price competition yields exactly the efficient capacity. [[RUN-1: with ≥ 50 starts, confirm that the 8- and 16-point grids have a single outcome; if multiplicity reappears, report it with basin shares.]]
 
 Second, the expected price falls weakly as the rival adds capacity in 14 of 20 scenarios but not in the other six (finer grids, large payoff shocks, and a high rejection cost), so we treat it as a regularity of the base case rather than a result.
 
@@ -284,12 +284,12 @@ where *V~i~*^*s*^ is host *i*'s value when host *s* is about to move. The operat
 | (1, 1) | 1.0 | 1.41 | 1.35 | 18.02 | 16.77 | 1.87 | 3.16 |
 | (2, 2) | 1.0 | 1.27 | 0.92 | 16.23 | 6.90 | 5.83 | 14.73 |
 | (3, 3) | 1.0 | 0.95 | 0.53 | 4.56 | −6.05 | 13.86 | 24.46 |
-| (1, 3) | 1.0 | 1.29 | 1.13 | 15.33 | 11.45 | 5.36 | 9.37 |
+| (1, 3) | 1.0 | 1.29 | 1.13 | 15.33 | 11.42 | 5.36 | 9.29 |
 | (1, 1) | 0.1 | 1.41 | 1.32 | 17.91 | 16.43 | 1.97 | 3.77 |
 | (3, 3) | 0.1 | 0.95 | 0.54 | 4.36 | −6.01 | 14.05 | 24.42 |
-| (1, 3) | 0.1 | 1.30 | 1.09 | 15.34 | 10.55 | 5.18 | 10.44 |
+| (1, 3) | 0.1 | 1.30 | 1.12 | 15.34 | 10.95 | 5.18 | 9.75 |
 
-*Note.* Averages are over the ergodic distribution of the demand regime and prices. Profit is net of holding costs (2 per replica). The case (2, 2) did not converge below ρ ≈ 0.32 and is shown at ρ = 1 only. Equilibrium price paths at ρ = 0.1 show undercutting cycles in some cases; they depend on the demand process and are reported in Appendix C.
+*Note.* Averages are over the ergodic distribution of the demand regime and prices. Profit is net of holding costs (2 per replica). The case (2, 2) did not converge below ρ ≈ 0.32 and is shown at ρ = 1 only. Committed pricing is solved by Newton continuation in ρ from ρ = 4 in steps of 0.1 (0.05 below ρ = 1); simultaneous pricing by damped best-response iteration, with Newton continuation along the principal branch in the demand regimes where iteration does not converge (the asymmetric pair (1, 3)). Code: `fixed_cap.py`. Equilibrium price paths at ρ = 0.1 show undercutting cycles in some cases; they depend on the demand process and are reported in Appendix C.
 
 *Capacity.* When hosts also choose capacity, committed pricing yields more capacity than every simultaneous-pricing equilibrium in 11 of the 13 converged scenarios (Table 9). The two exceptions are informative. With growth-skewed demand the committed outcome (60.0) equals the highest simultaneous outcome. With ψ = 0 the two protocols give the same capacity (44.9–45.0 in both), while committed pricing still raises industry profit (18.9 against 16.8). The rejection cost is therefore necessary for the capacity effect in our settings, while the price effect does not depend on it.
 
@@ -311,11 +311,11 @@ where *V~i~*^*s*^ is host *i*'s value when host *s* is about to move. The operat
 | β = 0.9 | 56.0 | 45.0–45.5 | 14.4 | 15.7–16.0 | 7.4 | 7.1–7.4 |
 | β = 0.98 | 59.0 | 45.0–45.8 | 13.8 | 15.5–16.1 | 8.0 | 7.1–7.5 |
 
-*Note.* Ranges are over starting points. Four scenarios in which the committed-pricing runs did not converge (ρ = 1.7, *c* = 0.1, *c* = 0.2, four-point grid) are omitted; Appendix B reports them. [[RUN-1: restate the number of starting points; the earlier version gave inconsistent counts (nine in the text, two and three in the table note).]]
+*Note.* Ranges are over starting points. Four scenarios in which the committed-pricing runs did not converge (ρ = 1.7, *c* = 0.1, *c* = 0.2, four-point grid) are omitted; Appendix B reports them. Ranges are over three starting points per protocol (zero values and two random draws), solved with the code described in Appendix B.
 
 The capacity effect survives the refinement of the grid (58.7 against 45.0–47.5 with sixteen points), unlike the capacity-heavy equilibrium of simultaneous pricing. It is therefore not a discretization artifact, but it depends on ψ.
 
-*Timing of capacity decisions.* The alternating protocol changes two things at once: prices are committed, and each host adjusts capacity only every second period. To separate them we solve two further designs with simultaneous pricing every period, in which capacity is adjusted in alternation (C1) or by both hosts every second period (C1s). Staggering or synchronizing capacity decisions changes mean capacity by between −2.4 and 2.4 request-units across six scenarios, whereas adding price commitment to staggered capacity raises it by 11.0 to 14.9 in five of the six and by 2.0 at ρ = 3 (Appendix B, Table B.1). The capacity effect comes from price commitment, not from the pace of investment.
+*Timing of capacity decisions.* The alternating protocol changes two things at once: prices are committed, and each host adjusts capacity only every second period. To separate them we solve two further designs with simultaneous pricing every period, in which capacity is adjusted in alternation (C1) or by both hosts every second period (C1s). Without commitment, staggering or synchronizing capacity decisions leaves mean capacity within 0.4 request-units of the efficient level in four of five scenarios; at ρ = 3, where several equilibria coexist, it ranges from 46.0 to 53.9, against 53.7 under the baseline. Adding price commitment to staggered capacity raises capacity to between 55.9 and 58.5 in all five scenarios, 10.9 to 13.5 request-units above the staggered design without commitment except at ρ = 3, where the difference is 2.0 (Appendix B, Table B.1). The capacity effect comes from price commitment, not from the pace of investment.
 
 *How the capacity effect depends on the rejection cost.* Table 10 reports mean capacity under simultaneous pricing (C0) and committed pricing (C2) for seven values of ψ and two specifications of the rejection cost: the baseline of Eq. (4), charged on every directed request a host cannot serve, and an unserved-only variant, ψ max(0, *d~i~* − *K~i~* − max(0, *K~j~* − *d~j~*)), charged only on requests that neither host serves. Each cell solves the model at ρ = 2 on the eight- and sixteen-point grids, from five starting points for C0 and three for C2.
 
@@ -516,16 +516,15 @@ Nonemptiness of the interval for β. The four inequalities that must hold are 2 
 | Scenario | C0: simultaneous prices, capacity every period | C1: simultaneous prices, capacity staggered | C1s: simultaneous prices, capacity every second period | C2: committed prices, capacity staggered |
 |---|---|---|---|---|
 | Base (ρ = 2) | 45.0–45.7 | 45.0 | 45.0–45.3 | 58.0 |
-| ρ = 3 | 47.1–53.7 | 53.9 | 53.9 | 55.9 |
-| *c* = 0.4 | 45.0–45.8 | 45.0 | 45.1–45.3 | 57.3 |
+| ρ = 3 | 53.7 | 46.1–53.9 | 46.0–53.9 | 55.9 |
+| *c* = 0.4 | 45.0–45.8 | 45.1 | 45.0–45.3 | 57.3 |
 | *FC* × 2 | 45.0 | 45.0 | 45.0 | 58.5 |
-| Demand i.i.d. | 45.0–48.6 | 45.0 | 47.8 | 60.0 |
-| β = 0.9 | 45.0–45.5 | 45.0–45.1 | 45.0–45.2 | 56.0 |
+| β = 0.9 | 45.0–45.5 | 45.1 | 45.0–45.3 | 56.0 |
 
-*Note.* Eight-point price grid, ρ = 2 unless varied. Capacity is in request-units (15 per replica). Ranges are over three starting points.
+*Note.* Eight-point price grid, ρ = 2 unless varied. Capacity is in request-units (15 per replica). Ranges are over three starting points per design. The i.i.d. demand scenario is omitted until its transition matrix is stated (B.7). Code: `timing.py` (C1, C1s) and `timing_c0c2.py` (C0, C2).
 
 # Appendix C. Price paths under committed pricing {.unnumbered}
 
 Fig. C.1 shows equilibrium price paths under committed pricing at fixed capacities and ρ = 0.1, with the demand regime held fixed and each mover playing its most likely price. With one replica each and medium demand, both hosts post the reservation price in every period, as in Proposition 2. With three replicas each and medium demand, the path is an undercutting cycle: the hosts undercut each other one grid step at a time from 1.50 to 0.87, one host then undercuts to the floor price of 0.40, and the rival restores the price to 1.50. With three replicas each and high demand, both hosts stay at the floor price. These cycles are not a robust property of the model: with demand held constant at the medium level, the equilibrium is a price war at the floor price, and with demand constant at the high level a four-move cycle appears instead. We report them to illustrate the mechanism, not to establish it.
 
-[[AUTHOR: supply Figure 3 of the earlier version as Figure_C1 (separate file).]]
+[[AUTHOR: supply the price-path figure as a separate file, Figure_C1.]]

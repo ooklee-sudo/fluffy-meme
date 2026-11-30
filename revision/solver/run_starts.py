@@ -17,14 +17,24 @@ SEEDS = [None] + list(range(1, 51))
 def job(a):
     name, seed = a
     r = solve(params(**SCEN[name]), seed=seed, maxit=30000)
-    return dict(scenario=name, seed=seed, **{k: float(r[k]) for k in ("cap", "avg_price", "profit", "cs", "total")},
+    return dict(scenario=name, seed=seed, pricing_fallback_states=r["pricing_fallback_states"], **{k: float(r[k]) for k in ("cap", "avg_price", "profit", "cs", "total")},
                 nodes=[float(x) for x in r["nodes"]], converged=r["converged"])
 
 if __name__ == "__main__":
     jobs = list(itertools.product(SCEN, SEEDS))
+    AFFECTED = {"grid 8", "grid 8, floor 0.465", "c=0.1", "c=0.2", "rho=0.5"}  # pricing QRE needed the Newton fallback
+    done = set()
+    import os
+    if os.path.exists("../starts_run_part1.log"):
+        for l in open("../starts_run_part1.log"):
+            if l.startswith("{"):
+                r = json.loads(l)
+                if r["scenario"] not in AFFECTED: done.add((r["scenario"], r["seed"]))
+    jobs = [j for j in jobs if j not in done]
+    print("remaining", len(jobs), flush=True)
     out = []
     with Pool(int(sys.argv[1])) as pool:
         for r in pool.imap_unordered(job, jobs):
             out.append(r); print(json.dumps(r), flush=True)
-    json.dump(out, open("../results_starts.json", "w"), indent=1)
+    json.dump(out, open("../results_starts_part2.json", "w"), indent=1)
     print("ALLDONE", len(out), flush=True)

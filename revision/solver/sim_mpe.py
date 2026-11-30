@@ -88,14 +88,57 @@ def qre_batch(A, B, rho, s0, t0, damp, tol, maxit):
     return s, t, fa, fb, err
 
 
+def qre_newton(A, B, rho_path):
+    """Track the logit QRE of one 2-player game along a decreasing rho path (McKelvey-Palfrey principal branch).
+    Unknowns are log-probabilities; Newton steps with a finite-difference Jacobian."""
+    n = A.shape[0]
+    def F(z, rho):
+        s, t = np.exp(z[:n]), np.exp(z[n:])
+        fa, fb = A @ t, B @ s
+        la = fa / rho - (fa.max() / rho + np.log(np.exp((fa - fa.max()) / rho).sum()))
+        lb = fb / rho - (fb.max() / rho + np.log(np.exp((fb - fb.max()) / rho).sum()))
+        return np.concatenate([z[:n] - la, z[n:] - lb])
+    z = np.log(np.ones(2 * n) / n)
+    for rho in rho_path:
+        for _ in range(100):
+            f = F(z, rho)
+            if np.abs(f).max() < 1e-12: break
+            J = np.empty((2 * n, 2 * n)); h = 1e-7
+            for k in range(2 * n):
+                e = np.zeros(2 * n); e[k] = h; J[:, k] = (F(z + e, rho) - f) / h
+            dz = np.linalg.solve(J, -f); tstep = 1.0
+            while tstep > 1e-8 and np.abs(F(z + tstep * dz, rho)).max() >= np.abs(f).max(): tstep /= 2
+            z = z + tstep * dz
+    return np.exp(z[:n]), np.exp(z[n:]), float(np.abs(F(z, rho_path[-1])).max())
+
+
+def pricing_qre(A, B, rho, tol=1e-9):
+    """Logit QRE of the pricing stage in every state. Damped best-response iteration from uniform strategies
+    (manuscript Appendix B); in states where it does not converge, Newton continuation in rho from rho = 4
+    along the principal branch (McKelvey & Palfrey, 1995)."""
+    nS, n = A.shape[0], A.shape[1]
+    u = np.ones((nS, n)) / n
+    sA, sB, _, _, _ = qre_batch(A, B, rho, u, u, 0.1, 1e-12, 200000)
+    resA = np.abs(softmax(np.einsum('nxy,ny->nx', A, sB), rho) - sA).max(1)
+    resB = np.abs(softmax(np.einsum('nyx,nx->ny', B, sA), rho) - sB).max(1)
+    bad = np.where(np.maximum(resA, resB) > tol)[0]
+    path = list(np.round(np.arange(max(4.0, rho), rho - 1e-9, -0.01), 4))
+    for k in bad:
+        a, b, err = qre_newton(A[k], B[k], path)
+        assert err < 1e-9, ("pricing QRE did not converge", k, err)
+        sA[k], sB[k] = a, b
+    return sA, sB, len(bad)
+
+
 def solve(p, seed=None, tol=1e-4, maxit=20000, step=0.3, verbose=False):
     M, rho, beta = p['M'], p['rho'], p['beta']
     Pm = np.array(p['P'])
     S, U = stage_payoffs(p)
     nS, n = len(S), len(p['grid'])
     # pricing stage: solved once
-    u = np.ones((nS, n)) / n
-    sA, sB, fA, fB, perr = qre_batch(U[0], U[1], rho, u, u, 0.1, 1e-12, 200000)
+    sA, sB, n_fallback = pricing_qre(U[0], U[1], rho)
+    fA = np.einsum('nxy,ny->nx', U[0], sB); fB = np.einsum('nyx,nx->ny', U[1], sA)
+    perr = float(n_fallback)
     IV = np.stack([lse(fA, rho), lse(fB, rho)])          # (2, nS)
     AC = np.array([[0, p['FC'][i], p['contr'] * p['FC'][i]] for i in range(2)])
     nxt = lambda m, k: max(0, min(M - 1, m + (k == 1) - (k == 2)))
@@ -152,7 +195,7 @@ def solve(p, seed=None, tol=1e-4, maxit=20000, step=0.3, verbose=False):
         cap += pi[si] * p['kappa'] * (a + b); mA += pi[si] * a; mB += pi[si] * b
     return dict(avg_price=rev / q_tot, profit=prof, cs=cs, total=prof + cs, cap=cap,
                 nodes=(mA, mB), converged=bool(diff < tol), iters=it + 1, last_diff=float(diff),
-                pricing_err=float(perr), sigK=(kA, kB), V=V)
+                pricing_fallback_states=perr, sigK=(kA, kB), V=V)
 
 
 if __name__ == "__main__":
