@@ -1,8 +1,10 @@
 """Re-implementation of the simultaneous-pricing logit MPE (Sections 3-5, Appendix B of ISRE-2026-4569),
-written from the manuscript text. Supports the original penalty and an unserved-only variant."""
+written from the manuscript text. Supports the original penalty and an unserved-only variant.
+
 STATUS: NOT VALIDATED. In the base case the outer value iteration oscillates (max change 15-26 after
 200-1000 iterations) instead of converging, so it does not reproduce the manuscript (1.12607 / 12.9059 / 59.7798).
 Use the authors' original bertrand_mpe.py for any reported numbers.
+"""
 import numpy as np, itertools, argparse, json
 G=0.5772156649015329
 def make(**kw):
