@@ -81,8 +81,8 @@ def graphical_abstract():
     s.append(f'<text x="920" y="120" font-family="{FONT}" font-size="22" font-weight="700" fill="{MUTED}">Findings</text>')
     f = [(["Switching does not lower prices", "when total capacity is short of demand"], GREY_BG, LINE),
          (["Price competition does not cause", "underinvestment in capacity"], GREY_BG, LINE),
-         (["If routers penalize every rejection,", "committed prices trigger overbuilding"], ORANGE_BG, ORANGE),
-         (["If only failed requests are penalized,", "capacity is efficient; commitment raises prices"], BLUE_BG, BLUE)]
+         (["If routers penalize every rejection,", "committed prices can trigger overbuilding"], ORANGE_BG, ORANGE),
+         (["If only failed requests are penalized,", "capacity stays near the efficient level"], BLUE_BG, BLUE)]
     for i, (t, fill, st) in enumerate(f):
         s.append(box(920, 145 + i*125, 640, 105, t, fill=fill, stroke=st, size=21))
     s.append(f'<text x="40" y="700" font-family="{FONT}" font-size="22" font-weight="700" fill="{INK}">Policy: pair switching remedies with capacity, make repricing easy,</text>')
