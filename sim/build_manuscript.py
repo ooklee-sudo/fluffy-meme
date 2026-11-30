@@ -37,7 +37,7 @@ def build():
     text = "\n\n".join((M / f).read_text().strip() for f in ORDER) + "\n"
     for k, (img, cap) in FIG.items():
         text = text.replace("{{" + k + "}}", f"![]({'../figures/' + img}){{width=100%}}\n\n{cap}")
-    for k in ("OBS", "SUCCESS", "ARMS", "DECOMP_MIS", "BEHAV", "NSTAR", "DOMAIN_TH", "DOMAIN_N", "AIR_UPPER", "AIR_UPPER_N", "CALIB", "SENS", "SONNET_N", "BE10", "BE5", "BE3", "BE2"):
+    for k in ("OBS", "SUCCESS", "ARMS", "DECOMP_MIS", "BEHAV", "NSTAR", "DOMAIN_TH", "DOMAIN_N", "AIR_UPPER", "AIR_UPPER_N", "POL_MAIN", "POL_HIGH", "POL_DIAG", "POL_ALL1_LOSS", "POL_DS_ALL1", "POL_DS_SHARE", "POL_DS_MODEL_10", "POL_DS_MODEL_30", "POL_DS_MODEL_LOAD", "POL_SON_ORACLE", "POL_SON_MODEL", "POL_SON_NEVER44", "POL_DS_ALWAYS", "POL_DS_NEVER44", "CALIB", "SENS", "SONNET_N", "BE10", "BE5", "BE3", "BE2"):
         text = text.replace("{{" + k + "}}", TABLES[k])
     text = text.replace("{{TA1}}", TABLES["DECOMP_TRA"] + "\n\n*Table A1. Customer service, transient failure. Same definitions as Table 4.*")
     for k, v in numbers().items(): text = text.replace("{{" + k + "}}", v)
@@ -57,7 +57,7 @@ def checks(text):
     for n in range(1, 5):
         if f"Figure {n}" not in body: problems.append(f"Figure {n} not referenced in text")
         if f"**Figure {n}.**" not in text: problems.append(f"Figure {n} caption missing")
-    for n in range(1, 9):
+    for n in range(1, 10):
         if not re.search(rf"\*Table {n}\.", text): problems.append(f"Table {n} caption missing")
         if not re.search(rf"Table {n}\b", re.sub(rf"\*Table {n}\..*?\*", "", body, flags=re.S)): problems.append(f"Table {n} not referenced in text")
     for n in range(1, 5):

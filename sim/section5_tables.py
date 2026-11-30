@@ -132,5 +132,52 @@ _sens, _be = tab_sens()
 _up, _upn = _fd.airline_upper()
 TABLES.update(DOMAIN_TH=_fd.tab_theta(), DOMAIN_N=_fd.tab_nstar_domain(), AIR_UPPER=f"{_up[0]:.2f} and {_up[1]:.2f}", AIR_UPPER_N=(str(int(_upn[0])) if _upn[0]==_upn[1] and _upn[0] != float('inf') else f"{int(min(_upn))} to {int(max(_upn))}"), SUCCESS=tab_success(), OBS=tab_obs(), CALIB=tab_calib(), SENS=_sens, SONNET_N=sonnet_text(), BE10=f"{_be[10]:.1f}", BE5=f"{_be[5]:.1f}", BE3=f"{_be[3]:.1f}", BE2=f"{_be[2]:.1f}")
 
+
+POL = json.load(open(ROOT / "policy_eval_final.json"))
+
+
+def _cell(v):
+    return f"{v['saving']:+.2f} [{v['ci'][0]:+.2f}, {v['ci'][1]:+.2f}]"
+
+
+def tab_policy(pb):
+    rows = ["| Agent | $F$ | No rule: cost per run | Hand off at the first error | Count by type (not 503) | Rule of Proposition 1 | Knowing which messages are false |", "|---|---|---|---|---|---|---|"]
+    for m in ("deepseek", "gpt61terra", "sonnet55"):
+        for F in (12.35, 22.0, 44.0):
+            r = POL[f"{m}|F{F:g}|pb{pb:g}"]; R = r["rules"]
+            mk = [k for k in R if k.startswith("MODEL")]
+            model = (f"{_cell(R[mk[0]])} (N = {r['n_model']})" if mk else "no rule")
+            rows.append(f"| {NAME[m]} | ${F:g} | ${r['never']:.2f} | {_cell(R['ALL1'])} | {_cell(R['NOTUN1'])} | {model} | {_cell(R['ORACLE'])} |")
+    return "\n".join(rows)
+
+
+def _m(x):
+    return ('\u2212' if x < -0.005 else '') + f"${abs(x):.2f}"
+
+
+def policy_numbers():
+    P = {}
+    d = POL["diag"]
+    P["DIAG"] = ", ".join(f"{100 * d[m]['wrong_preceded_by_error']:.0f}%" for m in ("deepseek", "gpt61terra")) + f", and {100 * d['sonnet55']['wrong_preceded_by_error']:.0f}%"
+    ls = [-POL[f"{m}|F12.35|pb0.1"]["rules"]["ALL1"]["saving"] for m in ("deepseek", "gpt61terra", "sonnet55")]
+    P["ALL1_LOSS"] = f"${min(ls):.1f} to ${max(ls):.1f}"
+    r = POL["deepseek|F44|pb0.1"]; a = r["rules"]["ALL1"]
+    P["DS_ALL1"] = f"{_m(a['saving'])} per run (95% interval {_m(a['ci'][0])} to {_m(a['ci'][1])}), or {100 * a['saving'] / r['never']:.0f}% of the cost without a rule"
+    P["DS_SHARE"] = f"{r['handoff_never']:.2f} to {a['handoff']:.2f}"
+    m1 = r["rules"]["MODEL(N=2)"]; m3 = POL["deepseek|F44|pb0.3"]["rules"]["MODEL(N=2)"]
+    P["DS_MODEL_10"] = f"{_m(m1['saving'])} ({_m(m1['ci'][0])} to {_m(m1['ci'][1])})"
+    P["DS_MODEL_30"] = f"{_m(m3['saving'])} ({_m(m3['ci'][0])} to {_m(m3['ci'][1])})"
+    P["DS_MODEL_LOAD"] = f"{POL['deepseek|F44|pb0.3']['handoff_never']:.2f} to {m3['handoff']:.2f}"
+    so = POL["sonnet55|F44|pb0.1"]["rules"]["ORACLE"]; sm = POL["sonnet55|F44|pb0.1"]["rules"]["MODEL(N=2)"]
+    P["SON_ORACLE"] = f"{_m(so['saving'])} ({_m(so['ci'][0])} to {_m(so['ci'][1])})"
+    P["SON_MODEL"] = f"{_m(sm['saving'])} ({_m(sm['ci'][0])} to {_m(sm['ci'][1])})"
+    P["SON_NEVER44"] = f"${POL['sonnet55|F44|pb0.1']['never']:.2f}"
+    P["DS_ALWAYS"] = f"${POL['deepseek|F44|pb0.1']['always']:.2f}"; P["DS_NEVER44"] = f"${POL['deepseek|F44|pb0.1']['never']:.2f}"
+    return P
+
+
+_pn = policy_numbers()
+TABLES.update(POL_MAIN=tab_policy(0.1), POL_HIGH=tab_policy(0.3), **{f"POL_{k}": v for k, v in _pn.items()})
+
 if __name__ == "__main__":
     for k, v in TABLES.items(): print(f"--- {k}\n{v}\n")
