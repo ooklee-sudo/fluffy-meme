@@ -252,15 +252,15 @@ We now let the hosts move in turn. In each period one host, the mover, chooses i
 
 *Note.* Averages are over the ergodic distribution of the demand regime and prices. Profit is net of holding costs (2 per replica). The case (2, 2) did not converge below ρ ≈ 0.32 and is shown at ρ = 1 only. Appendix B.5 describes the solution method. At ρ = 0.1, equilibrium price paths show undercutting cycles in some cases; these depend on the demand process and are not a robust feature of the model.
 
-*Capacity.* When hosts choose capacity as well, committed pricing leads to more capacity than any simultaneous-pricing equilibrium in [[TABLE 9 COUNT]] (Table 7). The exception that matters is ψ = 0: there, the two protocols yield the same capacity (44.9–45.0 in both), although committed pricing still raises industry profit (18.9 against 16.8). In our settings, then, the rejection cost is needed for the capacity effect, whereas the price effect does not depend on it.
+*Capacity.* When hosts choose capacity as well, committed pricing leads to more capacity than any simultaneous-pricing equilibrium in 9 of the 10 scenarios in which the committed-pricing runs converge (Table 7). The exception is ψ = 0, where the two protocols yield the same capacity (45.0 against 44.9–45.0), although committed pricing still raises industry profit (18.9 against 16.8). At ψ = 0.6 both protocols overbuild, and the difference between them is small (59.8 against 59.2). In our settings, then, the rejection cost is needed for the capacity effect, whereas the price effect does not depend on it.
 
 **Table 7.** Joint capacity and pricing: committed versus simultaneous pricing (ρ = 2, eight-point grid unless varied).
 
 | Scenario | Capacity: committed | Capacity: simult. | Profit: committed | Profit: simult. | Cons. surplus: committed | Cons. surplus: simult. |
 |---|---|---|---|---|---|---|
 | Base | 58.0 | 45.0–45.7 | 14.0 | 15.6–16.1 | 7.8 | 7.1–7.4 |
-| ψ = 0 | 44.9–45.0 | 44.9–45.0 | 18.9 | 16.8 | 5.5 | 7.6 |
-| ψ = 0.6 | 59.8–59.9 | 45.1–59.2 | 13.7 | 8.9–15.2 | 7.9 | 7.0–12.6 |
+| ψ = 0 | 45.0 | 44.9–45.0 | 18.9 | 16.8 | 5.5 | 7.6 |
+| ψ = 0.6 | 59.8 | 59.2 | 13.7 | 8.9 | 7.9 | 12.6 |
 | ρ = 3 | 55.9 | 53.7 | 13.4 | 10.4 | 8.2 | 11.0 |
 | *c* = 0.4 | 57.3 | 45.0–45.8 | 12.2 | 13.6–14.1 | 7.2 | 6.5–6.9 |
 | *FC* × 0.5 | 56.3 | 49.7–50.0 | 14.4 | 12.4–12.5 | 7.3 | 9.4–9.6 |
@@ -269,7 +269,7 @@ We now let the hosts move in turn. In each period one host, the mover, chooses i
 | β = 0.9 | 56.0 | 45.0–45.5 | 14.4 | 15.7–16.0 | 7.4 | 7.1–7.4 |
 | β = 0.98 | 59.0 | 45.0–45.8 | 13.8 | 15.5–16.1 | 8.0 | 7.1–7.5 |
 
-*Note.* Ranges are over three starting points per protocol. Four scenarios in which the committed-pricing runs did not converge (ρ = 1.7, *c* = 0.1, *c* = 0.2, four-point grid) are omitted; Appendix B reports them.
+*Note.* Ranges are over three starting points per protocol. Four scenarios in which no committed-pricing run converged within 30,000 iterations (ρ = 1.7, *c* = 0.1, *c* = 0.2, four-point grid) are omitted. At ψ = 0.6, one of the three simultaneous-pricing runs did not converge. Code: `table9.py`; results: `results_table9.json`.
 
 Unlike the capacity-heavy equilibrium under simultaneous pricing, the capacity effect of commitment survives a finer grid (58.7 against 45.0–47.5 with sixteen points). It is not a discretization artefact, but it does depend on ψ.
 
