@@ -1,410 +1,2294 @@
 {
- "1.0": {
-  "policies": {
-   "MDP-optimal, full menu": {
-    "mean": 32.209955139726006,
-    "ci95": 0.06029647086173491,
-    "actions_per_year": {
-     "noop": 359.182,
-     "edit": 0.0,
-     "lora": 0.0,
-     "full": 5.818
-    },
-    "excess_pct": 0.0,
-    "excess_ci95_pct": 0.0
+ "calibration": {
+  "synthetic/pythia-70m": {
+   "world": "synthetic",
+   "model": "pythia-70m",
+   "n_seeds": 5,
+   "unit": "day",
+   "lam": 3.013333333333333,
+   "slope": 0.46891774891774884,
+   "step": 0.15561429720721753,
+   "absorb": 0.562225404580628,
+   "floor": 3.7833333333333328,
+   "rho": {
+    "edit": -0.31132628711774113,
+    "lora": 0.40562552828271753
    },
-   "MDP-optimal, no-op/full only": {
-    "mean": 32.209955139726006,
-    "ci95": 0.06029647086173491,
-    "actions_per_year": {
-     "noop": 359.182,
-     "edit": 0.0,
-     "lora": 0.0,
-     "full": 5.818
-    },
-    "excess_pct": 0.0,
-    "excess_ci95_pct": 0.0
+   "cost": {
+    "noop": 0.0,
+    "full": 1000.0,
+    "edit": 194.0786395943015,
+    "lora": 456.1697067311592
    },
-   "Closed-form threshold (12)": {
-    "mean": 32.20736055890409,
-    "ci95": 0.04731011247995245,
-    "actions_per_year": {
-     "noop": 359.24,
-     "edit": 0.0,
-     "lora": 0.0,
-     "full": 5.76
-    },
-    "excess_pct": -0.00564151502365684,
-    "excess_ci95_pct": 0.1561936429818044
-   },
-   "Calendar, weekly": {
-    "mean": 144.81342062465586,
-    "ci95": 0.005217400014226268,
-    "actions_per_year": {
-     "noop": 312.9,
-     "edit": 0.0,
-     "lora": 0.0,
-     "full": 52.1
-    },
-    "excess_pct": 349.61194906154236,
-    "excess_ci95_pct": 0.8304792697225549
-   },
-   "Calendar, monthly (30 d)": {
-    "mean": 41.171093852054966,
-    "ci95": 0.021962478890204012,
-    "actions_per_year": {
-     "noop": 352.9,
-     "edit": 0.0,
-     "lora": 0.0,
-     "full": 12.1
-    },
-    "excess_pct": 27.825653549852337,
-    "excess_ci95_pct": 0.2004949018799928
-   },
-   "Calendar, quarterly (90 d)": {
-    "mean": 34.39583122191783,
-    "ci95": 0.0597112990223413,
-    "actions_per_year": {
-     "noop": 361.0,
-     "edit": 0.0,
-     "lora": 0.0,
-     "full": 4.0
-    },
-    "excess_pct": 6.788236758112815,
-    "excess_ci95_pct": 0.16182862624069436
-   },
-   "Calendar, best period (63 d)": {
-    "mean": 32.19140151780821,
-    "ci95": 0.04085306761079077,
-    "actions_per_year": {
-     "noop": 359.3,
-     "edit": 0.0,
-     "lora": 0.0,
-     "full": 5.7
-    },
-    "excess_pct": -0.055286497650233635,
-    "excess_ci95_pct": 0.1318997132150767
-   },
-   "Drift alarm, best trigger (131 logged events)": {
-    "mean": 32.22207766027396,
-    "ci95": 0.05732856364279037,
-    "actions_per_year": {
-     "noop": 359.25,
-     "edit": 0.0,
-     "lora": 0.0,
-     "full": 5.75
-    },
-    "excess_pct": 0.03921409350674576,
-    "excess_ci95_pct": 0.14639486320544337
-   }
+   "units_per_year": 365,
+   "horizon_years": 10
   },
-  "rvi": {
-   "g_full_menu": 32.39208445040211,
-   "g_two_action": 32.39208445040208,
-   "threshold_edit_pp": null,
-   "threshold_full_pp": 32.005,
-   "threshold_two_action_pp": 32.005,
-   "lora_ever_chosen": false,
-   "s_fluid_pp": 32.218007387174026
-  },
-  "rag": {
-   "6.1": {
-    "g_joint": 25.614792656923953,
-    "g_always_on": 26.174015655721192,
-    "g_off": 32.39208445040211,
-    "g_outer": 26.174015655721192,
-    "gap_pct": 2.1832033008710487,
-    "share_on_in_operating_range": 0.9010791366906474
+  "synthetic/pythia-160m": {
+   "world": "synthetic",
+   "model": "pythia-160m",
+   "n_seeds": 5,
+   "unit": "day",
+   "lam": 3.013333333333333,
+   "slope": 0.4966618566618566,
+   "step": 0.16482141260902322,
+   "absorb": 0.5763752479501404,
+   "floor": 3.6166666666666663,
+   "rho": {
+    "edit": -0.35985346593654916,
+    "lora": 1.1975741039514782
    },
-   "12.1": {
-    "g_joint": 29.8216245230865,
-    "g_always_on": 32.233143728187315,
-    "g_off": 32.39208445040211,
-    "g_outer": 32.233143728187315,
-    "gap_pct": 8.086478331299261,
-    "share_on_in_operating_range": 0.7985611510791367
+   "cost": {
+    "noop": 0.0,
+    "full": 1000.0,
+    "edit": 194.03389451085053,
+    "lora": 492.3349963948396
    },
-   "24.2": {
-    "g_joint": 32.39208445040211,
-    "g_always_on": 44.351399873119554,
-    "g_off": 32.39208445040211,
-    "g_outer": 32.39208445040211,
-    "gap_pct": 0.0,
-    "share_on_in_operating_range": 0.0
-   }
+   "units_per_year": 365,
+   "horizon_years": 10
   },
-  "rag_break_even_25": 12.118256144932243
+  "synthetic/pythia-410m": {
+   "world": "synthetic",
+   "model": "pythia-410m",
+   "n_seeds": 5,
+   "unit": "day",
+   "lam": 3.013333333333333,
+   "slope": 0.5181914381914382,
+   "step": 0.17196618524052154,
+   "absorb": 0.5842304505577507,
+   "floor": 1.3333333333333333,
+   "rho": {
+    "edit": -0.6434612655006792,
+    "lora": 1.0268919327971875
+   },
+   "cost": {
+    "noop": 0.0,
+    "full": 1000.0,
+    "edit": 193.49806504511926,
+    "lora": 523.3432082681195
+   },
+   "units_per_year": 365,
+   "horizon_years": 10
+  },
+  "synthetic/qwen2.5-0.5b": {
+   "world": "synthetic",
+   "model": "qwen2.5-0.5b",
+   "n_seeds": 3,
+   "unit": "day",
+   "lam": 3.1444444444444444,
+   "slope": 0.5460638127304792,
+   "step": 0.17365986977294393,
+   "absorb": 0.5776334879047874,
+   "floor": 0.4166666666666667,
+   "rho": {
+    "edit": -0.2752059233891821,
+    "lora": 0.9707995294186986
+   },
+   "cost": {
+    "noop": 0.0,
+    "full": 1000.0,
+    "edit": 195.3544931689428,
+    "lora": 518.9424274238314
+   },
+   "units_per_year": 365,
+   "horizon_years": 10
+  },
+  "wikidata/pythia-70m": {
+   "world": "wikidata",
+   "model": "pythia-70m",
+   "n_seeds": 5,
+   "unit": "month",
+   "lam": 11.166666666666666,
+   "slope": 0.9154998258446533,
+   "step": 0.08198505903086448,
+   "absorb": 0.11313590265191584,
+   "floor": 0.8275862068965518,
+   "rho": {
+    "edit": -0.44759726160601954,
+    "lora": 0.07063980026004646
+   },
+   "cost": {
+    "noop": 0.0,
+    "full": 1000.0,
+    "edit": 167.28599101450902,
+    "lora": 345.7941230017633
+   },
+   "units_per_year": 12,
+   "horizon_years": 100
+  },
+  "wikidata/pythia-160m": {
+   "world": "wikidata",
+   "model": "pythia-160m",
+   "n_seeds": 5,
+   "unit": "month",
+   "lam": 11.166666666666666,
+   "slope": 0.9218291287256803,
+   "step": 0.08255186227394153,
+   "absorb": 0.11446181735940777,
+   "floor": 0.5517241379310345,
+   "rho": {
+    "edit": -0.03221568536386473,
+    "lora": 0.35059590944822194
+   },
+   "cost": {
+    "noop": 0.0,
+    "full": 1000.0,
+    "edit": 167.24742301112764,
+    "lora": 373.20879880733435
+   },
+   "units_per_year": 12,
+   "horizon_years": 100
+  },
+  "wikidata/pythia-410m": {
+   "world": "wikidata",
+   "model": "pythia-410m",
+   "n_seeds": 5,
+   "unit": "month",
+   "lam": 11.166666666666666,
+   "slope": 0.9461909737771806,
+   "step": 0.08473352003974753,
+   "absorb": 0.40694030071367876,
+   "floor": 0.19540229885057472,
+   "rho": {
+    "edit": 0.11036105585973796,
+    "lora": 0.4113044974538528
+   },
+   "cost": {
+    "noop": 0.0,
+    "full": 1000.0,
+    "edit": 166.78556505820194,
+    "lora": 396.7142119734324
+   },
+   "units_per_year": 12,
+   "horizon_years": 100
+  },
+  "wikidata/qwen2.5-0.5b": {
+   "world": "wikidata",
+   "model": "qwen2.5-0.5b",
+   "n_seeds": 4,
+   "unit": "month",
+   "lam": 11.166666666666666,
+   "slope": 0.9484002587450862,
+   "step": 0.08493136645478384,
+   "absorb": 0.5957534610882693,
+   "floor": 0.41666666666666663,
+   "rho": {
+    "edit": 0.013442023260134488,
+    "lora": 0.9214981510922091
+   },
+   "cost": {
+    "noop": 0.0,
+    "full": 1000.0,
+    "edit": 153.14962785011252,
+    "lora": 356.3945218726368
+   },
+   "units_per_year": 12,
+   "horizon_years": 100
+  }
  },
- "3.0": {
-  "policies": {
-   "MDP-optimal, full menu": {
-    "mean": 56.08348088767147,
-    "ci95": 0.08093513316442542,
-    "actions_per_year": {
-     "noop": 354.87600000000003,
-     "edit": 0.0,
-     "lora": 0.0,
-     "full": 10.123999999999999
+ "results": {
+  "synthetic/pythia-70m": {
+   "3.0": {
+    "policies": {
+     "MDP-optimal, measured menu": {
+      "mean": 53.34807001934898,
+      "ci95": 0.09584625307472733,
+      "per_year": {
+       "noop": 355.36,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 9.64
+      },
+      "excess_pct": 0.0,
+      "excess_ci95_pct": 0.0
+     },
+     "MDP-optimal, no-op/full only": {
+      "mean": 53.34807001934898,
+      "ci95": 0.09584625307472733,
+      "per_year": {
+       "noop": 355.36,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 9.64
+      },
+      "excess_pct": 0.0,
+      "excess_ci95_pct": 0.0
+     },
+     "Closed-form threshold (12)": {
+      "mean": 53.34109641058413,
+      "ci95": 0.09925447513678148,
+      "per_year": {
+       "noop": 355.53200000000004,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 9.468
+      },
+      "excess_pct": -0.01208066221700177,
+      "excess_ci95_pct": 0.13358551674902078
+     },
+     "Calendar, weekly": {
+      "mean": 148.36692489888574,
+      "ci95": 0.020058659956574455,
+      "per_year": {
+       "noop": 312.9,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 52.1
+      },
+      "excess_pct": 178.12187529879847,
+      "excess_ci95_pct": 0.46904824347897667
+     },
+     "Calendar, monthly": {
+      "mean": 54.9123143571908,
+      "ci95": 0.06903377016120486,
+      "per_year": {
+       "noop": 352.9,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 12.1
+      },
+      "excess_pct": 2.9340350667822346,
+      "excess_ci95_pct": 0.11413317382078474
+     },
+     "Calendar, quarterly": {
+      "mean": 74.51120923464943,
+      "ci95": 0.22032341339538428,
+      "per_year": {
+       "noop": 361.0,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 4.0
+      },
+      "excess_pct": 39.66854240634758,
+      "excess_ci95_pct": 0.2777638475226226
+     },
+     "Calendar, best period": {
+      "mean": 53.66594039734047,
+      "ci95": 0.08967943313043891,
+      "per_year": {
+       "noop": 354.9,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 10.1
+      },
+      "excess_pct": 0.5970241944670227,
+      "excess_ci95_pct": 0.11909664344367965
+     },
+     "Drift alarm, best trigger": {
+      "mean": 53.438168230702416,
+      "ci95": 0.09796137090933105,
+      "per_year": {
+       "noop": 355.17199999999997,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 9.828
+      },
+      "excess_pct": 0.16973228315818156,
+      "excess_ci95_pct": 0.12084949622646175
+     }
     },
-    "excess_pct": 0.0,
-    "excess_ci95_pct": 0.0
-   },
-   "MDP-optimal, no-op/full only": {
-    "mean": 56.08348088767147,
-    "ci95": 0.08093513316442542,
-    "actions_per_year": {
-     "noop": 354.87600000000003,
-     "edit": 0.0,
-     "lora": 0.0,
-     "full": 10.123999999999999
+    "rvi_gain_menu": 53.51713292736936,
+    "rvi_gain_two": 53.51713292736936,
+    "actions_used": [
+     "full",
+     "noop"
+    ],
+    "thresholds_pp": {
+     "edit": null,
+     "lora": null,
+     "full": 17.428801287208366
     },
-    "excess_pct": 0.0,
-    "excess_ci95_pct": 0.0
-   },
-   "Closed-form threshold (12)": {
-    "mean": 56.13225782465772,
-    "ci95": 0.0874812225614988,
-    "actions_per_year": {
-     "noop": 355.058,
-     "edit": 0.0,
-     "lora": 0.0,
-     "full": 9.942
-    },
-    "excess_pct": 0.08758316383109088,
-    "excess_ci95_pct": 0.11448861391961461
-   },
-   "Calendar, weekly": {
-    "mean": 148.96080981917305,
-    "ci95": 0.01565220004270458,
-    "actions_per_year": {
-     "noop": 312.9,
-     "edit": 0.0,
-     "lora": 0.0,
-     "full": 52.1
-    },
-    "excess_pct": 165.61217974744295,
-    "excess_ci95_pct": 0.36341842690170667
-   },
-   "Calendar, monthly (30 d)": {
-    "mean": 57.211911693151585,
-    "ci95": 0.06588743667058689,
-    "actions_per_year": {
-     "noop": 352.9,
-     "edit": 0.0,
-     "lora": 0.0,
-     "full": 12.1
-    },
-    "excess_pct": 2.013302510581192,
-    "excess_ci95_pct": 0.10997910136847258
-   },
-   "Calendar, quarterly (90 d)": {
-    "mean": 81.26968544657541,
-    "ci95": 0.17913389706701197,
-    "actions_per_year": {
-     "noop": 361.0,
-     "edit": 0.0,
-     "lora": 0.0,
-     "full": 4.0
-    },
-    "excess_pct": 44.90784193297183,
-    "excess_ci95_pct": 0.21257043139836
-   },
-   "Calendar, best period (36 d)": {
-    "mean": 56.376784460274266,
-    "ci95": 0.08022921057966285,
-    "actions_per_year": {
-     "noop": 354.9,
-     "edit": 0.0,
-     "lora": 0.0,
-     "full": 10.1
-    },
-    "excess_pct": 0.5237961609538582,
-    "excess_ci95_pct": 0.1111380030420631
-   },
-   "Drift alarm, best trigger (74 logged events)": {
-    "mean": 56.24874679452081,
-    "ci95": 0.08620388642531927,
-    "actions_per_year": {
-     "noop": 354.846,
-     "edit": 0.0,
-     "lora": 0.0,
-     "full": 10.154
-    },
-    "excess_pct": 0.29546260975678607,
-    "excess_ci95_pct": 0.12263191769999295
+    "threshold_two_pp": 17.428801287208366,
+    "s_fluid_pp": 17.68083235065116,
+    "T_best": 36,
+    "k_best": 77,
+    "baseline_action": "full",
+    "T_sqrt_rule": 37.70561551883695
    }
   },
-  "rvi": {
-   "g_full_menu": 56.32765813953449,
-   "g_two_action": 56.327658139534606,
-   "threshold_edit_pp": null,
-   "threshold_full_pp": 18.338,
-   "threshold_two_action_pp": 18.338,
-   "lora_ever_chosen": false,
-   "s_fluid_pp": 18.601075237738275
-  },
-  "rag": {
-   "10.5": {
-    "g_joint": 44.426442316384566,
-    "g_always_on": 45.355666011824376,
-    "g_off": 56.32765813953449,
-    "g_outer": 45.355666011824376,
-    "gap_pct": 2.091600513096025,
-    "share_on_in_operating_range": 0.9028213166144201
-   },
-   "21.0": {
-    "g_joint": 51.761261406819735,
-    "g_always_on": 55.850383682902574,
-    "g_off": 56.32765813953449,
-    "g_outer": 55.850383682902574,
-    "gap_pct": 7.899966432317437,
-    "share_on_in_operating_range": 0.799373040752351
-   },
-   "42.0": {
-    "g_joint": 56.32765813953449,
-    "g_always_on": 76.83981902505897,
-    "g_off": 56.32765813953449,
-    "g_outer": 56.32765813953449,
-    "gap_pct": 0.0,
-    "share_on_in_operating_range": 0.0
+  "synthetic/pythia-160m": {
+   "3.0": {
+    "policies": {
+     "MDP-optimal, measured menu": {
+      "mean": 38.70763799082836,
+      "ci95": 0.061169887850825035,
+      "per_year": {
+       "noop": 350.86199999999997,
+       "edit": 0.0,
+       "lora": 14.138,
+       "full": 0.0
+      },
+      "excess_pct": 0.0,
+      "excess_ci95_pct": 0.0
+     },
+     "MDP-optimal, no-op/full only": {
+      "mean": 54.91098676339609,
+      "ci95": 0.09321346550275635,
+      "per_year": {
+       "noop": 355.098,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 9.902
+      },
+      "excess_pct": 41.861320150483145,
+      "excess_ci95_pct": 0.13427126769427997
+     },
+     "Closed-form threshold (12)": {
+      "mean": 38.727787432672315,
+      "ci95": 0.06234427164911754,
+      "per_year": {
+       "noop": 351.214,
+       "edit": 0.0,
+       "lora": 13.786000000000001,
+       "full": 0.0
+      },
+      "excess_pct": 0.05246162170073898,
+      "excess_ci95_pct": 0.0856089762036393
+     },
+     "Calendar, weekly": {
+      "mean": 76.23590166160457,
+      "ci95": 0.021245455773801547,
+      "per_year": {
+       "noop": 312.9,
+       "edit": 0.0,
+       "lora": 52.1,
+       "full": 0.0
+      },
+      "excess_pct": 96.95842699967967,
+      "excess_ci95_pct": 0.26455340072271527
+     },
+     "Calendar, monthly": {
+      "mean": 39.37042591732996,
+      "ci95": 0.07311823990404906,
+      "per_year": {
+       "noop": 352.9,
+       "edit": 0.0,
+       "lora": 12.1,
+       "full": 0.0
+      },
+      "excess_pct": 1.712373870937948,
+      "excess_ci95_pct": 0.10568867471368668
+     },
+     "Calendar, quarterly": {
+      "mean": 72.70790911762909,
+      "ci95": 0.23335912495440062,
+      "per_year": {
+       "noop": 361.0,
+       "edit": 0.0,
+       "lora": 4.0,
+       "full": 0.0
+      },
+      "excess_pct": 87.83623003978695,
+      "excess_ci95_pct": 0.45095063914335026
+     },
+     "Calendar, best period": {
+      "mean": 38.90696691641177,
+      "ci95": 0.0650879642339254,
+      "per_year": {
+       "noop": 350.5,
+       "edit": 0.0,
+       "lora": 14.5,
+       "full": 0.0
+      },
+      "excess_pct": 0.5152864371799284,
+      "excess_ci95_pct": 0.09021455631297787
+     },
+     "Drift alarm, best trigger": {
+      "mean": 38.814590326074146,
+      "ci95": 0.0697373537845663,
+      "per_year": {
+       "noop": 350.52,
+       "edit": 0.0,
+       "lora": 14.48,
+       "full": 0.0
+      },
+      "excess_pct": 0.2764993021926083,
+      "excess_ci95_pct": 0.10162018183895695
+     }
+    },
+    "rvi_gain_menu": 38.80830289763186,
+    "rvi_gain_two": 55.09196148621908,
+    "actions_used": [
+     "lora",
+     "noop"
+    ],
+    "thresholds_pp": {
+     "edit": null,
+     "lora": 12.526427358285765,
+     "full": null
+    },
+    "threshold_two_pp": 17.965533974383533,
+    "s_fluid_pp": 12.767772277863498,
+    "T_best": 25,
+    "k_best": 52,
+    "baseline_action": "lora",
+    "T_sqrt_rule": 25.707173012394648
    }
   },
-  "rag_break_even_25": 20.9894353421564
+  "synthetic/pythia-410m": {
+   "3.0": {
+    "policies": {
+     "MDP-optimal, measured menu": {
+      "mean": 40.72053213153666,
+      "ci95": 0.06557971071007748,
+      "per_year": {
+       "noop": 351.04200000000003,
+       "edit": 0.0,
+       "lora": 13.958000000000002,
+       "full": 0.0
+      },
+      "excess_pct": 0.0,
+      "excess_ci95_pct": 0.0
+     },
+     "MDP-optimal, no-op/full only": {
+      "mean": 56.07923935725602,
+      "ci95": 0.09347537732864458,
+      "per_year": {
+       "noop": 354.916,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 10.084
+      },
+      "excess_pct": 37.71828121746923,
+      "excess_ci95_pct": 0.15314559189338334
+     },
+     "Closed-form threshold (12)": {
+      "mean": 40.77251924519589,
+      "ci95": 0.07006927549369087,
+      "per_year": {
+       "noop": 351.38800000000003,
+       "edit": 0.0,
+       "lora": 13.612,
+       "full": 0.0
+      },
+      "excess_pct": 0.12848410991788084,
+      "excess_ci95_pct": 0.12815544559484568
+     },
+     "Calendar, weekly": {
+      "mean": 80.9203688419272,
+      "ci95": 0.022166415912136053,
+      "per_year": {
+       "noop": 312.9,
+       "edit": 0.0,
+       "lora": 52.1,
+       "full": 0.0
+      },
+      "excess_pct": 98.72688542582922,
+      "excess_ci95_pct": 0.27340643715464025
+     },
+     "Calendar, monthly": {
+      "mean": 41.39751853942299,
+      "ci95": 0.07628781108451549,
+      "per_year": {
+       "noop": 352.9,
+       "edit": 0.0,
+       "lora": 12.1,
+       "full": 0.0
+      },
+      "excess_pct": 1.6628254375032478,
+      "excess_ci95_pct": 0.1148937732642523
+     },
+     "Calendar, quarterly": {
+      "mean": 75.96562393328955,
+      "ci95": 0.24347490944436848,
+      "per_year": {
+       "noop": 361.0,
+       "edit": 0.0,
+       "lora": 4.0,
+       "full": 0.0
+      },
+      "excess_pct": 86.55084166276978,
+      "excess_ci95_pct": 0.43130926504232747
+     },
+     "Calendar, best period": {
+      "mean": 40.97752778624905,
+      "ci95": 0.06790943444303017,
+      "per_year": {
+       "noop": 350.5,
+       "edit": 0.0,
+       "lora": 14.5,
+       "full": 0.0
+      },
+      "excess_pct": 0.6317002393481195,
+      "excess_ci95_pct": 0.10312571924902765
+     },
+     "Drift alarm, best trigger": {
+      "mean": 40.880617148327445,
+      "ci95": 0.07375142082915213,
+      "per_year": {
+       "noop": 350.52,
+       "edit": 0.0,
+       "lora": 14.48,
+       "full": 0.0
+      },
+      "excess_pct": 0.39352008870565314,
+      "excess_ci95_pct": 0.1129131821378445
+     }
+    },
+    "rvi_gain_menu": 40.86507453630111,
+    "rvi_gain_two": 56.284885864850196,
+    "actions_used": [
+     "lora",
+     "noop"
+    ],
+    "thresholds_pp": {
+     "edit": null,
+     "lora": 13.241396263520159,
+     "full": null
+    },
+    "threshold_two_pp": 18.400381820735806,
+    "s_fluid_pp": 13.445989978680839,
+    "T_best": 25,
+    "k_best": 52,
+    "baseline_action": "lora",
+    "T_sqrt_rule": 25.947919991903483
+   }
+  },
+  "synthetic/qwen2.5-0.5b": {
+   "1.0": {
+    "policies": {
+     "MDP-optimal, measured menu": {
+      "mean": 24.579518219064525,
+      "ci95": 0.03654360563349194,
+      "per_year": {
+       "noop": 356.714,
+       "edit": 0.0,
+       "lora": 8.286,
+       "full": 0.0
+      },
+      "excess_pct": 0.0,
+      "excess_ci95_pct": 0.0
+     },
+     "MDP-optimal, no-op/full only": {
+      "mean": 33.048832332843524,
+      "ci95": 0.05628884906890339,
+      "per_year": {
+       "noop": 359.026,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 5.974
+      },
+      "excess_pct": 34.45782376584482,
+      "excess_ci95_pct": 0.18473588751873316
+     },
+     "Closed-form threshold (12)": {
+      "mean": 24.57150273914395,
+      "ci95": 0.04466714162800462,
+      "per_year": {
+       "noop": 356.584,
+       "edit": 0.0,
+       "lora": 8.416,
+       "full": 0.0
+      },
+      "excess_pct": -0.03208845904895541,
+      "excess_ci95_pct": 0.13845047851410303
+     },
+     "Calendar, weekly": {
+      "mean": 76.40755153944536,
+      "ci95": 0.006666823691771232,
+      "per_year": {
+       "noop": 312.9,
+       "edit": 0.0,
+       "lora": 52.1,
+       "full": 0.0
+      },
+      "excess_pct": 210.8670013132861,
+      "excess_ci95_pct": 0.4422498062923806
+     },
+     "Calendar, monthly": {
+      "mean": 26.150621653900885,
+      "ci95": 0.026663023965285627,
+      "per_year": {
+       "noop": 352.9,
+       "edit": 0.0,
+       "lora": 12.1,
+       "full": 0.0
+      },
+      "excess_pct": 6.39344570297309,
+      "excess_ci95_pct": 0.11035152761123218
+     },
+     "Calendar, quarterly": {
+      "mean": 31.789021758731415,
+      "ci95": 0.09566812658966801,
+      "per_year": {
+       "noop": 361.0,
+       "edit": 0.0,
+       "lora": 4.0,
+       "full": 0.0
+      },
+      "excess_pct": 29.32933463830168,
+      "excess_ci95_pct": 0.2715016323696423
+     },
+     "Calendar, best period": {
+      "mean": 24.756967177055277,
+      "ci95": 0.044169784988423916,
+      "per_year": {
+       "noop": 356.9,
+       "edit": 0.0,
+       "lora": 8.1,
+       "full": 0.0
+      },
+      "excess_pct": 0.7220070620902912,
+      "excess_ci95_pct": 0.10484167576500811
+     },
+     "Drift alarm, best trigger": {
+      "mean": 24.644653684172113,
+      "ci95": 0.0422596562468791,
+      "per_year": {
+       "noop": 356.408,
+       "edit": 0.0,
+       "lora": 8.592,
+       "full": 0.0
+      },
+      "excess_pct": 0.2655616388558464,
+      "excess_ci95_pct": 0.12725796840637904
+     }
+    },
+    "rvi_gain_menu": 24.689042633040316,
+    "rvi_gain_two": 33.23468196098543,
+    "actions_used": [
+     "lora",
+     "noop"
+    ],
+    "thresholds_pp": {
+     "edit": null,
+     "lora": 24.31238176821215,
+     "full": null
+    },
+    "threshold_two_pp": 32.8217153870864,
+    "s_fluid_pp": 23.806540299113912,
+    "T_best": 45,
+    "k_best": 92,
+    "baseline_action": "lora",
+    "T_sqrt_rule": 43.596626885188066,
+    "rag": {
+     "0.5x_break_even": {
+      "upkeep": 4.16736691243563,
+      "g_joint": 19.805683122700174,
+      "g_on": 20.08187343335362,
+      "g_off": 24.689042633040316,
+      "saving_vs_outer_pct": 1.3753214388590262
+     },
+     "1.0x_break_even": {
+      "upkeep": 8.33473382487126,
+      "g_joint": 22.775215585576348,
+      "g_on": 24.24924034578939,
+      "g_off": 24.689042633040316,
+      "saving_vs_outer_pct": 6.078643038683845
+     }
+    }
+   },
+   "3.0": {
+    "policies": {
+     "MDP-optimal, measured menu": {
+      "mean": 42.74633980965907,
+      "ci95": 0.07511648828344558,
+      "per_year": {
+       "noop": 350.442,
+       "edit": 0.0,
+       "lora": 14.558000000000002,
+       "full": 0.0
+      },
+      "excess_pct": 0.0,
+      "excess_ci95_pct": 0.0
+     },
+     "MDP-optimal, no-op/full only": {
+      "mean": 57.59240164057529,
+      "ci95": 0.09420183149383317,
+      "per_year": {
+       "noop": 354.584,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 10.416
+      },
+      "excess_pct": 34.73228563974368,
+      "excess_ci95_pct": 0.16766072257282094
+     },
+     "Closed-form threshold (12)": {
+      "mean": 42.742781639843685,
+      "ci95": 0.06572412885411784,
+      "per_year": {
+       "noop": 350.63,
+       "edit": 0.0,
+       "lora": 14.37,
+       "full": 0.0
+      },
+      "excess_pct": -0.00723338401252227,
+      "excess_ci95_pct": 0.09959291489527217
+     },
+     "Calendar, weekly": {
+      "mean": 81.07525478939448,
+      "ci95": 0.020000471075297406,
+      "per_year": {
+       "noop": 312.9,
+       "edit": 0.0,
+       "lora": 52.1,
+       "full": 0.0
+      },
+      "excess_pct": 89.67254317647449,
+      "excess_ci95_pct": 0.29499538057567304
+     },
+     "Calendar, monthly": {
+      "mean": 44.04527114346508,
+      "ci95": 0.07998907189585665,
+      "per_year": {
+       "noop": 352.9,
+       "edit": 0.0,
+       "lora": 12.1,
+       "full": 0.0
+      },
+      "excess_pct": 3.0396691450039106,
+      "excess_ci95_pct": 0.13423594796693827
+     },
+     "Calendar, quarterly": {
+      "mean": 83.99298467512406,
+      "ci95": 0.28700437976900484,
+      "per_year": {
+       "noop": 361.0,
+       "edit": 0.0,
+       "lora": 4.0,
+       "full": 0.0
+      },
+      "excess_pct": 96.48718937685096,
+      "excess_ci95_pct": 0.44096555242587104
+     },
+     "Calendar, best period": {
+      "mean": 43.09315921401445,
+      "ci95": 0.06981258371888142,
+      "per_year": {
+       "noop": 350.5,
+       "edit": 0.0,
+       "lora": 14.5,
+       "full": 0.0
+      },
+      "excess_pct": 0.8125560978568591,
+      "excess_ci95_pct": 0.12057234272336147
+     },
+     "Drift alarm, best trigger": {
+      "mean": 42.95038794817993,
+      "ci95": 0.08245598124920711,
+      "per_year": {
+       "noop": 350.188,
+       "edit": 0.0,
+       "lora": 14.812000000000001,
+       "full": 0.0
+      },
+      "excess_pct": 0.47796273214578067,
+      "excess_ci95_pct": 0.12569329098678556
+     }
+    },
+    "rvi_gain_menu": 42.8474898010094,
+    "rvi_gain_two": 57.80420902407167,
+    "actions_used": [
+     "lora",
+     "noop"
+    ],
+    "thresholds_pp": {
+     "edit": null,
+     "lora": 13.71912971206257,
+     "full": null
+    },
+    "threshold_two_pp": 18.755265935477944,
+    "s_fluid_pp": 13.744712450167091,
+    "T_best": 25,
+    "k_best": 53,
+    "baseline_action": "lora",
+    "T_sqrt_rule": 25.170524267923007,
+    "rag": {
+     "0.5x_break_even": {
+      "upkeep": 7.218091226119952,
+      "g_joint": 34.48987538471644,
+      "g_on": 34.69295167036347,
+      "g_off": 42.8474898010094,
+      "saving_vs_outer_pct": 0.5853531506242731
+     },
+     "1.0x_break_even": {
+      "upkeep": 14.436182452239905,
+      "g_joint": 39.563368180089725,
+      "g_on": 41.911042896483394,
+      "g_off": 42.8474898010094,
+      "saving_vs_outer_pct": 5.601565969599516
+     }
+    }
+   },
+   "10.0": {
+    "policies": {
+     "MDP-optimal, measured menu": {
+      "mean": 78.78721305929044,
+      "ci95": 0.13145736040608708,
+      "per_year": {
+       "noop": 338.71799999999996,
+       "edit": 0.0,
+       "lora": 26.282,
+       "full": 0.0
+      },
+      "excess_pct": 0.0,
+      "excess_ci95_pct": 0.0
+     },
+     "MDP-optimal, no-op/full only": {
+      "mean": 106.24902289307583,
+      "ci95": 0.14719471421582464,
+      "per_year": {
+       "noop": 346.096,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 18.904
+      },
+      "excess_pct": 34.8572380196807,
+      "excess_ci95_pct": 0.13199155083535322
+     },
+     "Closed-form threshold (12)": {
+      "mean": 78.84411167338331,
+      "ci95": 0.12784200685491343,
+      "per_year": {
+       "noop": 339.29,
+       "edit": 0.0,
+       "lora": 25.71,
+       "full": 0.0
+      },
+      "excess_pct": 0.07315426237346556,
+      "excess_ci95_pct": 0.11447830192443202
+     },
+     "Calendar, weekly": {
+      "mean": 97.41221616421491,
+      "ci95": 0.06666823691768424,
+      "per_year": {
+       "noop": 312.9,
+       "edit": 0.0,
+       "lora": 52.1,
+       "full": 0.0
+      },
+      "excess_pct": 23.642585761377788,
+      "excess_ci95_pct": 0.14811399941944514
+     },
+     "Calendar, monthly": {
+      "mean": 106.67654435693989,
+      "ci95": 0.2666302396528556,
+      "per_year": {
+       "noop": 352.9,
+       "edit": 0.0,
+       "lora": 12.1,
+       "full": 0.0
+      },
+      "excess_pct": 35.39696196407561,
+      "excess_ci95_pct": 0.18768276828345148
+     },
+     "Calendar, quarterly": {
+      "mean": 266.7068548824981,
+      "ci95": 0.9566812658966841,
+      "per_year": {
+       "noop": 361.0,
+       "edit": 0.0,
+       "lora": 4.0,
+       "full": 0.0
+      },
+      "excess_pct": 238.50559748564405,
+      "excess_ci95_pct": 0.7961744164957693
+     },
+     "Calendar, best period": {
+      "mean": 79.87383205835532,
+      "ci95": 0.12241103132248284,
+      "per_year": {
+       "noop": 337.0,
+       "edit": 0.0,
+       "lora": 28.0,
+       "full": 0.0
+      },
+      "excess_pct": 1.3801023700265267,
+      "excess_ci95_pct": 0.10061670564428052
+     },
+     "Drift alarm, best trigger": {
+      "mean": 79.26520753262729,
+      "ci95": 0.13460483036165177,
+      "per_year": {
+       "noop": 338.356,
+       "edit": 0.0,
+       "lora": 26.644,
+       "full": 0.0
+      },
+      "excess_pct": 0.6072983347597061,
+      "excess_ci95_pct": 0.10298712875927497
+     }
+    },
+    "rvi_gain_menu": 78.93139322824018,
+    "rvi_gain_two": 106.40350768872048,
+    "actions_used": [
+     "lora",
+     "noop"
+    ],
+    "thresholds_pp": {
+     "edit": null,
+     "lora": 7.467374400236589,
+     "full": null
+    },
+    "threshold_two_pp": 10.245932316603692,
+    "s_fluid_pp": 7.528289055378617,
+    "T_best": 13,
+    "k_best": 29,
+    "baseline_action": "lora",
+    "T_sqrt_rule": 13.786463925772638,
+    "rag": {
+     "0.5x_break_even": {
+      "upkeep": 13.178371288920067,
+      "g_joint": 63.157409049121725,
+      "g_on": 64.15787048094961,
+      "g_off": 78.93139322824018,
+      "saving_vs_outer_pct": 1.559374437349746
+     },
+     "1.0x_break_even": {
+      "upkeep": 26.356742577840134,
+      "g_joint": 72.53091913708963,
+      "g_on": 77.33624176986953,
+      "g_off": 78.93139322824018,
+      "saving_vs_outer_pct": 6.213545580711262
+     }
+    }
+   }
+  },
+  "wikidata/pythia-70m": {
+   "3.0": {
+    "policies": {
+     "MDP-optimal, measured menu": {
+      "mean": 74.67970732856097,
+      "ci95": 0.12162977064610657,
+      "per_year": {
+       "noop": 11.5618,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 0.4382
+      },
+      "excess_pct": 0.0,
+      "excess_ci95_pct": 0.0
+     },
+     "MDP-optimal, no-op/full only": {
+      "mean": 74.67970732856097,
+      "ci95": 0.12162977064610657,
+      "per_year": {
+       "noop": 11.5618,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 0.4382
+      },
+      "excess_pct": 0.0,
+      "excess_ci95_pct": 0.0
+     },
+     "Closed-form threshold (12)": {
+      "mean": 74.70309199082959,
+      "ci95": 0.11649229958794773,
+      "per_year": {
+       "noop": 11.570599999999999,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 0.4294
+      },
+      "excess_pct": 0.03335468268193864,
+      "excess_ci95_pct": 0.1729870029815046
+     },
+     "Calendar, monthly": {
+      "mean": 1001.9062138111954,
+      "ci95": 0.005960503732302201,
+      "per_year": {
+       "noop": 0.01,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 11.99
+      },
+      "excess_pct": 1241.649639258783,
+      "excess_ci95_pct": 2.1794280800467463
+     },
+     "Calendar, quarterly": {
+      "mean": 337.9752819838119,
+      "ci95": 0.014229635381009452,
+      "per_year": {
+       "noop": 8.01,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 3.99
+      },
+      "excess_pct": 352.58149329175836,
+      "excess_ci95_pct": 0.7255108506439791
+     },
+     "Calendar, yearly": {
+      "mean": 100.30012050343899,
+      "ci95": 0.04901472630042979,
+      "per_year": {
+       "noop": 11.01,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 0.99
+      },
+      "excess_pct": 34.31089023013586,
+      "excess_ci95_pct": 0.19252165803810414
+     },
+     "Calendar, best period": {
+      "mean": 74.746649165458,
+      "ci95": 0.08704054687571063,
+      "per_year": {
+       "noop": 11.53,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 0.47
+      },
+      "excess_pct": 0.09149960187960526,
+      "excess_ci95_pct": 0.12735411340789152
+     },
+     "Drift alarm, best trigger": {
+      "mean": 74.75916135685215,
+      "ci95": 0.12271536156583182,
+      "per_year": {
+       "noop": 11.5614,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 0.4386
+      },
+      "excess_pct": 0.10744454534505767,
+      "excess_ci95_pct": 0.13021504028463085
+     }
+    },
+    "rvi_gain_menu": 75.37158020100189,
+    "rvi_gain_two": 75.37158020100189,
+    "actions_used": [
+     "full",
+     "noop"
+    ],
+    "thresholds_pp": {
+     "edit": null,
+     "lora": null,
+     "full": 24.267577473135884
+    },
+    "threshold_two_pp": 24.267577473135884,
+    "s_fluid_pp": 24.704922935110904,
+    "T_best": 25,
+    "k_best": 207,
+    "baseline_action": "full",
+    "T_sqrt_rule": 26.985174915044674
+   }
+  },
+  "wikidata/pythia-160m": {
+   "3.0": {
+    "policies": {
+     "MDP-optimal, measured menu": {
+      "mean": 74.95176200680443,
+      "ci95": 0.12354498250320567,
+      "per_year": {
+       "noop": 11.560599999999999,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 0.43939999999999996
+      },
+      "excess_pct": 0.0,
+      "excess_ci95_pct": 0.0
+     },
+     "MDP-optimal, no-op/full only": {
+      "mean": 74.95176200680443,
+      "ci95": 0.12354498250320567,
+      "per_year": {
+       "noop": 11.560599999999999,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 0.43939999999999996
+      },
+      "excess_pct": 0.0,
+      "excess_ci95_pct": 0.0
+     },
+     "Closed-form threshold (12)": {
+      "mean": 74.95580969180084,
+      "ci95": 0.10546836376091541,
+      "per_year": {
+       "noop": 11.569,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 0.431
+      },
+      "excess_pct": 0.00699513629453885,
+      "excess_ci95_pct": 0.1327839031145538
+     },
+     "Calendar, monthly": {
+      "mean": 1001.9251536549247,
+      "ci95": 0.006001711641227375,
+      "per_year": {
+       "noop": 0.01,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 11.99
+      },
+      "excess_pct": 1236.8060865456514,
+      "excess_ci95_pct": 2.193412765052341
+     },
+     "Calendar, quarterly": {
+      "mean": 338.0131353149167,
+      "ci95": 0.01432801188491407,
+      "per_year": {
+       "noop": 8.01,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 3.99
+      },
+      "excess_pct": 350.98954352799876,
+      "excess_ci95_pct": 0.7282715799137199
+     },
+     "Calendar, yearly": {
+      "mean": 100.42318153611703,
+      "ci95": 0.04935358933418641,
+      "per_year": {
+       "noop": 11.01,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 0.99
+      },
+      "excess_pct": 33.98750876164611,
+      "excess_ci95_pct": 0.18579807450770683
+     },
+     "Calendar, best period": {
+      "mean": 74.99263117373287,
+      "ci95": 0.08764230120548225,
+      "per_year": {
+       "noop": 11.53,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 0.47
+      },
+      "excess_pct": 0.05615921633477705,
+      "excess_ci95_pct": 0.10997269635405059
+     },
+     "Drift alarm, best trigger": {
+      "mean": 75.02332017832921,
+      "ci95": 0.12292917654793106,
+      "per_year": {
+       "noop": 11.5614,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 0.4386
+      },
+      "excess_pct": 0.09708741189039993,
+      "excess_ci95_pct": 0.15821351636004166
+     }
+    },
+    "rvi_gain_menu": 75.63605378334267,
+    "rvi_gain_two": 75.63605378334267,
+    "actions_used": [
+     "full",
+     "noop"
+    ],
+    "thresholds_pp": {
+     "edit": null,
+     "lora": null,
+     "full": 24.35279937081275
+    },
+    "threshold_two_pp": 24.35279937081275,
+    "s_fluid_pp": 24.790174514992565,
+    "T_best": 25,
+    "k_best": 207,
+    "baseline_action": "full",
+    "T_sqrt_rule": 26.892374890845606
+   }
+  },
+  "wikidata/pythia-410m": {
+   "3.0": {
+    "policies": {
+     "MDP-optimal, measured menu": {
+      "mean": 76.00541906268033,
+      "ci95": 0.12159910883479717,
+      "per_year": {
+       "noop": 11.5538,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 0.4462
+      },
+      "excess_pct": 0.0,
+      "excess_ci95_pct": 0.0
+     },
+     "MDP-optimal, no-op/full only": {
+      "mean": 76.00541906268033,
+      "ci95": 0.12159910883479717,
+      "per_year": {
+       "noop": 11.5538,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 0.4462
+      },
+      "excess_pct": 0.0,
+      "excess_ci95_pct": 0.0
+     },
+     "Closed-form threshold (12)": {
+      "mean": 75.98875802189232,
+      "ci95": 0.12681779492027387,
+      "per_year": {
+       "noop": 11.5628,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 0.4372
+      },
+      "excess_pct": -0.02063758572778318,
+      "excess_ci95_pct": 0.1498520944232703
+     },
+     "Calendar, monthly": {
+      "mean": 1001.9980541854934,
+      "ci95": 0.006160323215124866,
+      "per_year": {
+       "noop": 0.01,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 11.99
+      },
+      "excess_pct": 1218.367534899241,
+      "excess_ci95_pct": 2.109336643201342
+     },
+     "Calendar, quarterly": {
+      "mean": 338.1588349289821,
+      "ci95": 0.014706668617001935,
+      "per_year": {
+       "noop": 8.01,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 3.99
+      },
+      "excess_pct": 344.92844997366757,
+      "excess_ci95_pct": 0.7028141767201407
+     },
+     "Calendar, yearly": {
+      "mean": 100.89685041661373,
+      "ci95": 0.050657892332030954,
+      "per_year": {
+       "noop": 11.01,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 0.99
+      },
+      "excess_pct": 32.75315683784077,
+      "excess_ci95_pct": 0.185529409572101
+     },
+     "Calendar, best period": {
+      "mean": 75.93942984709234,
+      "ci95": 0.08995848768233784,
+      "per_year": {
+       "noop": 11.53,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 0.47
+      },
+      "excess_pct": -0.08456619410417598,
+      "excess_ci95_pct": 0.15417585154589672
+     },
+     "Drift alarm, best trigger": {
+      "mean": 76.04008243458037,
+      "ci95": 0.12376885431166337,
+      "per_year": {
+       "noop": 11.5614,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 0.4386
+      },
+      "excess_pct": 0.047416575676006545,
+      "excess_ci95_pct": 0.17140601660683596
+     }
+    },
+    "rvi_gain_menu": 76.64588233777062,
+    "rvi_gain_two": 76.64588233777084,
+    "actions_used": [
+     "full",
+     "noop"
+    ],
+    "thresholds_pp": {
+     "edit": null,
+     "lora": null,
+     "full": 24.65745433156653
+    },
+    "threshold_two_pp": 24.65745433156653,
+    "s_fluid_pp": 25.11561232616319,
+    "T_best": 25,
+    "k_best": 207,
+    "baseline_action": "full",
+    "T_sqrt_rule": 26.543914518548018
+   }
+  },
+  "wikidata/qwen2.5-0.5b": {
+   "1.0": {
+    "policies": {
+     "MDP-optimal, measured menu": {
+      "mean": 28.279868690471016,
+      "ci95": 0.046266517301576764,
+      "per_year": {
+       "noop": 11.5322,
+       "edit": 0.0,
+       "lora": 0.4678,
+       "full": 0.0
+      },
+      "excess_pct": 0.0,
+      "excess_ci95_pct": 0.0
+     },
+     "MDP-optimal, no-op/full only": {
+      "mean": 43.50187381201172,
+      "ci95": 0.11795888447043468,
+      "per_year": {
+       "noop": 11.743,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 0.257
+      },
+      "excess_pct": 53.82632635511349,
+      "excess_ci95_pct": 0.3345571955661727
+     },
+     "Closed-form threshold (12)": {
+      "mean": 28.247206187779994,
+      "ci95": 0.03733811435314549,
+      "per_year": {
+       "noop": 11.5424,
+       "edit": 0.0,
+       "lora": 0.4576,
+       "full": 0.0
+      },
+      "excess_pct": -0.11349506902106211,
+      "excess_ci95_pct": 0.14857495978240307
+     },
+     "Calendar, monthly": {
+      "mean": 357.1270573842879,
+      "ci95": 0.002143322511011805,
+      "per_year": {
+       "noop": 0.01,
+       "edit": 0.0,
+       "lora": 11.99,
+       "full": 0.0
+      },
+      "excess_pct": 1162.8744087472026,
+      "excess_ci95_pct": 2.0618302211956707
+     },
+     "Calendar, quarterly": {
+      "mean": 120.635415999249,
+      "ci95": 0.005409492922524071,
+      "per_year": {
+       "noop": 8.01,
+       "edit": 0.0,
+       "lora": 3.99,
+       "full": 0.0
+      },
+      "excess_pct": 326.5913357290501,
+      "excess_ci95_pct": 0.6870813606031339
+     },
+     "Calendar, yearly": {
+      "mean": 36.5060122026278,
+      "ci95": 0.01867063705623283,
+      "per_year": {
+       "noop": 11.01,
+       "edit": 0.0,
+       "lora": 0.99,
+       "full": 0.0
+      },
+      "excess_pct": 29.09189199768804,
+      "excess_ci95_pct": 0.17802442689430506
+     },
+     "Calendar, best period": {
+      "mean": 28.21365749264585,
+      "ci95": 0.03379420406648479,
+      "per_year": {
+       "noop": 11.53,
+       "edit": 0.0,
+       "lora": 0.47,
+       "full": 0.0
+      },
+      "excess_pct": -0.23207718939989183,
+      "excess_ci95_pct": 0.14036780740350419
+     },
+     "Drift alarm, best trigger": {
+      "mean": 28.28796317480663,
+      "ci95": 0.03916359052452416,
+      "per_year": {
+       "noop": 11.5206,
+       "edit": 0.0,
+       "lora": 0.4794,
+       "full": 0.0
+      },
+      "excess_pct": 0.030389523716152445,
+      "excess_ci95_pct": 0.14174274577277537
+     }
+    },
+    "rvi_gain_menu": 28.552750933820835,
+    "rvi_gain_two": 43.985334937452585,
+    "actions_used": [
+     "lora",
+     "noop"
+    ],
+    "thresholds_pp": {
+     "edit": null,
+     "lora": 25.2246158370708,
+     "full": null
+    },
+    "threshold_two_pp": 43.06020279257541,
+    "s_fluid_pp": 26.000179105511563,
+    "T_best": 25,
+    "k_best": 189,
+    "baseline_action": "lora",
+    "T_sqrt_rule": 27.41477436954176,
+    "rag": {
+     "0.5x_break_even": {
+      "upkeep": 4.7345825316768355,
+      "g_joint": 22.614445130250886,
+      "g_on": 22.74802567578459,
+      "g_off": 28.552750933820835,
+      "saving_vs_outer_pct": 0.5872181939547444
+     },
+     "1.0x_break_even": {
+      "upkeep": 9.469165063353671,
+      "g_joint": 26.220978202719948,
+      "g_on": 27.482608207461453,
+      "g_off": 28.552750933820835,
+      "saving_vs_outer_pct": 4.590648730344946
+     }
+    }
+   },
+   "3.0": {
+    "policies": {
+     "MDP-optimal, measured menu": {
+      "mean": 49.70463533761619,
+      "ci95": 0.06853160123093448,
+      "per_year": {
+       "noop": 11.1896,
+       "edit": 0.0,
+       "lora": 0.8104,
+       "full": 0.0
+      },
+      "excess_pct": 0.0,
+      "excess_ci95_pct": 0.0
+     },
+     "MDP-optimal, no-op/full only": {
+      "mean": 76.09606572154897,
+      "ci95": 0.12165947102989405,
+      "per_year": {
+       "noop": 11.5538,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 0.4462
+      },
+      "excess_pct": 53.098162270365734,
+      "excess_ci95_pct": 0.23437292069692958
+     },
+     "Closed-form threshold (12)": {
+      "mean": 49.73274957078489,
+      "ci95": 0.06883525380343283,
+      "per_year": {
+       "noop": 11.211199999999998,
+       "edit": 0.0,
+       "lora": 0.7888,
+       "full": 0.0
+      },
+      "excess_pct": 0.05720116817150633,
+      "excess_ci95_pct": 0.10080373194292663
+     },
+     "Calendar, monthly": {
+      "mean": 359.1861192773891,
+      "ci95": 0.00642996753303921,
+      "per_year": {
+       "noop": 0.01,
+       "edit": 0.0,
+       "lora": 11.99,
+       "full": 0.0
+      },
+      "excess_pct": 622.6584470171023,
+      "excess_ci95_pct": 0.9869187544419133
+     },
+     "Calendar, quarterly": {
+      "mean": 124.90389095244265,
+      "ci95": 0.01622847876756201,
+      "per_year": {
+       "noop": 8.01,
+       "edit": 0.0,
+       "lora": 3.99,
+       "full": 0.0
+      },
+      "excess_pct": 151.29790147485872,
+      "excess_ci95_pct": 0.322679154777524
+     },
+     "Calendar, yearly": {
+      "mean": 50.712940498898305,
+      "ci95": 0.05601191116869524,
+      "per_year": {
+       "noop": 11.01,
+       "edit": 0.0,
+       "lora": 0.99,
+       "full": 0.0
+      },
+      "excess_pct": 2.0297058361454035,
+      "excess_ci95_pct": 0.10349480509894146
+     },
+     "Calendar, best period": {
+      "mean": 49.720177732804125,
+      "ci95": 0.06652337914509983,
+      "per_year": {
+       "noop": 11.21,
+       "edit": 0.0,
+       "lora": 0.79,
+       "full": 0.0
+      },
+      "excess_pct": 0.03207064190840914,
+      "excess_ci95_pct": 0.10698215687140308
+     },
+     "Drift alarm, best trigger": {
+      "mean": 49.792361176307615,
+      "ci95": 0.06057450159521587,
+      "per_year": {
+       "noop": 11.2174,
+       "edit": 0.0,
+       "lora": 0.7826000000000001,
+       "full": 0.0
+      },
+      "excess_pct": 0.17770541018233632,
+      "excess_ci95_pct": 0.12170320889875968
+     }
+    },
+    "rvi_gain_menu": 50.01952478758858,
+    "rvi_gain_two": 76.73693240406016,
+    "actions_used": [
+     "lora",
+     "noop"
+    ],
+    "thresholds_pp": {
+     "edit": null,
+     "lora": 14.35340093085847,
+     "full": null
+    },
+    "threshold_two_pp": 24.7150276383421,
+    "s_fluid_pp": 15.011210405545585,
+    "T_best": 15,
+    "k_best": 115,
+    "baseline_action": "lora",
+    "T_sqrt_rule": 15.827927362027788,
+    "rag": {
+     "0.5x_break_even": {
+      "upkeep": 8.200537497492363,
+      "g_joint": 39.39974372936416,
+      "g_on": 39.57504563801159,
+      "g_off": 50.01952478758858,
+      "saving_vs_outer_pct": 0.4429607239139868
+     },
+     "1.0x_break_even": {
+      "upkeep": 16.401074994984725,
+      "g_joint": 45.73818152024901,
+      "g_on": 47.77558313550401,
+      "g_off": 50.01952478758858,
+      "saving_vs_outer_pct": 4.264524850437509
+     }
+    }
+   },
+   "10.0": {
+    "policies": {
+     "MDP-optimal, measured menu": {
+      "mean": 92.93465944799027,
+      "ci95": 0.1164728997714429,
+      "per_year": {
+       "noop": 10.503800000000002,
+       "edit": 0.0,
+       "lora": 1.4962,
+       "full": 0.0
+      },
+      "excess_pct": 0.0,
+      "excess_ci95_pct": 0.0
+     },
+     "MDP-optimal, no-op/full only": {
+      "mean": 141.32161224033572,
+      "ci95": 0.19067913976645803,
+      "per_year": {
+       "noop": 11.1832,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 0.8168000000000001
+      },
+      "excess_pct": 52.06591571801014,
+      "excess_ci95_pct": 0.11914260024011766
+     },
+     "Closed-form threshold (12)": {
+      "mean": 93.08205734991014,
+      "ci95": 0.1377650671067268,
+      "per_year": {
+       "noop": 10.591600000000001,
+       "edit": 0.0,
+       "lora": 1.4084,
+       "full": 0.0
+      },
+      "excess_pct": 0.15869285032277292,
+      "excess_ci95_pct": 0.08740829296482387
+     },
+     "Calendar, monthly": {
+      "mean": 366.39283590325,
+      "ci95": 0.02143322511012509,
+      "per_year": {
+       "noop": 0.01,
+       "edit": 0.0,
+       "lora": 11.99,
+       "full": 0.0
+      },
+      "excess_pct": 294.2553477251895,
+      "excess_ci95_pct": 0.4732303602435956
+     },
+     "Calendar, quarterly": {
+      "mean": 139.8435532886191,
+      "ci95": 0.0540949292252251,
+      "per_year": {
+       "noop": 8.01,
+       "edit": 0.0,
+       "lora": 3.99,
+       "full": 0.0
+      },
+      "excess_pct": 50.47739248288058,
+      "excess_ci95_pct": 0.14531797187142642
+     },
+     "Calendar, yearly": {
+      "mean": 100.43718953584553,
+      "ci95": 0.18670637056231879,
+      "per_year": {
+       "noop": 11.01,
+       "edit": 0.0,
+       "lora": 0.99,
+       "full": 0.0
+      },
+      "excess_pct": 8.072530453963802,
+      "excess_ci95_pct": 0.1253950498458654
+     },
+     "Calendar, best period": {
+      "mean": 93.1743864178764,
+      "ci95": 0.12121697701640985,
+      "per_year": {
+       "noop": 10.51,
+       "edit": 0.0,
+       "lora": 1.49,
+       "full": 0.0
+      },
+      "excess_pct": 0.2582080231817103,
+      "excess_ci95_pct": 0.07250120653238885
+     },
+     "Drift alarm, best trigger": {
+      "mean": 93.14030523622024,
+      "ci95": 0.11385374343560101,
+      "per_year": {
+       "noop": 10.5166,
+       "edit": 0.0,
+       "lora": 1.4834,
+       "full": 0.0
+      },
+      "excess_pct": 0.2218234693471104,
+      "excess_ci95_pct": 0.08809590458924128
+     }
+    },
+    "rvi_gain_menu": 93.31978369774319,
+    "rvi_gain_two": 142.0839190083072,
+    "actions_used": [
+     "lora",
+     "noop"
+    ],
+    "thresholds_pp": {
+     "edit": null,
+     "lora": 7.72875434738533,
+     "full": null
+    },
+    "threshold_two_pp": 13.334224533401063,
+    "s_fluid_pp": 8.221978554573589,
+    "T_best": 8,
+    "k_best": 59,
+    "baseline_action": "lora",
+    "T_sqrt_rule": 8.669312854735857,
+    "rag": {
+     "0.5x_break_even": {
+      "upkeep": 14.972064570145104,
+      "g_joint": 72.7149757397759,
+      "g_on": 72.94624678618032,
+      "g_off": 93.31978369774319,
+      "saving_vs_outer_pct": 0.3170431058397434
+     },
+     "1.0x_break_even": {
+      "upkeep": 29.944129140290208,
+      "g_joint": 84.69538160801517,
+      "g_on": 87.91831135632549,
+      "g_off": 93.31978369774319,
+      "saving_vs_outer_pct": 3.665823078935239
+     }
+    }
+   }
+  }
  },
- "10.0": {
-  "policies": {
-   "MDP-optimal, full menu": {
-    "mean": 103.47944904109603,
-    "ci95": 0.15755567352771377,
-    "actions_per_year": {
-     "noop": 346.336,
-     "edit": 0.0,
-     "lora": 0.0,
-     "full": 18.663999999999998
+ "real_drift": {
+  "monthly_counts_2020_2024": [
+   7,
+   6,
+   7,
+   5,
+   3,
+   6,
+   15,
+   16,
+   7,
+   12,
+   10,
+   12,
+   23,
+   11,
+   12,
+   11,
+   7,
+   19,
+   24,
+   9,
+   5,
+   7,
+   12,
+   19,
+   23,
+   8,
+   8,
+   7,
+   10,
+   15,
+   19,
+   8,
+   9,
+   15,
+   6,
+   9,
+   20,
+   6,
+   8,
+   8,
+   10,
+   11,
+   16,
+   4,
+   9,
+   9,
+   11,
+   7,
+   22,
+   6,
+   8,
+   7,
+   8,
+   7,
+   31,
+   11,
+   10,
+   11,
+   11,
+   17
+  ],
+  "pythia-70m": {
+   "3.0": {
+    "policies": {
+     "MDP-optimal, measured menu": {
+      "mean": 74.75704986166348,
+      "ci95": 0.18457688967596253,
+      "per_year": {
+       "noop": 11.5604,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 0.4396
+      },
+      "excess_pct": 0.0,
+      "excess_ci95_pct": 0.0
+     },
+     "MDP-optimal, no-op/full only": {
+      "mean": 74.75704986166348,
+      "ci95": 0.18457688967596253,
+      "per_year": {
+       "noop": 11.5604,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 0.4396
+      },
+      "excess_pct": 0.0,
+      "excess_ci95_pct": 0.0
+     },
+     "Closed-form threshold (12)": {
+      "mean": 74.72043644598325,
+      "ci95": 0.19049981946471964,
+      "per_year": {
+       "noop": 11.5698,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 0.4302
+      },
+      "excess_pct": -0.04681398038804074,
+      "excess_ci95_pct": 0.19536110870231876
+     },
+     "Calendar, monthly": {
+      "mean": 1001.9170153427225,
+      "ci95": 0.01133418474196043,
+      "per_year": {
+       "noop": 0.01,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 11.99
+      },
+      "excess_pct": 1240.334352352017,
+      "excess_ci95_pct": 3.287946957512656
+     },
+     "Calendar, quarterly": {
+      "mean": 338.3583243781112,
+      "ci95": 0.025049001065210415,
+      "per_year": {
+       "noop": 8.01,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 3.99
+      },
+      "excess_pct": 352.64484057096024,
+      "excess_ci95_pct": 1.087764343250178
+     },
+     "Calendar, yearly": {
+      "mean": 100.49823739858687,
+      "ci95": 0.0981516002442038,
+      "per_year": {
+       "noop": 11.01,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 0.99
+      },
+      "excess_pct": 34.44035638034355,
+      "excess_ci95_pct": 0.24415219110197098
+     },
+     "Calendar, best period": {
+      "mean": 74.899260253591,
+      "ci95": 0.1662399245592273,
+      "per_year": {
+       "noop": 11.53,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 0.47
+      },
+      "excess_pct": 0.1925316336388212,
+      "excess_ci95_pct": 0.15666528757446802
+     },
+     "Drift alarm, best trigger": {
+      "mean": 74.8802149603082,
+      "ci95": 0.17671206276856713,
+      "per_year": {
+       "noop": 11.5382,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 0.4618
+      },
+      "excess_pct": 0.16740543201303448,
+      "excess_ci95_pct": 0.19123665026662587
+     },
+     "Error threshold, best": {
+      "mean": 74.76118935167426,
+      "ci95": 0.17174081584172174,
+      "per_year": {
+       "noop": 11.5282,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 0.4718
+      },
+      "excess_pct": 0.007963406283287844,
+      "excess_ci95_pct": 0.17359833077724957
+     }
     },
-    "excess_pct": 0.0,
-    "excess_ci95_pct": 0.0
-   },
-   "MDP-optimal, no-op/full only": {
-    "mean": 103.47944904109603,
-    "ci95": 0.15755567352771377,
-    "actions_per_year": {
-     "noop": 346.336,
-     "edit": 0.0,
-     "lora": 0.0,
-     "full": 18.663999999999998
+    "rvi_gain_menu": 75.37158020100189,
+    "rvi_gain_two": 75.37158020100189,
+    "actions_used": [
+     "full",
+     "noop"
+    ],
+    "thresholds_pp": {
+     "edit": null,
+     "lora": null,
+     "full": 24.267577473135884
     },
-    "excess_pct": 0.0,
-    "excess_ci95_pct": 0.0
-   },
-   "Closed-form threshold (12)": {
-    "mean": 103.35149610958922,
-    "ci95": 0.15110906697374166,
-    "actions_per_year": {
-     "noop": 346.966,
-     "edit": 0.0,
-     "lora": 0.0,
-     "full": 18.034
-    },
-    "excess_pct": -0.1228421800958044,
-    "excess_ci95_pct": 0.10414804104319818
-   },
-   "Calendar, weekly": {
-    "mean": 163.47667200000004,
-    "ci95": 0.05217400014231497,
-    "actions_per_year": {
-     "noop": 312.9,
-     "edit": 0.0,
-     "lora": 0.0,
-     "full": 52.1
-    },
-    "excess_pct": 57.98382935000599,
-    "excess_ci95_pct": 0.2083291698490377
-   },
-   "Calendar, monthly (30 d)": {
-    "mean": 113.35477413698636,
-    "ci95": 0.21962478890198256,
-    "actions_per_year": {
-     "noop": 352.9,
-     "edit": 0.0,
-     "lora": 0.0,
-     "full": 12.1
-    },
-    "excess_pct": 9.543710263713708,
-    "excess_ci95_pct": 0.1570971879088559
-   },
-   "Calendar, quarterly (90 d)": {
-    "mean": 245.3281752328766,
-    "ci95": 0.5971129902233829,
-    "actions_per_year": {
-     "noop": 361.0,
-     "edit": 0.0,
-     "lora": 0.0,
-     "full": 4.0
-    },
-    "excess_pct": 137.0780501142813,
-    "excess_ci95_pct": 0.40241027059083423
-   },
-   "Calendar, best period (21 d)": {
-    "mean": 104.49857873972616,
-    "ci95": 0.15151390040550766,
-    "actions_per_year": {
-     "noop": 347.7,
-     "edit": 0.0,
-     "lora": 0.0,
-     "full": 17.3
-    },
-    "excess_pct": 0.9858101768991353,
-    "excess_ci95_pct": 0.1132150856905706
-   },
-   "Drift alarm, best trigger (39 logged events)": {
-    "mean": 103.80867145205491,
-    "ci95": 0.15374982541946583,
-    "actions_per_year": {
-     "noop": 345.926,
-     "edit": 0.0,
-     "lora": 0.0,
-     "full": 19.074
-    },
-    "excess_pct": 0.3191499731516194,
-    "excess_ci95_pct": 0.12024374095764558
+    "threshold_two_pp": 24.267577473135884,
+    "s_fluid_pp": 24.704922935110904,
+    "T_best": 25,
+    "k_best": 197,
+    "baseline_action": "full",
+    "T_sqrt_rule": 26.985174915044674
    }
   },
-  "rvi": {
-   "g_full_menu": 103.64782051282373,
-   "g_two_action": 103.64782051282103,
-   "threshold_edit_pp": null,
-   "threshold_full_pp": 9.861,
-   "threshold_two_action_pp": 9.861,
-   "lora_ever_chosen": false,
-   "s_fluid_pp": 10.188228501560022
-  },
-  "rag": {
-   "19.2": {
-    "g_joint": 81.33311411106496,
-    "g_always_on": 82.88371007215869,
-    "g_off": 103.64782051282373,
-    "g_outer": 82.88371007215869,
-    "gap_pct": 1.906475582597646,
-    "share_on_in_operating_range": 0.9069767441860465
-   },
-   "38.3": {
-    "g_joint": 94.8978644964564,
-    "g_always_on": 102.0443554158174,
-    "g_off": 103.64782051282373,
-    "g_outer": 102.0443554158174,
-    "gap_pct": 7.5307183752568605,
-    "share_on_in_operating_range": 0.8081395348837209
-   },
-   "76.6": {
-    "g_joint": 103.64782051282373,
-    "g_always_on": 140.36564610313482,
-    "g_off": 103.64782051282373,
-    "g_outer": 103.64782051282373,
-    "gap_pct": 0.0,
-    "share_on_in_operating_range": 0.0
+  "pythia-160m": {
+   "3.0": {
+    "policies": {
+     "MDP-optimal, measured menu": {
+      "mean": 74.94912416778631,
+      "ci95": 0.19364666904746652,
+      "per_year": {
+       "noop": 11.559000000000001,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 0.441
+      },
+      "excess_pct": 0.0,
+      "excess_ci95_pct": 0.0
+     },
+     "MDP-optimal, no-op/full only": {
+      "mean": 74.94912416778631,
+      "ci95": 0.19364666904746652,
+      "per_year": {
+       "noop": 11.559000000000001,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 0.441
+      },
+      "excess_pct": 0.0,
+      "excess_ci95_pct": 0.0
+     },
+     "Closed-form threshold (12)": {
+      "mean": 74.9306781332924,
+      "ci95": 0.2014460528315613,
+      "per_year": {
+       "noop": 11.568,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 0.43200000000000005
+      },
+      "excess_pct": -0.0229488011022716,
+      "excess_ci95_pct": 0.17813171046645826
+     },
+     "Calendar, monthly": {
+      "mean": 1001.9360298627761,
+      "ci95": 0.011412543564327174,
+      "per_year": {
+       "noop": 0.01,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 11.99
+      },
+      "excess_pct": 1236.9349573704912,
+      "excess_ci95_pct": 3.441919258185578
+     },
+     "Calendar, quarterly": {
+      "mean": 338.3988258706467,
+      "ci95": 0.025222177192788787,
+      "per_year": {
+       "noop": 8.01,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 3.99
+      },
+      "excess_pct": 351.54218552110575,
+      "excess_ci95_pct": 1.1372835167471733
+     },
+     "Calendar, yearly": {
+      "mean": 100.62266811130188,
+      "ci95": 0.0988301707787506,
+      "per_year": {
+       "noop": 11.01,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 0.99
+      },
+      "excess_pct": 34.262297457505575,
+      "excess_ci95_pct": 0.24179203688176626
+     },
+     "Calendar, best period": {
+      "mean": 75.14629733776266,
+      "ci95": 0.16738922333980027,
+      "per_year": {
+       "noop": 11.53,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 0.47
+      },
+      "excess_pct": 0.2653045354255328,
+      "excess_ci95_pct": 0.13341093901641665
+     },
+     "Drift alarm, best trigger": {
+      "mean": 75.13184459609704,
+      "ci95": 0.1769467728785068,
+      "per_year": {
+       "noop": 11.5382,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 0.4618
+      },
+      "excess_pct": 0.2467294965954141,
+      "excess_ci95_pct": 0.18682005254614653
+     },
+     "Error threshold, best": {
+      "mean": 75.0062348592907,
+      "ci95": 0.1719019649913568,
+      "per_year": {
+       "noop": 11.5282,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 0.4718
+      },
+      "excess_pct": 0.07823842740764153,
+      "excess_ci95_pct": 0.13363090258540133
+     }
+    },
+    "rvi_gain_menu": 75.63605378334267,
+    "rvi_gain_two": 75.63605378334267,
+    "actions_used": [
+     "full",
+     "noop"
+    ],
+    "thresholds_pp": {
+     "edit": null,
+     "lora": null,
+     "full": 24.35279937081275
+    },
+    "threshold_two_pp": 24.35279937081275,
+    "s_fluid_pp": 24.790174514992565,
+    "T_best": 25,
+    "k_best": 197,
+    "baseline_action": "full",
+    "T_sqrt_rule": 26.892374890845606
    }
   },
-  "rag_break_even_25": 38.321290687317415
+  "pythia-410m": {
+   "3.0": {
+    "policies": {
+     "MDP-optimal, measured menu": {
+      "mean": 75.8962907622211,
+      "ci95": 0.1777534582411091,
+      "per_year": {
+       "noop": 11.5538,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 0.4462
+      },
+      "excess_pct": 0.0,
+      "excess_ci95_pct": 0.0
+     },
+     "MDP-optimal, no-op/full only": {
+      "mean": 75.8962907622211,
+      "ci95": 0.1777534582411091,
+      "per_year": {
+       "noop": 11.5538,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 0.4462
+      },
+      "excess_pct": 0.0,
+      "excess_ci95_pct": 0.0
+     },
+     "Closed-form threshold (12)": {
+      "mean": 75.99348573558535,
+      "ci95": 0.17569038643772525,
+      "per_year": {
+       "noop": 11.5626,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 0.4374
+      },
+      "excess_pct": 0.13173974865488858,
+      "excess_ci95_pct": 0.2367096692143868
+     },
+     "Calendar, monthly": {
+      "mean": 1002.0092178267597,
+      "ci95": 0.011714151106603623,
+      "per_year": {
+       "noop": 0.01,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 11.99
+      },
+      "excess_pct": 1220.3272778860003,
+      "excess_ci95_pct": 3.0969830177532542
+     },
+     "Calendar, quarterly": {
+      "mean": 338.55471840796054,
+      "ci95": 0.025888741910135144,
+      "per_year": {
+       "noop": 8.01,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 3.99
+      },
+      "excess_pct": 346.1060428304348,
+      "excess_ci95_pct": 1.0244874918175118
+     },
+     "Calendar, yearly": {
+      "mean": 101.10160896778956,
+      "ci95": 0.10144202717587412,
+      "per_year": {
+       "noop": 11.01,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 0.99
+      },
+      "excess_pct": 33.216769723086955,
+      "excess_ci95_pct": 0.23944289597948315
+     },
+     "Calendar, best period": {
+      "mean": 76.0971570579703,
+      "ci95": 0.17181293940085077,
+      "per_year": {
+       "noop": 11.53,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 0.47
+      },
+      "excess_pct": 0.26662939702732125,
+      "excess_ci95_pct": 0.1639647180886442
+     },
+     "Drift alarm, best trigger": {
+      "mean": 76.100381307435,
+      "ci95": 0.17786283069612135,
+      "per_year": {
+       "noop": 11.5382,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 0.4618
+      },
+      "excess_pct": 0.27238655915650156,
+      "excess_ci95_pct": 0.23301750177994343
+     },
+     "Error threshold, best": {
+      "mean": 75.94942888860665,
+      "ci95": 0.17253662609011713,
+      "per_year": {
+       "noop": 11.5282,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 0.4718
+      },
+      "excess_pct": 0.07360309358188877,
+      "excess_ci95_pct": 0.23024802357908214
+     }
+    },
+    "rvi_gain_menu": 76.64588233777062,
+    "rvi_gain_two": 76.64588233777084,
+    "actions_used": [
+     "full",
+     "noop"
+    ],
+    "thresholds_pp": {
+     "edit": null,
+     "lora": null,
+     "full": 24.65745433156653
+    },
+    "threshold_two_pp": 24.65745433156653,
+    "s_fluid_pp": 25.11561232616319,
+    "T_best": 25,
+    "k_best": 197,
+    "baseline_action": "full",
+    "T_sqrt_rule": 26.543914518548018
+   }
+  },
+  "qwen2.5-0.5b": {
+   "3.0": {
+    "policies": {
+     "MDP-optimal, measured menu": {
+      "mean": 49.61294438975148,
+      "ci95": 0.11063527922080682,
+      "per_year": {
+       "noop": 11.1906,
+       "edit": 0.0,
+       "lora": 0.8094,
+       "full": 0.0
+      },
+      "excess_pct": 0.0,
+      "excess_ci95_pct": 0.0
+     },
+     "MDP-optimal, no-op/full only": {
+      "mean": 75.98668261469179,
+      "ci95": 0.17783400422162288,
+      "per_year": {
+       "noop": 11.5538,
+       "edit": 0.0,
+       "lora": 0.0,
+       "full": 0.4462
+      },
+      "excess_pct": 53.16172846966195,
+      "excess_ci95_pct": 0.27923096488409727
+     },
+     "Closed-form threshold (12)": {
+      "mean": 49.636863883751374,
+      "ci95": 0.11877286501049505,
+      "per_year": {
+       "noop": 11.214,
+       "edit": 0.0,
+       "lora": 0.7859999999999999,
+       "full": 0.0
+      },
+      "excess_pct": 0.04864875248782252,
+      "excess_ci95_pct": 0.11978334027712188
+     },
+     "Calendar, monthly": {
+      "mean": 359.22314510659476,
+      "ci95": 0.013121618898345557,
+      "per_year": {
+       "noop": 0.01,
+       "edit": 0.0,
+       "lora": 11.99,
+       "full": 0.0
+      },
+      "excess_pct": 624.0965592935028,
+      "excess_ci95_pct": 1.592976445974509
+     },
+     "Calendar, quarterly": {
+      "mean": 125.29504660721821,
+      "ci95": 0.028419051328550618,
+      "per_year": {
+       "noop": 8.01,
+       "edit": 0.0,
+       "lora": 3.99,
+       "full": 0.0
+      },
+      "excess_pct": 152.55966899337267,
+      "excess_ci95_pct": 0.5138618209506685
+     },
+     "Calendar, yearly": {
+      "mean": 50.911149075362175,
+      "ci95": 0.11496232614170523,
+      "per_year": {
+       "noop": 11.01,
+       "edit": 0.0,
+       "lora": 0.99,
+       "full": 0.0
+      },
+      "excess_pct": 2.617325095552167,
+      "excess_ci95_pct": 0.10954519893279421
+     },
+     "Calendar, best period": {
+      "mean": 50.08073899318004,
+      "ci95": 0.11184494098119291,
+      "per_year": {
+       "noop": 11.15,
+       "edit": 0.0,
+       "lora": 0.85,
+       "full": 0.0
+      },
+      "excess_pct": 0.9435103798900866,
+      "excess_ci95_pct": 0.09991370247244212
+     },
+     "Drift alarm, best trigger": {
+      "mean": 49.686712948727,
+      "ci95": 0.11082947775385037,
+      "per_year": {
+       "noop": 11.2072,
+       "edit": 0.0,
+       "lora": 0.7928000000000001,
+       "full": 0.0
+      },
+      "excess_pct": 0.14974820947491452,
+      "excess_ci95_pct": 0.12892429592059654
+     },
+     "Error threshold, best": {
+      "mean": 49.70130048601988,
+      "ci95": 0.11827382364903483,
+      "per_year": {
+       "noop": 11.1918,
+       "edit": 0.0,
+       "lora": 0.8081999999999999,
+       "full": 0.0
+      },
+      "excess_pct": 0.1789904764887178,
+      "excess_ci95_pct": 0.1448039841684495
+     }
+    },
+    "rvi_gain_menu": 50.01952478758858,
+    "rvi_gain_two": 76.73693240406016,
+    "actions_used": [
+     "lora",
+     "noop"
+    ],
+    "thresholds_pp": {
+     "edit": null,
+     "lora": 14.35340093085847,
+     "full": null
+    },
+    "threshold_two_pp": 24.7150276383421,
+    "s_fluid_pp": 15.011210405545585,
+    "T_best": 14,
+    "k_best": 113,
+    "baseline_action": "lora",
+    "T_sqrt_rule": 15.827927362027788
+   }
+  }
  }
 }

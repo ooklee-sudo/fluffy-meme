@@ -24,7 +24,8 @@ def lr(x):
 
 
 def pm(d, f=2):
-    return f"{d['mean']:.{f}f} $\\pm$ {d['sd']:.{f}f}"
+    m = f"{d['mean']:.{f}f}"
+    return (f"$-${m[1:]}" if m.startswith("-") else m) + f" $\\pm$ {d['sd']:.{f}f}"
 
 
 def sgn(d, f=1):
