@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10 z" fill="#52606d"/></marker></defs>
+<rect width="1600" height="1000" fill="white"/>
+<rect x="40" y="40" width="340" height="120" rx="10" fill="#f1f3f5" stroke="#9aa5b1" stroke-width="2"/>
+<text x="210.0" y="94.30000000000001" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="400" fill="#1f2933">Host A undercuts</text>
+<text x="210.0" y="119.00000000000001" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="400" fill="#1f2933">Host B's committed price</text>
+<rect x="430" y="40" width="340" height="120" rx="10" fill="#f1f3f5" stroke="#9aa5b1" stroke-width="2"/>
+<text x="600.0" y="94.30000000000001" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="400" fill="#1f2933">All requests go to A</text>
+<text x="600.0" y="119.00000000000001" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="400" fill="#1f2933">until B's next move</text>
+<rect x="820" y="40" width="340" height="120" rx="10" fill="#f1f3f5" stroke="#9aa5b1" stroke-width="2"/>
+<text x="990.0" y="94.30000000000001" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="400" fill="#1f2933">A's capacity runs out:</text>
+<text x="990.0" y="119.00000000000001" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="400" fill="#1f2933">excess requests get a 429</text>
+<rect x="1210" y="40" width="340" height="120" rx="10" fill="#f1f3f5" stroke="#9aa5b1" stroke-width="2"/>
+<text x="1380.0" y="94.30000000000001" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="400" fill="#1f2933">The router retries them</text>
+<text x="1380.0" y="119.00000000000001" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="400" fill="#1f2933">at Host B, which serves them</text>
+<line x1="380" y1="100.0" x2="424" y2="100.0" stroke="#52606d" stroke-width="2.5" marker-end="url(#ah)"/>
+<line x1="770" y1="100.0" x2="814" y2="100.0" stroke="#52606d" stroke-width="2.5" marker-end="url(#ah)"/>
+<line x1="1160" y1="100.0" x2="1204" y2="100.0" stroke="#52606d" stroke-width="2.5" marker-end="url(#ah)"/>
+<text x="800.0" y="220" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#1f2933">Who pays for the requests that A turned away?</text>
+<line x1="800.0" y1="235" x2="420" y2="285" stroke="#52606d" stroke-width="2.5" marker-end="url(#ah)"/>
+<line x1="800.0" y1="235" x2="1180" y2="285" stroke="#52606d" stroke-width="2.5" marker-end="url(#ah)"/>
+<rect x="60" y="290" width="700" height="110" rx="10" fill="#fdf0e3" stroke="#b45309" stroke-width="2"/>
+<text x="410.0" y="339.29999999999995" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="700" fill="#1f2933">Rule 1: penalize every rejection</text>
+<text x="410.0" y="363.99999999999994" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="400" fill="#1f2933">(per-host error rate, as OpenRouter documents)</text>
+<rect x="840" y="290" width="700" height="110" rx="10" fill="#e8effd" stroke="#1d4ed8" stroke-width="2"/>
+<text x="1190.0" y="339.29999999999995" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="700" fill="#1f2933">Rule 2: penalize only failed requests</text>
+<text x="1190.0" y="363.99999999999994" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="400" fill="#1f2933">(errors measured after fallback)</text>
+<rect x="60" y="430" width="700" height="100" rx="10" fill="#fdf0e3" stroke="#b45309" stroke-width="2"/>
+<text x="410.0" y="474.29999999999995" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="400" fill="#1f2933">A pays the penalty ψ even though</text>
+<text x="410.0" y="498.99999999999994" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="400" fill="#1f2933">B served the requests</text>
+<rect x="840" y="430" width="700" height="100" rx="10" fill="#e8effd" stroke="#1d4ed8" stroke-width="2"/>
+<text x="1190.0" y="474.29999999999995" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="400" fill="#1f2933">A pays nothing: B absorbed</text>
+<text x="1190.0" y="498.99999999999994" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="400" fill="#1f2933">the overflow</text>
+<rect x="60" y="560" width="700" height="110" rx="10" fill="#fdf0e3" stroke="#b45309" stroke-width="2"/>
+<text x="410.0" y="609.3" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="400" fill="#1f2933">An extra replica protects A's margin</text>
+<text x="410.0" y="634.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="400" fill="#1f2933">from undercutting; B reasons the same way</text>
+<rect x="840" y="560" width="700" height="110" rx="10" fill="#e8effd" stroke="#1d4ed8" stroke-width="2"/>
+<text x="1190.0" y="621.65" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="400" fill="#1f2933">An extra replica protects nothing</text>
+<rect x="60" y="700" width="700" height="140" rx="10" fill="#fdf0e3" stroke="#b45309" stroke-width="2"/>
+<text x="410.0" y="751.9499999999999" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="700" fill="#1f2933">Capacity race</text>
+<text x="410.0" y="776.65" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="400" fill="#1f2933">Capacity 58.0 vs efficient 45.0</text>
+<text x="410.0" y="801.3499999999999" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="400" fill="#1f2933">Total surplus 21.8 vs 24.4 (ψ = 0.3)</text>
+<rect x="840" y="700" width="700" height="140" rx="10" fill="#e8effd" stroke="#1d4ed8" stroke-width="2"/>
+<text x="1190.0" y="751.9499999999999" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="700" fill="#1f2933">Efficient capacity (45.0)</text>
+<text x="1190.0" y="776.65" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="400" fill="#1f2933">Commitment only raises prices:</text>
+<text x="1190.0" y="801.3499999999999" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="400" fill="#1f2933">consumer surplus 7.6 to 5.5</text>
+<line x1="410.0" y1="400" x2="410.0" y2="424" stroke="#52606d" stroke-width="2.5" marker-end="url(#ah)"/>
+<line x1="1190.0" y1="400" x2="1190.0" y2="424" stroke="#52606d" stroke-width="2.5" marker-end="url(#ah)"/>
+<line x1="410.0" y1="530" x2="410.0" y2="554" stroke="#52606d" stroke-width="2.5" marker-end="url(#ah)"/>
+<line x1="1190.0" y1="530" x2="1190.0" y2="554" stroke="#52606d" stroke-width="2.5" marker-end="url(#ah)"/>
+<line x1="410.0" y1="670" x2="410.0" y2="694" stroke="#52606d" stroke-width="2.5" marker-end="url(#ah)"/>
+<line x1="1190.0" y1="670" x2="1190.0" y2="694" stroke="#52606d" stroke-width="2.5" marker-end="url(#ah)"/>
+<text x="800.0" y="905" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" fill="#52606d">Under simultaneous pricing, B responds to the undercut at once, so there is little margin to protect:</text>
+<text x="800.0" y="935" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" fill="#52606d">overbuilding under Rule 1 then starts only at a higher penalty (ψ ≥ 0.45 instead of ψ = 0.2).</text>
+</svg>

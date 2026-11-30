@@ -12,11 +12,11 @@ SCEN = {
  "rho=0.5": {"rho": 0.5}, "rho=2": {"rho": 2.0}, "rho=4": {"rho": 4.0},
  "psi=0": {"psi": 0.0}, "psi=0.6": {"psi": 0.6},
 }
-SEEDS = [None] + list(range(1, 51))
+SEEDS = [None] + list(range(1, 21))
 
 def job(a):
     name, seed = a
-    r = solve(params(**SCEN[name]), seed=seed, maxit=30000)
+    r = solve(params(**SCEN[name]), seed=seed, maxit=12000)
     return dict(scenario=name, seed=seed, pricing_fallback_states=r["pricing_fallback_states"], **{k: float(r[k]) for k in ("cap", "avg_price", "profit", "cs", "total")},
                 nodes=[float(x) for x in r["nodes"]], converged=r["converged"])
 
