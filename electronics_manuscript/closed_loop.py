@@ -210,7 +210,7 @@ def evaluate(p, alphas=ALPHAS, counts=None, rag=True, verbose=True):
              "T_best": T_best, "k_best": k_best, "baseline_action": ra,
              "T_sqrt_rule": math.sqrt(2 * M.cost[ra] / (alpha * p["slope"]))}
         if rag:
-            be = math.sqrt(2 * 1000 * p["slope"] * alpha) * (1 - math.sqrt(1 - p["absorb"]))
+            be = math.sqrt(2 * M.cost[ra] * p["slope"] * alpha) * (1 - math.sqrt(1 - p["absorb"]))   # (25) with the reset action used
             o["rag"] = {}
             for c in (0.5 * be, be):
                 gj, aj = M.rvi(alpha, MENU, rag=c)
