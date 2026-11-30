@@ -4,4 +4,4 @@
 - Switching does not lower inference prices when total capacity is short of demand
 - Price competition among hosts does not lead to underinvestment in capacity
 - Router rules that penalize rejections a rival absorbs can trigger overbuilding
-- Penalizing only failed requests keeps capacity near efficient in all cases tested
+- With committed prices, penalizing only failed requests keeps capacity near efficient
