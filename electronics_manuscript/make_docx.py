@@ -93,6 +93,24 @@ body = src[src.index("\\begin{document}") + len("\\begin{document}"):src.index("
 back = src[src.index("\\vspace{6pt}"):src.index("\\begin{adjustwidth}{-\\extralength}")]
 bib = src[src.index("\\begin{thebibliography}"):src.index("\\end{thebibliography}")]
 
+# appendix: placed at the end of the body (before the back matter) so that the abbreviations table stays last
+if "\\appendixtitles" in back:
+    app = back[back.index("\\appendixtitles"):]
+    back = back[:back.index("\\appendixtitles")]
+    app = re.sub(r"\\appendixtitles\{[^}]*\}|\\appendixstart|\\appendix\b", "", app)
+    _a = {"sec": 0, "sub": 0}
+
+    def _app_heading(m):
+        if m.group(1) == "section":
+            _a["sec"] += 1; _a["sub"] = 0
+            return f"\\section*{{Appendix {chr(64 + _a['sec'])}. {m.group(2)}}}"
+        _a["sub"] += 1
+        return f"\\subsection*{{{chr(64 + _a['sec'])}.{_a['sub']}. {m.group(2)}}}"
+    app = re.sub(r"\\(section|subsection)\[[^\]]*\]\{(.*)\}(\\label\{[^}]*\})?", _app_heading, app)
+    APPENDIX = app
+else:
+    APPENDIX = ""
+
 # drop comments
 body = re.sub(r"(?<!\\)%.*", "", body)
 back = re.sub(r"(?<!\\)%.*", "", back)
@@ -141,6 +159,7 @@ def heading(m):
 
 
 body = re.sub(r"\\(section|subsection)\{(.*)\}(\\label\{[^}]*\})?", heading, body)
+body = body + "\n" + re.sub(r"(?<!\\)%.*", "", APPENDIX)
 
 # ---------------------------------------------------------------- tables
 TABLE_WIDTHS = []  # column-width fractions per table, applied to the Word tables in postprocess()
@@ -166,6 +185,7 @@ def table(m):
     colspec = "".join(f"p{{{w:.3f}\\textwidth}}" for w in widths)
     t = t.replace(spec.group(0), "\\begin{tabular}{" + colspec + "}\n")
     t = t.replace("\\end{tabularx}", "\\end{tabular}").replace("\\small", "")
+    t = re.sub(r"\\cmidrule(\([^)]*\))?\{[^}]*\}", "", t)
     t = re.sub(r"\\boldmath\{(\$[^$]*\$)\}", r"\1", t)
     first = t.index("\\midrule") + len("\\midrule")
     t = t[:first] + t[first:].replace("\\midrule", "")

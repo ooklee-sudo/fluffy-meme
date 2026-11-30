@@ -30,7 +30,7 @@ def pm(d, f=2):
 
 def sgn(d, f=1):
     m = f"{d['mean']:+.{f}f}"
-    return f"${m[0]}${m[1:]} ({d['sd']:.{f}f})"
+    return (f"$-${m[1:]}" if m[0] == "-" else m) + f" ({d['sd']:.{f}f})"
 
 
 out = {}

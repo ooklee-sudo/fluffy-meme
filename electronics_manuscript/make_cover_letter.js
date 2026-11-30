@@ -14,15 +14,15 @@ const lines = (arr, after) => arr.map((t, i) => new Paragraph({ children: runs(t
 const item = (ref, t, last) => new Paragraph({ children: runs(t), numbering: { reference: ref, level: 0 }, spacing: { after: last ? 160 : 80 }, alignment: J });
 
 const results = [
-  '**A scheduling rule.** The optimal update interval grows only with the square root of the update cost, so a tenfold rise in cost justifies an interval about three times longer. Update mechanisms that forget less should be run more often, not less.',
+  '**A scheduling rule.** The optimal update interval grows only with the square root of the update cost, so a tenfold rise in cost justifies an interval about three times longer. Update mechanisms that forget less should be run at least as often.',
   '**When to wait.** Solving the scheduling problem numerically shows that the optimal scheduler waits while a drift event is likely to arrive soon and updates when it is not. When drift arrives in clusters, this cuts cost by 9–11% across five settings of update cost and drift rate, and adjusting in the wrong direction costs more than ignoring timing altogether.',
-  '**Testable conditions.** The optimal policy escalates from knowledge editing to fine-tuning to full retraining under conditions that can be measured for each mechanism. A case study on the public Pythia-70M model shows how: retrieval absorbs drift in proportion to its coverage (61% at 60% coverage), and an unreplayed low-rank adapter fails the conditions by doing worse than no update at all.',
+  '**Measured on real models and real drift.** The conditions of the framework are measured on four public models (Pythia-70M, -160M, -410M and Qwen2.5-0.5B) over five seeds, with synthetic drift and with 670 real changes of facts recorded in Wikidata. Retrieval absorbs 56–58% of synthetic drift at 60% coverage but only 11–59% of real drift, depending on the model; a localized edit fails the conditions by increasing error and is screened out. In closed loop, the optimal policy costs 32–52% less than full retraining alone where a cheaper adapter works, and far less than fixed calendars.',
 ];
 const confirms = [
   'the manuscript is original, has not been published previously, and is not under consideration for publication elsewhere;',
   'both authors have approved the submitted version and agree to its submission;',
   'the research received no external funding, and the authors declare no conflicts of interest;',
-  'the data and code supporting the case study are available from the corresponding author upon reasonable request;',
+  'all code, data, and per-run results are publicly available in the repository given in the Data Availability Statement;',
   '[Generative AI: state the tool and purpose if used beyond grammar and formatting, or delete this line.]',
 ];
 
@@ -30,7 +30,7 @@ const children = [
   new Paragraph({ children: [new TextRun('6 November 2026')], spacing: { after: 160 } }),
   ...lines(['Editorial Office', '*Electronics*', 'MDPI, Basel, Switzerland'], 160),
   para('Dear Editors of *Electronics*,'),
-  para('On behalf of my co-author, Hannah Park, I am pleased to submit our manuscript “Mathematical Modeling of Large Language Model Maintenance: A Stochastic Optimal-Control Framework for Retraining Scheduling, Knowledge Retention, and Alignment Preservation” for consideration as an Article in the Artificial Intelligence section of *Electronics*.'),
+  para('On behalf of my co-author, Hannah Park, I am pleased to submit our manuscript “A Stochastic Maintenance-Scheduling Framework for Deployed Large Language Models” for consideration as an Article in the Artificial Intelligence section of *Electronics*.'),
   para('Deployed large language models (LLMs) lose accuracy as the world drifts away from their training data, yet most teams still update them on a fixed calendar. The manuscript treats a deployed LLM as a deteriorating system and uses condition-based maintenance theory to decide when, how, and how much to update it, accounting jointly for staleness, update-induced forgetting, and compute cost.'),
   para('Three results make the work useful to practitioners:', { spacing: { after: 120 }, keepNext: true }),
   ...results.map((t, i) => item('numbers', t, i === results.length - 1)),

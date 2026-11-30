@@ -148,7 +148,7 @@ def convert_body(d, numbering):
         a = re.search(r'<w:abstractNum [^>]*w:abstractNumId="%s".*?<w:numFmt w:val="([^"]+)"' % m.group(2), numbering, flags=re.S)
         num_fmt[m.group(1)] = a.group(1) if a else "bullet"
     inner = d[d.index("<w:body>") + 8:d.rindex("<w:sectPr")]
-    blocks = re.findall(r"<w:tbl>.*?</w:tbl>|<w:p>.*?</w:p>|<w:p .*?</w:p>|<w:p/>", inner, flags=re.S)
+    blocks = re.findall(r"<w:tbl>.*?</w:tbl>|<w:p ?/>|<w:p>.*?</w:p>|<w:p [^/>][^>]*>.*?</w:p>", inner, flags=re.S)
     out, eq_i, tbl_i = [], 0, 0
     prev, in_refs, abbr_next = None, False, False
     kinds = []
@@ -195,7 +195,7 @@ def convert_body(d, numbering):
             out.append(para("MDPI52figure", runs_of(b)))
         elif k == "ImageCaption":
             out.append(para("MDPI51figurecaption", runs_of(b)))
-        elif b == "<w:p/>":
+        elif re.fullmatch(r"<w:p ?/>", b):
             continue
         else:
             t = text_of(b)
