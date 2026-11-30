@@ -33,7 +33,7 @@ const item = t => new Paragraph({ children: runs(t), numbering: { reference: 'bu
 
 const C = [];
 C.push(new Paragraph({ children: [new TextRun({ text: 'Response to Reviewer Comments', bold: true, size: 32 })], alignment: AlignmentType.CENTER, spacing: { after: 200 } }));
-C.push(P('**Manuscript:** Mathematical Modeling of Large Language Model Maintenance: A Stochastic Optimal-Control Framework for Retraining Scheduling, Knowledge Retention, and Alignment Preservation', { alignment: AlignmentType.LEFT, spacing: { after: 40 } }));
+C.push(P('**Manuscript:** Mathematical Modeling of Large Language Model Maintenance: A Stochastic Maintenance-Scheduling Framework for Retraining, Knowledge Retention, and Alignment Preservation', { alignment: AlignmentType.LEFT, spacing: { after: 40 } }));
 C.push(P('**Journal:** *Electronics* (MDPI)', { alignment: AlignmentType.LEFT, spacing: { after: 40 } }));
 C.push(P('**Authors:** Ook Lee and Hannah Park', { alignment: AlignmentType.LEFT, spacing: { after: 240 } }));
 
@@ -57,7 +57,7 @@ C.push(label('Response'));
 C.push(P('Thank you for this suggestion. We added a new Section 5.5 that lets a mechanism remove only a fraction ρ of the degradation index at each application, as in the MDP transition (20). The mean-path renewal analysis then gives a closed form, Equation (18):'));
 C.push(quote('T*(ρ) = √[2ρ(c + βG) / (αγ(2 − ρ))],   J*(ρ) = √[2αγ(c + βG)(2 − ρ)/ρ] + αG/ρ,'));
 C.push(P('which reduces to the original Equation (17) at ρ = 1. The analysis separates two claims that the original text did not distinguish:'));
-C.push(item('**The frequency claim is robust.** T* decreases both as G decreases and as ρ decreases, so a mechanism that is safer, less effective, or both should still be applied more often.'));
+C.push(item('**The frequency claim is robust.** T* decreases as ρ decreases, and as G decreases whenever β > 0 (with β = 0, forgetting does not affect T*), so a mechanism that is safer, less effective, or both should still be applied at least as often.'));
 C.push(item('**The preference claim is not robust.** Lower forgetting lowers J*, but lower effectiveness raises it, through the factor (2 − ρ)/ρ and the residual term αG/ρ. The safer mechanism can therefore be the worse choice.'));
 C.push(P('The new Table 3 gives the requested numerical example, using the parameters of Section 8.1 (c = 10², γ = 0.11, α = 1, β = 0). A forgetting-free mechanism is compared with full retraining (ρ = 1) that causes forgetting G_{A}. When both cost the same per application, the forgetting-free mechanism is preferred only if its effectiveness is at least 0.90, 0.81, or 0.66 for G_{A} = 0.5, 1, or 2. When it costs half as much, the thresholds fall to 0.58, 0.51, and 0.40. Below these values the preference reverses. Even then, the less effective mechanism is applied more often: its optimal interval at the break-even point is 15–39 days, against 43 days for full retraining.'));
 C.push(label('Changes'));
@@ -89,7 +89,7 @@ C.push(label('Changes'));
 C.push(item('**Section 8.4**: "retrieval absorbs the share of drift that it covers, and no more" is replaced by: "In this experiment, retrieval therefore absorbed approximately the share of drift it covered, as the bound of Section 7.2 permits; whether the same holds for open-ended tasks, imperfect retrieval, or non-factual drift is not tested here."'));
 C.push(item('**Section 8.4**, closing paragraph: "validates the framework at the level of its measured inputs" is replaced by "shows how the framework’s inputs can be measured [...] and finds them consistent with the model’s assumptions for one small model with synthetic drift and a single seed."'));
 C.push(item('**Section 9.5**: "Retrieval absorbs the share of drift that its corpus covers and no more" is replaced by "Retrieval can absorb at most the share of drift that its corpus covers [...] on a closed-answer task where retrieval is close to perfect."'));
-C.push(item('**Abstract, Section 1.3, Section 8.5 (sixth finding), and Conclusions**: "confirms" is replaced by "is consistent with", and the single seed is stated.'));
+C.push(item('**Abstract, Section 1.3, Section 8.6 (sixth finding), and Conclusions**: "confirms" is replaced by "is consistent with", and the single seed is stated.'));
 C.push(item('**Section 10.5**, added: "The absorbed share, the per-mechanism costs, and the LoRA result should therefore not be extrapolated to larger models, open-ended tasks, or other adapter configurations without replication over several seeds."'));
 
 // ---------------------------------------------------------------- Comment 5
@@ -102,7 +102,7 @@ C.push(label('Changes'));
 C.push(item('**Table 7** (formerly Table 6): new column "Cost, (5)", with a footnote giving the conversion and the parameter count.'));
 C.push(item('**Section 8.4**: the edit’s efficiency advantage is quantified under both accountings, and the LoRA cost is given under both.'));
 C.push(item('**Section 9.3**: "Cost should be reported under the forward-inclusive accounting (5), which measures the compute an update actually consumes and is the cost c(a) that enters the MDP; the trainable-parameter accounting (6) can be reported alongside it as a lower bound, but the two can rank mechanisms differently."'));
-C.push(item('**Section 8.5**, sixth finding: both factors (about 22 and 1.2–1.4) are reported.'));
+C.push(item('**Section 8.6**, sixth finding: both factors (about 22 and 1.2–1.4) are reported.'));
 
 // ---------------------------------------------------------------- Comment 6
 C.push(H('Comment 6'));
