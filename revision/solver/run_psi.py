@@ -22,7 +22,7 @@ def job(args):
         if seed is not None:
             M, n = p['M'], ng
             V0 = np.random.default_rng(seed).uniform(0, 150, (2, 2, M, M, 3, n))
-        r = alt_mpe.solve(p, V0=V0)
+        r = alt_mpe.solve(p, V0=V0, maxit=30000)
     return dict(design=design, psi=psi, pen=pen, grid=ng, seed=seed,
                 **{k: float(r[k]) for k in ("cap", "avg_price", "profit", "cs", "total")},
                 converged=r["converged"])
@@ -30,10 +30,20 @@ def job(args):
 if __name__ == "__main__":
     jobs = [("C0", psi, pen, ng, s) for psi, pen, ng, s in itertools.product(PSIS, PENS, GRIDS, SIM_SEEDS)]
     jobs += [("C2", psi, pen, ng, s) for psi, pen, ng, s in itertools.product(PSIS, PENS, GRIDS, ALT_SEEDS)]
+    done = set()
+    import os
+    if os.path.exists("../psi_run_part1.log"):
+        for l in open("../psi_run_part1.log"):
+            if l.startswith("{"):
+                r = json.loads(l); done.add((r["design"], r["psi"], r["pen"], r["grid"], r["seed"]))
+    jobs = [j for j in jobs if j not in done]
+    # slow 16-point committed runs last
+    jobs.sort(key=lambda j: (j[0] == "C2" and j[3] == 16))
+    print("remaining", len(jobs), flush=True)
     out = []
     with Pool(int(sys.argv[1]) if len(sys.argv) > 1 else 4) as pool:
         for r in pool.imap_unordered(job, jobs):
             out.append(r)
             print(json.dumps(r), flush=True)
-    json.dump(out, open("../results_psi.json", "w"), indent=1)
+    json.dump(out, open("../results_psi_part2.json", "w"), indent=1)
     print("ALLDONE", len(out))
