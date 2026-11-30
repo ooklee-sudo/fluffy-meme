@@ -239,9 +239,6 @@ Across the scenarios of Table 7, three results hold without exception.
 | Base | 2 | 1.13–1.25 | 45.0–59.8 | 45.0 | 6.25–9.48 | 54–72 |
 | β = 0.98 | 2 | 1.12–1.25 | 45.0–59.9 | 45.0 | 6.25–9.51 | 54–72 |
 | β = 0.9 | 2 | 1.15–1.25 | 45.0–57.2 | 45.0 | 6.25–8.91 | 57–72 |
-| Demand: growth-skewed | 2 | 1.31–1.38 | 45.0–60.0 | 45.0 | 3.99–6.42 | 78–87 |
-| Demand: i.i.d. | 2 | 1.18–1.29 | 45.0–60.0 | 45.0 | 5.72–8.62 | 61–76 |
-| Demand: persistent | 1 | 1.39 | 39.2 | 34.4 | 2.84 | 86 |
 | *FC* equal (13.5, 13.5) | 2 | 1.13–1.25 | 45.0–59.9 | 45.0 | 6.25–9.50 | 54–72 |
 | *FC* × 0.5 | 3 | 1.17–1.25 | 45.5–53.9 | 45.0 | 6.39–8.25 | 60–71 |
 | *FC* × 2 | 2^a^ | 1.17–1.25 | 45.0–54.4 | 45.0 | 6.25–8.29 | 61–72 |
@@ -257,7 +254,7 @@ Across the scenarios of Table 7, three results hold without exception.
 | ψ = 0 | 1 | 1.26 | 45.0 | 45.0 | 6.21 | 75 |
 | ψ = 0.6 | 1 | 1.13 | 60.0 | 45.0 | 9.46 | 56 |
 
-*Note.* Ranges are over the equilibria found. Demand scenarios change the stationary mean of λ (base 25.3; persistent 26.5; i.i.d. 26.7; growth-skewed 33.2), so their levels are not comparable with the base. ^a^ At least one run did not meet the convergence tolerance (*FC* × 2: 1 of 4 runs; ρ = 0.5: 2 of 4 runs). The efficient capacity column reports the planner's capacity, computed without payoff shocks; for the demand scenarios, whose transition matrices are not restated here, it reports the joint-profit capacity, which coincides with the planner's in every other scenario..
+*Note.* Ranges are over the equilibria found. ^a^ At least one run did not meet the convergence tolerance (*FC* × 2: 1 of 4 runs; ρ = 0.5: 2 of 4 runs). The efficient capacity column reports the planner's capacity, computed without payoff shocks..
 
 ## 6.3. Simultaneous pricing: what is not robust
 
@@ -289,7 +286,7 @@ where *V~i~*^*s*^ is host *i*'s value when host *s* is about to move. The operat
 | (3, 3) | 0.1 | 0.95 | 0.54 | 4.36 | −6.01 | 14.05 | 24.42 |
 | (1, 3) | 0.1 | 1.30 | 1.12 | 15.34 | 10.95 | 5.18 | 9.75 |
 
-*Note.* Averages are over the ergodic distribution of the demand regime and prices. Profit is net of holding costs (2 per replica). The case (2, 2) did not converge below ρ ≈ 0.32 and is shown at ρ = 1 only. Committed pricing is solved by Newton continuation in ρ from ρ = 4 in steps of 0.1 (0.05 below ρ = 1); simultaneous pricing by damped best-response iteration, with Newton continuation along the principal branch in the demand regimes where iteration does not converge (the asymmetric pair (1, 3)). Code: `fixed_cap.py`. Equilibrium price paths at ρ = 0.1 show undercutting cycles in some cases; they depend on the demand process and are reported in Appendix C.
+*Note.* Averages are over the ergodic distribution of the demand regime and prices. Profit is net of holding costs (2 per replica). The case (2, 2) did not converge below ρ ≈ 0.32 and is shown at ρ = 1 only. Committed pricing is solved by Newton continuation in ρ from ρ = 4 in steps of 0.1 (0.05 below ρ = 1); simultaneous pricing by damped best-response iteration, with Newton continuation along the principal branch in the demand regimes where iteration does not converge (the asymmetric pair (1, 3)). Code: `fixed_cap.py`. At ρ = 0.1, equilibrium price paths show undercutting cycles in some cases; these depend on the demand process and are not a robust feature of the model.
 
 *Capacity.* When hosts also choose capacity, committed pricing yields more capacity than every simultaneous-pricing equilibrium in 11 of the 13 converged scenarios (Table 9). The two exceptions are informative. With growth-skewed demand the committed outcome (60.0) equals the highest simultaneous outcome. With ψ = 0 the two protocols give the same capacity (44.9–45.0 in both), while committed pricing still raises industry profit (18.9 against 16.8). The rejection cost is therefore necessary for the capacity effect in our settings, while the price effect does not depend on it.
 
@@ -304,9 +301,6 @@ where *V~i~*^*s*^ is host *i*'s value when host *s* is about to move. The operat
 | *c* = 0.4 | 57.3 | 45.0–45.8 | 12.2 | 13.6–14.1 | 7.2 | 6.5–6.9 |
 | *FC* × 0.5 | 56.3 | 49.7–50.0 | 14.4 | 12.4–12.5 | 7.3 | 9.4–9.6 |
 | *FC* × 2 | 58.5 | 45.0 | 14.0 | 16.1 | 8.0 | 7.1 |
-| Demand: persistent | 41.9 | 36.9–41.6 | 20.9 | 15.8–19.9 | 3.4 | 4.8–7.6 |
-| Demand: i.i.d. | 60.0 | 45.0–48.6 | 15.7 | 16.1–18.2 | 7.5 | 6.5–8.1 |
-| Demand: growth-skewed | 60.0 | 45.1–60.0 | 25.4 | 17.4–27.4 | 5.6 | 4.6–12.7 |
 | Price grid: 16 points | 58.7 | 45.0–47.5 | 14.2 | 13.8–15.5 | 7.4 | 7.5–8.7 |
 | β = 0.9 | 56.0 | 45.0–45.5 | 14.4 | 15.7–16.0 | 7.4 | 7.1–7.4 |
 | β = 0.98 | 59.0 | 45.0–45.8 | 13.8 | 15.5–16.1 | 8.0 | 7.1–7.5 |
@@ -507,9 +501,7 @@ Nonemptiness of the interval for β. The four inequalities that must hold are 2 
 
 *B.6. Conditions of Propositions 4 and 5.* For each price grid, marginal cost, and discount factor in Table 5, all pairs of grid prices (*L*, *H*) with *L* > *c* are enumerated, *r* = (*H* − *c*)/(*L* − *c*) is computed, and the conditions of Propositions 4(b) and 5 are checked directly (code `check_prop_conditions.py`).
 
-*B.7. Demand scenarios.* [[AUTHOR: state the transition matrices of the persistent, i.i.d., and growth-skewed demand scenarios used in Tables 7 and 9; they are not recoverable from the earlier text.]]
-
-*B.8. Timing experiment.* Designs C1 and C1s use the simultaneous pricing stage of the baseline and a two-phase capacity game: in C1 host A may change capacity in phase 0 and host B in phase 1; in C1s both may change capacity in phase 0 and neither in phase 1. The non-adjusting host's value is its expected continuation under the adjusting host's logit choice. Table B.1 reports mean capacity under the four designs.
+*B.7. Timing experiment.* Designs C1 and C1s use the simultaneous pricing stage of the baseline and a two-phase capacity game: in C1 host A may change capacity in phase 0 and host B in phase 1; in C1s both may change capacity in phase 0 and neither in phase 1. The non-adjusting host's value is its expected continuation under the adjusting host's logit choice. Table B.1 reports mean capacity under the four designs.
 
 **Table B.1.** Mean installed capacity under four timing designs.
 
@@ -521,10 +513,4 @@ Nonemptiness of the interval for β. The four inequalities that must hold are 2 
 | *FC* × 2 | 45.0 | 45.0 | 45.0 | 58.5 |
 | β = 0.9 | 45.0–45.5 | 45.1 | 45.0–45.3 | 56.0 |
 
-*Note.* Eight-point price grid, ρ = 2 unless varied. Capacity is in request-units (15 per replica). Ranges are over three starting points per design. The i.i.d. demand scenario is omitted until its transition matrix is stated (B.7). Code: `timing.py` (C1, C1s) and `timing_c0c2.py` (C0, C2).
-
-# Appendix C. Price paths under committed pricing {.unnumbered}
-
-Fig. C.1 shows equilibrium price paths under committed pricing at fixed capacities and ρ = 0.1, with the demand regime held fixed and each mover playing its most likely price. With one replica each and medium demand, both hosts post the reservation price in every period, as in Proposition 2. With three replicas each and medium demand, the path is an undercutting cycle: the hosts undercut each other one grid step at a time from 1.50 to 0.87, one host then undercuts to the floor price of 0.40, and the rival restores the price to 1.50. With three replicas each and high demand, both hosts stay at the floor price. These cycles are not a robust property of the model: with demand held constant at the medium level, the equilibrium is a price war at the floor price, and with demand constant at the high level a four-move cycle appears instead. We report them to illustrate the mechanism, not to establish it.
-
-[[AUTHOR: supply the price-path figure as a separate file, Figure_C1.]]
+*Note.* Eight-point price grid, ρ = 2 unless varied. Capacity is in request-units (15 per replica). Ranges are over three starting points per design. Code: `timing.py` (C1, C1s) and `timing_c0c2.py` (C0, C2).
