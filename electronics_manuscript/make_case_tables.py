@@ -25,12 +25,12 @@ def lr(x):
 
 def pm(d, f=2):
     m = f"{d['mean']:.{f}f}"
-    return (f"$-${m[1:]}" if m.startswith("-") else m) + f" $\\pm$ {d['sd']:.{f}f}"
+    return (f"$-${m[1:]}" if m.startswith("-") else m) + f" ({d['sd']:.{f}f})"
 
 
 def sgn(d, f=1):
-    return f"{d['mean']:+.{f}f} $\\pm$ {d['sd']:.{f}f}".replace("+", "$+$").replace("-", "$-$", 1) if d["mean"] < 0 else \
-        f"{d['mean']:+.{f}f} $\\pm$ {d['sd']:.{f}f}".replace("+", "$+$", 1)
+    m = f"{d['mean']:+.{f}f}"
+    return f"${m[0]}${m[1:]} ({d['sd']:.{f}f})"
 
 
 out = {}
@@ -40,7 +40,7 @@ for w, wl in WORLDS:
         s = S[f"{w}/{m}"]
         ci = s["absorbed_share"]["ci95"]
         rows.append(f"{wl if i == 0 else ''} & {ml} & {s['deploy_min_accuracy']['mean']:.1f} & {pm(s['slope_no_retrieval'], 3)} & "
-                    f"{s['r2_no_retrieval']['mean']:.3f} & {pm(s['slope_retrieval'], 3)} & {s['absorbed_share']['mean']:.2f} [{ci[0]:.2f}, {ci[1]:.2f}]\\\\")
+                    f"{s['r2_no_retrieval']['mean']:.3f} & {pm(s['slope_retrieval'], 3)} & {s['absorbed_share']['mean']:.2f} ({ci[0]:.2f}--{ci[1]:.2f})\\\\")
     if w == "synthetic":
         rows.append("\\midrule")
 out["staleness_rows"] = "\n".join(rows)

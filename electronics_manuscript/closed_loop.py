@@ -5,8 +5,8 @@ For each world and model, the inputs are read from experiments/results/*.json (p
   STEP    = staleness slope without retrieval / drift events per unit   (pp of total error per event)
   ABSORB  = retrieval-absorbed share of drift
   floor   = total error just after a full fine-tune (the reference level of the state X)
-  rho_m   = fraction of the excess error removed by mechanism m in {edit, lora}
-            (mean over the interventions after 10 and 30 units of drift; negative = adds error)
+  rho_m   = fraction of the excess error removed by mechanism m in {edit, lora}: mean error removed over
+            mean excess error before (interventions after 10 and 30 units, all seeds; negative = adds error; capped at 1)
   cost_m  = cost under the forward-inclusive accounting (5), full fine-tune = 1000
 Decisions are made once per unit (day in the synthetic world, month in the Wikidata world).
 State X = total error above the floor, on a grid of STEP. Loss alpha * X per unit.
@@ -44,8 +44,10 @@ def calibrate(world, model, accounting="cost5"):
     floor = np.mean([np.mean([x["total_after"] for x in r["mechanisms"]["full"]]) for r in rs])
     rho, cost = {}, {"noop": 0.0, "full": 1000.0}
     for m in ("edit", "lora"):
-        rho[m] = float(np.mean([np.mean([(x["total_before"] - x["total_after"]) / max(x["total_before"] - floor, 1e-9)
-                                         for x in r["mechanisms"][m]]) for r in rs]))
+        # pooled ratio: mean error removed over mean excess error before the intervention (robust to small excesses)
+        before = np.mean([x["total_before"] for r in rs for x in r["mechanisms"][m]])
+        after = np.mean([x["total_after"] for r in rs for x in r["mechanisms"][m]])
+        rho[m] = float(min((before - after) / max(before - floor, 1e-9), 1.0))
         cost[m] = float(np.mean([np.mean([x[accounting] for x in r["mechanisms"][m]]) for r in rs]))
     return {"world": world, "model": model, "n_seeds": len(rs), "unit": rs[0]["unit"], "lam": float(lam),
             "slope": float(slope), "step": float(slope / lam), "absorb": float(np.mean([r["absorbed_share"] for r in rs])),
