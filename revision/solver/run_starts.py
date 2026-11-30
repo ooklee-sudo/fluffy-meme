@@ -1,0 +1,30 @@
+"""RUN-1: simultaneous-pricing equilibria from 51 starting points (uniform + 50 random) per scenario of Table 6
+(demand-process scenarios excluded: their transition matrices are not stated in the manuscript)."""
+import json, sys, itertools
+from multiprocessing import Pool
+from sim_mpe import params, grid_n, solve
+
+SCEN = {
+ "base": {}, "beta=0.98": {"beta": 0.98}, "beta=0.9": {"beta": 0.9},
+ "FC equal (13.5,13.5)": {"FC": (13.5, 13.5)}, "FC x0.5": {"FC": (6.0, 7.5)}, "FC x2": {"FC": (24.0, 30.0)},
+ "grid 8": {"grid": grid_n(8)}, "grid 16": {"grid": grid_n(16)}, "grid 8, floor 0.465": {"grid": grid_n(8, 0.465)},
+ "c=0.1": {"c": 0.1}, "c=0.2": {"c": 0.2}, "c=0.4": {"c": 0.4},
+ "rho=0.5": {"rho": 0.5}, "rho=2": {"rho": 2.0}, "rho=4": {"rho": 4.0},
+ "psi=0": {"psi": 0.0}, "psi=0.6": {"psi": 0.6},
+}
+SEEDS = [None] + list(range(1, 51))
+
+def job(a):
+    name, seed = a
+    r = solve(params(**SCEN[name]), seed=seed, maxit=30000)
+    return dict(scenario=name, seed=seed, **{k: float(r[k]) for k in ("cap", "avg_price", "profit", "cs", "total")},
+                nodes=[float(x) for x in r["nodes"]], converged=r["converged"])
+
+if __name__ == "__main__":
+    jobs = list(itertools.product(SCEN, SEEDS))
+    out = []
+    with Pool(int(sys.argv[1])) as pool:
+        for r in pool.imap_unordered(job, jobs):
+            out.append(r); print(json.dumps(r), flush=True)
+    json.dump(out, open("../results_starts.json", "w"), indent=1)
+    print("ALLDONE", len(out), flush=True)
