@@ -1,0 +1,14 @@
+1000 held-out tests; validation tests 250; dev-selected = qwen/qwen3.8-flash; hindsight best = google/gemma-4-31b-it
+
+Normalised regret difference (negative = first policy better)
+BoW - dev-selected model                                diff -0.001  95% CI [-0.059, +0.056]
+BoW - average single model                              diff -0.062  95% CI [-0.109, -0.014]
+BoW - 12-model ensemble                                 diff -0.037  95% CI [-0.093, +0.017]
+dev-selected - average model (value of dev selection)   diff -0.061  95% CI [-0.090, -0.030]
+ensemble - dev-selected model                           diff +0.036  95% CI [-0.003, +0.075]
+dev-selected - hindsight-best model                     diff +0.011  95% CI [-0.033, +0.054]
+
+Selective deferral vs random deferral (tau from dev quantile), total regret per test
+defer~31%: selective - random deferral                  diff -0.024  95% CI [-0.055, +0.007]
+defer~53%: selective - random deferral                  diff -0.029  95% CI [-0.061, +0.004]
+defer~73%: selective - random deferral                  diff -0.044  95% CI [-0.071, -0.019]
