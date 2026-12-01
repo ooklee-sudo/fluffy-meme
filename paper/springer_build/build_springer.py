@@ -36,14 +36,14 @@ REFS = {
  "kahneman1979": "Kahneman, D., Tversky, A.: Prospect theory: an analysis of decision under risk. Econometrica 47(2), 263–291 (1979)",
  "kohavi2020": "Kohavi, R., Tang, D., Xu, Y.: Trustworthy Online Controlled Experiments: A Practical Guide to A/B Testing. Cambridge University Press, Cambridge (2020). https://doi.org/10.1017/9781108653985",
  "lieder2020": "Lieder, F., Griffiths, T.L.: Resource-rational analysis: understanding human cognition as the optimal use of limited computational resources. Behav. Brain Sci. 43, e1 (2020)",
- "maiorano2026": "Maiorano, A.C.: Do synthetic personas predict real audience response? A sim-to-real study where a no-persona baseline beats persona-based copy simulation. arXiv:2609.25010 (2026)",
+ "maiorano2026": "Maiorano, A.C.: Do synthetic personas predict real audience response? A headline-ranking study with a generic-reader baseline. arXiv:2609.25010 (2026)",
  "matias2021": "Matias, J.N., Munger, K., Aubin Le Quere, M., Ebersole, C.: The Upworthy Research Archive, a time series of 32,487 experiments in U.S. media. Sci. Data 8, 195 (2021)",
  "peng2026": "Peng, T., Gui, G., Brucks, M., Merlau, D.J., Fan, G.J., Ben Sliman, M., Johnson, E.J., Althenayyan, A., Bellezza, S., Donati, D., Fong, H., Friedman, E., Guevara, A., Hussein, M., Jerath, K., Kogut, B., Kumar, A., Lane, K., Li, H., Morwitz, V., Netzer, O., Perkowski, P., Toubia, O.: Digital twins as funhouse mirrors: five key distortions. arXiv:2509.19088 (2026)",
  "persson2026": "Persson, J., Schultzberg, M., Ankargren, S.: Statistical foundations of LLM-based A/B testing: a surrogacy framework for human causal inference. arXiv:2606.17165 (2026)",
  "prentice1989": "Prentice, R.L.: Surrogate endpoints in clinical trials: definition and operational criteria. Stat. Med. 8(4), 431–440 (1989). https://doi.org/10.1002/sim.4780080407",
  "raiffa1961": "Raiffa, H., Schlaifer, R.: Applied Statistical Decision Theory. Division of Research, Graduate School of Business Administration, Harvard University, Boston (1961)",
  "sechrest1963": "Sechrest, L.: Incremental validity: a recommendation. Educ. Psychol. Meas. 23(1), 153–158 (1963). https://doi.org/10.1177/001316446302300113",
- "toubia2025": "Toubia, O., Gui, G.Z., Peng, T., Merlau, D.J., Li, A., Chen, H.: Twin-2K-500: a data set for building digital twins of over 2,000 people based on their answers to over 500 questions. Mark. Sci. (2025)",
+ "toubia2025": "Toubia, O., Gui, G.Z., Peng, T., Merlau, D.J., Li, A., Chen, H.: Database report: Twin-2K-500: a data set for building digital twins of over 2,000 people based on their answers to over 500 questions. Mark. Sci. 44(6), 1446–1455 (2025). https://doi.org/10.1287/mksc.2025.0262",
  "tversky1974": "Tversky, A., Kahneman, D.: Judgment under uncertainty: heuristics and biases. Science 185(4157), 1124–1131 (1974)",
  "wang2026": "Wang, S., Hunt, K., Tang, S., Joseph, K.: When can LLM digital twins reduce human measurement? From behavioral fidelity to statistical substitutability. arXiv:2609.07987 (2026)",
 }
@@ -187,7 +187,7 @@ ABSTRACT = ("Digital platforms are starting to use LLM-based synthetic agents (�
             "We derive six design principles for synthetic evidence.")
 nw = len(ABSTRACT.split())
 assert 70 <= nw <= 150, nw
-KEYWORDS = "synthetic agents; digital twins; large language models; online experimentation; incremental validity; design knowledge"
+KEYWORDS = "synthetic agents; digital twins; large language models; online experimentation; incremental validity"
 
 # ------------------------------------------------------------------ build document from the template
 doc = docx.Document(TPL)
@@ -204,9 +204,12 @@ def P(style, text="", **kw):
 
 
 P("title", "When Are LLM Digital Twins Worth Trusting? Incremental Validity and Decision Rules for Synthetic Evidence in Online Experimentation")
-P("author", "[Author names]")
-P("authorinfo", "[Affiliation, address, country]")
-P("email", "[Corresponding author e-mail]")
+pau = P("author")
+for txt, sup in (("[First Author]", False), ("1", True), ("*, [Second Author]", False), ("2", True)):
+    r = pau.add_run(txt)
+    if sup: r.font.superscript = True
+P("authorinfo", "1 [Institute or University], [City, State if applicable], [Country]\n2 [Institute or University], [City, State if applicable], [Country]")
+P("email", "[corresponding.author@email]*, [second.author@email]\n* Corresponding author")
 pa = P("abstract"); _r(pa, "Abstract. ", bold=True); add_runs(pa, ABSTRACT)
 pk = P("abstract"); _r(pk, "Keywords: ", bold=True); add_runs(pk, KEYWORDS)
 pa.paragraph_format.left_indent = pk.paragraph_format.left_indent = Pt(28); pa.paragraph_format.right_indent = pk.paragraph_format.right_indent = Pt(28)

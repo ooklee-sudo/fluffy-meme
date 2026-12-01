@@ -315,7 +315,7 @@ Kohavi, R., Tang, D., & Xu, Y. (2020). *Trustworthy online controlled experiment
 
 Lieder, F., & Griffiths, T. L. (2020). Resource-rational analysis: Understanding human cognition as the optimal use of limited computational resources. *Behavioral and Brain Sciences, 43*, Article e1.
 
-Maiorano, A. C. (2026). *Do synthetic personas predict real audience response? A sim-to-real study where a no-persona baseline beats persona-based copy simulation* (arXiv:2609.25010). arXiv.
+Maiorano, A. C. (2026). *Do synthetic personas predict real audience response? A headline-ranking study with a generic-reader baseline* (arXiv:2609.25010). arXiv.
 
 Matias, J. N., Munger, K., Aubin Le Quere, M., & Ebersole, C. (2021). The Upworthy Research Archive, a time series of 32,487 experiments in U.S. media. *Scientific Data, 8*, Article 195.
 
@@ -329,7 +329,7 @@ Raiffa, H., & Schlaifer, R. (1961). *Applied statistical decision theory*. Divis
 
 Sechrest, L. (1963). Incremental validity: A recommendation. *Educational and Psychological Measurement, 23*(1), 153–158. https://doi.org/10.1177/001316446302300113
 
-Toubia, O., Gui, G. Z., Peng, T., Merlau, D. J., Li, A., & Chen, H. (2025). Twin-2K-500: A data set for building digital twins of over 2,000 people based on their answers to over 500 questions. *Marketing Science*.
+Toubia, O., Gui, G. Z., Peng, T., Merlau, D. J., Li, A., & Chen, H. (2025). Database report: Twin-2K-500: A data set for building digital twins of over 2,000 people based on their answers to over 500 questions. *Marketing Science, 44*(6), 1446–1455. https://doi.org/10.1287/mksc.2025.0262
 
 Tversky, A., & Kahneman, D. (1974). Judgment under uncertainty: Heuristics and biases. *Science, 185*(4157), 1124–1131.
 
