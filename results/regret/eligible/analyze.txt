@@ -1,0 +1,51 @@
+dev decisive tests 174, test decisive tests 698, models 12
+random pick: normalised regret = 1.000, excess agreement = 0 by construction
+
+model                                dev_exc [CI]            test_exc [CI]          test_regret unusable
+anthropic/claude-haiku-5.5         +0.168 [+0.097,+0.243]  +0.136 [+0.104,+0.169]  0.810  0.0%
+deepseek/deepseek-v4-flash-0731    +0.168 [+0.093,+0.241]  +0.177 [+0.141,+0.213]  0.742  0.0%
+deepseek/deepseek-v4.1-flash       +0.185 [+0.110,+0.257]  +0.214 [+0.177,+0.249]  0.705  0.0%
+google/gemini-3.5-flash-lite       +0.087 [+0.019,+0.155]  +0.116 [+0.083,+0.154]  0.831  0.0%
+google/gemma-4-31b-it              +0.168 [+0.091,+0.241]  +0.207 [+0.170,+0.244]  0.707  0.0%
+minimax/minimax-m3.1-flash         +0.139 [+0.073,+0.208]  +0.165 [+0.130,+0.200]  0.765  0.0%
+openai/gpt-5.6-luna                +0.116 [+0.046,+0.189]  +0.118 [+0.082,+0.153]  0.821  0.0%
+openai/gpt-6-luna                  +0.036 [-0.029,+0.104]  +0.082 [+0.047,+0.116]  0.884  0.0%
+qwen/qwen3.7-flash                 +0.116 [+0.045,+0.187]  +0.158 [+0.124,+0.195]  0.768  0.0%
+qwen/qwen3.8-flash                 +0.219 [+0.148,+0.296]  +0.225 [+0.189,+0.262]  0.686  0.1%
+x-ai/grok-4.3                      +0.122 [+0.052,+0.195]  +0.161 [+0.127,+0.197]  0.764  0.0%
+z-ai/glm-5.3-flash                 +0.127 [+0.058,+0.198]  +0.152 [+0.116,+0.187]  0.779  0.0%
+
+Validation battery (dev 174 tests) -> deployment (test 698 tests)
+  Spearman(dev excess, test excess) = 0.86 (p=0.000, 12 models)
+  gate 'dev CI lower bound > 0': trusted 11/12; false-trust 0, false-reject 1
+
+ensemble of 12 models: test excess +0.187 CI (0.15168338108882523, 0.2243558978032474), regret 0.739
+bag-of-words ridge trained on 1665 dev tests: excess +0.174 CI (0.13743791786055398, 0.2102304202483285), regret 0.739
+shortest-headline heuristic: excess -0.034, regret 1.058
+
+selective ensemble: defer fraction -> (mean regret among trusted, regret per test counting deferred as 0)
+  defer 0.00: trusted regret 0.739, total regret/test 0.739
+  defer 0.07: trusted regret 0.721, total regret/test 0.668
+  defer 0.18: trusted regret 0.710, total regret/test 0.579
+  defer 0.28: trusted regret 0.708, total regret/test 0.514
+  defer 0.42: trusted regret 0.690, total regret/test 0.402
+  defer 0.50: trusted regret 0.689, total regret/test 0.345
+  defer 0.56: trusted regret 0.683, total regret/test 0.299
+  defer 0.69: trusted regret 0.634, total regret/test 0.193
+  defer 0.78: trusted regret 0.567, total regret/test 0.124
+  defer 0.90: trusted regret 0.446, total regret/test 0.047
+
+best model on dev: qwen/qwen3.8-flash (dev CI lower bound +0.148); best in hindsight: qwen/qwen3.8-flash
+Expected cost per test (regret + c x deferral), lower is better
+  c          all_human    random_pick naive_mean_mod naive_best_dev naive_ensemble            bow protocol_model protocol_selec   defer%
+  0.05           0.050          1.000          0.772          0.686          0.739          0.739          0.686          0.050   100%
+  0.10           0.100          1.000          0.772          0.686          0.739          0.739          0.686          0.100   100%
+  0.25           0.250          1.000          0.772          0.686          0.739          0.739          0.686          0.250   100%
+  0.50           0.500          1.000          0.772          0.686          0.739          0.739          0.686          0.500   100%
+  0.75           0.750          1.000          0.772          0.686          0.739          0.739          0.686          0.715   42%
+  1.00           1.000          1.000          0.772          0.686          0.739          0.739          0.686          0.759   13%
+
+Staleness (validate old version on dev, deploy new version on test):
+  openai/gpt-5.6-luna -> openai/gpt-6-luna: old dev +0.116, new dev +0.036; old test +0.118, new test +0.082
+  deepseek/deepseek-v4-flash-0731 -> deepseek/deepseek-v4.1-flash: old dev +0.168, new dev +0.185; old test +0.177, new test +0.214
+  qwen/qwen3.7-flash -> qwen/qwen3.8-flash: old dev +0.116, new dev +0.219; old test +0.158, new test +0.225

@@ -1,0 +1,18 @@
+698 tests, 8 models (same tests, same models, same draws)
+
+model                               no-persona exc  persona exc  no-pers regret  pers regret   regret diff (persona - no-persona) [95% CI]
+anthropic/claude-haiku-5.5                  +0.136       +0.013           0.810        0.984   +0.174 [+0.117,+0.229]
+deepseek/deepseek-v4.1-flash                +0.214       +0.049           0.705        0.938   +0.233 [+0.178,+0.291]
+google/gemini-3.5-flash-lite                +0.116       +0.006           0.831        1.000   +0.169 [+0.111,+0.227]
+google/gemma-4-31b-it                       +0.207       +0.016           0.707        0.979   +0.272 [+0.218,+0.325]
+minimax/minimax-m3.1-flash                  +0.165       +0.058           0.765        0.905   +0.140 [+0.082,+0.197]
+openai/gpt-5.6-luna                         +0.118       +0.049           0.821        0.932   +0.111 [+0.062,+0.161]
+openai/gpt-6-luna                           +0.082       -0.007           0.884        1.020   +0.136 [+0.092,+0.183]
+qwen/qwen3.8-flash                          +0.225       +0.066           0.686        0.902   +0.216 [+0.161,+0.272]
+
+pooled over 8 models: excess no-persona +0.158, persona +0.031
+  excess agreement, persona - no-persona: -0.127 [-0.148,-0.105]  (paper: persona worse by ~0.089)
+  normalised regret, persona - no-persona: +0.182 [+0.152,+0.210]
+
+ensemble of the 8 models: no-persona excess +0.192 regret 0.733; persona excess +0.025 regret 0.971; regret diff +0.238 [+0.184,+0.289]
+unusable share: persona 0.01%, no-persona 0.02%

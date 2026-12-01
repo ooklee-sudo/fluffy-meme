@@ -30,7 +30,7 @@ def signals(DEV, TEST, ds, ts, dev_t):
     from sklearn.feature_extraction.text import TfidfVectorizer
     from sklearn.linear_model import Ridge
     texts, ys = [], []
-    for t in json.load(open(dev_t)):
+    for t in [x for x in json.load(open(dev_t)) if A.is_eligible(x["test_id"])]:
         c = A.ctrs(t); mu = c.mean()
         for a in t["arms"]:
             texts.append(a["headline"] + " " + a["excerpt"]); ys.append(a["ctr"] / mu - 1)

@@ -23,7 +23,7 @@ R["ensemble"] = reg(ens)
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import Ridge
 texts, ys = [], []
-for t in json.load(open(dev_t)):
+for t in [x for x in json.load(open(dev_t)) if A.is_eligible(x["test_id"])]:
     c = A.ctrs(t); mu = c.mean()
     for a in t["arms"]:
         texts.append(a["headline"] + " " + a["excerpt"]); ys.append(a["ctr"] / mu - 1)
@@ -31,6 +31,13 @@ vec = TfidfVectorizer(ngram_range=(1, 2), min_df=3, sublinear_tf=True); X = vec.
 rid = Ridge(alpha=30.0).fit(X, ys)
 R["bow"] = reg(lambda i: rid.predict(vec.transform([a["headline"] + " " + a["excerpt"] for a in TEST[i]["arms"]])))
 R["mean_model"] = np.mean([R[m] for m in models], axis=0)
+dev_exc = {}
+for m in models:
+    v = [A.excess(DEV[i], int(np.argmax(ds[(m, i)]))) for i in DEV if (m, i) in ds]
+    dev_exc[m] = float(np.mean(v))
+SEL = max(dev_exc, key=dev_exc.get)                      # chosen on the validation sample
+BEST = min(models, key=lambda m: R[m].mean())             # best in hindsight on the held-out tests
+print(f"{len(ids)} held-out tests; validation tests {len(DEV)}; dev-selected = {SEL}; hindsight best = {BEST}\n")
 
 def paired(a, b, label):
     d = a - b
@@ -39,12 +46,12 @@ def paired(a, b, label):
     print(f"{label:55s} diff {d.mean():+.3f}  95% CI [{np.percentile(bm,2.5):+.3f}, {np.percentile(bm,97.5):+.3f}]")
 
 print("Normalised regret difference (negative = first policy better)")
-paired(R["bow"], R["qwen/qwen3.8-flash"], "BoW - dev-selected model (qwen3.8-flash)")
+paired(R["bow"], R[SEL], "BoW - dev-selected model")
 paired(R["bow"], R["mean_model"], "BoW - average single model")
 paired(R["bow"], R["ensemble"], "BoW - 12-model ensemble")
-paired(R["qwen/qwen3.8-flash"], R["mean_model"], "dev-selected - average model (value of dev selection)")
-paired(R["ensemble"], R["qwen/qwen3.8-flash"], "ensemble - dev-selected model")
-paired(R["qwen/qwen3.8-flash"], R["google/gemma-4-31b-it"], "dev-selected - hindsight-best model")
+paired(R[SEL], R["mean_model"], "dev-selected - average model (value of dev selection)")
+paired(R["ensemble"], R[SEL], "ensemble - dev-selected model")
+paired(R[SEL], R[BEST], "dev-selected - hindsight-best model")
 
 # selective deferral vs random deferral at tau fixed from dev quantile
 def gaps(tests, scores):

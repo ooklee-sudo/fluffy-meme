@@ -1,0 +1,63 @@
+tests with >= 2 arms: 698
+shrink=0.5, min_arms=2; normalised loss (random=1, oracle=0), best traffic share rho per policy
+
+== N = 5,000 impressions per test
+  dev_selected(qwen3.8) -> test top-2  loss 0.645  rho*=0.2   vs human-only: -0.099 [-0.129,-0.068]
+  ensemble -> test top-2               loss 0.655  rho*=0.2   vs human-only: -0.089 [-0.121,-0.057]
+  bag_of_words -> test top-2           loss 0.656  rho*=0.2   vs human-only: -0.089 [-0.118,-0.059]
+  bag_of_words -> test top-3           loss 0.675  rho*=0.4   vs human-only: -0.069 [-0.087,-0.052]
+  ensemble -> test top-3               loss 0.677  rho*=0.4   vs human-only: -0.067 [-0.085,-0.050]
+  dev_selected(qwen3.8) -> test top-3  loss 0.682  rho*=0.4   vs human-only: -0.062 [-0.079,-0.044]
+  dev_selected(qwen3.8) -> promote top-1 loss 0.686  rho*=0.0   vs human-only: -0.058 [-0.105,-0.005]
+  ensemble -> promote top-1            loss 0.739  rho*=0.0   vs human-only: -0.005 [-0.053,+0.043]
+  bag_of_words -> promote top-1        loss 0.739  rho*=0.0   vs human-only: -0.005 [-0.054,+0.046]
+  none(test all arms)                  loss 0.744  rho*=0.4   vs human-only: +0.000 [+0.000,+0.000]
+  random -> test top-3                 loss 0.791  rho*=0.4   vs human-only: +0.047 [+0.025,+0.070]
+  random -> test top-2                 loss 0.816  rho*=0.2   vs human-only: +0.072 [+0.038,+0.105]
+  random -> promote top-1              loss 0.967  rho*=0.0   vs human-only: +0.223 [+0.178,+0.268]
+
+== N = 20,000 impressions per test
+  bag_of_words -> test top-3           loss 0.501  rho*=0.2   vs human-only: -0.040 [-0.061,-0.018]
+  ensemble -> test top-3               loss 0.503  rho*=0.2   vs human-only: -0.039 [-0.060,-0.016]
+  dev_selected(qwen3.8) -> test top-3  loss 0.509  rho*=0.2   vs human-only: -0.033 [-0.056,-0.011]
+  dev_selected(qwen3.8) -> test top-2  loss 0.533  rho*=0.2   vs human-only: -0.008 [-0.041,+0.026]
+  none(test all arms)                  loss 0.541  rho*=0.2   vs human-only: +0.000 [+0.000,+0.000]
+  bag_of_words -> test top-2           loss 0.544  rho*=0.2   vs human-only: +0.002 [-0.034,+0.035]
+  ensemble -> test top-2               loss 0.544  rho*=0.2   vs human-only: +0.002 [-0.031,+0.036]
+  random -> test top-3                 loss 0.638  rho*=0.2   vs human-only: +0.096 [+0.070,+0.124]
+  dev_selected(qwen3.8) -> promote top-1 loss 0.686  rho*=0.0   vs human-only: +0.144 [+0.094,+0.192]
+  random -> test top-2                 loss 0.723  rho*=0.2   vs human-only: +0.182 [+0.142,+0.217]
+  ensemble -> promote top-1            loss 0.739  rho*=0.0   vs human-only: +0.198 [+0.150,+0.248]
+  bag_of_words -> promote top-1        loss 0.739  rho*=0.0   vs human-only: +0.198 [+0.150,+0.246]
+  random -> promote top-1              loss 0.967  rho*=0.0   vs human-only: +0.426 [+0.378,+0.474]
+
+== N = 100,000 impressions per test
+  none(test all arms)                  loss 0.279  rho*=0.2   vs human-only: +0.000 [+0.000,+0.000]
+  bag_of_words -> test top-3           loss 0.325  rho*=0.1   vs human-only: +0.046 [+0.020,+0.071]
+  ensemble -> test top-3               loss 0.329  rho*=0.1   vs human-only: +0.050 [+0.026,+0.077]
+  dev_selected(qwen3.8) -> test top-3  loss 0.334  rho*=0.1   vs human-only: +0.055 [+0.029,+0.081]
+  dev_selected(qwen3.8) -> test top-2  loss 0.433  rho*=0.1   vs human-only: +0.154 [+0.119,+0.191]
+  bag_of_words -> test top-2           loss 0.443  rho*=0.1   vs human-only: +0.164 [+0.127,+0.200]
+  ensemble -> test top-2               loss 0.446  rho*=0.1   vs human-only: +0.166 [+0.129,+0.204]
+  random -> test top-3                 loss 0.486  rho*=0.1   vs human-only: +0.206 [+0.175,+0.241]
+  random -> test top-2                 loss 0.640  rho*=0.1   vs human-only: +0.360 [+0.318,+0.402]
+  dev_selected(qwen3.8) -> promote top-1 loss 0.686  rho*=0.0   vs human-only: +0.406 [+0.356,+0.458]
+  ensemble -> promote top-1            loss 0.739  rho*=0.0   vs human-only: +0.460 [+0.410,+0.509]
+  bag_of_words -> promote top-1        loss 0.739  rho*=0.0   vs human-only: +0.460 [+0.413,+0.506]
+  random -> promote top-1              loss 0.967  rho*=0.0   vs human-only: +0.688 [+0.640,+0.735]
+
+== N = 500,000 impressions per test
+  none(test all arms)                  loss 0.117  rho*=0.1   vs human-only: +0.000 [+0.000,+0.000]
+  bag_of_words -> test top-3           loss 0.219  rho*=0.05  vs human-only: +0.102 [+0.076,+0.133]
+  ensemble -> test top-3               loss 0.221  rho*=0.05  vs human-only: +0.105 [+0.078,+0.133]
+  dev_selected(qwen3.8) -> test top-3  loss 0.227  rho*=0.05  vs human-only: +0.111 [+0.083,+0.140]
+  dev_selected(qwen3.8) -> test top-2  loss 0.379  rho*=0.05  vs human-only: +0.263 [+0.224,+0.300]
+  bag_of_words -> test top-2           loss 0.389  rho*=0.05  vs human-only: +0.273 [+0.236,+0.311]
+  random -> test top-3                 loss 0.390  rho*=0.05  vs human-only: +0.273 [+0.236,+0.311]
+  ensemble -> test top-2               loss 0.392  rho*=0.05  vs human-only: +0.276 [+0.236,+0.315]
+  random -> test top-2                 loss 0.592  rho*=0.05  vs human-only: +0.475 [+0.431,+0.517]
+  dev_selected(qwen3.8) -> promote top-1 loss 0.686  rho*=0.0   vs human-only: +0.569 [+0.517,+0.620]
+  ensemble -> promote top-1            loss 0.739  rho*=0.0   vs human-only: +0.623 [+0.577,+0.672]
+  bag_of_words -> promote top-1        loss 0.739  rho*=0.0   vs human-only: +0.623 [+0.573,+0.673]
+  random -> promote top-1              loss 0.967  rho*=0.0   vs human-only: +0.851 [+0.805,+0.897]
+

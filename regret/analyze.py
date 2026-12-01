@@ -14,10 +14,18 @@ import numpy as np
 
 rng = np.random.default_rng(0)
 
+# Optional registered-eligibility filter (C2 exclusion rules): path to a JSON list of eligible test ids.
+_E = __import__("os").environ.get("ELIGIBLE_IDS")
+ELIG = set(json.load(open(_E))) if _E else None
+
+
+def is_eligible(tid):
+    return ELIG is None or tid in ELIG
+
 
 # ---------------------------------------------------------------- data
 def load_tests(path, ids=None):
-    t = [x for x in json.load(open(path)) if x["decisive"]]
+    t = [x for x in json.load(open(path)) if x["decisive"] and is_eligible(x["test_id"])]
     if ids is not None:
         t = [x for x in t if x["test_id"] in ids]
     return {x["test_id"]: x for x in t}
@@ -152,7 +160,7 @@ def main():
     from sklearn.linear_model import Ridge
     all_dev = [x for x in json.load(open(dev_t))]  # includes non-decisive
     texts, ys = [], []
-    for t in all_dev:
+    for t in [x for x in all_dev if is_eligible(x["test_id"])]:
         c = ctrs(t); m_ = c.mean()
         for a in t["arms"]:
             texts.append(a["headline"] + " " + a["excerpt"]); ys.append(a["ctr"] / m_ - 1)
@@ -165,7 +173,7 @@ def main():
         return rid.predict(vec.transform([a["headline"] + " " + a["excerpt"] for a in t["arms"]]))
     b_ch = choice_from_score(TEST, bow)
     _, breg, bexc = evaluate(TEST, b_ch)
-    print(f"bag-of-words ridge trained on {len(all_dev)} dev tests: excess {bexc.mean():+.3f} CI {boot_ci(bexc)}, regret {breg.mean():.3f}")
+    print(f"bag-of-words ridge trained on {sum(is_eligible(x["test_id"]) for x in all_dev)} dev tests: excess {bexc.mean():+.3f} CI {boot_ci(bexc)}, regret {breg.mean():.3f}")
     res["bow"] = dict(test_excess=float(bexc.mean()), test_regret=float(breg.mean()))
 
     def short(i):
