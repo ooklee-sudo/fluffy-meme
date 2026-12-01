@@ -93,6 +93,9 @@ def main():
     dev_ids = {i for _, i in dev_scores}
     test_ids = {i for _, i in test_scores}
     DEV, TEST = load_tests(dev_t, dev_ids), load_tests(test_t, test_ids)
+    overlap = set(DEV) & set(TEST)
+    if overlap and "--allow-overlap" not in sys.argv:
+        raise SystemExit(f"dev/test overlap: {len(overlap)} tests (pass --allow-overlap only for debugging)")
     print(f"dev decisive tests {len(DEV)}, test decisive tests {len(TEST)}, models {len(models)}")
     res = {"n_dev": len(DEV), "n_test": len(TEST), "models": {}}
 
