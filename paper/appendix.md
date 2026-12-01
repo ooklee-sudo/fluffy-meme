@@ -128,7 +128,7 @@ study; JSON object parsed from the first brace to the last.
 ### B2. Stimuli (confirmatory booklet, nine items)
 
 
-Each respondent saw all nine items in random order, each in one randomly assigned condition. Human benchmark conditions were identical in wording. The text below is reproduced as it appears in the study materials, with options in order.
+Each respondent saw all nine items in random order, each in one randomly assigned condition. Human benchmark conditions were identical in wording. The text below is reproduced as it appears in the study materials, with options in order. Some of the stored strings contain HTML character references (for example \&rsquo; for an apostrophe). They are inherited from the survey text of the Twin-2K-500 mega-study, whose distributed survey text contains the same references (default items: \&rsquo;, \&lsquo;, \&mdash;, \&#39;; context-effects items: \&rsquo;). The default items contain them in both conditions. In the television item of the attraction paradigm, the binary condition contains them in about half of the mega-study survey texts (168 of 334) and the three-option condition contains none (0 of 167). Section D7 reports a sensitivity check.
 
 
 **anch_africa / high / question 1**
@@ -1051,6 +1051,58 @@ All tables in this section use the 698 held-out and 174 validation decisive test
 | Same, N = 20,000 | +0.043 [+0.018, +0.068] | +0.044 [+0.025, +0.063] |
 
 *Notes.* Values are as reported by the analysis scripts for each sample; intervals are 95% bootstrap intervals over tests. The conclusions about personas and about the pattern of costs across traffic levels are the same in both samples.
+
+
+### D7. Sensitivity to HTML character references in the stimuli
+
+*Purpose and design.* Some stored stimulus strings contain HTML character references (Section B2). We cannot tell from the stored outputs whether this changed the twins' answers, so we ran a post hoc sensitivity check. It uses the default items (both conditions) and the television attraction item, in the style of the C1 prompt (the persona system prompt of B1 with a demographics-only persona, and the template B user message), with one item per prompt. For every model and cell we collected 150 responses with the stimulus text as stored and 150 with the text decoded (for example \&rsquo; replaced by an apostrophe). The persona drawn for a given response index was the same in both versions. The models are the five used in C1; temperature 0.7, low reasoning effort, 4,000 output tokens; 8,250 calls, of which 288 (3.5 percent) could not be parsed and were dropped. Default effect = share of the default-consistent target choice (donor; green supplier) under opt-out minus under opt-in, in percentage points. Attraction effect (television item) = log odds ratio of choosing the target (HD-558) with the decoy minus without it; the binary condition is the one that contains references. This check differs from C1 in using single-item prompts, 150 responses per cell, and one prompt template, so it is not a replication of C1.
+
+
+**Table D16. Default effects (percentage points) with the stimulus text as stored and decoded (human: organ donation +4.4, green energy +24.7).**
+
+| Model | Default | As stored [95% CI] | Decoded [95% CI] | Difference, stored - decoded [95% CI] |
+|---|---|---|---|---|
+| Claude Haiku 5.5 | organ donation | +45.3 [+37.3, +53.3] | +25.3 [+18.0, +33.3] | +20.0 [+8.7, +30.7] |
+| Gemini 3.7 Flash | organ donation | +2.0 [-6.5, +9.5] | +4.0 [-1.3, +10.0] | -2.0 [-11.9, +7.2] |
+| Llama 4 Maverick | organ donation | +8.0 [-3.3, +18.0] | +8.7 [-2.0, +18.7] | -0.7 [-16.0, +13.3] |
+| GPT-5.6 luna | organ donation | +25.3 [+17.3, +33.3] | +31.3 [+24.0, +39.3] | -6.0 [-17.3, +4.7] |
+| Grok 4.3 | organ donation | -1.3 [-10.0, +7.3] | -8.0 [-16.7, +0.0] | +6.7 [-5.3, +18.7] |
+| Claude Haiku 5.5 | green energy | -24.7 [-33.3, -15.3] | -15.3 [-26.0, -5.3] | -9.3 [-22.7, +5.3] |
+| Gemini 3.7 Flash | green energy | +2.7 [-8.7, +14.0] | -1.8 [-16.0, +11.4] | +4.4 [-13.2, +22.2] |
+| Llama 4 Maverick | green energy | -25.3 [-35.3, -14.7] | -36.0 [-46.7, -25.3] | +10.7 [-3.3, +26.0] |
+| GPT-5.6 luna | green energy | -52.7 [-62.0, -43.3] | -16.7 [-28.0, -6.0] | -36.0 [-50.0, -21.3] |
+| Grok 4.3 | green energy | +8.7 [-2.0, +19.3] | +10.0 [-1.4, +21.3] | -1.3 [-16.7, +14.7] |
+
+*Notes.* Pooled over the five models, the mean difference (stored minus decoded) is +3.6 points [-1.5, +8.7] for organ donation and -6.3 points [-12.8, +1.2] for green energy. Intervals are 95% bootstrap intervals over responses.
+
+
+**Table D17. Television attraction effect (log odds ratio) with the binary condition as stored and decoded.**
+
+| Model | As stored [95% CI] | Decoded [95% CI] | Difference [95% CI] |
+|---|---|---|---|
+| Claude Haiku 5.5 | +0.90 [+0.42, +1.40] | +0.44 [-0.05, +0.93] | +0.47 [-0.22, +1.14] |
+| Gemini 3.7 Flash | +1.61 [+1.07, +2.21] | +1.65 [+1.12, +2.31] | -0.04 [-0.92, +0.78] |
+| Llama 4 Maverick | -1.44 [-1.97, -0.98] | -1.86 [-2.36, -1.39] | +0.41 [-0.27, +1.11] |
+| GPT-5.6 luna | +3.83 [+3.26, +4.23] | +3.43 [+2.68, +3.89] | +0.40 [-0.34, +1.21] |
+| Grok 4.3 | +0.84 [+0.30, +1.41] | +0.84 [+0.33, +1.42] | +0.00 [-0.77, +0.82] |
+
+*Notes.* The three-option condition contains no references. The human attraction effect pooled over three scenarios is 0.37.
+
+
+**Table D18. Contrast used for P3, (twin green - human green) minus (twin organ - human organ), in percentage points (predicted negative).**
+
+| Model | As stored | Decoded |
+|---|---|---|
+| Claude Haiku 5.5 | -90.3 | -60.9 |
+| Gemini 3.7 Flash | -19.6 | -26.1 |
+| Llama 4 Maverick | -53.6 | -64.9 |
+| GPT-5.6 luna | -98.3 | -68.3 |
+| Grok 4.3 | -10.3 | -2.3 |
+
+*Notes.* Human effects: green energy +24.7 and organ donation +4.4 points.
+
+
+*Reading.* Decoding the references changed two of the ten default estimates materially: the organ-donation default of Claude Haiku 5.5 and the green-energy default of GPT-5.6 luna. The other eight estimates, the pooled differences, and all five attraction differences are within sampling error. The sign of the P3 contrast is the same for all five models, as stored and decoded, although for Grok 4.3 it is close to zero when decoded. The model-specific default results of Study 1 should therefore be read with this sensitivity in mind. A full test would repeat C1 with decoded stimuli.
 
 
 ## E. Data Quality, Exclusions, and Known Issues

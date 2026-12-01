@@ -80,7 +80,7 @@ md.append("""*Study D prompts.* Study D used the C2 prompts with three draws per
 """)
 
 md.append("### B2. Stimuli (confirmatory booklet, nine items)\n")
-md.append("Each respondent saw all nine items in random order, each in one randomly assigned condition. Human benchmark conditions were identical in wording. The text below is reproduced as it appears in the study materials, with options in order.\n")
+md.append("Each respondent saw all nine items in random order, each in one randomly assigned condition. Human benchmark conditions were identical in wording. The text below is reproduced as it appears in the study materials, with options in order. Some of the stored strings contain HTML character references (for example \\&rsquo; for an apostrophe). They are inherited from the survey text of the Twin-2K-500 mega-study, whose distributed survey text contains the same references (default items: \\&rsquo;, \\&lsquo;, \\&mdash;, \\&#39;; context-effects items: \\&rsquo;). The default items contain them in both conditions. In the television item of the attraction paradigm, the binary condition contains them in about half of the mega-study survey texts (168 of 334) and the three-option condition contains none (0 of 167). Section D7 reports a sensitivity check.\n")
 i0 = next(i for i, l in enumerate(mat) if l.strip().startswith("B2. Stimuli"))
 st = [l.strip() for l in mat[i0 + 1:] if l.strip()]
 st = st[st.index(next(x for x in st if x.startswith("anch_africa"))):]
@@ -357,6 +357,30 @@ rowsC = [
 md.append(table("Table D15. Rule-compliant samples (final) compared with the first analysis, which did not apply the registered exclusion rules.",
                 ["Statistic", "Rule-compliant (final)", "Unrestricted (first analysis)"], [(lab, dE[k], dU[k]) for lab, k in rowsC],
                 "Values are as reported by the analysis scripts for each sample; intervals are 95% bootstrap intervals over tests. The conclusions about personas and about the pattern of costs across traffic levels are the same in both samples."))
+
+
+ej = json.load(open(f"{R}/entity_check.json"))
+def ci(c, d=1): return f"[{c[0]:+.{d}f}, {c[1]:+.{d}f}]"
+nm = {"anthropic/claude-haiku-5.5": "Claude Haiku 5.5", "google/gemini-3.7-flash": "Gemini 3.7 Flash", "meta-llama/llama-4-maverick": "Llama 4 Maverick",
+      "openai/gpt-5.6-luna": "GPT-5.6 luna", "x-ai/grok-4.3": "Grok 4.3"}
+md.append("""### D7. Sensitivity to HTML character references in the stimuli
+
+*Purpose and design.* Some stored stimulus strings contain HTML character references (Section B2). We cannot tell from the stored outputs whether this changed the twins' answers, so we ran a post hoc sensitivity check. It uses the default items (both conditions) and the television attraction item, in the style of the C1 prompt (the persona system prompt of B1 with a demographics-only persona, and the template B user message), with one item per prompt. For every model and cell we collected 150 responses with the stimulus text as stored and 150 with the text decoded (for example &rsquo; replaced by an apostrophe). The persona drawn for a given response index was the same in both versions. The models are the five used in C1; temperature 0.7, low reasoning effort, 4,000 output tokens; 8,250 calls, of which 288 (3.5 percent) could not be parsed and were dropped. Default effect = share of the default-consistent target choice (donor; green supplier) under opt-out minus under opt-in, in percentage points. Attraction effect (television item) = log odds ratio of choosing the target (HD-558) with the decoy minus without it; the binary condition is the one that contains references. This check differs from C1 in using single-item prompts, 150 responses per cell, and one prompt template, so it is not a replication of C1.
+""".replace("&rsquo;", "\\&rsquo;"))
+md.append(table("Table D16. Default effects (percentage points) with the stimulus text as stored and decoded (human: organ donation +4.4, green energy +24.7).",
+                ["Model", "Default", "As stored [95% CI]", "Decoded [95% CI]", "Difference, stored - decoded [95% CI]"],
+                [(nm[r["model"]], "organ donation" if r["item"] == "organ" else "green energy", f"{r['raw']:+.1f} {ci(r['raw_ci'])}", f"{r['dec']:+.1f} {ci(r['dec_ci'])}",
+                  f"{r['diff']:+.1f} {ci(r['diff_ci'])}") for r in sorted(ej["default"], key=lambda r: (r["item"] != "organ", r["model"]))],
+                f"Pooled over the five models, the mean difference (stored minus decoded) is {ej['pooled']['organ']['mean']:+.1f} points {ci(ej['pooled']['organ']['ci'])} for organ donation and {ej['pooled']['green']['mean']:+.1f} points {ci(ej['pooled']['green']['ci'])} for green energy. Intervals are 95% bootstrap intervals over responses."))
+md.append(table("Table D17. Television attraction effect (log odds ratio) with the binary condition as stored and decoded.",
+                ["Model", "As stored [95% CI]", "Decoded [95% CI]", "Difference [95% CI]"],
+                [(nm[r["model"]], f"{r['raw']:+.2f} {ci(r['raw_ci'], 2)}", f"{r['dec']:+.2f} {ci(r['dec_ci'], 2)}", f"{r['diff']:+.2f} {ci(r['diff_ci'], 2)}") for r in ej["attraction"]],
+                "The three-option condition contains no references. The human attraction effect pooled over three scenarios is 0.37."))
+md.append(table("Table D18. Contrast used for P3, (twin green - human green) minus (twin organ - human organ), in percentage points (predicted negative).",
+                ["Model", "As stored", "Decoded"], [(nm[r["model"]], f"{r['raw']:+.1f}", f"{r['dec']:+.1f}") for r in ej["p3"]],
+                "Human effects: green energy +24.7 and organ donation +4.4 points."))
+md.append("""*Reading.* Decoding the references changed two of the ten default estimates materially: the organ-donation default of Claude Haiku 5.5 and the green-energy default of GPT-5.6 luna. The other eight estimates, the pooled differences, and all five attraction differences are within sampling error. The sign of the P3 contrast is the same for all five models, as stored and decoded, although for Grok 4.3 it is close to zero when decoded. The model-specific default results of Study 1 should therefore be read with this sensitivity in mind. A full test would repeat C1 with decoded stimuli.
+""")
 
 # ------------------------------------------------------------------ E
 md.append("""## E. Data Quality, Exclusions, and Known Issues
