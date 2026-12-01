@@ -10,6 +10,8 @@ URL = "https://openrouter.ai/api/v1/chat/completions"
 SYSTEM = "You are a typical adult in the United States who uses social media."
 LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 lock = threading.Lock()
+import os
+PERSONAS = json.load(open(os.environ["PERSONA_FILE"])) if os.environ.get("PERSONA_FILE") else None
 
 
 def build_prompt(arms, rng):
@@ -27,10 +29,10 @@ def build_prompt(arms, rng):
     return msg, order
 
 
-def call(model, msg, max_tokens=4000, temperature=0.7, retries=4):
+def call(model, msg, max_tokens=4000, temperature=0.7, retries=4, system=SYSTEM):
     body = json.dumps(dict(model=model, temperature=temperature, max_tokens=max_tokens,
                            reasoning={"effort": "low"},
-                           messages=[{"role": "system", "content": SYSTEM}, {"role": "user", "content": msg}])).encode()
+                           messages=[{"role": "system", "content": system}, {"role": "user", "content": msg}])).encode()
     for k in range(retries):
         try:
             req = urllib.request.Request(URL, body, {"Authorization": "Bearer dummy", "Content-Type": "application/json"})
@@ -83,14 +85,19 @@ def main():
         m, t, d = job
         r = random.Random(zlib.crc32(f"{t['test_id']}|{d}".encode()))
         msg, order = build_prompt(t["arms"], r)
+        system, pid = SYSTEM, None
+        if PERSONAS:
+            pid = zlib.crc32(f"persona|{t['test_id']}|{d}".encode()) % len(PERSONAS)
+            system = ("Role-play the real person described below and stay in character. Respond the way this "
+                      "individual realistically would, without commenting as an AI.\n\nPerson:\n" + PERSONAS[pid])
         v, cost = None, 0.0
         for _ in range(3):  # re-ask on truncated / malformed JSON
-            txt, c = call(m, msg)
+            txt, c = call(m, msg, system=system)
             cost += c
             v = parse(txt, len(t["arms"]))
             if v is not None:
                 break
-        row = dict(model=m, test_id=t["test_id"], draw=d, order=order, pred=v, cost=cost)
+        row = dict(model=m, test_id=t["test_id"], draw=d, order=order, pred=v, cost=cost, persona=pid)
         # map letters back to arm index: arm order[j] got letter j
         if v is not None:
             pred_by_arm = [None] * len(order)
