@@ -27,8 +27,9 @@ def build_prompt(arms, rng):
     return msg, order
 
 
-def call(model, msg, max_tokens=300, temperature=0.7, retries=4):
+def call(model, msg, max_tokens=4000, temperature=0.7, retries=4):
     body = json.dumps(dict(model=model, temperature=temperature, max_tokens=max_tokens,
+                           reasoning={"effort": "low"},
                            messages=[{"role": "system", "content": SYSTEM}, {"role": "user", "content": msg}])).encode()
     for k in range(retries):
         try:
@@ -70,7 +71,8 @@ def main():
     try:
         for line in open(out):
             r = json.loads(line)
-            done.add((r["model"], r["test_id"], r["draw"]))
+            if r["pred"] is not None:  # failed rows are retried on resume
+                done.add((r["model"], r["test_id"], r["draw"]))
     except FileNotFoundError:
         pass
     jobs = [(m, t, d) for m in models for t in tests for d in range(draws) if (m, t["test_id"], d) not in done]
@@ -102,7 +104,7 @@ def main():
             if (total[1] + total[2]) % 200 == 0:
                 print(f"  {total[1]+total[2]} done, fail {total[2]}, cost ${total[0]:.3f}", flush=True)
 
-    with ThreadPoolExecutor(16) as ex:
+    with ThreadPoolExecutor(int(__import__("os").environ.get("THREADS", "48"))) as ex:
         list(ex.map(work, jobs))
     print(f"finished: ok {total[1]}, fail {total[2]}, cost ${total[0]:.3f}")
 
