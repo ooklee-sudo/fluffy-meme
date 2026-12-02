@@ -18,6 +18,7 @@ Usage: python3 real_loop.py --seed 0 [--model qwen2.5-0.5b] [--days 150] [--smok
 """
 import argparse
 import copy
+import functools
 import json
 import random
 import time
@@ -48,6 +49,9 @@ def main():
     if a.smoke:
         world.dyn, world.static = world.dyn[:60], world.static[:20]
     tok, model = C.load(a.model, device)
+    _encode = C.encode                                    # tokenization is cached: prompts and candidates never change
+    cached = functools.lru_cache(maxsize=None)(lambda p, s: tuple(_encode(tok, p, s)[0]) + (_encode(tok, p, s)[1],))
+    C.encode = lambda _tok, p, s: (list(cached(p, s)[:-1]), cached(p, s)[-1])
     hp = C.MODELS[a.model][1]
     p_total = sum(p.numel() for p in model.parameters())
     rng = random.Random(a.seed)
@@ -64,9 +68,17 @@ def main():
             break
     deployed = copy.deepcopy(model.state_dict())
 
-    def total(t, m):
-        d, s = C.error(m, tok, world, t, device), C.static_error(m, tok, world, device)
+    static_cache = {}
+
+    def total(t, m):                                      # the static error changes only when the model changes
+        d = C.error(m, tok, world, t, device)
+        key = id(m), version[0]
+        if key not in static_cache:
+            static_cache.clear()
+            static_cache[key] = C.static_error(m, tok, world, device)
+        s = static_cache[key]
         return C.total_error(d, s, world), d, s
+    version = [0]
     base_total = total(0, model)[0]
 
     def full_ref_flop(t):                                 # cost of a full fine-tune on the current facts = 1000 units
@@ -75,6 +87,7 @@ def main():
         return 6 * p_total * toks
 
     def apply(kind, m, t):
+        version[0] += 1
         cur = [(f["prompt"], world.value(f, t)) for f in world.dyn]
         if kind == "lora":
             from peft import LoraConfig, get_peft_model
@@ -98,6 +111,7 @@ def main():
     for name in a.policies.split(","):
         model.load_state_dict(deployed)
         m = model
+        version[0] += 1
         prng = random.Random(1000 + a.seed)               # same failure draws for every run of this policy
         cost, xs, log, last, pending = 0.0, [], [], 0, None
         for t in range(a.days + 1):
