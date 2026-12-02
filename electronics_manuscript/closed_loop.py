@@ -32,25 +32,36 @@ HERE = Path(__file__).parent
 RES = HERE / "experiments" / "results"
 MENU = ["noop", "edit", "lora", "full"]
 ALPHAS = (1.0, 3.0, 10.0)
+WEIGHTS = (0.0, 0.5, 1.0, 2.0, 4.0)
 LOG_SHARE = 0.7
 
 
-def calibrate(world, model, accounting="cost5"):
+def calibrate(world, model, accounting="cost5", w_static=1.0):
+    """w_static weights the error on the static (retention) suite in the degradation index:
+    X_w = (n_d * S + w_static * n_s * G) / (n_d + n_s), in percentage points of the fact-weighted error.
+    w_static = 1 is the fact-share weighting used in the paper (X = total error); other values test additivity."""
     rs = [json.load(open(f)) for f in sorted(glob.glob(str(RES / f"{world}_{model}_seed[0-9].json")))]
     stats = json.load(open(RES / "dataset_stats.json"))
     lam = np.mean([stats[f"synthetic_seed{r['seed']}"]["events_per_unit"] for r in rs]) if world == "synthetic" \
         else stats["wikidata"]["events_per_unit"]
-    slope = np.mean([r["slope_no_retrieval"][0] for r in rs])
-    floor = np.mean([np.mean([x["total_after"] for x in r["mechanisms"]["full"]]) for r in rs])
+    n_d, n_s = rs[0]["n_dynamic"], rs[0]["n_static"]
+    share_d = n_d / (n_d + n_s)
+
+    def X(x, when):
+        return share_d * x[f"dyn_{when}"] + w_static * (1 - share_d) * x[f"static_{when}"]
+    slope_dyn = np.mean([r["slope_no_retrieval"][0] for r in rs])
+    slope = slope_dyn * share_d                      # staleness growth in units of the degradation index
+    floor = np.mean([X(x, "after") for r in rs for x in r["mechanisms"]["full"]])
     rho, cost = {}, {"noop": 0.0, "full": 1000.0}
     for m in ("edit", "lora"):
         # pooled ratio: mean error removed over mean excess error before the intervention (robust to small excesses)
-        before = np.mean([x["total_before"] for r in rs for x in r["mechanisms"][m]])
-        after = np.mean([x["total_after"] for r in rs for x in r["mechanisms"][m]])
+        before = np.mean([X(x, "before") for r in rs for x in r["mechanisms"][m]])
+        after = np.mean([X(x, "after") for r in rs for x in r["mechanisms"][m]])
         rho[m] = float(min((before - after) / max(before - floor, 1e-9), 1.0))
         cost[m] = float(np.mean([np.mean([x[accounting] for x in r["mechanisms"][m]]) for r in rs]))
-    return {"world": world, "model": model, "n_seeds": len(rs), "unit": rs[0]["unit"], "lam": float(lam),
-            "slope": float(slope), "step": float(slope / lam), "absorb": float(np.mean([r["absorbed_share"] for r in rs])),
+    return {"world": world, "model": model, "n_seeds": len(rs), "unit": rs[0]["unit"], "lam": float(lam), "w_static": w_static,
+            "slope_dyn": float(slope_dyn), "slope": float(slope), "step": float(slope / lam),
+            "absorb": float(np.mean([r["absorbed_share"] for r in rs])),
             "floor": float(floor), "rho": rho, "cost": cost, "units_per_year": 365 if world == "synthetic" else 12,
             "horizon_years": 10 if world == "synthetic" else 100}   # >= 40 maintenance cycles in both worlds
 
@@ -130,6 +141,24 @@ class Model:
                 "per_year": {a: float(v.mean() / years) for a, v in n.items()}}
 
     # policies ---------------------------------------------------------------------------
+    def evaluate(self, alpha, acts, tol=1e-7):
+        """Average cost of a fixed stationary policy (list of (action, rag) per state, no retrieval)."""
+        pm = self.pmf(self.lam)
+        idx = np.arange(self.nx)
+        post = np.array([self.post[a][i] for i, (a, _) in enumerate(acts)])
+        c = np.array([self.cost[a] for a, _ in acts])
+        V = np.zeros(self.nx)
+        loss = alpha * self.step * self.X
+        for _ in range(500000):
+            TV = loss + c + self.expect(V, pm)[post]
+            D = TV - V
+            lo, hi = D.min(), D.max()
+            V = V + 0.5 * D
+            V -= V[0]
+            if hi - lo < tol:
+                break
+        return 0.5 * (lo + hi)
+
     def table(self, acts):
         lut = np.array([a for a, _ in acts], dtype=object)
         return lambda x, s, l: lut[np.minimum(x, self.nx - 1)]
@@ -199,6 +228,11 @@ def evaluate(p, alphas=ALPHAS, counts=None, rag=True, verbose=True):
             pols[f"Calendar, {name}"] = M.rule("since", T, ra)
         pols["Calendar, best period"] = M.rule("since", T_best, ra)
         pols["Drift alarm, best trigger"] = M.rule("logged", k_best, ra)
+        # threshold structure with a non-optimal value: the MDP's action at half and twice its optimal threshold
+        act = next(a for a in ("lora", "full") if thr[a] is not None)
+        thr_units = thr[act] / M.step
+        pols["Threshold structure, value x0.5"] = M.rule("x", 0.5 * thr_units, act)
+        pols["Threshold structure, value x2"] = M.rule("x", 2.0 * thr_units, act)
         if counts is not None:
             pols["Error threshold, best"] = M.rule("x", base[ra]["x"], ra)
         res = {n: M.simulate(pol, alpha, counts=counts) for n, pol in pols.items()}
@@ -243,6 +277,25 @@ def main():
             print(f"== {key}: n={p['n_seeds']} step {p['step']:.4f} pp/event, lam {p['lam']:.2f}/{p['unit']}, absorb {p['absorb']:.3f}, "
                   f"floor {p['floor']:.2f}, rho {p['rho']}, cost {p['cost']}", flush=True)
             out["results"][key] = evaluate(p, alphas=ALPHAS if model == "qwen2.5-0.5b" else (3.0,), rag=(model == "qwen2.5-0.5b"))
+    # additivity: weight of forgetting in the degradation index (alpha = 3), policy optimal for w = 1 evaluated under w
+    out["additivity"] = {}
+    for world in ("synthetic", "wikidata"):
+        for model in models:
+            M1 = Model(calibrate(world, model))
+            g1, acts1 = M1.rvi(3.0, MENU)
+            row = {}
+            for w in WEIGHTS:
+                pw = calibrate(world, model, w_static=w)
+                Mw = Model(pw)
+                gw, actsw = Mw.rvi(3.0, MENU)
+                g_mis = Mw.evaluate(3.0, acts1)
+                used = sorted({a for a, _ in actsw[:int(80 / Mw.step)]} - {"noop"})
+                row[str(w)] = {"rho": pw["rho"], "floor": pw["floor"], "g_opt": gw, "g_policy_w1": g_mis,
+                               "loss_pct": 100 * (g_mis - gw) / gw, "actions": used,
+                               "threshold_pp": next((i * Mw.step for i, (b, _) in enumerate(actsw) if b != "noop"), None)}
+                print(f"  additivity {world}/{model} w={w}: rho {pw['rho']}, opt {gw:.2f} actions {used}, "
+                      f"w=1 policy {g_mis:.2f} (+{row[str(w)]['loss_pct']:.2f}%)", flush=True)
+            out["additivity"][f"{world}/{model}"] = row
     counts, c = real_counts()
     out["real_drift"]["monthly_counts_2020_2024"] = c.tolist()
     for model in models:

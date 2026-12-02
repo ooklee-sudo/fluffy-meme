@@ -81,7 +81,9 @@ q = CL["results"]["synthetic/qwen2.5-0.5b"]
 names = [("MDP-optimal, measured menu", "MDP-optimal (cost per day)"), ("MDP-optimal, no-op/full only", "MDP-optimal without LoRA (no-op/full only)"),
          ("Closed-form threshold (12)", "Closed-form threshold \\eqref{eq:sqrt}"), ("Calendar, weekly", "Calendar, weekly"),
          ("Calendar, monthly", "Calendar, monthly"), ("Calendar, quarterly", "Calendar, quarterly"),
-         ("Calendar, best period", "Calendar, best period"), ("Drift alarm, best trigger", "Drift alarm, best trigger")]
+         ("Calendar, best period", "Calendar, best period"), ("Drift alarm, best trigger", "Drift alarm, best trigger"),
+         ("Threshold structure, value x0.5", "Optimal action, threshold at half its optimal value"),
+         ("Threshold structure, value x2", "Optimal action, threshold at twice its optimal value")]
 rows = []
 for key, label in names:
     cells = []
@@ -109,10 +111,63 @@ for w, wl in WORLDS:
         f = lambda e: f"{e:.1f}" if e >= 0.05 else ("0.0" if e > -0.05 else f"$-${-e:.1f}")
         rows.append(f"{wl if i == 0 else ''} & {ml} & {used} & {P['MDP-optimal, measured menu']['mean']:.1f} & "
                     f"{f(P['MDP-optimal, no-op/full only']['excess_pct'])} & {f(P['Closed-form threshold (12)']['excess_pct'])} & "
-                    f"{f(P['Calendar, best period']['excess_pct'])} & {cal_rng}\\\\")
+                    f"{f(P['Calendar, best period']['excess_pct'])} & {f(P['Threshold structure, value x0.5']['excess_pct'])} / "
+                    f"{f(P['Threshold structure, value x2']['excess_pct'])} & {cal_rng}\\\\")
     if w == "synthetic":
         rows.append("\\midrule")
 out["allconfig_rows"] = "\n".join(rows)
 json.dump(out, open(HERE / "case_tables.json", "w"), indent=1)
 for k, v in out.items():
     print(f"%% {k}\n{v}\n")
+
+# measured inputs: drift decomposition (first changes of each fact) and mechanism effectiveness (pooled, bootstrap CI)
+I = json.load(open(HERE / "experiments/results/identifiability.json"))["summary"]
+rng = np.random.default_rng(0)
+
+
+def rho_of(rs, mech):
+    floor = np.mean([x["total_after"] for r in rs for x in r["mechanisms"]["full"]])
+    b = np.mean([x["total_before"] for r in rs for x in r["mechanisms"][mech]])
+    a = np.mean([x["total_after"] for r in rs for x in r["mechanisms"][mech]])
+    return min((b - a) / max(b - floor, 1e-9), 1.0)
+
+
+def iv(d, f=3):
+    s = lambda v: f"$-${-v:.{f}f}" if v < 0 else f"{v:.{f}f}"
+    return f"{s(d['mean'])} ({s(d['lo'])}, {s(d['hi'])})"
+
+
+rows = []
+for w, wl in WORLDS:
+    for i, (m, ml) in enumerate(MODELS):
+        s = I[f"{w}/{m}/first"]
+        rs = [json.load(open(f)) for f in sorted((HERE / "experiments/results").glob(f"{w}_{m}_seed[0-9].json"))]
+        cells = []
+        for mech in ("edit", "lora"):
+            bs = [rho_of([rs[j] for j in rng.integers(0, len(rs), len(rs))], mech) for _ in range(2000)]
+            cells.append(iv({"mean": rho_of(rs, mech), "lo": float(np.percentile(bs, 2.5)), "hi": float(np.percentile(bs, 97.5))}, 2))
+        rows.append(f"{wl if i == 0 else ''} & {ml} & {s['lambda']['mean']:.2f} & {iv(s['mu_M'])} & {iv(s['eta'])} & "
+                    f"{s['gamma_implied']['mean']:.3f} / {s['gamma_ols']['mean']:.3f} & {cells[0]} & {cells[1]}\\\\")
+    if w == "synthetic":
+        rows.append("\\midrule")
+out["inputs_rows"] = "\n".join(rows)
+json.dump(out, open(HERE / "case_tables.json", "w"), indent=1)
+print("%% inputs_rows\n" + out["inputs_rows"])
+
+# additivity: action used and loss of the w = 1 policy when forgetting is weighted by w
+A = CL["additivity"]
+rows = []
+for w, wl in WORLDS:
+    for i, (m, ml) in enumerate(MODELS):
+        r = A[f"{w}/{m}"]
+        cells = []
+        for wt in ("0.0", "0.5", "2.0", "4.0"):
+            x = r[wt]
+            act = "/".join({"lora": "LoRA", "full": "full", "edit": "edit"}[a] for a in x["actions"]) or "none"
+            cells.append(f"{act}, {x['loss_pct']:.1f}")
+        rows.append(f"{wl if i == 0 else ''} & {ml} & " + "/".join({"lora": "LoRA", "full": "full", "edit": "edit"}[a] for a in r["1.0"]["actions"]) + " & " + " & ".join(cells) + "\\\\")
+    if w == "synthetic":
+        rows.append("\\midrule")
+out["additivity_rows"] = "\n".join(rows)
+json.dump(out, open(HERE / "case_tables.json", "w"), indent=1)
+print("%% additivity_rows\n" + out["additivity_rows"])
