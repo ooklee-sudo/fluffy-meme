@@ -45,7 +45,7 @@ def main():
     def solve(policy=None, tol=1e-7):
         V = np.zeros((nx, ng))
         for _ in range(500000):
-            W = np.stack([M.expect(V[:, g], pm) for g in range(ng)], axis=1)       # E[V(s + K, g)]
+            W = sum(pk * V[np.minimum(M.X + k, nx - 1)] for k, pk in enumerate(pm))  # E[V(s + K, g)], all g at once
             q = {"noop": loss + W, "lora": loss + M.cost["lora"] + W[post_l][:, g_up],
                  "full": loss + M.cost["full"] + W[0][None, :].repeat(nx, 0)}
             Q = np.stack([q["noop"], q["lora"], q["full"]])
