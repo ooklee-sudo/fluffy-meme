@@ -653,6 +653,37 @@ The value of tracking $u$ depends on aging. Under IMRL, the optimal policy costs
 \end{table}
 
 
+\textbf{Partial maintenance combined with clustered drift.} The result rests on two assumptions that real maintenance may violate: that maintenance removes the degradation index completely, and that drift arrivals are a renewal process. Table~\ref{tab:hazardcross} relaxes the first by letting maintenance remove only a fraction $\rho\in\{1,0.7,0.4\}$ of the index, and combines it with four drift shapes, including the shape fitted by maximum likelihood to the inter-arrival times of the recorded head-coach changes in the Wikidata world of Section~\ref{sec:casestudy} (0.87), which cluster around the ends of football seasons. In none of the twelve cases does the direction reverse: under clustered drift the optimal threshold is highest immediately after a drift event and falls with the time since it, under nearly regular drift it rises, and under Poisson drift it does not depend on the age. Partial maintenance lowers the value of tracking the age under strong clustering, from 10.5\% at $\rho=1$ to 5.7\% at $\rho=0.4$, because a retraining that leaves part of the degradation in place is less sensitive to its timing. For the clustering measured in real changes the saving is small (0.5--0.8\%). With $\rho<1$ the optimal policy is no longer an exact threshold in $X$ at every age---a few grid states near the threshold are not monotone, because the post-maintenance state depends on the pre-maintenance one---which accounts for the small savings over the best age-independent threshold under Poisson and nearly regular drift. Correlated drift that is not a renewal process is examined in Section~\ref{sec:closedloop}, where busy and quiet regimes alternate and the regime-aware optimal policy shows the same structure. The result parallels that of Beytur et al.~\cite{Beytur2025} for training effort within a concept episode, which should be front-loaded when concept durations are DMRL and back-loaded when they are IMRL; here, retraining should follow quiet periods and wait out clusters.
+
+\begin{table}[H]
+\caption{Partial maintenance combined with clustered drift: optimal threshold $X^\star(u)$ at $u=0$, 5, and 30 days after a drift event, direction of the age dependence, and saving of the optimal policy over the best age-independent threshold ($c_r=10^2$, $\eta=0.01$, $\mu_M=1$, $\alpha=1$, 10 days between drift events on average).\label{tab:hazardcross}}
+\small
+\begin{tabularx}{\textwidth}{LCCCCCC}
+\toprule
+\textbf{Drift Arrivals} & \boldmath{$\rho$} & \boldmath{$X^\star(0)$} & \boldmath{$X^\star(5)$} & \boldmath{$X^\star(30)$} & \textbf{Just After an Event} & \textbf{Saving (\%)}\\
+\midrule
+Clustered (shape 0.5) & 1 & 12.37 & 4.57 & 2.75 & wait & 10.47\\
+ & 0.7 & 8.98 & 4.48 & 3.01 & wait & 7.16\\
+ & 0.4 & 10.27 & 5.44 & 3.94 & wait & 5.69\\
+\midrule
+Head-coach changes (shape 0.87) & 1 & 5.68 & 4.22 & 3.58 & wait & 0.79\\
+ & 0.7 & 5.24 & 4.38 & 3.88 & wait & 0.53\\
+ & 0.4 & 6.14 & 5.29 & 4.79 & wait & 0.70\\
+\midrule
+Poisson (shape 1) & 1 & 4.24 & 4.24 & 4.24 & none & 0.00\\
+ & 0.7 & 4.48 & 4.48 & 4.48 & none & 0.01\\
+ & 0.4 & 5.44 & 5.44 & 5.44 & none & 0.37\\
+\midrule
+Nearly regular (shape 2) & 1 & 4.15 & 6.21 & 16.66 & act & 0.00\\
+ & 0.7 & 4.44 & 5.77 & 10.08 & act & 0.00\\
+ & 0.4 & 5.44 & 6.59 & 10.35 & act & 0.86\\
+\bottomrule
+\end{tabularx}
+\noindent{\footnotesize{$\rho$: fraction of the degradation index removed by a retraining. ``Wait'': the threshold is higher just after a drift event than 30 days later; ``act'': lower; ``none'': independent of the age. Shape 0.87 is the Weibull shape fitted to the inter-arrival times of the recorded head-coach changes in the Wikidata world.}}
+\end{table}
+
+\textbf{Verification of the numerical solution.} For each of the three shapes of Table~\ref{tab:hazard}, the relative value iteration stops when the span of the last Bellman update is below $10^{-9}$, which bounds the error of the computed optimal cost. Two independent methods confirm the result. The cost of each computed policy, obtained from the stationary distribution of the Markov chain that the policy induces (by power iteration on the chain rather than on the Bellman operator), agrees with the value from relative value iteration to within $10^{-8}$ relative error for all three shapes. A Monte Carlo simulation of $2\times 10^6$ days that draws Weibull inter-arrival times directly, rather than through the discretized hazard, gives costs within 0.42\%, 0.23\%, and 0.09\% of the computed values for shapes 0.5, 1, and 2; the remaining difference reflects simulation noise and the lumping of ages beyond 150 days into one state. The Poisson case, in addition, reproduces the memoryless structure exactly, as noted above.
+
 \subsection{Case Study with Public Pretrained Models}\label{sec:casestudy}
 
 To move beyond stylized parameters, we instantiate the measurement side of the framework---the staleness process of Section~\ref{sec:staleness}, the forgetting functional \eqref{eq:forgetting}, and the cost model of Section~\ref{sec:cost}---on four public pretrained models of two architectures: EleutherAI Pythia-70M, Pythia-160M, and Pythia-410M (GPT-NeoX) and Qwen2.5-0.5B (Qwen2). Each model is run with five random seeds in two worlds of time-varying facts (40 runs in total). The \emph{synthetic world} contains 150 fictional companies whose names and attribute values are invented, so its facts are guaranteed to be absent from pre-training; each company has three dynamic attributes (chief executive, headquarters city, main product; 450 facts) that drift as a Poisson process with rate 3 per day, and one static attribute (founding year; 150 facts) that never changes and serves as the retention suite for measuring forgetting. The \emph{Wikidata world}, built in the spirit of benchmarks of temporally changing knowledge such as TemporalWiki~\cite{Jang2022} and RealTime QA~\cite{Kasai2023}, contains 435 real time-varying facts---the heads of government of 135 sovereign states, the chief executive officers of 150 companies, and the head coaches of 150 football clubs---with their 670 real changes between January 2020 and December 2024 as recorded in Wikidata, and the 435 inception years of the same entities as its retention suite; time is measured in months. Unlike the synthetic drift, real drift is overdispersed (dispersion index 2.88 against 0.72--1.13) and partly known to the pretrained models. In both worlds every fact has eight candidate values, and the model is scored as correct on a fact if the true value receives the highest summed token log-probability among the eight candidates given a fixed prompt. Staleness is the error rate on the dynamic suite in percentage points, forgetting is the change in error rate on the static suite, and total error is their fact-weighted average. Of the dynamic facts, 60\% are indexed in a retrieval store that is refreshed at every evaluation step, and 70\% of drift events are logged. The deployed model at $t=0$ is obtained by fine-tuning the pretrained checkpoint until it answers at least 95\% of both suites correctly, with and without retrieved notes in the prompt. Appendix~\ref{app:repro} gives the dataset construction and quality checks, the prompts, all hyperparameters, the accuracy of the base models, and the software and hardware; code and data are public.
@@ -843,6 +874,32 @@ Wikidata & Pythia-70M & full & full, 0.0 & full, 0.0 & full, 0.0 & full, 0.0\\
 \end{table}
 
 Retrieval can also be placed in the action set. At an upkeep equal to the break-even value of \eqref{eq:blendcond}, at which the outer decision is indifferent, the joint policy lowers the average cost by 5.7--6.4\% in the synthetic world and 3.8--4.4\% in the Wikidata world for Qwen2.5-0.5B, and at half that upkeep by 1.3--1.6\% and 0.3--0.5\%. The joint formulation also handles retrieval errors. If misretrieved evidence adds error events at 10\% of the drift rate while the store is on, keeping retrieval always on becomes worse than no retrieval (37.8 against 36.0 cost units per day at $\alpha=3$), while the joint policy, which can switch the store off in some states, still gains (34.9). These results come from a simulation driven by measured inputs, not from retraining the real model in the loop.
+
+\subsection{Closed Loop with the Real Model}\label{sec:realloop}
+
+The simulation of Section~\ref{sec:closedloop} cannot test two things: whether repeated applications of a mechanism keep their measured effect, and how a policy behaves when updates are delayed or fail. We therefore run the loop with the real model. Qwen2.5-0.5B is deployed in the synthetic world as in Section~\ref{sec:casestudy} and then evaluated every day for 150 days against the current state of the world, with three drift events per day. Each policy observes the measured excess total error and decides whether to act; the chosen update is then actually applied to the model, and LoRA adapters are merged into the weights after each update, so repeated applications accumulate. The thresholds and the period are those of the simulation for $\alpha=3$; nothing is tuned on the real loop. Four policies are run, each from the same deployed model, with three seeds: the LoRA threshold policy; the square-root calendar with LoRA; the full-fine-tune threshold policy; and the LoRA threshold policy with every update taking effect two days after the decision (trained on the facts known at the decision) and failing, at full cost, with probability 0.2. Costs are counted from the tokens each update processes, as in Section~\ref{sec:casestudy}. Table~\ref{tab:realloop} reports the results together with the cost that the simulation predicts for the same policy over the same 150 days.
+
+\begin{table}[H]
+\caption{Closed loop with the real model (Qwen2.5-0.5B, synthetic world, 150 days, $\alpha=3$): cost per day, mean (standard deviation) over three seeds, and the simulation's prediction for the same policy.\label{tab:realloop}}
+\small
+\begin{tabularx}{\textwidth}{LCCCCC}
+\toprule
+\textbf{Policy} & \textbf{Cost per Day, Real Loop} & \textbf{Cost per Day, Simulation} & \textbf{Updates (Seeds 0/1/2)} & \textbf{Effectiveness, First} \boldmath{$\to$} \textbf{Last Update} & \textbf{Retention Error After Last Update (\%)}\\
+\midrule
+Threshold, LoRA ($s=11.6$) & 36.4 (2.4) & 32.4 & 6/5/5 & 1.02 $\to$ 0.80 & 13.1\\
+Square-root calendar, LoRA (30 days) & 34.0 (1.8) & 31.4 & 4/4/4 & 1.03 $\to$ 0.95 & 7.6\\
+Threshold, full fine-tune ($s=15.9$) & 44.5 (5.1) & 42.1 & 4/3/3 & 0.96 $\to$ 1.02 & 1.1\\
+Threshold, LoRA, 2-day delay and 20\% failures & 42.6 (1.8) & 38.0 & 6/7/6 & 0.94 $\to$ 0.84 & 8.2\\
+\bottomrule
+\end{tabularx}
+\noindent{\footnotesize{Effectiveness: fraction of the excess total error removed by an update, averaged over seeds by order of application (values slightly above 1 occur when an update also corrects errors of the deployed model). Retention error: error on the static suite after the last update (deployed model: 0.7--3.3\%). The simulation uses the inputs measured in the 40-run case study, assumes that every LoRA update has the same effect, and is averaged over 5000 runs.}}
+\end{table}
+
+Three findings emerge. First, the ranking of the policies is the one the simulation predicts: the LoRA policies cost 18--24\% less than the full-fine-tune policy in the real loop, against 23--25\% in the simulation, and the real costs lie 6--12\% above the predictions. Second, repeated LoRA does not keep its effect. Each unreplayed LoRA update adds on average 2.1 percentage points of error on the retention suite (1.7, 1.9, and 2.8 for the three seeds), which later LoRA updates do not remove; after five or six updates the retention error has risen from 0.7--3.3\% to 11--17\%, and the share of the excess error that an update removes falls from about 1.0 to 0.8. Full fine-tuning, which replays the retention suite, keeps its effect and leaves the retention error near its deployed level. This accumulated forgetting explains why the real costs exceed the predictions, and it hurts the threshold policy most, because rising retention error triggers further LoRA updates that cannot remove it. Third, delays and failures raise the cost of the LoRA threshold policy by 17\% (42.6 against 36.4), within the spread the simulation predicts for the same delays and failures (38.0 with a standard deviation of 4.4 across runs), and the policy still costs less than the full-fine-tune policy without delays.
+
+%%ESC%%
+
+\textbf{Remaining limitations.} The real loop covers one model in the synthetic world, 150 days, and three seeds, so its estimates are noisy and its horizon contains only five or six update cycles; differences between the LoRA threshold and calendar policies are within the seed-to-seed spread. It does test the two properties that the simulation assumed---that repeated updates keep their effect and that updates are applied on time---and the first of them fails for unreplayed LoRA in a way that the model can represent.
 
 \subsection{Summary of Findings}
 
