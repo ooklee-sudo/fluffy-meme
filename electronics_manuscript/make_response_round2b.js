@@ -41,11 +41,11 @@ C.push(P('**Authors:** Ook Lee and Hannah Park', { alignment: AlignmentType.LEFT
 
 C.push(P('We thank the reviewer for a second careful reading and for comments that go to the heart of what the paper can claim. We have not tried to argue them away. Where the reviewer is right, we have changed the claims of the paper. Where a test was missing, we have run it. The main changes are:'));
 C.push(item('**A closed loop with the real model** (new Section 8.6). Qwen2.5-0.5B is retrained at the times each policy selects over 150 days, with three seeds, including a variant with delayed and failed updates.'));
-C.push(item('**Published baselines in the experiments.** The cost-aware retraining policies of Mahadevan and Mathioudakis (CARA-T, CARA-CT, CARA-P) are implemented and tuned on data independent of the evaluation, in all closed-loop comparisons (Tables 12 and 13).'));
+C.push(item('**Published baselines in the experiments.** The cost-aware retraining policies of Mahadevan and Mathioudakis (CARA-T, CARA-CT, CARA-P) are implemented and tuned on data independent of the evaluation, in all closed-loop comparisons (Tables 14 and 15).'));
 C.push(item('**A restated central conclusion.** It now locates the practical value of the framework where the evidence puts it (Comment 1).'));
-C.push(item('**New analyses.** These cover mechanisms that differ in all attributes at once (Section 5.5, Table 5 [new]), partial maintenance combined with clustered drift (Section 8.3, Table 9 [new]), and an independent verification of the relative value iteration (Section 8.3).'));
+C.push(item('**New analyses.** These cover mechanisms that differ in all attributes at once (Section 5.5, Table 5 [new]), partial maintenance combined with clustered drift (Section 8.3, Table 10 [new]), and an independent verification of the relative value iteration (Section 8.3).'));
 C.push(item('**Reproducibility.** Internal script names have been removed from the tables, and all numbers now come from a single reproduction pipeline.'));
-C.push(P('%%NUMBERING%%'));
+C.push(P('**Note on numbering.** Numbers below refer to the revised manuscript. Relative to the version reviewed, the revision adds Table 5 (Section 5.5), Table 6 and Sections 7.3–7.4 (operational rule for retrieval, added for another reviewer), Table 10 (Section 8.3), Table 13 (Section 8.4), Table 16 (Section 8.5), and Section 8.6 with Table 17, as well as Equations (19) and (28). The former Tables 5–12 are therefore now Tables 7–9, 11, 12, 14, 15, and 18; in particular, the former Tables 9, 10, and 11 cited by the reviewer are now Tables 12, 14, and 15. The former Section 8.6 (Summary of Findings) is now Section 8.7.'));
 
 // ---------------------------------------------------------------- Comment 1
 C.push(H('Comment 1'));
@@ -59,7 +59,7 @@ C.push(P('We do not, however, conclude that the decision process brings no benef
 C.push(item('**Bursty drift.** Busy and quiet periods alternate with the same mean rate. The MDP solved for Poisson drift is then misspecified, and the cumulative-cost rules beat it by 10.7%. The MDP whose state includes the drift regime costs 18.2% less than the regime-blind MDP and 8.4% less than the best cost-aware rule. It maintains at 6.7 percentage points of excess error in quiet periods and waits until 23.6 in busy ones.'));
 C.push(item('**Hazard-dependent drift.** The same "wait while the hazard is high" structure gives savings of 5.7–10.5% under clustered drift in Section 8.3, also with partial maintenance (Comment 5).'));
 C.push(P('The revised abstract therefore reads:'));
-C.push(quote('%%ABSTRACT_TAIL%%'));
+C.push(quote('"... In closed loop, choosing the mechanism saves 32–52% where adaptation works; given the mechanism, the closed-form threshold and tuned cost-aware retraining rules come within 1% of the optimal policy, which gains 8% only under bursty drift. Retraining the real model confirms this ranking but shows that repeated low-rank adaptation accumulates forgetting."'));
 C.push(label('Changes'));
 C.push(item('**Abstract, Section 1.3, Section 8.5 (first to sixth results), Section 8.7, and Conclusions**: restated as above.'));
 C.push(item('**Section 8.5**: the regime-aware MDP under bursty drift.'));
@@ -75,7 +75,7 @@ C.push(item('the threshold policy with the full fine-tune;'));
 C.push(item('the LoRA threshold policy in which every update takes effect two days after the decision and fails, at full cost, with probability 0.2.'));
 C.push(P('%%REALLOOP%%'));
 C.push(label('Changes'));
-C.push(item('**Section 8.6** (new) and **Table 14** (new): the real closed loop.'));
+C.push(item('**Section 8.6** (new) and **Table 17** (new): the real closed loop.'));
 C.push(item('**Section 10.5**: the remaining limitations of the closed loop.'));
 
 // ---------------------------------------------------------------- Comment 3
@@ -86,13 +86,13 @@ C.push(P('We agree that these methods belong in the experiments. We have impleme
 C.push(item('**CARA-T** retrains when the staleness cost exceeds a threshold.'));
 C.push(item('**CARA-CT** retrains when the staleness cost accumulated since the last retraining exceeds a threshold.'));
 C.push(item('**CARA-P** retrains periodically.'));
-C.push(P('As in the original paper, each parameter is tuned offline, here on runs whose random numbers are independent of the evaluation runs. We also include an untuned version of CARA-CT, which acts when the accumulated staleness cost reaches the cost of the action, and CARA-T restricted, as published, to a single retraining action. The results (Tables 12 and 13) do not show superiority over these methods under steady drift, and we now say so:'));
+C.push(P('As in the original paper, each parameter is tuned offline, here on runs whose random numbers are independent of the evaluation runs. We also include an untuned version of CARA-CT, which acts when the accumulated staleness cost reaches the cost of the action, and CARA-T restricted, as published, to a single retraining action. The results (Tables 14 and 15) do not show superiority over these methods under steady drift, and we now say so:'));
 C.push(item('**Same mechanism.** Given the same mechanism, the tuned CARA policies come within 0.6% of the optimal policy, and the untuned cumulative rule within 0.4%.'));
 C.push(item('**Where the framework is better.** It is better in two respects. First, CARA with its single retraining action costs 32–52% more wherever a cheaper mechanism is effective, because CARA does not model mechanism choice. Second, under bursty drift, the regime-aware MDP costs 8.4% less than the best CARA policy (Comment 1).'));
 C.push(item('**History length.** Tuned on one year of history (synthetic world) or five years (the length of the recorded Wikidata history), CARA-T costs on average 0.4–2.5% more than the optimum, and up to 9.5% more. The framework’s thresholds come from measured inputs and need no tuning history.'));
 C.push(P('The policy of Beytur et al. decides a continuous training rate within each concept episode under a budget, not discrete update times, so it does not translate into a scheduling baseline in our setting; we explain this in Section 8.5. Its structural result is the counterpart of our hazard-rate result, which Section 8.3 now discusses: front-load training when concept durations have decreasing mean residual life, back-load it when they have increasing mean residual life.'));
 C.push(label('Changes'));
-C.push(item('**Section 8.5, Tables 12 and 13**: CARA-T, CARA-CT, CARA-P, the untuned cumulative rule, and CARA-T with a single action; the discussion of Beytur et al.'));
+C.push(item('**Section 8.5, Tables 14 and 15**: CARA-T, CARA-CT, CARA-P, the untuned cumulative rule, and CARA-T with a single action; the discussion of Beytur et al.'));
 C.push(item('**Section 8.3**: relation of the hazard-rate result to the front- and back-loading results of Beytur et al.'));
 C.push(item('**References**: the published version of Mahadevan and Mathioudakis.'));
 
@@ -116,10 +116,10 @@ C.push(H('Comment 5'));
 C.push(comment('The result that the scheduler waits while the drift hazard is high rests on two assumptions: that a drift event raises the degradation index, and that maintenance removes it completely. If maintenance removes it only in part, that is, if effectiveness is below one, or if drift events are correlated, as they are around elections and season ends, the direction of the conclusion may reverse. The authors need to add the cross numerical check that combines partial removal with clustered drift.'));
 C.push(label('Response'));
 C.push(P('We have added the cross check. The hazard-rate MDP of Section 8.3 now allows maintenance to remove only a fraction ρ of the degradation index, and is solved for ρ ∈ {1, 0.7, 0.4} combined with four drift shapes: strongly clustered (Weibull shape 0.5); the shape fitted to the recorded head-coach changes in our Wikidata dataset (0.87, which are clustered around season ends); memoryless (1); and nearly regular (2).'));
-C.push(P('%%HAZARD%%'));
+C.push(P('In none of the twelve cases does the direction of the conclusion reverse (Table 10): under clustered drift the optimal threshold is highest immediately after a drift event and falls with the time since it (for example 9.0 at u = 0 against 3.0 at u = 30 for shape 0.5 and ρ = 0.7), under nearly regular drift it rises, and under Poisson drift it does not depend on the age. Partial maintenance reduces the value of tracking the age under strong clustering, from 10.5% at ρ = 1 to 7.2% at ρ = 0.7 and 5.7% at ρ = 0.4, because a retraining that leaves part of the degradation in place is less sensitive to its timing. For the clustering actually measured in the recorded head-coach changes (shape 0.87) the direction is the same but the saving is small (0.5–0.8%), which we now state. We also note that with ρ < 1 the optimal policy is no longer an exact threshold in X at a few grid states near the threshold, because the post-maintenance state depends on the pre-maintenance one.'));
 C.push(P('Correlated drift around elections and season ends is also tested directly in Section 8.5 (Comment 1). There, the regime-aware MDP waits until 23.6 percentage points in busy periods and maintains at 6.7 in quiet ones.'));
 C.push(label('Changes'));
-C.push(item('**Section 8.3 and Table 9** (new): the cross check of partial maintenance and clustered drift, including the shape fitted to real changes.'));
+C.push(item('**Section 8.3 and Table 10** (new): the cross check of partial maintenance and clustered drift, including the shape fitted to real changes.'));
 
 // ---------------------------------------------------------------- Comment 6
 C.push(H('Comment 6'));
@@ -137,7 +137,7 @@ C.push(H('Comment 7'));
 C.push(comment('Figure 1 is checked against the analytical solution in the Poisson case only, which is a single-point check; the DMRL and IMRL curves are not checked against any independent method. A single-point check is not sufficient evidence for a conclusion about the shape dependence, and the convergence residuals of relative value iteration under the three shapes, or a comparison with discrete dynamic programming, should be given.'));
 C.push(label('Response'));
 C.push(P('We agree and have added both checks for all three shapes (Section 8.3):'));
-C.push(P('%%VERIFY%%'));
+C.push(P('**Convergence residuals.** For each of the three shapes, relative value iteration stops when the span of the last Bellman update is below 10^{-9} (1.0 × 10^{-9}, 0.99 × 10^{-9}, and 0.99 × 10^{-9} for shapes 0.5, 1, and 2), which bounds the error of the computed optimal cost.')); C.push(P('**Independent evaluation of the computed policies.** For every shape, the cost of the computed policy is obtained independently from the stationary distribution of the Markov chain that the policy induces, computed by power iteration on the chain rather than on the Bellman operator. It agrees with the value from relative value iteration to within 10^{-8} relative error.')); C.push(P('**Monte Carlo simulation.** A simulation of 2 × 10^{6} days draws Weibull inter-arrival times directly, rather than through the discretized hazard. It gives costs within 0.42%, 0.23%, and 0.09% of the computed values for shapes 0.5, 1, and 2; the remaining difference reflects simulation noise and the lumping of ages beyond 150 days into one state.')); C.push(P('The Poisson case additionally reproduces the memoryless structure exactly. Together, these checks verify the DMRL and IMRL curves of Figure 1 by two methods that do not share the iteration of the original computation.'));
 C.push(label('Changes'));
 C.push(item('**Section 8.3**: convergence residuals and the two independent checks for every shape.'));
 
@@ -149,7 +149,7 @@ C.push(P('We checked both points.'));
 C.push(P('**Selection on the evaluation sample.** For Poisson drift, the search already used random numbers independent of the evaluation runs (20 tuning runs with a different seed, against 50 evaluation runs). For the replay of real Wikidata drift and for the bursty-drift experiment, however, the tuning runs reused part of the evaluation sample. We have corrected this: all tuned baselines are now tuned on a separate sample of resampled histories, and the text states this rule. We have also added a calendar whose period comes from the square-root rule with the measured inputs and involves no tuning; it costs within 1.1% of the optimum.'));
 C.push(P('**Mechanism selection.** The rule is now stated: each baseline may use LoRA or the full fine-tune, and uses whichever gives the lower cost on its own tuning runs. The asymmetry the reviewer is concerned about does not arise in our results. In every configuration the baselines select the same mechanism as the MDP, and the MDP never switches between mechanisms. We also report the published single-action form of CARA (Comment 3).'));
 C.push(label('Changes'));
-C.push(item('**Section 8.5**: the tuning rule (independent samples for all drift models), the mechanism-selection rule, and the untuned square-root calendar (Tables 12 and 13).'));
+C.push(item('**Section 8.5**: the tuning rule (independent samples for all drift models), the mechanism-selection rule, and the untuned square-root calendar (Tables 14 and 15).'));
 
 // ---------------------------------------------------------------- Comment 9
 C.push(H('Comment 9'));
