@@ -13,7 +13,6 @@ import math
 
 import numpy as np
 import scipy.sparse as sp
-import scipy.sparse.linalg as spla
 
 import hazard_mdp as H
 
@@ -36,10 +35,16 @@ def stationary_gain(h, act, rho=1.0):
             cols += [idx(jj, 0), idx(min(j + 1, H.NX - 1), min(u + 1, H.U_CAP))]
             vals += [h[u], 1 - h[u]]
     P = sp.csr_matrix((vals, (rows, cols)), shape=(n, n))
-    A = (P.T - sp.identity(n)).tolil()
-    A[0, :] = np.ones(n)                                 # replace one equation by the normalization
-    b = np.zeros(n); b[0] = 1.0
-    pi = spla.spsolve(A.tocsc(), b)
+    PT = P.T.tocsr()
+    pi = np.full(n, 1.0 / n)
+    g_old = np.inf
+    for it in range(1_000_000):                           # damped power iteration on the induced chain
+        pi = 0.5 * pi + 0.5 * (PT @ pi)
+        if it % 200 == 0:
+            g = float(pi @ cost)
+            if abs(g - g_old) < 1e-11:
+                break
+            g_old = g
     return float(pi @ cost), float(np.abs(pi[pi < 0]).sum())
 
 
