@@ -32,9 +32,10 @@ python3 hazard_verify.py
 python3 partial_effectiveness.py
 python3 safer_mechanisms.py
 
-# 6. Closed-loop evaluation (Section 8.5, Tables 12-14)
+# 6. Closed-loop evaluation in simulation (Section 8.5) and summary of the real closed loop (Section 8.6)
 python3 closed_loop.py
 python3 closed_loop_extra.py
+python3 summarize_real_loop.py
 
 # 7. Table rows of Sections 8.4-8.6 and Appendix A, written to case_tables.json
 python3 make_case_tables.py

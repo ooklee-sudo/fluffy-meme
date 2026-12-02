@@ -78,10 +78,17 @@ out["base_rows"] = "\n".join(rows)
 
 # closed loop, Qwen synthetic, three alphas
 q = CL["results"]["synthetic/qwen2.5-0.5b"]
-names = [("MDP-optimal, measured menu", "MDP-optimal (cost per day)"), ("MDP-optimal, no-op/full only", "MDP-optimal without LoRA (no-op/full only)"),
-         ("Closed-form threshold (12)", "Closed-form threshold \\eqref{eq:sqrt}"), ("Calendar, weekly", "Calendar, weekly"),
-         ("Calendar, monthly", "Calendar, monthly"), ("Calendar, quarterly", "Calendar, quarterly"),
-         ("Calendar, best period", "Calendar, best period"), ("Drift alarm, best trigger", "Drift alarm, best trigger"),
+names = [("MDP-optimal, measured menu", "MDP-optimal (cost per day)"),
+         ("MDP-optimal, no-op/full only", "MDP-optimal without LoRA (no-op/full only)"),
+         ("Closed-form threshold (12)", "Closed-form threshold \\eqref{eq:sqrt}"),
+         ("Calendar, square-root period", "Calendar, square-root period (no tuning)"),
+         ("Calendar, weekly", "Calendar, weekly"), ("Calendar, monthly", "Calendar, monthly"), ("Calendar, quarterly", "Calendar, quarterly"),
+         ("Calendar, best period", "Periodic, tuned (CARA-P)~\\cite{Mahadevan2023}"),
+         ("CARA-T, tuned threshold", "Staleness threshold, tuned (CARA-T)~\\cite{Mahadevan2023}"),
+         ("CARA-CT, tuned cumulative threshold", "Cumulative staleness, tuned (CARA-CT)~\\cite{Mahadevan2023}"),
+         ("Rent-or-buy, untuned", "Cumulative staleness cost = action cost (untuned)"),
+         ("Drift alarm, best trigger", "Drift alarm, tuned"),
+         ("CARA-T as published (full fine-tune only)", "CARA-T with full fine-tuning only, as published"),
          ("Threshold structure, value x0.5", "Optimal action, threshold at half its optimal value"),
          ("Threshold structure, value x2", "Optimal action, threshold at twice its optimal value")]
 rows = []
@@ -93,12 +100,14 @@ for key, label in names:
             cells.append(f"{r['mean']:.1f}")
         else:
             e = r["excess_pct"]
-            extra = f" ({q[a]['T_best']} days)" if key == "Calendar, best period" else (f" ($k={q[a]['k_best']}$)" if key.startswith("Drift") else "")
+            extra = f" ({q[a]['T_best']} days)" if key == "Calendar, best period" else (
+                f" ({round(q[a]['T_sqrt_rule'])} days)" if key == "Calendar, square-root period" else "")
             cells.append((f"{e:.1f}" if e >= 0.05 else ("0.0" if e > -0.05 else f"$-${-e:.1f}")) + extra)
     rows.append(f"{label} & " + " & ".join(cells) + "\\\\")
 out["closedloop_rows"] = "\n".join(rows)
 
 # all configurations at alpha = 3
+TUNED = ("Calendar, best period", "CARA-T, tuned threshold", "CARA-CT, tuned cumulative threshold", "Drift alarm, best trigger")
 rows = []
 for w, wl in WORLDS:
     for i, (m, ml) in enumerate(MODELS):
@@ -106,13 +115,15 @@ for w, wl in WORLDS:
         P = r["policies"]
         menu = {"lora": "LoRA", "full": "full"}
         used = "/".join(menu[a] for a in r["actions_used"] if a in menu)
-        cal = [k for k in P if k.startswith("Calendar, ") and "best" not in k]
+        cal = [k for k in P if k.startswith("Calendar, ") and k not in ("Calendar, best period", "Calendar, square-root period")]
         cal_rng = f"{min(P[k]['excess_pct'] for k in cal):.0f}--{max(P[k]['excess_pct'] for k in cal):.0f}"
         f = lambda e: f"{e:.1f}" if e >= 0.05 else ("0.0" if e > -0.05 else f"$-${-e:.1f}")
+        tuned = [P[k]["excess_pct"] for k in TUNED]
         rows.append(f"{wl if i == 0 else ''} & {ml} & {used} & {P['MDP-optimal, measured menu']['mean']:.1f} & "
-                    f"{f(P['MDP-optimal, no-op/full only']['excess_pct'])} & {f(P['Closed-form threshold (12)']['excess_pct'])} & "
-                    f"{f(P['Calendar, best period']['excess_pct'])} & {f(P['Threshold structure, value x0.5']['excess_pct'])} / "
-                    f"{f(P['Threshold structure, value x2']['excess_pct'])} & {cal_rng}\\\\")
+                    f"{f(P['Closed-form threshold (12)']['excess_pct'])} & {f(P['Calendar, square-root period']['excess_pct'])} & "
+                    f"{f(min(tuned))} to {f(max(tuned))} & {f(P['Rent-or-buy, untuned']['excess_pct'])} & "
+                    f"{f(P['CARA-T as published (full fine-tune only)']['excess_pct'])} & "
+                    f"{f(P['Threshold structure, value x0.5']['excess_pct'])} / {f(P['Threshold structure, value x2']['excess_pct'])} & {cal_rng}\\\\")
     if w == "synthetic":
         rows.append("\\midrule")
 out["allconfig_rows"] = "\n".join(rows)

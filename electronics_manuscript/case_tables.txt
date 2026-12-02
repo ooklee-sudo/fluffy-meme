@@ -58,24 +58,29 @@ Qwen2.5-0.5B & 12.8 & 12.5 & 29.0 & 21.8 & 40.2\\
 MDP-optimal (cost per day) & 20.5 & 35.9 & 66.0\\
 MDP-optimal without LoRA (no-op/full only) & 35.6 & 35.3 & 35.3\\
 Closed-form threshold \eqref{eq:sqrt} & 0.6 & 0.0 & 0.0\\
+Calendar, square-root period (no tuning) & 0.8 (52 days) & 0.5 (30 days) & 1.1 (16 days)\\
 Calendar, weekly & 268.6 & 119.9 & 36.5\\
 Calendar, monthly & 14.4 & 0.5 & 21.1\\
 Calendar, quarterly & 17.1 & 69.4 & 186.7\\
-Calendar, best period & 0.5 (51 days) & 0.5 (31 days) & 1.0 (17 days)\\
-Drift alarm, best trigger & 0.3 ($k=105$) & 0.3 ($k=60$) & 0.5 ($k=35$)\\
+Periodic, tuned (CARA-P)~\cite{Mahadevan2023} & 0.5 (51 days) & 0.5 (31 days) & 1.0 (17 days)\\
+Staleness threshold, tuned (CARA-T)~\cite{Mahadevan2023} & 0.0 & 0.0 & 0.0\\
+Cumulative staleness, tuned (CARA-CT)~\cite{Mahadevan2023} & 0.3 & 0.2 & 0.3\\
+Cumulative staleness cost = action cost (untuned) & 0.4 & 0.2 & 0.3\\
+Drift alarm, tuned & 0.3 & 0.3 & 0.5\\
+CARA-T with full fine-tuning only, as published & 35.6 & 35.4 & 35.3\\
 Optimal action, threshold at half its optimal value & 27.1 & 22.3 & 21.6\\
 Optimal action, threshold at twice its optimal value & 22.7 & 25.4 & 25.3\\
 
 %% allconfig_rows
-Synthetic & Pythia-70M & full & 46.1 & 0.0 & 0.1 & 0.6 & 24.1 / 24.5 & 7--219\\
- & Pythia-160M & full & 47.5 & 0.0 & 0.0 & 0.6 & 24.1 / 24.2 & 6--210\\
- & Pythia-410M & LoRA & 36.7 & 32.0 & 0.1 & 0.5 & 19.7 / 27.3 & 1--117\\
- & Qwen2.5-0.5B & LoRA & 35.9 & 35.3 & 0.0 & 0.5 & 22.3 / 25.4 & 0--120\\
+Synthetic & Pythia-70M & full & 46.1 & 0.1 & 0.2 & 0.1 to 0.6 & 0.2 & 0.1 & 24.1 / 24.5 & 7--219\\
+ & Pythia-160M & full & 47.5 & 0.0 & 0.2 & 0.0 to 0.6 & 0.1 & 0.0 & 24.1 / 24.2 & 6--210\\
+ & Pythia-410M & LoRA & 36.7 & 0.1 & 0.6 & 0.1 to 0.5 & 0.3 & 32.1 & 19.7 / 27.3 & 1--117\\
+ & Qwen2.5-0.5B & LoRA & 35.9 & 0.0 & 0.5 & 0.0 to 0.5 & 0.2 & 35.4 & 22.3 / 25.4 & 0--120\\
 \midrule
-Wikidata & Pythia-70M & full & 52.5 & 0.0 & 0.0 & $-$0.5 & 23.8 / 23.3 & 74--1808\\
- & Pythia-160M & full & 52.6 & 0.0 & 0.2 & $-$0.3 & 24.1 / 23.6 & 74--1803\\
- & Pythia-410M & full & 53.3 & 0.0 & 0.2 & $-$0.2 & 24.3 / 24.5 & 72--1779\\
- & Qwen2.5-0.5B & LoRA & 35.2 & 51.8 & 0.1 & $-$0.1 & 24.8 / 21.5 & 15--917\\
+Wikidata & Pythia-70M & full & 52.5 & 0.0 & $-$0.2 & $-$0.5 to $-$0.1 & 0.0 & $-$0.1 & 23.8 / 23.3 & 74--1808\\
+ & Pythia-160M & full & 52.6 & 0.2 & $-$0.1 & $-$0.3 to 0.6 & 0.0 & 0.6 & 24.1 / 23.6 & 74--1803\\
+ & Pythia-410M & full & 53.3 & 0.2 & 0.0 & $-$0.2 to 0.2 & 0.0 & 0.0 & 24.3 / 24.5 & 72--1779\\
+ & Qwen2.5-0.5B & LoRA & 35.2 & 0.1 & 0.3 & $-$0.1 to 0.1 & 0.1 & 51.6 & 24.8 / 21.5 & 15--917\\
 
 %% inputs_rows
 Synthetic & Pythia-70M & 2.46 & 0.191 (0.138, 0.244) & 0.005 ($-$0.078, 0.087) & 0.473 / 0.469 & $-$0.18 ($-$0.43, 0.03) & 0.39 (0.20, 0.53)\\
