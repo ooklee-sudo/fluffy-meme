@@ -1,0 +1,21 @@
+Dear Editor,
+
+Thank you for handling our manuscript electronics-4717002, "A Stochastic Maintenance-Scheduling Framework for Deployed Large Language Models," and for the second round of reviews. We have revised the manuscript to address every comment of the three reviewers. A point-by-point response to each reviewer and a version of the manuscript with all changes marked are attached.
+
+The main changes are as follows.
+
+1. Sequential updates on a real model, compared with existing policies (new Section 8.6, Table 18). We retrained Qwen2.5-0.5B daily for 150 days under eight policies: existing calendar, threshold, rent-or-buy, and drift-alarm rules, and our own policies. The experiment shows that repeated low-rank updates accumulate forgetting. Once this forgetting is modeled, the predicted costs match the measured ones within 6% for seven of the eight policies, and the optimal policy escalates to full fine-tuning, as the real model confirms.
+
+2. Control experiments and a test of the forgetting model (Section 8.4, Table 13). In 40 additional runs, LoRA trained with replay removes LoRA's forgetting. We also compared the Fisher-information prediction of forgetting with the measured forgetting for all 320 updates. The prediction orders forgetting across configurations but underestimates its magnitude, and we have revised the claims for this model accordingly.
+
+3. Statistics and corrections. Key metrics are now reported with 95% confidence intervals and paired tests with Holm correction. All percentage comparisons were corrected; in particular, the incorrect cost reduction of "2–1240%" is gone. The limited advantage of the optimal policy over tuned cost-aware rules under steady drift is stated explicitly. The cost-aware retraining policies of Mahadevan and Mathioudakis (Knowledge-Based Systems, 2024) are now included in all closed-loop comparisons.
+
+4. Open data and code. As Reviewer 3 pointed out, our previous response described a public repository that had not yet been deposited; we apologize for this error. The complete replication package (code, data, configurations, per-run results, and a single script that reproduces every table and figure) is now openly available on Zenodo at https://doi.org/10.5281/zenodo.24738216 (version 2: https://doi.org/10.5281/zenodo.24740260) and is linked in the Data Availability Statement.
+
+Regarding Reviewer 2's request to cite three recent papers, on IRS-assisted NOMA communications, UAV-cooperative vehicular communications, and shared control for service robots: we could not identify a connection between these works and the maintenance scheduling of language models, so we have not added them. Instead, we strengthened the reference list with recent work directly related to the revised content. Our response to Reviewer 2 explains this in detail. We would be grateful for your guidance if you consider any of these works essential.
+
+We thank you and the reviewers for comments that have substantially improved the paper.
+
+Sincerely,
+Ook Lee (corresponding author) and Hannah Park
+Department of Information Systems, Hanyang University
