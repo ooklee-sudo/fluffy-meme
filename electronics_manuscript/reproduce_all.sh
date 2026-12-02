@@ -36,6 +36,7 @@ python3 safer_mechanisms.py
 python3 closed_loop.py
 python3 closed_loop_extra.py
 python3 summarize_real_loop.py
+python3 escalation_mdp.py
 
 # 7. Table rows of Sections 8.4-8.6 and Appendix A, written to case_tables.json
 python3 make_case_tables.py
