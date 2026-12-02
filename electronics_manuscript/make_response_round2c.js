@@ -55,7 +55,7 @@ C.push(comment('In response to my previous Comment 6, the authors stated that th
 C.push(label('Response'));
 C.push(P('The reviewer is right, and we apologize. Our previous response described the repository as already public, but the links had not been inserted in the manuscript, and the deposit had not yet been made. This was an error on our part. The replication package is now openly available on Zenodo:'));
 C.push(item('**Persistent DOI (all versions, resolves to the latest):** https://doi.org/10.5281/zenodo.24738216'));
-C.push(item('**Version DOIs:** version 1, https://doi.org/10.5281/zenodo.24738217; version 2, which adds the control runs and the real closed loop of this revision, is published under the same persistent DOI.'));
+C.push(item('**Version DOIs:** version 2 (current, matching the revised manuscript), https://doi.org/10.5281/zenodo.24740260; version 1, https://doi.org/10.5281/zenodo.24738217. Version 2 adds the control runs and the real closed loop of this revision.'));
 C.push(P('Both DOIs are given in the Data Availability Statement. The package contains:'));
 C.push(item('**Code.** All code for the 40 case-study runs, the real closed loop, the control runs, and every analysis.'));
 C.push(item('**Data.** The Wikidata dataset and the raw SPARQL results from which it is built, so it can be rebuilt without querying Wikidata.'));
