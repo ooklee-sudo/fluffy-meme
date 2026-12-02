@@ -40,9 +40,9 @@ C.push(P('**Journal:** *Electronics* (MDPI)', { alignment: AlignmentType.LEFT, s
 C.push(P('**Authors:** Ook Lee and Hannah Park', { alignment: AlignmentType.LEFT, spacing: { after: 240 } }));
 
 C.push(P('We thank the reviewer for the positive assessment and for four constructive suggestions. We have revised the manuscript to address all of them. The revision adds two analyses and one baseline:'));
-C.push(item('a sensitivity analysis of the additivity of the degradation index (new Table 16);'));
-C.push(item('a table of all measured inputs with confidence intervals, including an identification of the drift decomposition γ = η + λμ_{M} (new Table 13);'));
-C.push(item('a "right structure, wrong threshold" baseline in the closed-loop comparison (Tables 14 and 15).'));
+C.push(item('a sensitivity analysis of the additivity of the degradation index (new Table 17);'));
+C.push(item('a table of all measured inputs with confidence intervals, including an identification of the drift decomposition γ = η + λμ_{M} (new Table 14);'));
+C.push(item('a "right structure, wrong threshold" baseline in the closed-loop comparison (Tables 15 and 16).'));
 C.push(P('It also adds an operational decision rule for retrieval with a discussion of hidden costs and knowledge conflicts (new Sections 7.3 and 7.4, Equation (28), and Table 6). It shortens Sections 1.3 and 2.6 so that the four new theoretical results stand out. Each comment is reproduced below in italics, followed by our response and the changes made.'));
 C.push(P('**Correction found during this revision.** While adding the sensitivity analysis, we found an error in the closed-loop simulation of Section 8.5. The state of the simulation is the total error over both evaluation suites, but each drift event raised it by the staleness slope measured on the drifting suite alone, without converting it to total error. This overstated the drift cost by a factor of 1.33 in the synthetic world and 2 in the Wikidata world, which is equivalent to a larger cost of error α. We have corrected the conversion and rerun all closed-loop results. The conclusions are unchanged:'));
 C.push(item('the localized edit is never selected;'));
@@ -50,7 +50,7 @@ C.push(item('the optimal policy is a single threshold on LoRA or the full fine-t
 C.push(item('restricting the menu to full fine-tuning costs 32–52% more where LoRA is effective;'));
 C.push(item('a tuned calendar comes within 1% of the optimum.'));
 C.push(P('Several numbers changed, and the text, the abstract, and the summary have been updated accordingly. Thresholds and optimal intervals shifted with the effective α. The worst fixed calendars now cost up to 269% (synthetic) and 1808% (Wikidata) more than the optimum, against 220% and 1240% before. The cost of an always-on store with misretrieval errors changed as well. All closed-loop numbers in the revised manuscript come from the corrected code, which is in the public repository.'));
-C.push(P('**Note on numbering.** Relative to the version reviewed, the revision adds Table 6 and Sections 7.3 and 7.4 with Equation (28) (operational rule for retrieval), Table 13 (Section 8.4), Table 16 (Section 8.5), and, in response to another reviewer, Table 5 (Section 5.5), Table 10 (Section 8.3), Section 8.6 with Table 17, and Equation (19). Later tables and equations are renumbered, the former Section 7.3 is now Section 7.5, and the former Section 8.6 is now Section 8.7. Numbers below refer to the revised manuscript.'));
+C.push(P('**Note on numbering.** Relative to the version reviewed, the revision adds Table 6 and Sections 7.3 and 7.4 with Equation (28) (operational rule for retrieval), Table 14 (Section 8.4), Table 17 (Section 8.5), and, in response to another reviewer, Table 5 (Section 5.5), Table 10 (Section 8.3), Section 8.6 with Table 18, and Equation (19). Later tables and equations are renumbered, the former Section 7.3 is now Section 7.5, and the former Section 8.6 is now Section 8.7. Numbers below refer to the revised manuscript.'));
 
 // ---------------------------------------------------------------- Comment 1
 C.push(H('Comment 1'));
@@ -78,20 +78,20 @@ C.push(P('**(b) Sensitivity experiment.** Section 8.5 now replaces X with X_{w} 
 C.push(item('recomputes the measured effectiveness of each mechanism and the floor of the full fine-tune under the new weight;'));
 C.push(item('solves the MDP again for the new weight;'));
 C.push(item('evaluates the policy that is optimal for w = 1 under each weight.'));
-C.push(P('Table 16 reports the result:'));
+C.push(P('Table 17 reports the result:'));
 C.push(item('**The policy is insensitive in 30 of 32 cases.** Keeping the w = 1 policy costs at most 0.3% more than the optimum.'));
 C.push(item('**The exception is a mechanism that forgets substantially.** For Pythia-160M in the synthetic world, LoRA forgets 4.3 percentage points of the retention suite. If forgetting is given little or no weight (w ≤ 0.5), LoRA becomes worth using alongside the full fine-tune, and the w = 1 policy costs 4.4–12.5% more than necessary.'));
 C.push(item('**A higher weight changes the mix but not the cost.** When forgetting is weighted more heavily, the optimal policy adds the full fine-tune, which removes forgetting, for Pythia-410M (w ≥ 2) and Qwen2.5-0.5B (w = 4), but the cost of keeping the w = 1 policy stays within 0.3%.'));
 C.push(P('The revised text concludes that the policy is insensitive to the relative weight of forgetting except when a mechanism forgets substantially; in that case the weight is a decision the operator must make explicitly.'));
 C.push(label('Changes'));
 C.push(item('**Section 3.4**: conditions (i)–(iii), the weighted index X_{w}, and how the case study meets the conditions.'));
-C.push(item('**Section 8.5 and Table 16** (new): sensitivity of the optimal policy to w.'));
+C.push(item('**Section 8.5 and Table 17** (new): sensitivity of the optimal policy to w.'));
 
 // ---------------------------------------------------------------- Comment 3
 C.push(H('Comment 3'));
 C.push(comment('The experimental part needs to strengthen the consistency test of "measurement input model hypothesis" and report the screening logic of failed cases. [...] Suggestion: (a) Use a table to provide estimates, confidence intervals, and measurement methods for each model/key parameter in the world, especially whether the decomposition of γ=η+λμ_M is identifiable; (b) Clearly state what the assumptions that have been excluded violate and whether the exclusion rules were set beforehand or afterwards, in order to avoid questioning of "selective reporting"; (c) In closed-loop comparison, in addition to calendar retraining and drift alarms, a "fixed threshold but not optimal" baseline is added to separate the benefits of the "threshold structure" and "threshold value".'));
 C.push(label('Response'));
-C.push(P('**(a) Table of measured inputs and identifiability of γ = η + λμ_{M}.** The new Table 13 reports, for every model and world, each input that enters the model, with its estimate, 95% confidence interval over five seeds, and the method of measurement given in the table note. The inputs are the event rate λ, the per-event staleness μ_{M}, the background leak η, the implied γ against the OLS slope, and the effectiveness ρ of the edit and of LoRA (with a seed-bootstrap interval). The absorbed share and the costs are in Tables 11 and 12.'));
+C.push(P('**(a) Table of measured inputs and identifiability of γ = η + λμ_{M}.** The new Table 14 reports, for every model and world, each input that enters the model, with its estimate, 95% confidence interval over five seeds, and the method of measurement given in the table note. The inputs are the event rate λ, the per-event staleness μ_{M}, the background leak η, the implied γ against the OLS slope, and the effectiveness ρ of the edit and of LoRA (with a seed-bootstrap interval). The absorbed share and the costs are in Tables 11 and 12.'));
 C.push(P('To test identifiability, we regress the staleness increment over each 3-unit monitoring interval on the interval length and the number of drift events in it, ΔS_{j} = η Δt_{j} + μ_{M} N_{j} + ε_{j}. The decomposition is identified because the event counts vary across intervals. The result is a strong consistency check of the model:'));
 C.push(item('**Background leak.** η is indistinguishable from zero in the synthetic world, as designed, and close to zero (−0.03 to −0.04 percentage points per month) in the Wikidata world.'));
 C.push(item('**Per-event staleness.** μ_{M} is 0.19–0.23 percentage points for every model, which matches its theoretical value of one fact out of 450 or 435 (100/450 = 0.22, 100/435 = 0.23).'));
@@ -106,12 +106,12 @@ C.push(P('This analysis led us to correct one sentence of the previous version. 
 C.push(item('**No run was discarded.**'));
 C.push(item('**Five runs missed the deployment criterion and are included.** Four Pythia-70M runs and one Pythia-160M run reached the 150-epoch cap without meeting the 95% criterion. Excluding them changes the staleness slopes and absorbed shares by at most 0.014 and 0.024 and leaves the signs of the mechanism effects unchanged.'));
 C.push(item('**Five runs were restarted.** Runs that stopped with out-of-memory errors were restarted from the beginning with the same seed.'));
-C.push(P('**(c) Separating the threshold structure from the threshold value.** We added the suggested baseline: a policy with the optimal structure and action but a threshold set at half or twice its optimal value. It costs 20–27% more than the optimum in every configuration (Tables 14 and 15), close to the 25% that the square-root law predicts for a factor-of-two error, ½(k + 1/k) − 1 with k = 2. By contrast, the optimal threshold and its closed-form approximation (12) come within 0.6% of the optimum. The structure alone therefore does not deliver the savings; the value of the threshold does. This is consistent with the finding that a calendar with the right period is nearly as good as the optimal threshold, whereas calendars with the wrong period are costly.'));
+C.push(P('**(c) Separating the threshold structure from the threshold value.** We added the suggested baseline: a policy with the optimal structure and action but a threshold set at half or twice its optimal value. It costs 20–27% more than the optimum in every configuration (Tables 15 and 16), close to the 25% that the square-root law predicts for a factor-of-two error, ½(k + 1/k) − 1 with k = 2. By contrast, the optimal threshold and its closed-form approximation (12) come within 0.6% of the optimum. The structure alone therefore does not deliver the savings; the value of the threshold does. This is consistent with the finding that a calendar with the right period is nearly as good as the optimal threshold, whereas calendars with the wrong period are costly.'));
 C.push(label('Changes'));
 C.push(item('**Section 4.4**: identification of η and μ_{M} from logged events, and the saturation caution.'));
-C.push(item('**Section 8.4 and Table 13** (new): measured inputs with confidence intervals and methods; the paragraph "Screening rule and failed cases"; the corrected sentence on the edit in the Wikidata world.'));
-C.push(item('**Section 8.5 and Tables 14 and 15**: the mis-set-threshold baseline and its interpretation (fourth result).'));
-C.push(item('**Repository**: identify_drift.py reproduces Table 13.'));
+C.push(item('**Section 8.4 and Table 14** (new): measured inputs with confidence intervals and methods; the paragraph "Screening rule and failed cases"; the corrected sentence on the edit in the Wikidata world.'));
+C.push(item('**Section 8.5 and Tables 15 and 16**: the mis-set-threshold baseline and its interpretation (fourth result).'));
+C.push(item('**Repository**: identify_drift.py reproduces Table 14.'));
 
 // ---------------------------------------------------------------- Comment 4
 C.push(H('Comment 4'));
