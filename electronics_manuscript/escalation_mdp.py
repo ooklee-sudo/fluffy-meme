@@ -47,7 +47,7 @@ def main():
         for _ in range(500000):
             W = sum(pk * V[np.minimum(M.X + k, nx - 1)] for k, pk in enumerate(pm))  # E[V(s + K, g)], all g at once
             q = {"noop": loss + W, "lora": loss + M.cost["lora"] + W[post_l][:, g_up],
-                 "full": loss + M.cost["full"] + W[0][None, :].repeat(nx, 0)}
+                 "full": loss + M.cost["full"] + W[0, 0]}                          # full fine-tune resets s and g
             Q = np.stack([q["noop"], q["lora"], q["full"]])
             act = Q.argmin(0) if policy is None else policy
             TV = np.take_along_axis(Q, act[None], 0)[0]
