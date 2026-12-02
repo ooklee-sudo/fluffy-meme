@@ -164,7 +164,7 @@ for w, wl in WORLDS:
         for wt in ("0.0", "0.5", "2.0", "4.0"):
             x = r[wt]
             act = "/".join({"lora": "LoRA", "full": "full", "edit": "edit"}[a] for a in x["actions"]) or "none"
-            cells.append(f"{act}, {x['loss_pct']:.1f}")
+            cells.append(f"{act}, {max(x['loss_pct'], 0.0):.1f}")
         rows.append(f"{wl if i == 0 else ''} & {ml} & " + "/".join({"lora": "LoRA", "full": "full", "edit": "edit"}[a] for a in r["1.0"]["actions"]) + " & " + " & ".join(cells) + "\\\\")
     if w == "synthetic":
         rows.append("\\midrule")
