@@ -120,9 +120,10 @@ class Model:
         rng = np.random.default_rng(seed)
         K = rng.poisson(self.lam, (units, seeds)) if counts is None else counts[:units, :seeds]
         x = np.zeros(seeds, dtype=int); since = np.zeros(seeds, dtype=int); logged = np.zeros(seeds, dtype=int)
+        cum = np.zeros(seeds)                             # cumulative excess error since the last action (CARA-CT)
         total = np.zeros(seeds); n = {a: np.zeros(seeds) for a in MENU}
         for t in range(units):
-            act = policy(x, since, logged)
+            act = policy(x, since, logged, cum)
             total += alpha * self.step * x
             new = x.copy()
             for a in MENU:
@@ -132,12 +133,13 @@ class Model:
                     new[m] = np.maximum(np.rint((1 - self.rho[a]) * x[m]), 0).astype(int)
             new[act == "full"] = 0
             acted = act != "noop"                         # counters restart after any maintenance action
-            since[acted] = 0; logged[acted] = 0
+            since[acted] = 0; logged[acted] = 0; cum[acted] = 0
             x = new + K[t]
+            cum += x
             logged += rng.binomial(K[t], LOG_SHARE)
             since += 1
         per = total / units
-        return {"per_unit": per, "mean": float(per.mean()), "ci95": float(1.96 * per.std(ddof=1) / math.sqrt(seeds)),
+        return {"per_unit": per, "mean": float(per.mean()), "ci95": float(1.96 * per.std(ddof=1) / math.sqrt(seeds)) if seeds > 1 else 0.0,
                 "per_year": {a: float(v.mean() / years) for a, v in n.items()}}
 
     # policies ---------------------------------------------------------------------------
@@ -161,13 +163,15 @@ class Model:
 
     def table(self, acts):
         lut = np.array([a for a, _ in acts], dtype=object)
-        return lambda x, s, l: lut[np.minimum(x, self.nx - 1)]
+        return lambda x, s, l, c: lut[np.minimum(x, self.nx - 1)]
 
     @staticmethod
     def rule(var, thr, action="full"):
-        return lambda x, s, l: np.where({"x": x, "since": s, "logged": l}[var] >= thr, action, "noop").astype(object)
+        return lambda x, s, l, c: np.where({"x": x, "since": s, "logged": l, "cum": c}[var] >= thr, action, "noop").astype(object)
 
     def best(self, var, grid, alpha, counts=None, action="full"):
+        """Tuning runs: 20 runs over half the horizon with random numbers independent of the evaluation runs
+        (seed 999 for Poisson drift; for replayed drift, `counts` must be a tuning sample drawn separately)."""
         res = [(g, self.simulate(self.rule(var, g, action), alpha, seeds=20, years=self.p["horizon_years"] // 2,
                                  counts=counts, seed=999)["mean"]) for g in grid]
         return min(res, key=lambda r: r[1])[0]
@@ -193,7 +197,7 @@ def real_counts(seeds=50, units=1200, seed=2024):
     return out, c
 
 
-def evaluate(p, alphas=ALPHAS, counts=None, rag=True, verbose=True):
+def evaluate(p, alphas=ALPHAS, counts=None, tune_counts=None, rag=True, verbose=True):
     M = Model(p)
     upy = p["units_per_year"]
     cal_named = {"synthetic": [("weekly", 7), ("monthly", 30), ("quarterly", 90)],
@@ -209,32 +213,61 @@ def evaluate(p, alphas=ALPHAS, counts=None, rag=True, verbose=True):
         T_grid = list(range(1, 4 * upy + 1, max(1, upy // 24)))
         k_grid = list(range(1, int(4 * span * LOG_SHARE) + 2, max(1, int(span * LOG_SHARE) // 15)))
         x_grid = list(range(1, 4 * span, max(1, span // 15)))
-        # baselines may use either reset-like action (full fine-tune, or LoRA if it removes error); keep the cheaper
+        tc = tune_counts                                  # tuning sample, independent of the evaluation sample
+        tune = lambda pol: M.simulate(pol, alpha, seeds=20, years=p["horizon_years"] // 2, counts=tc, seed=999)["mean"]
+        # mechanism of the framework's own policies: the action the MDP uses
+        act = next(a for a in ("lora", "full") if thr[a] is not None)
+        # baselines: tuned on the tuning sample; each may use LoRA (if it removes error) or the full fine-tune,
+        # and uses whichever of the two gives the lower cost on the tuning sample (rule stated in Section 8.5)
         resets = ["full"] + (["lora"] if p["rho"]["lora"] > 0.5 else [])
-        base = {}
+        fam = {}
         for a in resets:
-            T = M.refine("since", T_grid, alpha, counts, a)
-            k = M.refine("logged", k_grid, alpha, counts, a)
-            s = math.sqrt(2 * M.cost[a] * p["slope"] / alpha) / M.step
-            sim = lambda pol: M.simulate(pol, alpha, seeds=20, years=p["horizon_years"] // 2, counts=counts, seed=999)["mean"]
-            base[a] = {"T": T, "k": k, "s": s, "score": sim(M.rule("since", T, a))}
-            if counts is not None:
-                base[a]["x"] = M.refine("x", x_grid, alpha, counts, a)
-        ra = min(base, key=lambda a: base[a]["score"])
-        T_best, k_best, s_fluid = base[ra]["T"], base[ra]["k"], base[ra]["s"]
+            T = M.refine("since", T_grid, alpha, tc, a)
+            k = M.refine("logged", k_grid, alpha, tc, a)
+            xs = M.refine("x", x_grid, alpha, tc, a)
+            cum0 = M.lam * (T ** 2) / 2                   # cumulative excess (grid steps) after T units of drift
+            cgrid = [cum0 * f for f in np.geomspace(0.25, 4.0, 17)]
+            cbest = min(cgrid, key=lambda c: tune(M.rule("cum", c, a)))
+            cgrid = [cbest * f for f in np.geomspace(0.8, 1.25, 9)]
+            cbest = min(cgrid, key=lambda c: tune(M.rule("cum", c, a)))
+            fam[a] = {"CARA-P": (M.rule("since", T, a), T), "Drift alarm": (M.rule("logged", k, a), k),
+                      "CARA-T": (M.rule("x", xs, a), xs), "CARA-CT": (M.rule("cum", cbest, a), cbest),
+                      # untuned cost-aware rule: act when the staleness cost accumulated since the last action
+                      # reaches the cost of the action (rent-or-buy; CARA-CT with tau equal to the action cost)
+                      "Rent-or-buy": (M.rule("cum", M.cost[a] / (alpha * M.step), a), M.cost[a] / (alpha * M.step))}
+        choice = {f: min(resets, key=lambda a: tune(fam[a][f][0])) for f in fam[resets[0]]}
+        ra = choice["CARA-P"]
+        T_best, k_best = fam[ra]["CARA-P"][1], fam[choice["Drift alarm"]]["Drift alarm"][1]
+        s_fluid = math.sqrt(2 * M.cost[act] * p["slope"] / alpha) / M.step
+        T_sqrt = math.sqrt(2 * M.cost[act] / (alpha * p["slope"]))
         pols = {"MDP-optimal, measured menu": M.table(acts), "MDP-optimal, no-op/full only": M.table(acts2),
-                "Closed-form threshold (12)": M.rule("x", s_fluid, ra)}
+                "Closed-form threshold (12)": M.rule("x", s_fluid, act),
+                "Calendar, square-root period": M.rule("since", max(1, round(T_sqrt)), act)}
         for name, T in cal_named:
             pols[f"Calendar, {name}"] = M.rule("since", T, ra)
-        pols["Calendar, best period"] = M.rule("since", T_best, ra)
-        pols["Drift alarm, best trigger"] = M.rule("logged", k_best, ra)
+        pols["Calendar, best period"] = fam[ra]["CARA-P"][0]
+        pols["Drift alarm, best trigger"] = fam[choice["Drift alarm"]]["Drift alarm"][0]
+        pols["CARA-T, tuned threshold"] = fam[choice["CARA-T"]]["CARA-T"][0]
+        pols["CARA-CT, tuned cumulative threshold"] = fam[choice["CARA-CT"]]["CARA-CT"][0]
+        pols["Rent-or-buy, untuned"] = fam[choice["Rent-or-buy"]]["Rent-or-buy"][0]
+        # CARA as published: a single retraining action (the full fine-tune), thresholds tuned as above
+        pols["CARA-T as published (full fine-tune only)"] = fam["full"]["CARA-T"][0]
+        pols["CARA-P as published (full fine-tune only)"] = fam["full"]["CARA-P"][0]
+        # CARA-T tuned on a short history, as an operator would: one year (synthetic) or five years (Wikidata,
+        # the length of the recorded history), 20 independent histories, each evaluated on the evaluation sample
+        a_t = choice["CARA-T"]
+        hist_years = 1 if p["world"] == "synthetic" else 5
+        short = []
+        for r in range(20):
+            hc = None if tc is None else tc[:hist_years * upy, r % tc.shape[1]:r % tc.shape[1] + 1]
+            sc = min(x_grid, key=lambda xx: M.simulate(M.rule("x", xx, a_t), alpha, seeds=1, years=hist_years,
+                                                       counts=hc, seed=9000 + r)["mean"])
+            short.append(sc)
+        short_res = [M.simulate(M.rule("x", sc, a_t), alpha, counts=counts)["mean"] for sc in short]
         # threshold structure with a non-optimal value: the MDP's action at half and twice its optimal threshold
-        act = next(a for a in ("lora", "full") if thr[a] is not None)
         thr_units = thr[act] / M.step
         pols["Threshold structure, value x0.5"] = M.rule("x", 0.5 * thr_units, act)
         pols["Threshold structure, value x2"] = M.rule("x", 2.0 * thr_units, act)
-        if counts is not None:
-            pols["Error threshold, best"] = M.rule("x", base[ra]["x"], ra)
         res = {n: M.simulate(pol, alpha, counts=counts) for n, pol in pols.items()}
         base = res["MDP-optimal, measured menu"]["per_unit"]
         for r in res.values():
@@ -243,10 +276,13 @@ def evaluate(p, alphas=ALPHAS, counts=None, rag=True, verbose=True):
             del r["per_unit"]
         o = {"policies": res, "rvi_gain_menu": g_menu, "rvi_gain_two": g_two, "actions_used": used,
              "thresholds_pp": thr, "threshold_two_pp": thr_two * M.step, "s_fluid_pp": s_fluid * M.step,
-             "T_best": T_best, "k_best": k_best, "baseline_action": ra,
-             "T_sqrt_rule": math.sqrt(2 * M.cost[ra] / (alpha * p["slope"]))}
+             "T_best": T_best, "k_best": k_best, "baseline_action": ra, "baseline_choice": choice, "framework_action": act,
+             "T_sqrt_rule": T_sqrt,
+             "tuned": {f"{f} ({a})": float(v[1]) for a in fam for f, v in fam[a].items()},
+             "cara_t_short_history": {"years": hist_years, "thresholds_pp": [float(s * M.step) for s in short],
+                                      "excess_pct": [100 * (g / res["MDP-optimal, measured menu"]["mean"] - 1) for g in short_res]}}
         if rag:
-            be = math.sqrt(2 * M.cost[ra] * p["slope"] * alpha) * (1 - math.sqrt(1 - p["absorb"]))   # (25) with the reset action used
+            be = math.sqrt(2 * M.cost[act] * p["slope"] * alpha) * (1 - math.sqrt(1 - p["absorb"]))   # (25) with the reset action used
             o["rag"] = {}
             for c in (0.5 * be, be):
                 gj, aj = M.rvi(alpha, MENU, rag=c)
@@ -256,7 +292,7 @@ def evaluate(p, alphas=ALPHAS, counts=None, rag=True, verbose=True):
         out[str(alpha)] = o
         if verbose:
             print(f"  alpha={alpha}: MDP {g_menu:.2f} (no-op/full {g_two:.2f}); used {used}; thresholds "
-                  f"{ {k: (None if v is None else round(v, 1)) for k, v in thr.items()} }; T*={o['T_sqrt_rule']:.1f}, best T={T_best}, k={k_best}, baseline action {ra}", flush=True)
+                  f"{ {k: (None if v is None else round(v, 1)) for k, v in thr.items()} }; T*={o['T_sqrt_rule']:.1f}, best T={T_best}, k={k_best}, baseline action {ra}, framework action {act}", flush=True)
             for n, r in res.items():
                 print(f"     {n:36s} {r['mean']:8.2f}  {r['excess_pct']:+7.1f}% ± {r['excess_ci95_pct']:.1f}  "
                       f"lora/yr {r['per_year']['lora']:.1f} full/yr {r['per_year']['full']:.1f}", flush=True)
@@ -297,11 +333,12 @@ def main():
                       f"w=1 policy {g_mis:.2f} (+{row[str(w)]['loss_pct']:.2f}%)", flush=True)
             out["additivity"][f"{world}/{model}"] = row
     counts, c = real_counts()
+    tune_counts, _ = real_counts(seed=7)                 # tuning sample: different 12-month block draws
     out["real_drift"]["monthly_counts_2020_2024"] = c.tolist()
     for model in models:
         p = out["calibration"][f"wikidata/{model}"]
         print(f"== real Wikidata drift replay: {model}", flush=True)
-        out["real_drift"][model] = evaluate(p, alphas=(3.0,), counts=counts, rag=False)
+        out["real_drift"][model] = evaluate(p, alphas=(3.0,), counts=counts, tune_counts=tune_counts, rag=False)
     json.dump(out, open(HERE / "results_closed_loop.json", "w"), indent=1)
 
 

@@ -35,7 +35,8 @@ def bursty_counts(seeds, units, seed):
 counts = bursty_counts(50, 3650, 777)
 c = counts.mean()
 print(f"bursty drift: mean {c:.2f}/day (target {p['lam']:.2f}), dispersion of daily counts {counts.var() / c:.2f}")
-res = C.evaluate(p, alphas=(ALPHA,), counts=counts, rag=False)[str(ALPHA)]
+tune_counts = bursty_counts(50, 3650, 4242)              # independent tuning sample
+res = C.evaluate(p, alphas=(ALPHA,), counts=counts, tune_counts=tune_counts, rag=False)[str(ALPHA)]
 out["bursty"] = {"mean_rate": float(c), "dispersion": float(counts.var() / c), **res}
 
 # 2. harmful retrieval: with the store on, misretrieved evidence adds extra error events (share of the drift rate)

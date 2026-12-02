@@ -59,18 +59,21 @@ def post_value(V, h):
     return h[None, :] * V[jump, 0][:, None] + (1 - h[None, :]) * V[up][:, u_next]
 
 
-def solve(h, c_r, policy=None, tol=1e-9, max_iter=200000, damp=0.5, V0=None):
+def solve(h, c_r, policy=None, tol=1e-9, max_iter=200000, damp=0.5, V0=None, rho=1.0, return_residual=False):
     """Relative value iteration with the aperiodicity transform.
 
     policy=None optimizes; otherwise policy is a boolean (NX, U+1) retrain mask to evaluate.
+    rho < 1: maintenance removes only the fraction rho of the degradation index (X -> (1 - rho) X).
     Returns (gain, retrain mask, iterations, relative values); V0 warm-starts the iteration.
+    With return_residual, also returns the span of the last Bellman update (hi - lo), a bound on the gain error.
     """
+    post = np.rint((1 - rho) * np.arange(NX)).astype(int)
     V = np.zeros((NX, U_CAP + 1)) if V0 is None else V0.copy()
     cost = ALPHA * X[:, None]
     for it in range(max_iter):
         W = post_value(V, h)
         q_keep = cost + W
-        q_retrain = cost + c_r + W[0][None, :]
+        q_retrain = cost + c_r + W[post]
         if policy is None:
             act = q_retrain < q_keep
         else:
@@ -82,6 +85,8 @@ def solve(h, c_r, policy=None, tol=1e-9, max_iter=200000, damp=0.5, V0=None):
         V -= V[0, 0]
         if hi - lo < tol:
             break
+    if return_residual:
+        return 0.5 * (lo + hi), act, it, V, hi - lo
     return 0.5 * (lo + hi), act, it, V
 
 
@@ -97,7 +102,7 @@ def thresholds(act):
     return th, monotone
 
 
-def best_memoryless(h, c_r, V0, s_center):
+def best_memoryless(h, c_r, V0, s_center, rho=1.0):
     """Best single threshold s (ignores u): coarse scan at 0.25, then golden-section search to 0.01."""
     cache = {}
 
@@ -105,7 +110,7 @@ def best_memoryless(h, c_r, V0, s_center):
         s = round(s, 2)
         if s not in cache:
             pol = np.broadcast_to((X >= s - 1e-12)[:, None], (NX, U_CAP + 1))
-            cache[s] = solve(h, c_r, policy=pol, V0=V0)[0]
+            cache[s] = solve(h, c_r, policy=pol, V0=V0, rho=rho)[0]
         return cache[s]
     coarse = np.arange(max(0.5, round(0.5 * s_center, 1)), 1.6 * s_center, 0.25)  # around the fluid threshold
     g = [gain(s) for s in coarse]
