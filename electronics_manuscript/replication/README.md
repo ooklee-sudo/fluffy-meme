@@ -23,13 +23,15 @@ experiments/                GPU experiments (Section 8.4, 8.6, Appendix A)
   aggregate.py              means, standard deviations, confidence intervals, Figure 2
   identify_drift.py         decomposition gamma = eta + lambda * mu_M (measured-inputs table)
   real_loop.py              closed loop that retrains the real model at the times each policy selects (Section 8.6)
-  control_runs.py           Fisher-information forgetting check and LoRA-with-replay control
+  control_runs.py           Fisher-information forgetting check and LoRA-with-replay control (Section 8.4, Table 13)
   data/                     wikidata_world.json (435 time-varying facts, 670 changes 2020-2024, 435 static facts)
                             and the raw SPARQL results it is built from (raw_*.json)
   results/                  one JSON file per case-study run, summary.json, dataset_stats.json,
                             base_accuracy.json, identifiability.json, fig_case_study.png
-  results_real_loop/        one JSON file per seed of the real closed loop (daily trajectories, every update)
-  results_control/          one JSON file per control run (if present in this version)
+  results_real_loop/        one JSON file per seed of the real closed loop (daily trajectories, every update);
+                            *_seed{s}.json: first four policies, *_seed{s}_round3.json: escalation, rent-or-buy,
+                            drift alarm, and LoRA with replay (Table 18)
+  results_control/          one JSON file per control run (40 runs: 4 models x 2 worlds x 5 seeds)
 hazard_mdp.py               drift-hazard MDP of Section 8.3 (Figure 1, hazard tables); plot_hazard.py draws Figure 1
 hazard_cross.py             partial maintenance combined with clustered drift (Section 8.3)
 hazard_verify.py            independent verification of the relative value iteration (Section 8.3)
@@ -37,7 +39,9 @@ partial_effectiveness.py    break-even effectiveness (Section 5.5)
 safer_mechanisms.py         measured mechanism profiles with all attributes varying (Section 5.5)
 closed_loop.py              closed-loop evaluation in simulation, all policies and baselines (Section 8.5)
 closed_loop_extra.py        bursty drift, regime-aware MDP, harmful retrieval (Section 8.5)
-summarize_real_loop.py      real closed loop against the simulation's prediction (Section 8.6)
+summarize_real_loop.py      real closed loop against two simulation predictions (Section 8.6, Table 18)
+stats_case_study.py         confidence intervals and paired tests (Tables 11-12)
+analyze_control.py          summary of the control runs (Table 13, Fisher test)
 escalation_mdp.py           optimal policy with accumulating forgetting (Section 8.6)
 make_case_tables.py         writes the rows of the tables of Sections 8.4-8.6 and Appendix A (case_tables.json)
 results_*.json, robustness/ outputs of the scripts above; fig1.png and fig_hazard.png are the article's figures

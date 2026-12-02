@@ -19,7 +19,7 @@ import closed_loop as C
 ALPHA, DAYS, N_SIM = 3.0, 150, 5000
 
 
-def simulate(policy, P, delta):
+def simulate(policy, P, delta, c_replay=None):
     p = C.calibrate("synthetic", "qwen2.5-0.5b")
     M = C.Model(p)
     rng = np.random.default_rng(31)
@@ -64,7 +64,7 @@ def simulate(policy, P, delta):
                 if act == "full":
                     tot += M.cost["full"]; s = g = 0
                 else:
-                    tot += M.cost["lora"] if act == "lora" else 640.0          # mean measured cost of LoRA with replay
+                    tot += M.cost["lora"] if act == "lora" else c_replay       # measured cost of LoRA with replay
                     s = int(round((1 - M.rho["lora"]) * s)); g += (act == "lora")
                 last, cum, logged = t, 0.0, 0
                 x = s * M.step + g * delta
@@ -85,15 +85,16 @@ def main():
     names = []
     for r in runs:
         names += [n for n in r["policies"] if n not in names]
-    out = {"delta_total_pp": delta, "policies": {}}
+    c_replay = float(np.mean([e["cost"] for r in runs for e in r["policies"].get("threshold_lora_replay", {"log": []})["log"]] or [0.0]))
+    out = {"delta_total_pp": delta, "c_replay": c_replay, "policies": {}}
     for name in names:
         rs = [r["policies"][name] for r in runs if name in r["policies"]]
         cost = [x["cost_per_day"] for x in rs]
         rho = [x["rho_per_application"] for x in rs]
         by_order = [float(np.mean([q[i] for q in rho if len(q) > i])) for i in range(max(len(q) for q in rho))] if any(rho) else []
         stat = [x["log"][-1]["static_after"] for x in rs if x["log"]]
-        a_m, a_sd = simulate(name, P, 0.0)
-        b_m, b_sd = simulate(name, P, delta if name != "threshold_lora_replay" else 0.0)
+        a_m, a_sd = simulate(name, P, 0.0, c_replay)
+        b_m, b_sd = simulate(name, P, delta if name != "threshold_lora_replay" else 0.0, c_replay)
         out["policies"][name] = {"cost_mean": float(np.mean(cost)), "cost_sd": float(np.std(cost, ddof=1)), "cost_per_seed": cost,
                                  "n_actions": [x["n_actions"] for x in rs], "n_full": [sum(e["kind"] == "full" for e in x["log"]) for x in rs],
                                  "rho_by_order": by_order, "static_after_last": stat,
