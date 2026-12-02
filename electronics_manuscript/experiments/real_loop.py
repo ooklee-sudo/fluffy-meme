@@ -52,6 +52,31 @@ def main():
     _encode = C.encode                                    # tokenization is cached: prompts and candidates never change
     cached = functools.lru_cache(maxsize=None)(lambda p, s: tuple(_encode(tok, p, s)[0]) + (_encode(tok, p, s)[1],))
     C.encode = lambda _tok, p, s: (list(cached(p, s)[:-1]), cached(p, s)[-1])
+
+    @torch.no_grad()
+    def answer_gpu(m, _tok, queries, dev, bs=256):
+        """Same scoring as case_study.answer (summed log-probability of each candidate's tokens), but the
+        target log-probabilities are gathered on the GPU instead of copying the full vocabulary to the CPU."""
+        m.eval()
+        flat = [(qi, ci, *C.encode(tok, p, " " + c)) for qi, (p, cands) in enumerate(queries) for ci, c in enumerate(cands)]
+        scores = np.full((len(queries), C.N_CAND), -1e30)
+        for chunk in C.batches(flat, bs):
+            L = max(len(x[2]) for x in chunk)
+            ids = torch.full((len(chunk), L), tok.pad_token_id)
+            att = torch.zeros((len(chunk), L), dtype=torch.long)
+            mask = torch.zeros((len(chunk), L - 1))
+            for j, (_, _, seq, n_p) in enumerate(chunk):
+                ids[j, :len(seq)] = torch.tensor(seq)
+                att[j, :len(seq)] = 1
+                mask[j, n_p - 1:len(seq) - 1] = 1
+            ids, att, mask = ids.to(dev), att.to(dev), mask.to(dev)
+            logp = torch.log_softmax(m(input_ids=ids, attention_mask=att).logits.float(), -1)
+            lp = logp[:, :-1].gather(2, ids[:, 1:, None]).squeeze(-1)
+            s = (lp * mask).sum(1).cpu().numpy()
+            for j, (qi, ci, _, _) in enumerate(chunk):
+                scores[qi, ci] = s[j]
+        return scores.argmax(1)
+    C.answer = answer_gpu
     hp = C.MODELS[a.model][1]
     p_total = sum(p.numel() for p in model.parameters())
     rng = random.Random(a.seed)
