@@ -30,7 +30,13 @@ import case_study as C
 import prompts as P
 
 ALPHA = 3.0
-POLICY = {"s_lora": 11.6, "T_lora": 30, "s_full": 15.9, "delay": 2, "p_fail": 0.2}
+POLICY = {"s_lora": 11.6, "T_lora": 30, "s_full": 15.9, "delay": 2, "p_fail": 0.2,
+          # added in the second revision: published and untuned baselines, LoRA with replay, and the escalation
+          # policy that is optimal when LoRA's forgetting accumulates (escalation_mdp.py)
+          "cum_lora": 518.6 / 3.0,        # rent-or-buy: act when alpha * sum of excess (pp-days) reaches the LoRA cost
+          "k_alarm": 60,                  # drift alarm: logged drift events since the last action (tuned in Section 8.5)
+          "esc_lora": [13.5, 13.2, 12.6], # escalation: LoRA thresholds on the staleness part for g = 0, 1, 2
+          "esc_full": 12.0, "esc_g": 3, "esc_delta": 0.53}
 
 
 def main():
@@ -40,6 +46,7 @@ def main():
     ap.add_argument("--days", type=int, default=150)
     ap.add_argument("--policies", default="threshold_lora,calendar_lora,threshold_full,threshold_lora_delay_fail")
     ap.add_argument("--smoke", action="store_true")
+    ap.add_argument("--tag", default="", help="suffix of the result file (keeps earlier policy sets)")
     a = ap.parse_args()
     device = "cuda" if torch.cuda.is_available() else "cpu"
     t0 = time.time()
@@ -114,6 +121,9 @@ def main():
     def apply(kind, m, t):
         version[0] += 1
         cur = [(f["prompt"], world.value(f, t)) for f in world.dyn]
+        if kind == "lora_replay":                          # LoRA trained on the same data as the full fine-tune
+            cur = cur + [(s["prompt"], s["value"]) for s in world.static]
+            kind = "lora"
         if kind == "lora":
             from peft import LoraConfig, get_peft_model
             targets = ["query_key_value", "dense"] if hasattr(m, "gpt_neox") else ["q_proj", "k_proj", "v_proj", "o_proj"]
@@ -139,6 +149,10 @@ def main():
         version[0] += 1
         prng = random.Random(1000 + a.seed)               # same failure draws for every run of this policy
         cost, xs, log, last, pending = 0.0, [], [], 0, None
+        cum, g_count = 0.0, 0
+        lrng = random.Random(2000 + a.seed)
+        ev_days = [s for s, _ in world.events()]
+        logged_days = [s for s in ev_days if lrng.random() < C.LOGGED]
         for t in range(a.days + 1):
             tot, d, s = total(t, m)
             x = tot - base_total
@@ -161,11 +175,25 @@ def main():
                     act = "lora"
                 elif name == "threshold_full" and x >= POLICY["s_full"]:
                     act = "full"
+                elif name == "threshold_lora_replay" and x >= POLICY["s_lora"]:
+                    act = "lora_replay"
+                elif name == "rent_or_buy_lora" and ALPHA * cum >= POLICY["cum_lora"]:
+                    act = "lora"
+                elif name == "drift_alarm_lora" and sum(last < s <= t for s in logged_days) >= POLICY["k_alarm"]:
+                    act = "lora"
+                elif name == "escalation":
+                    stale = x - g_count * POLICY["esc_delta"]          # staleness part of the excess error
+                    if g_count < POLICY["esc_g"] and stale >= POLICY["esc_lora"][g_count]:
+                        act = "lora"
+                    elif g_count >= POLICY["esc_g"] and stale >= POLICY["esc_full"]:
+                        act = "full"
             if act and name == "threshold_lora_delay_fail":
                 ok = prng.random() >= POLICY["p_fail"]
                 pending = (t + POLICY["delay"], act, t, ok, 518.6)   # a failed LoRA costs its mean measured cost
                 act = None
             if act:
+                g_count = 0 if act == "full" else g_count + 1
+                cum = 0.0
                 m, c = apply(act, m, t)
                 cost += c
                 tot2, d2, s2 = total(t, m)
@@ -173,6 +201,7 @@ def main():
                             "static_before": s, "static_after": s2, "cost": c})
                 x, last = tot2 - base_total, t
             xs.append(x)
+            cum += x
             if t % 10 == 0:
                 print(f"{name} day {t}: excess {x:.2f} pp, actions {len(log)}", flush=True)
         per_day = cost / a.days + ALPHA * float(np.mean(xs[:-1]))
@@ -184,7 +213,7 @@ def main():
     out["environment"] = {"torch": torch.__version__, "device": torch.cuda.get_device_name(0) if device == "cuda" else "cpu"}
     out["runtime_s"] = time.time() - t0
     (C.HERE / "results_real_loop").mkdir(exist_ok=True)
-    json.dump(out, open(C.HERE / "results_real_loop" / f"{a.model}_seed{a.seed}{'_smoke' if a.smoke else ''}.json", "w"), indent=1)
+    json.dump(out, open(C.HERE / "results_real_loop" / f"{a.model}_seed{a.seed}{a.tag}{'_smoke' if a.smoke else ''}.json", "w"), indent=1)
 
 
 if __name__ == "__main__":

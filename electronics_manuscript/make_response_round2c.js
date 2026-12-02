@@ -1,0 +1,182 @@
+// Builds response_round2_reviewer3.docx. Usage: node make_response_round2c.js response_round2_reviewer3.docx
+const fs = require('fs');
+const { Document, Packer, Paragraph, TextRun, AlignmentType, BorderStyle, Footer, PageNumber } = require('docx');
+
+const FONT = 'Times New Roman';
+const J = AlignmentType.JUSTIFIED;
+// **bold** and *italic* segments -> runs
+// _{x} -> subscript, ^{x} -> superscript, inside any segment
+function sub(text, base) {
+  return text.split(/(_\{[^}]*\}|\^\{[^}]*\})/).filter(Boolean).map(s =>
+    s.startsWith('_{') ? new TextRun({ ...base, text: s.slice(2, -1), subScript: true })
+      : s.startsWith('^{') ? new TextRun({ ...base, text: s.slice(2, -1), superScript: true })
+        : new TextRun({ ...base, text: s }));
+}
+function runs(text, base = {}) {
+  return text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/).filter(Boolean).flatMap(s =>
+    s.startsWith('**') ? sub(s.slice(2, -2), { ...base, bold: true })
+      : s.startsWith('*') ? sub(s.slice(1, -1), { ...base, italics: !base.italics })
+        : sub(s, base));
+}
+const P = (t, o = {}) => new Paragraph({ children: runs(t), spacing: { after: 140 }, alignment: J, ...o });
+const H = t => new Paragraph({ children: [new TextRun({ text: t, bold: true, size: 24 })], spacing: { before: 300, after: 120 }, keepNext: true });
+const comment = t => new Paragraph({
+  children: runs(t, { italics: true }), spacing: { after: 140 }, alignment: J, keepNext: true,
+  indent: { left: 340 }, border: { left: { style: BorderStyle.SINGLE, size: 12, color: '999999', space: 8 } },
+});
+const label = t => new Paragraph({ children: [new TextRun({ text: t, bold: true })], spacing: { before: 60, after: 80 }, keepNext: true });
+const quote = t => new Paragraph({
+  children: runs(t, { size: 20 }), spacing: { after: 120 }, alignment: J, indent: { left: 567, right: 340 },
+  shading: { type: 'clear', color: 'auto', fill: 'F2F2F2' },
+});
+const item = t => new Paragraph({ children: runs(t), numbering: { reference: 'bullets', level: 0 }, spacing: { after: 80 }, alignment: J });
+
+
+
+const C = [];
+C.push(new Paragraph({ children: [new TextRun({ text: 'Response to Reviewer 3 (Second Round)', bold: true, size: 32 })], alignment: AlignmentType.CENTER, spacing: { after: 200 } }));
+C.push(P('**Manuscript:** electronics-4717002, "A Stochastic Maintenance-Scheduling Framework for Deployed Large Language Models"', { alignment: AlignmentType.LEFT, spacing: { after: 40 } }));
+C.push(P('**Journal:** *Electronics* (MDPI)', { alignment: AlignmentType.LEFT, spacing: { after: 40 } }));
+C.push(P('**Authors:** Ook Lee and Hannah Park', { alignment: AlignmentType.LEFT, spacing: { after: 240 } }));
+
+C.push(P('We thank the reviewer for the careful second review and for recognizing the improvements. We have addressed every point. The main changes are:'));
+C.push(item('**Public replication package.** It is deposited on Zenodo and linked in the Data Availability Statement.'));
+C.push(item('**Real closed loop with existing policies.** A closed loop that retrains a real model in sequence, compared with existing maintenance policies (new Section 8.6).'));
+C.push(item('**Fisher-information validation.** The predicted forgetting is compared with the measured forgetting for every update.'));
+C.push(item('**LoRA-with-replay control.** LoRA is trained on the same data as the full fine-tune.'));
+C.push(item('**Statistics.** 95% confidence intervals for all key metrics and paired statistical tests.'));
+C.push(item('**Corrections and clarifications.** We corrected the percentages and clarified the limitations and the dataset size.'));
+C.push(P('Each comment is reproduced below in italics, followed by our response and the changes made.'));
+C.push(P('**Note on numbering.** Numbers below refer to the revised manuscript. Relative to the version reviewed, new tables have been added, so the former Tables 8, 9, 10, and 11 are now Tables 11, 12, 14, and 15. The real closed loop is the new Section 8.6, with Table 17; the Fisher-information validation and the LoRA-with-replay control are Section 8.4 and Table 13 [ref]. The former Section 8.6 (Summary of Findings) is now Section 8.7.'));
+
+// ---------------------------------------------------------------- Comment 1
+C.push(H('Comment 1'));
+C.push(comment('In response to my previous Comment 6, the authors stated that the source code and datasets had been shared through GitHub and Zenodo. However, no repository links are provided in the Data Availability Statement. The source code, datasets, configuration files, and experimental results should be made publicly available, and the corresponding repository links should be included in the manuscript.'));
+C.push(label('Response'));
+C.push(P('The reviewer is right, and we apologize. Our previous response described the repository as already public, but the links had not been inserted in the manuscript, and the deposit had not yet been made. This was an error on our part. The replication package is now openly available on Zenodo:'));
+C.push(item('**Persistent DOI (all versions, resolves to the latest):** https://doi.org/10.5281/zenodo.24738216'));
+C.push(item('**Version DOI:** %%VERSION_DOI%%'));
+C.push(P('Both DOIs are given in the Data Availability Statement. The package contains:'));
+C.push(item('**Code.** All code for the 40 case-study runs, the real closed loop, the control runs, and every analysis.'));
+C.push(item('**Data.** The Wikidata dataset and the raw SPARQL results from which it is built, so it can be rebuilt without querying Wikidata.'));
+C.push(item('**Configuration.** All hyperparameters, defined in one file and recorded in every result file, and the package versions.'));
+C.push(item('**Results.** The per-run result files of every experiment, and a single script that reproduces every number, table, and figure of the paper.'));
+C.push(item('**Documentation.** A README that maps each file to the tables and figures it produces.'));
+C.push(P('The code is released under the MIT license and the data and results under CC BY 4.0.'));
+C.push(label('Changes'));
+C.push(item('**Data Availability Statement**: Zenodo DOIs.'));
+C.push(item('**Appendix A.5**: the single reproduction pipeline.'));
+
+// ---------------------------------------------------------------- Comment 2
+C.push(H('Comment 2'));
+C.push(comment('The closed-loop evaluation in Section 8.5 relies on simulations rather than actual model updates. The proposed maintenance policy should be evaluated through sequential updates on at least one LLM and compared with existing maintenance policies.'));
+C.push(label('Response'));
+C.push(P('%%REAL%%'));
+C.push(label('Changes'));
+C.push(item('**Section 8.6** (new) and **Table 17**: the real closed loop with sequential updates, including existing policies.'));
+
+// ---------------------------------------------------------------- Comment 3
+C.push(H('Comment 3'));
+C.push(comment('The Fisher-information-based forgetting model proposed in Section 5 has not been experimentally validated. The theoretically predicted forgetting values should be compared with the experimentally measured values.'));
+C.push(label('Response'));
+C.push(P('%%FISHER%%'));
+C.push(label('Changes'));
+C.push(item('**Section 8.4** and **%%FISHER_TABLE%%**: predicted against measured forgetting.'));
+
+// ---------------------------------------------------------------- Comment 4
+C.push(H('Comment 4'));
+C.push(comment('LoRA is trained exclusively on dynamic facts, whereas full fine-tuning uses both dynamic and static facts. Control experiments using LoRA with replay should be conducted to determine the impact of differences in training data on forgetting.'));
+C.push(label('Response'));
+C.push(P('%%REPLAY%%'));
+C.push(label('Changes'));
+C.push(item('**Section 8.4** and **%%REPLAY_TABLE%%**: the LoRA-with-replay control.'));
+
+// ---------------------------------------------------------------- Comment 5
+C.push(H('Comment 5'));
+C.push(comment('The Abstract has been revised in response to my previous Comment 8. However, the reported cost reduction of 2–1240% is mathematically incorrect. All percentage-based cost comparisons throughout the manuscript should be corrected based on the results presented in Tables 10 and 11.'));
+C.push(label('Response'));
+C.push(P('We agree, and thank the reviewer for catching this. A cost reduction cannot exceed 100%. The figures in Tables 10 and 11 [now Tables 14 and 15] are excess costs of each policy relative to the optimal policy, and we had turned them into "reductions" incorrectly.'));
+C.push(P('We have checked every percentage comparison in the manuscript and now use one convention throughout. A policy’s cost is reported as a percentage more than the optimal policy’s cost; a reduction is reported only as a fraction of the larger cost, so it cannot exceed 100%. In particular:'));
+C.push(item('**Fixed calendars.** The former "2–1240% less than fixed calendars" is replaced by "fixed calendars cost up to 269% (synthetic world) and 1808% (Wikidata world) more than the optimal policy". This figure no longer appears in the abstract.'));
+C.push(item('**Mechanism choice.** The former "the optimal policy costs 32–52% less than full fine-tuning alone" is corrected. A policy restricted to full fine-tuning costs 32–52% more than the optimum; equivalently, choosing the mechanism lowers the cost by 24–34%.'));
+C.push(P('Both statements are now given in this form in the abstract, Section 8.5, the Summary of Findings, and the Conclusions.'));
+C.push(label('Changes'));
+C.push(item('**Abstract, Sections 8.5 and 8.7, Section 9.2, and Conclusions**: all percentage comparisons corrected.'));
+
+// ---------------------------------------------------------------- Comment 6
+C.push(H('Comment 6'));
+C.push(comment('The confidence intervals requested in my previous Comment 5 have not been reported for all key experimental metrics. The 95% confidence intervals should be provided for staleness slope, error removed, and retention change in Tables 8 and 9. Performance comparisons between methods should also be supported by appropriate statistical analyses.'));
+C.push(label('Response'));
+C.push(P('We agree. The confidence intervals and the comparisons are now reported as follows.'));
+C.push(item('**Tables 8 and 9 [now Tables 11 and 12].** They now report the mean and the Student-t 95% confidence interval over the five seeds for the staleness slope (with and without retrieval), the absorbed share, the error removed, and the change in retention error.'));
+C.push(item('**Comparisons between mechanisms.** These are now tested with paired t-tests over seeds, with Holm correction across the eight configurations. The error removed by LoRA and by the full fine-tune does not differ significantly for Qwen2.5-0.5B in either world or for Pythia-410M in the synthetic world (adjusted p = 0.08–0.80). LoRA removes significantly less error for Pythia-70M in the synthetic world and for all three Pythia models in the Wikidata world (adjusted p ≤ 0.02). The localized edit’s effect differs significantly from zero only for Pythia-70M in the Wikidata world, where it adds error (adjusted p = 0.049).'));
+C.push(item('**Closed-loop simulation.** Comparisons in Tables 14 and 15 use common random numbers over 50 runs, and the 95% confidence intervals of the excess costs are given in the table notes (within ±0.6 percentage points for the policies compared with the optimum, within ±4.3 for fixed calendars and mis-set thresholds).'));
+C.push(item('**Real closed loop.** Results are given as mean and standard deviation over the three seeds, together with the simulation’s prediction from 5000 runs; the text notes where differences are within the seed-to-seed spread.'));
+C.push(label('Changes'));
+C.push(item('**Tables 11 and 12**: mean (95% confidence interval) for all key metrics.'));
+C.push(item('**Section 8.4**: paired tests with Holm correction.'));
+
+// ---------------------------------------------------------------- Comment 7
+C.push(H('Comment 7'));
+C.push(comment('Tables 10 and 11 indicate that the cost advantage of the proposed approach over optimized calendar-based and drift-alarm policies is relatively limited under certain conditions. This finding should be discussed more clearly and objectively.'));
+C.push(label('Response'));
+C.push(P('We agree, and the revised Section 8.5 now states this finding directly, in the abstract as well. We also added the published cost-aware retraining policies of Mahadevan and Mathioudakis (CARA-T, CARA-CT, CARA-P), at the request of another reviewer. The discussion now separates where the framework’s advantage lies from where it does not:'));
+C.push(item('**Limited advantage under steady drift.** Given the update mechanism, the tuned calendar, the tuned drift alarm, and the tuned CARA policies all come within 0.6% of the optimal policy, and an untuned cumulative-cost rule within 0.4%. Under steady drift, the structure of the optimal policy therefore adds little over a well-tuned cost-aware rule.'));
+C.push(item('**Tuning needs history.** Tuned on one year (synthetic world) or five years (Wikidata world) of history, CARA-T costs on average 0.4–2.5% more than the optimum, and up to 9.5% more.'));
+C.push(item('**Where the advantage lies.** First, choosing the mechanism: a single-mechanism policy costs 32–52% more where LoRA is effective. Second, setting the threshold value: a threshold off by a factor of two costs 20–27% more. Third, the cases where the state carries information beyond the excess error. Under bursty drift, the regime-aware policy costs 8.4% less than the best cost-aware rule. With the forgetting that accumulates over repeated LoRA updates in the real loop, the optimal policy escalates to full fine-tuning and costs 14% less than full fine-tuning alone.'));
+C.push(P('The abstract now reads: "given the mechanism, the closed-form threshold and tuned cost-aware retraining rules come within 1% of the optimal policy, which gains 8% only under bursty drift."'));
+C.push(label('Changes'));
+C.push(item('**Abstract, Section 8.5 (third result), Section 8.7, and Conclusions**: the limited advantage stated explicitly, with the conditions under which it is larger.'));
+
+// ---------------------------------------------------------------- Comment 8
+C.push(H('Comment 8'));
+C.push(comment('In Section 8.4, some models fail to achieve the target initial accuracy of 95%. The impact of differences in initial performance on staleness, forgetting, and update effectiveness should be evaluated.'));
+C.push(label('Response'));
+C.push(P('We agree and have evaluated it in two ways (Section 8.4).'));
+C.push(P('**Excluding the runs.** Five of the 40 runs reached the 150-epoch cap without meeting the 95% criterion, all in the synthetic world: four for Pythia-70M (deployed accuracy 76–94%) and one for Pythia-160M (85%). Excluding them changes the staleness slopes of the two models by at most 0.014 percentage points per day and the absorbed shares by at most 0.024, and leaves the signs of all mechanism effects unchanged.'));
+C.push(P('**Correlation across runs.** Within each world, we removed model means and correlated the lowest deployment accuracy with each quantity across the 20 runs:'));
+C.push(item('**Update effectiveness depends on it.** A lower deployed accuracy goes with more error removed by LoRA and by the full fine-tune in the synthetic world (r = −0.85 and −0.75, p < 0.001). This is because an update also corrects facts that the deployed model had not learned. The effectiveness ρ used in the closed loop is measured against the floor reached by the full fine-tune and is therefore less affected.'));
+C.push(item('**Retrieval and forgetting do not.** The deployed accuracy is not significantly related to the absorbed share or to the forgetting caused by LoRA in either world (|r| ≤ 0.20, p ≥ 0.39).'));
+C.push(item('**Staleness depends on it only in the Wikidata world.** There, a higher deployed accuracy goes with a steeper staleness slope (r = 0.57, p = 0.008), since a model that knows more facts has more to lose when they change. In the synthetic world the relation is not significant (r = 0.38, p = 0.10).'));
+C.push(label('Changes'));
+C.push(item('**Section 8.4**, paragraph "Screening rule and failed cases": the exclusion analysis and the correlations.'));
+
+// ---------------------------------------------------------------- Comment 9
+C.push(H('Comment 9'));
+C.push(comment('The Wikidata dataset is limited to three relation types, and the evaluation protocol relies on selecting an answer from eight predefined candidates. The implications of these limitations for the generalizability of the results should be discussed.'));
+C.push(label('Response'));
+C.push(P('We agree. Section 10.5 now discusses both limitations explicitly.'));
+C.push(item('**Three relations.** All three relations map an entity to a person whose identity changes at discrete times. Drift in other kinds of knowledge may have different arrival patterns and may be retrieved and learned differently: numerical facts that change continuously, relations with many simultaneous values, or knowledge that is not a fact at all, such as conventions, formats, and norms. The absorbed share in particular depends on how much the model already knows about the entities, which differs across domains.'));
+C.push(item('**Eight candidates.** Choosing among eight candidates by log-probability makes errors unambiguous and comparable across models. However, it measures recognition rather than generation. Open-ended error rates are likely to be higher and noisier, and a retrieved note may help less when the model must produce the answer rather than recognize it.'));
+C.push(P('We also state that the framework does not depend on either feature, since staleness, forgetting, and effectiveness can be measured with any scoring rule and evaluation suite. The numerical values reported in the paper, however, should be re-measured on the relations and scoring rule of the deployment at hand.'));
+C.push(label('Changes'));
+C.push(item('**Section 10.5**: new paragraph on the generalizability of the measured values.'));
+
+// ---------------------------------------------------------------- Comment 10
+C.push(H('Comment 10'));
+C.push(comment('The Abstract reports 870 real-world facts, whereas Section 1.3 reports 435. The distinction between dynamic and static facts should be clarified, and the dataset size should be reported consistently throughout the manuscript.'));
+C.push(label('Response'));
+C.push(P('We agree and thank the reviewer. The Wikidata world contains 435 time-varying (dynamic) facts with 670 recorded changes, and 435 static facts (the inception years of the same entities) that serve as the retention suite, 870 facts in total. The manuscript now reports the dataset size consistently:'));
+C.push(item('the abstract and Section 1.3 refer to "435 time-varying real facts";'));
+C.push(item('Section 8.4 states both numbers and the total, and that "435 facts" refers to the time-varying facts throughout the paper;'));
+C.push(item('Table A1 lists the dynamic and static facts separately.'));
+C.push(label('Changes'));
+C.push(item('**Abstract, Section 1.3, Section 8.4, and Table A1**: consistent reporting of the dataset size.'));
+
+C.push(P('We thank the reviewer again. The comments led us to run the experiments that the earlier versions lacked: sequential updates of a real model, a direct test of the Fisher-information forgetting model, and a replay control. We believe the paper is now considerably stronger and its claims better supported.', { spacing: { before: 240, after: 140 } }));
+C.push(P('Sincerely,', { alignment: AlignmentType.LEFT, spacing: { after: 240 } }));
+C.push(P('Ook Lee (corresponding author) and Hannah Park', { alignment: AlignmentType.LEFT, spacing: { after: 0 } }));
+C.push(P('Department of Information Systems, Hanyang University, Seoul 04763, Republic of Korea', { alignment: AlignmentType.LEFT, spacing: { after: 0 } }));
+
+const doc = new Document({
+  creator: 'Ook Lee and Hannah Park',
+  title: 'Response to Reviewer 3 (Second Round)',
+  styles: { default: { document: { run: { font: FONT, size: 22 } } } },
+  numbering: { config: [{ reference: 'bullets', levels: [{ level: 0, format: 'bullet', text: '•', alignment: AlignmentType.LEFT, style: { paragraph: { indent: { left: 567, hanging: 284 } } } }] }] },
+  sections: [{
+    properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 1304, bottom: 1304, left: 1304, right: 1304 } } },
+    footers: { default: new Footer({ children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ children: [PageNumber.CURRENT], size: 18 })] })] }) },
+    children: C,
+  }],
+});
+Packer.toBuffer(doc).then(b => { fs.writeFileSync(process.argv[2], b); console.log('ok'); });

@@ -27,6 +27,30 @@ import case_study as C
 import prompts as P
 
 
+@torch.no_grad()
+def answer_gpu(model, tok, queries, device, bs=128):
+    """Same scoring as case_study.answer, but the target log-probabilities are gathered on the GPU (memory)."""
+    model.eval()
+    flat = [(qi, ci, *C.encode(tok, p, " " + c)) for qi, (p, cands) in enumerate(queries) for ci, c in enumerate(cands)]
+    scores = np.full((len(queries), C.N_CAND), -1e30)
+    for chunk in C.batches(flat, bs):
+        L = max(len(x[2]) for x in chunk)
+        ids = torch.full((len(chunk), L), tok.pad_token_id)
+        att = torch.zeros((len(chunk), L), dtype=torch.long)
+        mask = torch.zeros((len(chunk), L - 1))
+        for j, (_, _, seq, n_p) in enumerate(chunk):
+            ids[j, :len(seq)] = torch.tensor(seq); att[j, :len(seq)] = 1; mask[j, n_p - 1:len(seq) - 1] = 1
+        ids, att, mask = ids.to(device), att.to(device), mask.to(device)
+        logp = torch.log_softmax(model(input_ids=ids, attention_mask=att).logits.float(), -1)
+        s = (logp[:, :-1].gather(2, ids[:, 1:, None]).squeeze(-1) * mask).sum(1).cpu().numpy()
+        for j, (qi, ci, _, _) in enumerate(chunk):
+            scores[qi, ci] = s[j]
+    return scores.argmax(1)
+
+
+C.answer = answer_gpu
+
+
 def static_examples(world):
     return [(s["prompt"], s["value"]) for s in world.static]
 

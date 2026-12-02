@@ -2,6 +2,8 @@
 
 Ook Lee and Hannah Park, Department of Information Systems, Hanyang University.
 
+Zenodo: https://doi.org/10.5281/zenodo.24738216 (all versions; resolves to the latest).
+
 This package contains all code, data, configuration, and result files needed to reproduce every number, table,
 and figure in the article (Sections 5.5, 7, and 8 and Appendix A). No number in the article is computed outside
 the pipeline in `reproduce_all.sh`.

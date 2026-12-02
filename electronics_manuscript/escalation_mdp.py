@@ -68,6 +68,7 @@ def main():
     # structure: along the path, how many LoRA updates before a full fine-tune, and at which staleness
     lora_thr = [next((i * M.step for i in range(nx) if act[i, g] == 1), None) for g in range(8)]
     full_from = next((g for g in range(ng) if (act[:, g] == 2).any() and not (act[:, g] == 1).any()), None)
+    full_thr = {g: next((i * M.step for i in range(nx) if act[i, g] == 2), None) for g in range(8)}
     # simulate 150 days from the deployed state, as in the real loop (5000 runs)
     rng = np.random.default_rng(5)
 
@@ -87,7 +88,7 @@ def main():
         return float(np.mean(out)), float(np.mean(nl)), float(np.mean(nf))
     res = {"delta_static_pp": d_static, "delta_static_per_seed": per_seed, "delta_total_pp": delta,
            "gain_optimal": g_opt, "gain_lora_threshold_ignoring_g": g_lora, "gain_full_threshold": g_full,
-           "lora_threshold_by_g_pp": lora_thr, "full_only_from_g": full_from,
+           "lora_threshold_by_g_pp": lora_thr, "full_only_from_g": full_from, "full_threshold_by_g_pp": full_thr,
            "sim150_optimal": sim(act), "sim150_lora_threshold": sim(pol_lora), "sim150_full_threshold": sim(pol_full)}
     print(json.dumps(res, indent=1))
     json.dump(res, open("results_escalation.json", "w"), indent=1)

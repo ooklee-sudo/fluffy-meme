@@ -23,6 +23,17 @@ def lr(x):
     return f"${m}\\times 10^{{{int(e)}}}$"
 
 
+STATS = json.load(open(HERE / "results_stats.json"))
+
+
+def civ(d, f=2, sign=False):
+    """mean (95% CI lower to upper), with a math minus for negative values"""
+    def s(v, first=False):
+        txt = f"{v:+.{f}f}" if (sign and first) else f"{v:.{f}f}"
+        return txt.replace("-", "$-$", 1) if txt.startswith("-") else txt.replace("+", "$+$", 1)
+    return f"{s(d['mean'], True)} ({s(d['lo'])}, {s(d['hi'])})"
+
+
 def pm(d, f=2):
     m = f"{d['mean']:.{f}f}"
     return (f"$-${m[1:]}" if m.startswith("-") else m) + f" ({d['sd']:.{f}f})"
@@ -39,8 +50,9 @@ for w, wl in WORLDS:
     for i, (m, ml) in enumerate(MODELS):
         s = S[f"{w}/{m}"]
         ci = s["absorbed_share"]["ci95"]
-        rows.append(f"{wl if i == 0 else ''} & {ml} & {s['deploy_min_accuracy']['mean']:.1f} & {pm(s['slope_no_retrieval'], 3)} & "
-                    f"{s['r2_no_retrieval']['mean']:.3f} & {pm(s['slope_retrieval'], 3)} & {s['absorbed_share']['mean']:.2f} ({ci[0]:.2f}--{ci[1]:.2f})\\\\")
+        st = STATS["ci"][f"{w}/{m}"]
+        rows.append(f"{wl if i == 0 else ''} & {ml} & {s['deploy_min_accuracy']['mean']:.1f} & {civ(st['slope'], 3)} & "
+                    f"{s['r2_no_retrieval']['mean']:.3f} & {civ(st['slope_retrieval'], 3)} & {s['absorbed_share']['mean']:.2f} ({ci[0]:.2f}, {ci[1]:.2f})\\\\")
     if w == "synthetic":
         rows.append("\\midrule")
 out["staleness_rows"] = "\n".join(rows)
@@ -54,7 +66,8 @@ for w, wl in WORLDS:
             lead = (wl if i == 0 and j == 0 else "") + " & " + (ml if j == 0 else "")
             c6 = f"{v['cost6']['mean']:.1f}" if k != "full" else "1000"
             c5 = f"{v['cost5']['mean']:.0f}" if k != "full" else "1000"
-            rows.append(f"{lead} & {kl} & {pm(v['error_removed'], 1)} & {sgn(v['retention_change'])} & {c5} & {c6}\\\\")
+            st = STATS["ci"][f"{w}/{m}"]
+            rows.append(f"{lead} & {kl} & {civ(st['removed'][k], 1)} & {civ(st['retention'][k], 1, sign=True)} & {c5} & {c6}\\\\")
         if not (w == "wikidata" and i == len(MODELS) - 1):
             rows.append("\\cmidrule{2-7}" if i < len(MODELS) - 1 else "\\midrule")
 out["mechanism_rows"] = "\n".join(rows)
