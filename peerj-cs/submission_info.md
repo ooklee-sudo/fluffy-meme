@@ -20,9 +20,8 @@
 **Figure 2**
 
 - Title: Worst-case robustness of single detectors and ensembles.
-- Legend: (A) Lowest AUC over four generators and eight attacks per method; proposed components in blue. (B) AUC on Claude papers by attack for Fast-DetectGPT, the two-sided score and the mean ensemble.
+- Legend: (a) Lowest AUC over four generators and eight attacks per method; proposed components in blue. (b) AUC on Claude papers by attack for Fast-DetectGPT, the two-sided score and the mean ensemble.
 
-그림 2에는 (a), (b) 패널 표시가 있습니다. 설명에서는 PeerJ 관행에 따라 (A), (B)로 적었습니다. 그림 안의 글자가 소문자라면 설명도 (a), (b)로 맞추면 됩니다.
 
 ## Declarations
 
