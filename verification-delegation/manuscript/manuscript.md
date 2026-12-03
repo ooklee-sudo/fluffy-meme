@@ -2,7 +2,7 @@
 title: "Cheap to Write, Costly to Trust: AI Coding Agents, Automated Testing, and the Erosion of Maintenance Expertise"
 ---
 
-**Abstract.** Studies of AI coding tools disagree on whether they make software maintenance cheaper. Controlled experiments report gains of 26 to 56 percent, while a randomized trial with experienced maintainers found a 19 percent slowdown. We develop a model built on one observation about authorship. A developer who writes a change satisfies most of the system's unwritten requirements while writing it, whereas a reviewer of agent-written code has to work out, after the fact, whether those requirements were met. Automated tests take over part of this work, and they take over more of it for an agent, which can rerun a failing test at almost no cost, than for a person, who has to understand what the test demands. Three results follow. First, test coverage reverses the usual advice about which tasks to give an agent, but the reversal only matters for organizations that keep some work in human hands to preserve expertise; an organization that maximizes current throughput hands over everything before the reversal occurs. Second, the reversal and a self-reinforcing slide into full automation both depend on the agent's near-zero cost of iterating against tests and on cheap code generation. Delegating work to human developers who do not know the codebase, at the in-house wage, erodes in-house knowledge too but produces neither. Third, an organization that values its future expertise should build less test coverage than one that maximizes current throughput, and when coverage is cheap, learning from code review cannot stop the slide. We derive testable predictions, including a comparison of agent-authored and newcomer-authored pull requests.
+**Abstract.** Studies of AI coding tools disagree on whether they make software maintenance cheaper. Controlled experiments report gains of 26 to 56 percent, while a randomized trial with experienced maintainers found a 19 percent slowdown. We develop a model built on one observation about authorship. A developer who writes a change satisfies most of the system's unwritten requirements while writing it, whereas a reviewer of agent-written code has to work out, after the fact, whether those requirements were met. Automated tests take over part of this work, and they take over more of it for an agent, which can rerun a failing test at almost no cost, than for a person, who has to understand what the test demands. Three results follow. First, test coverage reverses the usual advice about which tasks to give an agent, but the reversal only matters for organizations that keep some work in human hands to preserve expertise; an organization that maximizes current throughput hands over everything before the reversal occurs. Second, the reversal and a self-reinforcing slide into full automation both depend on the agent's near-zero cost of iterating against tests and on cheap code generation. Delegating work to human developers who do not know the codebase, at the in-house wage, erodes in-house knowledge too but produces neither. Third, an organization that values its future expertise should build less test coverage than one that maximizes current throughput, and when coverage is cheap, learning from code review cannot stop the slide. In data on 33,596 pull requests from five coding agents, acceptance of agent-written changes falls with tacitness, both absolutely and relative to human-written changes in the same repositories. We propose tests of the model's distinctive predictions, including a comparison of agent-authored and newcomer-authored pull requests.
 
 **Keywords:** generative AI; AI coding agents; software maintenance; automated testing; human–AI delegation; deskilling; IT value; analytical modeling
 
@@ -75,7 +75,7 @@ A *long-horizon* organization takes into account how delegation affects future k
 $$V(K)=\max_{a,s}\big\{U(a,s;K)+\varrho V(K')\big\}. \qquad(5)$$
 A *short-horizon* organization chooses $(a,s)$ to maximize $U$ given current knowledge, as when AI tools are evaluated by this quarter's output. Proposition 3 shows that this is how a manager who is rewarded on throughput and expects to move on will behave. Figure 1 summarizes the structure of the model.
 
-*[Figure 1 about here: tacitness, coverage, and knowledge determine delegation; delegation reduces hands-on work and therefore knowledge; lower knowledge raises the review burden and the return to coverage.]*
+![Figure 1. Structure of the model. Tacitness, coverage, and the agent's costs determine delegation; delegation reduces practice and therefore knowledge; lower knowledge raises the review burden, which raises both the net cost of delegating tacit work and the return to coverage.](../results/fig1_structure.png)
 
 # 4. Which Tasks to Delegate
 
@@ -199,11 +199,11 @@ Table 4 evaluates each organization's policy at the owner's discount factor and 
 
 [[RANDOM]]
 
-Test suites are built as well as maintained, and building them is partly sunk, which gives a long-horizon organization an extra reason to hold coverage. Online Appendix D treats coverage as a durable stock that decays unless rebuilt. The long-horizon organization still ends with less coverage, less delegation, and more knowledge in every case examined, and a ratchet region remains at moderate build costs.
+Test suites are built as well as maintained, and building them is partly sunk, which gives a long-horizon organization an extra reason to hold coverage. Online Appendix D treats coverage as a durable stock that decays unless rebuilt. The long-horizon organization still ends with no more coverage, less delegation, and more knowledge in every case examined. A region in which only the short-horizon organization ratchets remains at moderate build costs. At high build costs, neither organization builds coverage, which removes the ratchet along with the gains from delegation that coverage would make possible.
 
 ## 7.6 Calibration check
 
-The parameters that matter most are the review multiplier $\varphi$ and the routine-work saving relative to authoring effort. The 56 percent speedup in Peng et al. (2023), a small new task with a supplied test suite (low $\theta$, high $a$), implies that prompting and steering take about 0.44 of the time the explicit work would take. Given this, the 19 percent slowdown in Becker et al. (2025), whose experienced maintainers worked in mature repositories (high $\theta$, low $a$), implies $\varphi$ between about 1.9 and 3.7. The baseline value of 1.74 to 1.84 is therefore conservative: it predicts a small speedup in Becker et al.'s setting rather than a slowdown. The ratchet region persists across the implied range, although it narrows as $\varphi$ rises.
+The parameters that matter most are the review multiplier $\varphi$ and the routine-work saving relative to authoring effort. Two experiments constrain them (Online Appendix G). In Peng et al. (2023), developers finished a small new task with a supplied test suite 56 percent faster. Such a task has few tacit requirements, so the speedup implies that prompting and steering take about 0.44 of the time the explicit work would take. Given this, the 19 percent slowdown in Becker et al. (2025), whose experienced maintainers worked in mature repositories with many tacit requirements and little test investment for AI, implies $\varphi$ between about 1.5 and 3.7 (median 2.1) across plausible values of tacitness, coverage, and the ratio of tacit to explicit effort. The baseline value of 1.74 to 1.84 lies in the lower part of this range. At the midpoint of the plausible settings it predicts a slowdown of about 10 percent in Becker et al.'s setting, half the one observed, so the baseline understates the cost of review. Raising $\varphi$ to the top of the implied range narrows the region in which only the short-horizon organization ratchets, from a cost interval of width 114 to one of width 11, but does not close it.
 
 # 8. Evidence and Tests
 
@@ -211,15 +211,21 @@ The parameters that matter most are the review multiplier $\varphi$ and the rout
 
 Read through the model, the studies that report large gains (Cui et al. 2025; Nikolov et al. 2025; Peng et al. 2023) involve tasks with few tacit requirements or strong automated checks. The study that reports a slowdown (Becker et al. 2025) involves experienced maintainers in mature repositories with many tacit requirements and no special test investment for AI. Industry surveys that link AI adoption to higher throughput but persistently higher instability (DORA 2024, 2025) fit the model's prediction that coverage and delegation rise together. The early, fading velocity gains documented by He et al. (2026) match the pattern in Proposition 4, although other mechanisms could produce the same pattern. Shen and Tamkin (2026) find the largest skill deficit in debugging, the skill that determines detection $\eta(K)$. These placements are interpretations of each study's setting, not measurements.
 
-## 8.2 A preliminary check on published aggregates
+## 8.2 A preliminary test on pull-request data
 
-Two teams have published merge rates of agent-authored pull requests by task category from the AIDev dataset (Ehsani et al. 2026; Li et al. 2026; Pinna et al. 2026). Because most public repositories have modest test infrastructure, Proposition 1(i) predicts that acceptance falls with tacitness. Assigning Conventional Commit categories to three tacitness tiers, we find that acceptance falls from 80.1 to 73.2 to 64.7 percent pooled across five agents (one-sided Jonckheere–Terpstra $p=0.019$; Jonckheere 1954), and from 92.0 to 85.2 to 77.8 percent within a single agent ($p=0.002$). Online Appendix E reports the tier assignment and the test's limitations: the tiers were assigned after the aggregates were public, the test ignores clustering within repositories, acceptance is not the same as net value, and tacit-heavy changes tend to be larger. We treat the result as a plausibility check, not as a test of the model's distinctive predictions.
+We use the AIDev-pop release of the AIDev dataset (Li et al. 2026), which contains 33,596 pull requests opened by five coding agents (OpenAI Codex, Devin, GitHub Copilot, Cursor, and Claude Code) in 2,807 GitHub repositories with more than 100 stars, together with 6,618 human-authored pull requests from the same repositories. Each pull request carries a Conventional Commit task type assigned by the dataset's authors. We group task types into three tacitness tiers on theoretical grounds. Changes to documentation and style (*docs*, *style*) leave runtime behavior untouched and form the low tier. Changes to tests, build, continuous integration, and maintenance chores (*test*, *build*, *ci*, *chore*) form the middle tier: they must respect conventions of the development environment, but most of their failures surface immediately. New features, bug fixes, refactorings, and performance changes (*feat*, *fix*, *refactor*, *perf*) alter runtime behavior and must respect contracts that other components rely on; they form the high tier. Online Appendix E gives details.
+
+Because most public repositories have modest test infrastructure, Proposition 1(i) predicts that acceptance of agent-written changes falls with tacitness. It does. Among closed agent pull requests, the merge rate is 87.0 percent in the low tier, 79.3 percent in the middle tier, and 74.7 percent in the high tier. In a linear probability model with agent fixed effects and the log of lines changed, with standard errors clustered by repository, the merge probability falls by 4.8 percentage points per tier (s.e. 1.0); with repository fixed effects, it falls by 2.9 points (s.e. 1.1, $p=0.006$). The decline is not simply a sign that tacit-heavy changes are harder for everyone. Human-authored pull requests in the same repositories are merged at 87.2, 79.0, and 84.3 percent across the three tiers, and with repository fixed effects the gap between agent and human acceptance widens by 7.3 percentage points per tier (s.e. 1.9, $p<0.001$).
+
+We read these results as consistent with Proposition 1(i), not as a test of the model's distinctive predictions. The tiers are coarse and were assigned with knowledge of the published category-level merge rates; acceptance is not the same as net value; size controls are unavailable for human pull requests; and the tasks given to agents are themselves selected.
 
 ## 8.3 Testing the reversal and the role of cheap iteration
 
 The distinctive prediction of Proposition 1 is that the gradient of acceptance in tacitness changes sign with coverage. Proposition 2 adds that this should hold for agents but not, or much less, for newcomers. The AIDev data contain agent-authored pull requests and a comparison sample of human-authored ones, with commit histories from which coverage can be reconstructed. Let $\mathit{Author}_i\in\{\text{owner},\text{newcomer},\text{agent}\}$, $\mathit{Tier}_i$ the tacitness tier, and $\mathit{Cov}_{rt}$ repository $r$'s coverage in month $t$, built from earlier commits. We propose
 $$\mathit{Merged}_{irt}=\sum_{j\in\{\text{new},\text{agent}\}}\mathbb 1[\mathit{Author}_i=j]\big(\beta_{1j}\mathit{Tier}_i+\beta_{2j}\mathit{Tier}_i\mathit{Cov}_{rt}+\beta_{3j}+\beta_{4j}\mathit{Cov}_{rt}\big)+\beta_5\mathit{Tier}_i\mathit{Cov}_{rt}+\beta_6\mathit{Tier}_i+\beta_7\mathit{Cov}_{rt}+X_i'\delta+\alpha_r+\tau_t+\varepsilon_{irt},$$
 with repository and month fixed effects and controls for change size. Proposition 1 predicts $\beta_{1,\text{agent}}<0$ and $\beta_{2,\text{agent}}>0$, with $-\beta_{1,\text{agent}}/\beta_{2,\text{agent}}$ estimating the reversal point. Proposition 2 predicts $\beta_{2,\text{agent}}>\beta_{2,\text{new}}$. Because newcomers and agents both write code their reviewers did not write, the comparison removes the effect of unfamiliarity and isolates the effect of cheap iteration against checks. Online Appendix F discusses the construction of coverage and selection into delegation.
+
+A rough version of the first part of this test is possible with the data at hand. As a proxy for a repository's test infrastructure, we use the share of its other agent pull requests that modify an existing test file (mean 0.34, s.d. 0.23). Among agent pull requests, the interaction between tier and this proxy is positive without repository fixed effects (6.5 points per tier for a unit change in the proxy, s.e. 4.1, $p=0.12$) and close to zero with them; the agent–human version of the interaction is also positive but imprecise (4.9 points, s.e. 6.6). The signs are those Proposition 1 predicts, but the estimates cannot be distinguished from zero, and the proxy measures testing activity rather than coverage. The reversal therefore remains untested. Two further steps are needed: coverage reconstructed from repository histories, and a sample that distinguishes newcomers from established contributors. In the AIDev-pop sample, nearly all human authors are not repository owners (5,784 of 6,041 closed human pull requests in repositories that also have agent pull requests), and prior contributions are not recorded.
 
 ## 8.4 Testable predictions
 
@@ -229,7 +235,7 @@ Table 5 lists the predictions.
 
 | Result | Prediction | Data and design |
 |---|---|---|
-| Prop. 1 | The agent–owner acceptance gap falls with tacitness in low-coverage repositories and rises with it in high-coverage ones | AIDev pull requests; author × tier × coverage |
+| Prop. 1 | The agent–human acceptance gap falls with tacitness in low-coverage repositories (supported in Section 8.2) and rises with it in high-coverage ones (untested) | AIDev pull requests; author × tier × coverage |
 | Prop. 1(iv) | Teams that reserve work for juniors in well-tested systems reserve simple tasks; in poorly tested systems, complex ones | Task assignment data by coverage |
 | Prop. 2 | Coverage raises the acceptance of tacit-heavy changes more for agents than for newcomers | Agent vs. newcomer pull requests, same repositories |
 | Prop. 3 | Organizations with longer horizons (owner-managed, long system lifetimes, long manager tenure) delegate less and invest less in tests for AI | Cross-organization comparison |
@@ -308,13 +314,9 @@ DORA (2024) *Accelerate State of DevOps Report 2024* (Google Cloud).
 
 DORA (2025) *State of AI-Assisted Software Development 2025* (Google Cloud).
 
-Ehsani R, Pathak S, Rawal S, Al Mujahid A, Imran MM, Chatterjee P (2026) Where do AI coding agents fail? An empirical study of failed agentic pull requests in GitHub. *Proc. 23rd Internat. Conf. Mining Software Repositories*, 807–811.
-
 Fügener A, Grahl J, Gupta A, Ketter W (2021) Will humans-in-the-loop become borgs? Merits and pitfalls of working with AI. *MIS Quart.* 45(3):1527–1556.
 
 He H, Miller C, Agarwal S, Kästner C, Vasilescu B (2026) Speed at the cost of quality: How Cursor AI increases short-term velocity and long-term complexity in open-source projects. *Proc. 23rd Internat. Conf. Mining Software Repositories*.
-
-Jonckheere AR (1954) A distribution-free k-sample test against ordered alternatives. *Biometrika* 41(1/2):133–145.
 
 Kemerer CF (1995) Software complexity and software maintenance: A survey of empirical research. *Ann. Software Engrg.* 1(1):1–22.
 
@@ -338,13 +340,9 @@ Noy S, Zhang W (2023) Experimental evidence on the productivity effects of gener
 
 Peng S, Kalliamvakou E, Cihon P, Demirer M (2023) The impact of AI on developer productivity: Evidence from GitHub Copilot. Preprint, arXiv:2302.06590.
 
-Pinna G, Gong J, Williams D, Sarro F (2026) Comparing AI coding agents: A task-stratified analysis of pull request acceptance. *Proc. 23rd Internat. Conf. Mining Software Repositories*.
-
 Ramasubbu N, Kemerer CF (2016) Technical debt and the reliability of enterprise software systems: A competing risks analysis. *Management Sci.* 62(5):1487–1510.
 
 Shen JH, Tamkin A (2026) How AI impacts skill formation. Preprint, arXiv:2601.20245.
-
-Stokey NL, Lucas RE Jr, Prescott EC (1989) *Recursive Methods in Economic Dynamics* (Harvard University Press, Cambridge, MA).
 
 Swanson EB (1976) The dimensions of maintenance. *Proc. 2nd Internat. Conf. Software Engrg.*, 492–497.
 

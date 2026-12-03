@@ -131,6 +131,105 @@ Knowledge lies on $[0,g/d]=[0,5]$ and is discretized on 251 points (501 for the 
 
 The random-parameter exercise draws 40 parameter sets: $\chi\sim U[0.2,1]$, $\pi\sim U[0.4,0.8]$, $q\sim U[0.9,0.98]$, $\lambda\sim U[0,0.5]$, $D\sim U[2000,8000]$, $b\sim U[0,100]$, $G\sim U[50,200]$, $g\sim U[0.3,0.7]$ with $d=g/5$, and $\varrho\sim U[0.7,0.9]$.
 
-# Appendices D–F
+# Appendix D. Test Coverage as a Durable Stock
 
-*[Carry over from the previous version: D (coverage as a durable stock, formerly C.4), E (tacitness tiers and the Jonckheere–Terpstra test on AIDev aggregates), F (construction of coverage from commit histories and selection into delegation). Add to F the newcomer comparison group of Section 8.3: pull requests by authors with no prior merged commit in the repository.]*
+**Setup.** Coverage is now a stock $A$ that decays at rate $\delta_A=0.2$ per period unless rebuilt. Each period the organization chooses the coverage in use, $a'$. Raising it above $(1-\delta_A)A$ costs $c_b$ per unit, which is sunk; keeping the tests in use valid costs $c_aa'^2/2$, as in the baseline. The long-horizon organization solves a dynamic program in $(K,A)$. The short-horizon organization values the coverage stock correctly but treats knowledge as fixed: at each $K$ it solves the dynamic program in $A$ alone. Both start from pre-adoption knowledge ($K_0=5$) and from the coverage an organization that does not use AI would hold in the long run. Grids: 51 points for $K$, $A$, $a'$ and $s$. Code: `durable.py`; output: `results/durable.json`.
+
+**Table D1. Durable coverage: cost thresholds for long-run full delegation and long-run outcomes**
+
+| Build cost $c_b$ | Threshold, short horizon | Threshold, long horizon | $c_a=650$: short ($K$, $a$, $s$) | $c_a=650$: long ($K$, $a$, $s$) | $c_a=1000$: short | $c_a=1000$: long |
+|---|---|---|---|---|---|---|
+| 0 | 684 | 575 | 0.00, 1.00, 1.00 | 3.40, 0.28, 0.32 | 3.05, 0.20, 0.40 | 3.60, 0.18, 0.28 |
+| 100 | 602 | 509 | 2.90, 0.26, 0.42 | 3.55, 0.22, 0.30 | 3.15, 0.16, 0.38 | 3.70, 0.14, 0.26 |
+| 300 | 438 | 372 | 3.25, 0.12, 0.36 | 3.70, 0.10, 0.26 | 3.30, 0.08, 0.34 | 3.80, 0.06, 0.24 |
+| 600 | none | none | 3.45, 0.00, 0.32 | 3.85, 0.00, 0.24 | 3.45, 0.00, 0.32 | 3.85, 0.00, 0.24 |
+| 1,000 | none | none | 3.45, 0.00, 0.32 | 3.85, 0.00, 0.24 | 3.45, 0.00, 0.32 | 3.85, 0.00, 0.24 |
+
+*Notes.* "None": no full delegation in the long run for any $c_a\ge200$. With $c_b=0$ the model reduces to the baseline (thresholds 685 and 571 on the finer grid of Section 7).
+
+**Findings.** In every case, the long-horizon organization ends with no more coverage, less delegation, and more knowledge than the short-horizon organization, so the ordering of Proposition 3 survives the extra reason a long-horizon organization has to build durable tests. A region in which only the short-horizon organization ends in full delegation remains at build costs up to 300; its width shrinks from 109 to 66 as the build cost rises. At build costs of 600 or more, neither organization builds coverage, which removes the ratchet along with the gains from delegation that coverage would make possible.
+
+# Appendix E. Pull-Request Evidence (Section 8.2)
+
+**Data.** AIDev-pop, release v3 (Li et al. 2026; https://huggingface.co/datasets/hao-li/AIDev, tag `v3`): 33,596 agent-authored pull requests from five agents in 2,807 repositories with more than 100 stars, the 6,618 human-authored pull requests from the same repositories, the task-type labels (`pr_task_type`, `human_pr_task_type`), and the commit file lists (`pr_commit_details`). We keep closed pull requests and drop the types *revert* and *other*. This leaves 31,240 agent and 6,041 human pull requests. Merged means a non-missing merge timestamp.
+
+**Tiers.** Low: *docs*, *style*. Middle: *test*, *build*, *ci*, *chore*. High: *feat*, *fix*, *refactor*, *perf*. The tiers were assigned on the theoretical grounds given in Section 8.2, but after the category-level merge rates had been published and inspected, so they are not a blind assignment.
+
+**Table E1. Merge rates (percent) by author and tier, closed pull requests (n in parentheses)**
+
+| Author | Low | Middle | High |
+|---|---|---|---|
+| OpenAI Codex | 94.0 (2,637) | 87.0 (3,018) | 84.1 (15,326) |
+| Cursor | 81.1 (206) | 77.3 (128) | 73.2 (1,005) |
+| Claude Code | 75.0 (32) | 82.8 (29) | 69.9 (319) |
+| Devin | 72.5 (633) | 56.8 (512) | 52.3 (3,519) |
+| GitHub Copilot | 68.8 (413) | 51.8 (421) | 53.7 (3,042) |
+| All agents | 87.0 (3,921) | 79.3 (4,108) | 74.7 (23,211) |
+| Human authors | 87.2 (516) | 79.0 (1,682) | 84.3 (3,843) |
+
+**Estimation.** Linear probability models of the merge indicator, standard errors clustered by repository.
+
+| Specification | Coefficient | Estimate | s.e. | $p$ | N (repositories) |
+|---|---|---|---|---|---|
+| Agents; agent FE, log lines changed | Tier | −0.048 | 0.010 | <0.001 | 30,811 (2,323) |
+| Agents; + repository FE | Tier | −0.029 | 0.011 | 0.006 | 30,811 (2,323) |
+| Agents and humans, same repositories; repository FE | Agent × Tier | −0.073 | 0.019 | <0.001 | 14,771 (764) |
+| Agents; agent FE, log lines; proxy centered | Tier × Proxy | 0.065 | 0.041 | 0.117 | 29,959 (1,471) |
+| Agents; + repository FE | Tier × Proxy | −0.003 | 0.027 | 0.903 | 29,959 (1,471) |
+| Agents and humans; repository FE | Agent × Tier × Proxy | 0.049 | 0.066 | 0.454 | 14,538 (756) |
+
+The test-infrastructure proxy is the share of the repository's *other* agent pull requests (leave-one-out) that modify an existing test file, identified by path (`test/`, `tests/`, `__tests__/`, `spec/`, `test_*`, `*_test.*`, `*.test.*`, `*.spec.*`, `*Test.java`, `*Tests.cs`) and file status `modified`. It has mean 0.34 and standard deviation 0.23. For human pull requests, the repository mean is used.
+
+**Agent-level ordering test.** A one-sided Jonckheere–Terpstra test on the 15 agent-by-tier merge rates gives $S=19$ and a permutation $p$-value of 0.18. Differences in merge rates across agents are large relative to differences across tiers, so the cell-level test has little power. The pull-request-level regressions above, which absorb agent differences with fixed effects, are the relevant evidence.
+
+**Limitations.** (1) Acceptance is not net value; a merged change can still carry escaped defects or debt. (2) Size controls are unavailable for human pull requests. (3) Which tasks are given to agents is itself a choice, which is the selection the model describes; the estimates are descriptive. (4) The proxy measures testing activity, not coverage. Code: `empirics/aidev_test.py`; output: `results/aidev_results.json`.
+
+# Appendix F. A Design for Testing the Reversal and the Role of Cheap Iteration
+
+**Coverage.** For each repository and month, reconstruct the test suite from the repository's history at the start of the month: the number of test files and test functions, the presence of continuous integration configuration that runs them, and, where a coverage report is committed or published by CI, line coverage. The preferred measure is line coverage of the files a pull request changes, which matches the model's $a$ more closely than repository-wide coverage. Because coverage is measured before the pull request, it is predetermined with respect to the pull request's outcome.
+
+**Author groups.** Owners: the repository owner and members with merge rights. Established contributors: authors with at least one merged pull request in the repository in the preceding 12 months. Newcomers: authors with no earlier merged pull request in the repository. Agents: pull requests opened by agent accounts or labeled as agent-authored. Newcomers and agents both write code their reviewers did not write; they differ in the cost of iterating against failing checks.
+
+**Prediction for iteration.** Within pull requests that fail CI at least once, agents should push more fix-up commits and are less likely to abandon the pull request than newcomers; the difference should be largest in the high tier and in repositories with high coverage. This is the mechanism behind $\beta_{2,\text{agent}}>\beta_{2,\text{new}}$.
+
+**Selection.** Delegation is endogenous; the model predicts which tasks are delegated. Three refinements address this. First, condition on the issue that triggered the pull request (issue fixed effects where several authors attempt the same issue). Second, use variation in agent availability across repositories over time, such as a repository first enabling an agent integration, as an instrument for the agent share. Third, report bounds that allow selection on unobserved difficulty within tier.
+
+# Appendix G. Calibration (Section 7.6)
+
+Measure time in units of the explicit work $h_0$ and let $\rho=h(K)/h_0$. In the model's labor terms, the time for the unaided workflow is $1+\rho\theta(1-\lambda a)$ and the time for the delegated workflow is $\sigma+(1-a)\theta\varphi\rho$, where $\sigma$ is steering time relative to $h_0$.
+
+*Peng et al. (2023).* A small new task with a supplied test suite has $\theta\approx0$, so the 56 percent speedup gives $\sigma=0.44$.
+
+*Becker et al. (2025).* A time ratio of 1.19 gives
+$$\varphi=\frac{1.19\,[1+\rho\theta(1-\lambda a)]-\sigma}{(1-a)\theta\rho}.$$
+With $\lambda=0.3$ and $\theta\in[0.5,0.8]$, $a\in[0,0.3]$, $\rho\in[1,3]$ (a $7\times7\times9$ grid), the implied $\varphi$ ranges from 1.50 to 3.69 with median 2.08. At the midpoint ($\theta=0.65$, $a=0.15$, $\rho=2$), the baseline $\varphi=1.83$ predicts a time ratio of 1.10.
+
+*Ratchet region across $\varphi$.* Raising the review premium $\chi$ raises $\varphi$ one for one. The cost thresholds below which each organization ends in full delegation (pre-adoption knowledge, coarse grid) are:
+
+| $\chi$ | $\varphi$ | Short horizon | Long horizon | Width of region |
+|---|---|---|---|---|
+| 0.5 | 1.74–1.84 | 686 | 571 | 114 |
+| 1.0 | 2.24–2.34 | 598 | 548 | 50 |
+| 1.5 | 2.74–2.84 | 560 | 537 | 23 |
+| 2.0 | 3.24–3.34 | 545 | 533 | 11 |
+| 2.4 | 3.64–3.74 | 541 | 529 | 11 |
+
+Code: `calibration.py`; output: `results/calibration.json`.
+
+# References for the Online Appendix
+
+Becker J, Rush N, Barnes E, Rein D (2025) Measuring the impact of early-2025 AI on experienced open-source developer productivity. Preprint, arXiv:2507.09089.
+
+Jonckheere AR (1954) A distribution-free k-sample test against ordered alternatives. *Biometrika* 41(1/2):133–145.
+
+Li H, Zhang H, Hassan AE (2026) AIDev: Studying AI coding agents on GitHub. *Proc. 23rd Internat. Conf. Mining Software Repositories*.
+
+Milgrom P, Roberts J (1994) Comparing equilibria. *Amer. Econom. Rev.* 84(3):441–459.
+
+Milgrom P, Shannon C (1994) Monotone comparative statics. *Econometrica* 62(1):157–180.
+
+Peng S, Kalliamvakou E, Cihon P, Demirer M (2023) The impact of AI on developer productivity: Evidence from GitHub Copilot. Preprint, arXiv:2302.06590.
+
+Stokey NL, Lucas RE Jr, Prescott EC (1989) *Recursive Methods in Economic Dynamics* (Harvard University Press, Cambridge, MA).
+
+Topkis DM (1998) *Supermodularity and Complementarity* (Princeton University Press, Princeton, NJ).
