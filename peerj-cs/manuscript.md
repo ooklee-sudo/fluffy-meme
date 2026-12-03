@@ -2,7 +2,7 @@
 title: "Combining detectors that fail differently defends screens for machine-written scholarly text against adaptive authors"
 ---
 
-Ook Lee^1^ and Yeeun Nam^1^
+Ook Lee^1^ and Fengkun Jin^1^
 
 ^1^ Department of Information System, Hanyang University, Seoul, Republic of Korea
 

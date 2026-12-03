@@ -37,9 +37,9 @@ The authors declare there are no competing interests.
 **Author contributions**
 
 - Ook Lee conceived and designed the experiments, performed the computation work, analyzed the data, prepared figures and/or tables, authored or reviewed drafts of the article, and approved the final draft.
-- Yeeun Nam curated the data, validated the results, performed the experiments, authored or reviewed drafts of the article, and approved the final draft.
+- Fengkun Jin curated the data, validated the results, performed the experiments, authored or reviewed drafts of the article, and approved the final draft.
 
-(원래 MDPI 원고의 기여 내역을 PeerJ 항목으로 옮긴 것입니다. 제출 화면의 체크박스 항목과 맞춰 고르세요.)
+(원래 MDPI 원고에서 Yeeun Nam의 기여 내역을 Fengkun Jin에게 그대로 옮겼습니다. 실제 기여에 맞게 고치고, 제출 화면의 체크박스 항목과 맞춰 고르세요.)
 
 **Data availability**
 
@@ -50,7 +50,8 @@ The code, machine-generated corpora, per-document scores and result tables are a
 ## 표지 정보 (온라인 입력과 원고가 똑같아야 함)
 
 - Title: Combining detectors that fail differently defends screens for machine-written scholarly text against adaptive authors
-- Authors: Ook Lee (corresponding), Yeeun Nam. Department of Information System, Hanyang University, Seoul, Republic of Korea
+- Authors: Ook Lee (corresponding; ooklee@hanyang.ac.kr), Fengkun Jin (second author; kimbonggeoun@gmail.com). Both: Department of Information System, Hanyang University, Seoul, Republic of Korea
+- 제출 화면 입력: First Name Fengkun, Last Name Jin, Email kimbonggeoun@gmail.com
 - Corresponding author email: ooklee@hanyang.ac.kr
 - Keywords: adversarial robustness; AI-generated text detection; ensemble methods; large language models; research integrity; zero-shot detection
 - Article type: Research Article
