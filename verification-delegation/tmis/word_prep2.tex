@@ -1,0 +1,245 @@
+\documentclass{article}
+\usepackage{amsmath}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\title{Cheap to Write, Costly to Trust: AI Coding Agents, Automated Testing, and the Erosion of Maintenance Expertise}
+\author{Ook Lee\\Department of Information Systems, Hanyang University, Seoul, Korea\\ooklee@hanyang.ac.kr}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Studies of AI coding tools disagree on whether they make software maintenance cheaper: controlled experiments report gains of 26 to 56 percent, while a randomized trial with experienced maintainers found a 19 percent slowdown. We develop a model built on one observation about authorship. A developer who writes a change satisfies most of a system's unwritten requirements while writing it, whereas a reviewer of agent-written code must work out afterwards whether those requirements were met. Automated tests take over part of this work, and they take over more of it for an agent, which can rerun a failing test at almost no cost, than for a person, who must first understand what the test demands. Three results follow. First, test coverage reverses the usual advice about which tasks to give an agent, but the reversal only matters for organizations that keep some work in human hands to preserve expertise. Second, the reversal and a self-reinforcing slide into full automation depend on the agent's cheap generation and near-zero cost of iterating against tests; delegating to unfamiliar human developers erodes in-house knowledge but produces neither. Third, an organization that values its future expertise should build less test coverage than one that maximizes current throughput. In data on 33,596 pull requests from five coding agents, acceptance of agent-written changes falls with tacitness, both absolutely and relative to human-written changes in the same repositories.
+\end{abstract}
+\noindent\textbf{CCS Concepts:} \textbf{Software and its engineering} → Software evolution; \textbf{Social and professional topics} → Management of computing and information systems; \textbf{Applied computing} → Enterprise information systems.
+
+\noindent\textbf{Additional Key Words and Phrases:} generative AI, AI coding agents, software maintenance, automated testing, human--AI delegation, deskilling, IT value, analytical modeling
+
+
+%% =====================================================================
+\section{Introduction}
+
+Most of what an information system costs is spent after it goes live. Maintenance has long been put at 50 to 80 percent of lifecycle cost \citep{Boehm1981,LientzSwanson1980}, and IS research has studied it as an economic problem shaped by complexity, scale, and accumulated design shortcuts \citep{Banker1993,BankerSlaughter1997,RamasubbuKemerer2016}. Large language models that write code could change these costs substantially, but the evidence points in different directions. Developers using an AI pair programmer finished a small, well-specified task about 56 percent faster \citep{Peng2023}, and field experiments with 4,867 developers at three firms found 26 percent more completed tasks \citep{Cui2025}. Yet in a randomized trial with experienced open-source maintainers working in repositories they knew well, AI tools increased completion time by 19 percent, even though participants believed they had been sped up \citep{BeckerMETR2025}. Projects that adopted an AI coding agent gained velocity mostly in the first months, while code complexity kept rising \citep{He2026}.
+
+We offer an account of these differences that starts from a simple asymmetry. When engineers write a change themselves, they meet many requirements that appear nowhere in the ticket: contracts other components rely on, performance limits, conventions learned from past incidents. They meet them because the knowledge that produces the code also checks it. When an agent writes the change, the checking is separated from the writing and must be done by a reviewer, on code the reviewer did not write. Automated tests absorb part of that burden, and they absorb more of it for an agent than for a person: an agent can rerun a failing test hundreds of times for the cost of inference, whereas an engineer must understand what the test checks before the code will pass. We build a model of maintenance delegation around this asymmetry and add one dynamic element. Engineers learn a system mainly by working on it, and what they know determines how cheaply and reliably they review.
+
+That better tests make delegation more attractive is a familiar complementarity argument, and that automation can erode the skills needed to supervise it goes back to \citet{Bainbridge1983}. We organize the paper around three results that, in our view, follow from neither idea alone.
+
+The first concerns which tasks to give an agent. The common advice is to delegate work whose success criteria are explicit and easy to check. The model confirms this for poorly tested systems and shows that the ranking reverses once tests enforce enough of the unwritten requirements, because the agent can then iterate against them. The reversal has limited reach, however. An organization that judges delegation by current throughput hands over every task before the ranking reverses, so the reversal never changes what it does. It matters only for an organization that keeps some maintenance in human hands because hands-on work builds expertise, and for such an organization it implies that the work to keep in house in a well-tested system is the simple work.
+
+The second result identifies what is specific to AI agents. Handing a change to a developer who does not know the codebase also separates checking from writing, and in-house knowledge erodes when work is outsourced \citep{ChangGurbaxani2012}. We show that such a developer, paid at the in-house wage, produces neither the reversal nor the slide into full automation described below. Both depend on cheap generation and on a near-zero cost of satisfying a requirement once a test enforces it. The tendency of short-horizon organizations to over-delegate, by contrast, holds for any delegate.
+
+The third result concerns investment in testing. The IT-value literature advises firms to build the complements that make a technology productive \citep{BrynjolfssonHitt2000,Brynjolfsson2021}. Test coverage is such a complement, but it is also what makes full delegation attractive, and full delegation stops the hands-on work through which engineers learn. An organization that values its future expertise therefore holds \emph{less} coverage than one that maximizes current output. When coverage is cheap, a short-horizon organization keeps raising it as knowledge declines, because less knowledgeable reviewers make review more expensive and coverage substitutes for review. Learning from review slows this ratchet but cannot stop it when coverage approaches completeness, because coverage removes the very review from which engineers would learn.
+
+We confront the model with data on 33,596 pull requests opened by five coding agents in public repositories. Acceptance of agent-written changes falls with how tacit the change is, both absolutely and relative to human-written changes in the same repositories, as the model predicts for repositories with modest test infrastructure. The paper contributes to research on IT value, by identifying a complement that firms can rationally over-accumulate; to maintenance economics, by showing what determines maintenance cost once writing code is nearly free; and to research on human--AI delegation \citep{BairdMaruping2021,Fugener2021}, by pinning down which consequences of delegation depend on the delegate being an AI agent. Proofs, numerical methods, and additional analyses are in the online appendix.
+
+%% =====================================================================
+\section{Related Literature}
+
+\emph{Maintenance economics.} \citet{Swanson1976} divided maintenance into corrective, adaptive, and perfective work, categories that differ in how precisely a correct result can be specified, which is the property at the center of our model. Maintenance effort rises with structural complexity \citep{Banker1993,Kemerer1995} and shows scale economies when similar changes are batched \citep{BankerSlaughter1997}. Expedient design choices create technical debt repaid through higher future cost \citep{Cunningham1992,Kruchten2012,RamasubbuKemerer2016,Woodard2013}. In this work the cost of writing code drives maintenance cost. When writing becomes cheap, the cost of establishing that a change is correct takes its place.
+
+\emph{Delegation and complementarity.} Task-based models hold that technologies substitute for labor in some tasks and complement it in others \citep{AcemogluRestrepo2019}; AI has been described as cheap prediction that raises the value of judgment \citep{Agrawal2019}, and the allocation of decisions between people and AI depends on how human effort responds \citep{Athey2020}. Returns to IT depend on complementary organizational investments \citep{BrynjolfssonHitt2000,MilgromRoberts1990}, and delayed gains reflect intangibles that must first be built \citep{Brynjolfsson2021}. \citet{BairdMaruping2021} argue that delegation to agentic IS artifacts depends on, and reshapes, the endowments of artifact and human. People working with AI can lose distinctive knowledge \citep{Fugener2021}, professionals struggle to integrate opaque outputs into consequential judgments \citep{Lebovitz2022}, and generative AI yields large but uneven gains \citep{DellAcqua2023,NoyZhang2023,Brynjolfsson2025}.
+
+\emph{Automation, deskilling, and outsourcing.} Skills are acquired through practice \citep{Arrow1962}, automation that removes practice can erode the skills needed to supervise it \citep{Bainbridge1983}, and recent experiments document this for AI-assisted coding, with the largest deficit in debugging \citep{ShenTamkin2026}. Firms underinvest in portable skills \citep{AcemogluPischke1998,Becker1964}. Outsourcing software work raises coordination and knowledge-transfer costs that grow with the work's tacit content \citep{Dibbern2008}, and its productivity effects depend on how knowledge is transferred \citep{ChangGurbaxani2012}. Section~\ref{sec:agents} asks which of our results would also hold for a human delegate.
+
+%% =====================================================================
+\section{Model}
+
+\subsection{Tasks, tests, and knowledge}
+
+Each period an organization performs a unit mass of maintenance tasks. A task must satisfy a unit mass of correctness requirements, of which a share $\theta\in[0,1]$ is \emph{tacit}: not stated in the task description or visible in the code being changed. The rest are explicit and cost little to meet. Tasks have density $f(\theta)>0$ and mean $\bar\theta$. The organization maintains \emph{test coverage} $a\in[0,1]$, the share of tacit requirements enforced by automated checks such as tests, type systems, and continuous integration, at cost $C(a)$ per period with $C'>0$ and $C''>0$. Engineers' knowledge of the system is $K\ge0$, and authoring one unit of tacit requirements costs $H(K)$, with $H'<0$.
+
+\subsection{Writing a change versus delegating it}
+
+\emph{Writing in house.} The engineer satisfies each tacit requirement with probability $q$. For requirements that tests enforce, fast feedback saves a share $\lambda<1$ of the effort; the saving is incomplete because the engineer must still understand what a requirement demands. Tests catch violations of enforced requirements; each violation of an unenforced requirement reaches production and costs $D$.
+
+\emph{Delegating to an agent.} Delegation saves $G$ on the explicit part of the task, net of prompting and inference cost. The agent satisfies each tacit requirement with probability $\pi$. For enforced requirements it reruns until the tests pass, at cost $m$ per requirement, which is close to zero for an agent. For the $(1-a)\theta$ unenforced requirements, a reviewer must work out how unfamiliar code handles each one, at cost $(1+\chi)H(K)$, where $\chi\ge0$ captures the extra effort of reading code one did not write. The reviewer catches a violation with probability $\eta(K)$, rising in knowledge, and repairs it at cost $H(K)$. Delegated changes add technical debt $b$ per unit of tacit requirements.
+
+The comparison is summarized by the \emph{review burden} per unenforced tacit requirement,
+\begin{equation}
+\Phi(K)=\big[1+\chi+(1-\pi)\eta(K)\big]H(K)+\big[(1-\pi)(1-\eta(K))-(1-q)\big]D,
+\end{equation}
+which is review and repair effort plus the extra expected defect cost relative to writing in house, and by the authoring cost that delegation saves, $c(K)=H(K)-b$.
+
+\begin{lemma}
+The value of delegating task $\theta$ relative to writing it in house is
+\begin{equation}\label{eq:dv}
+\Delta V(\theta)=G-\Lambda\theta,\qquad \Lambda=(\Phi-c)-\Gamma a,\qquad \Gamma=\Phi-\lambda H-m.
+\end{equation}
+\end{lemma}
+
+The intercept $G$ is the saving on routine work; the slope $\Lambda$ is the net cost of delegating tacit requirements. Each unit of coverage lowers the slope by $\Gamma$: the review burden disappears on the newly enforced requirements, but the in-house author would also have saved $\lambda H$ there, and the delegate pays $m$. We assume $\Phi$, $c$, and $\Gamma$ are positive.
+
+\subsection{Dynamics and horizons}
+
+Each period the organization chooses coverage $a$ and a delegated share $s$, delegating the $s$ tasks with the highest $\Delta V$; call that set $\mathcal D(s)$. Its period payoff, up to a constant, is
+\begin{equation}
+U(a,s;K)=\int_{\mathcal D(s)}\Delta V(\theta)f(\theta)\,d\theta-(1-\lambda a)H\bar\theta-(1-q)(1-a)D\bar\theta-C(a).
+\end{equation}
+Engineers learn by doing the work, and knowledge depreciates through turnover and system change:
+\begin{equation}\label{eq:K}
+K_{t+1}=(1-d)K_t+g\big[(1-s_t)+\ell(1-a_t)s_t\big].
+\end{equation}
+Each task written in house adds $g$. Each delegated task adds $g\ell(1-a)$, because reviewers learn something from checking what tests do not enforce; $\ell\in[0,1]$ measures how much reviewing teaches relative to writing (baseline $\ell=0$). A \emph{long-horizon} organization accounts for how delegation affects future knowledge and solves $V(K)=\max_{a,s}\{U(a,s;K)+\varrho V(K')\}$. A \emph{short-horizon} organization maximizes $U$ given current knowledge, as when AI tools are evaluated by this quarter's output. Figure~\ref{fig:structure} summarizes the structure.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.86\linewidth]{fig1_structure.png}
+\caption{Figure 1. Structure of the model. Tacitness, coverage, and the agent's costs determine delegation; delegation reduces practice and therefore knowledge; lower knowledge raises the review burden, which raises both the net cost of delegating tacit work and the return to coverage.}
+
+\label{fig:structure}
+\end{figure}
+
+%% =====================================================================
+\section{Which Tasks to Delegate}
+
+Because the slope in \eqref{eq:dv} falls linearly with coverage, it changes sign at most once. Define the \emph{reversal point} $a^\dagger=(\Phi-c)/\Gamma$ and the \emph{full-delegation point} $a_1=(\Phi-c-G)/\Gamma$.
+
+\begin{proposition}[Which tasks to delegate]\label{prop:routing}
+Suppose $\Phi>c$ and $G>0$. (i) Below $a^\dagger$, the value of delegation falls with tacitness; above $a^\dagger$, the ranking reverses. (ii) The reversal occurs at some $a<1$ if and only if $m+b<(1-\lambda)H$; the reversal point falls as the agent becomes more reliable and rises with $\chi$ and $\lambda$. (iii) A short-horizon organization delegates every task once $a\ge a_1$, and $a_1<a^\dagger$, so the reversal never changes its decisions. (iv) Let $\omega=\varrho gV'(K')$ be the value of the knowledge that one more task done in house creates. A long-horizon organization delegates task $\theta$ if and only if $\Delta V(\theta)\ge\omega$. Above $a^\dagger$ it keeps the least tacit tasks in house, and it keeps any tasks in house if and only if $\omega>G$.
+\end{proposition}
+
+Part (i) shows that the familiar pattern, in which AI helps most on tasks with explicit criteria, is a property of the test environment rather than of the technology. When tests enforce most tacit requirements, the tasks that cost a person most to write correctly are where an agent saves most. Part (ii) shows that this requires only that tests help the agent more than they help the in-house author.
+
+Parts (iii) and (iv) say who acts on the reversal. A short-horizon organization delegates a task whenever doing so saves money today; since every task saves at least $G$ at the reversal point, all tasks are delegated before it is reached. In the baseline of Section~\ref{sec:numerics}, the reversal point is 0.67 when knowledge is exhausted and 0.78 at full knowledge, while the full-delegation point is 0.62 and 0.46. A long-horizon organization puts a price $\omega$ on each delegated task, the expertise it forgoes. If that price exceeds the routine-work saving, the organization keeps some tasks in house even beyond the reversal point, and the reversal tells it which ones: the simple tasks, where the agent's ability to iterate against tests saves least. ``Route by verifiability'' is therefore advice about what to keep in house, and it is relevant only to organizations that keep work in house for reasons current throughput does not capture, such as building expertise or reserving work for junior engineers. Section~\ref{sec:numerics} shows that an organization choosing coverage with delegation in mind does not choose to be in this region, so the reversal matters most where coverage is high for other reasons: an inherited test suite, regulation, or tests built for human-authored work.
+
+%% =====================================================================
+\section{What Is Specific to AI Agents}\label{sec:agents}
+
+Suppose a team hands a change to a human developer who does not know the codebase. Review must then also reconstruct how the code handles the tacit requirements, and the team's engineers also lose practice. What depends on the delegate being an AI agent? In the model, a delegate is described by its routine-work saving $G$ and its cost $m$ of satisfying a requirement that a test enforces.
+
+\begin{proposition}[Agents versus unfamiliar human developers]\label{prop:agents}
+(i) The ranking of tasks reverses at some coverage level if and only if $m<(1-\lambda)H-b$. (ii) Some coverage level leads a short-horizon organization to delegate every task if and only if $m\le G+(1-\lambda)H-b$. (iii) A human developer with no more system knowledge than the in-house engineers, paid at least the in-house wage, has $G\le0$ and $m\ge(1-\lambda)H$; delegating to such a developer produces neither the reversal nor full delegation, and therefore no ratchet. (iv) The ordering in Proposition~\ref{prop:horizons} holds for any delegate.
+\end{proposition}
+
+Cheap generation makes $G$ large; cheap iteration makes $m$ small, because the agent pays for rerunning a failing test with compute, whereas a person pays with the time it takes to understand the requirement the test encodes. Cheap iteration alone produces the reversal, and the two properties together make full delegation, and with it the ratchet, attainable. The proposition also marks what is not new: that short-horizon decision makers over-delegate and run down in-house expertise holds for any delegate, as the outsourcing and training literatures lead one to expect. What AI agents add is escalation. Once tests are good enough that the agent can be trusted with everything, eroding knowledge makes review costlier, which raises the return to tests, which keeps everything delegated.
+
+The proposition suggests a test that does not rely on the model's functional forms. A newcomer whose pull request fails continuous integration must understand the failing check to fix it, and many give up; an agent reruns it. Coverage should therefore change how acceptance varies with tacitness for agent-authored changes, relative to owner-authored ones, much more than for newcomer-authored changes (Section~\ref{sec:evidence}).
+
+%% =====================================================================
+\section{Horizons, Test Investment, and the Ratchet}
+
+\begin{proposition}[Horizons]\label{prop:horizons}
+Let $\ell=0$ and let $\Phi$ be nonincreasing in $K$. For any task distribution and convex coverage cost, at every knowledge level the optimal choices $(a,s)$ of a long-horizon organization are lower, in the strong set order, than those of a short-horizon organization: it delegates less and builds less coverage. A manager rewarded on period payoffs who stays in the role with probability $p$ acts as a long-horizon organization with discount factor $\varrho p$, and as a short-horizon organization if $p=0$ or if knowledge is not measured.
+\end{proposition}
+
+Coverage raises the value of delegating every task, including the marginal one, so coverage and delegation are complements in the period payoff; delegation lowers future knowledge, which the long-horizon organization values. Monotone comparative statics \citep{MilgromShannon1994,Topkis1998} then lower both choices together. The common prescription is that organizations adopting AI should invest in tests so that agent-written changes can be trusted. The model agrees that tests raise the value of delegation, but tests are also what make full delegation attractive, so an organization that values its future expertise builds fewer of them. The short-horizon benchmark is realistic because engineering managers rotate frequently and are evaluated on delivery, and knowledge, unlike throughput, is rarely measured \citep{Brynjolfsson2021}. With learning from review, coverage also lowers future knowledge directly; each choice is still lower when the other is held fixed, and the appendix confirms the joint ordering numerically.
+
+Why would an organization keep delegating everything while review becomes more expensive? Proposition~\ref{prop:ratchet} answers in three steps.
+
+\begin{proposition}[The automation ratchet]\label{prop:ratchet}
+Let tasks be uniform and the organization short-horizon. (i) Under full delegation, coverage solves $C'(a)=R(K)/2$ with $R=\Phi+(1-q)D$, and rises as knowledge falls whenever the review burden does. (ii) Let $W(K)$ be the best payoff with full delegation minus the best payoff with partial delegation; the organization delegates every task at $K$ if and only if $W(K)\ge0$. (iii) If $W\ge0$ along the path, knowledge declines monotonically to a floor $K_\infty$ and coverage rises monotonically; without learning from review, $K_\infty=0$. (iv) With learning from review, $K_\infty>0$ if full coverage is not chosen at zero knowledge, and $K_\infty$ rises with $\ell$; if full coverage is chosen along the path, $K_\infty=0$ whatever $\ell$ is.
+\end{proposition}
+
+Full delegation stops hands-on learning, so knowledge depreciates. Lower knowledge raises the review burden, because review takes longer and less knowledgeable reviewers miss more violations, and this raises the return to coverage. Part (ii) gives the condition under which the organization responds by adding tests rather than by pulling work back in house. Both responses gain value as knowledge falls, but adding tests removes review effort entirely while keeping the agent's saving on routine work. Part (iv) shows how the outcome depends on what engineers learn while reviewing. Learning from review puts a floor under knowledge, because reviewers still read what tests do not enforce. Coverage removes exactly that reading, so the floor is positive only if coverage stays short of complete. Tests thus erode knowledge through a second channel, even holding delegation fixed.
+
+%% =====================================================================
+\section{Numerical Analysis}\label{sec:numerics}
+
+We compute magnitudes in the full model with the illustrative parameters in Table~\ref{tab:params}; they are not estimated. The appendix describes the methods, and every number below is produced by the replication code.
+
+\begin{table}[t]
+\caption{Table 1. Baseline parameters}\label{tab:params}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Parameter & Value & Meaning \\
+\midrule
+$H(K)$ & $1000/(1+K)$ & Cost (US\$) of authoring a task's tacit requirements \\
+$\chi,\ \pi,\ q$ & 0.5, 0.6, 0.95 & Review premium; agent and in-house success rates \\
+$\eta(K)$ & $0.6+0.3K/(1+K)$ & Detection rises from 0.60 to 0.85 over $K\in[0,5]$ \\
+$\lambda$ & 0.3 & Tests save 30\% of an author's effort on enforced requirements \\
+$D,\ b$ & 5{,}000, 50 & Cost of an escaped defect; technical debt \\
+$G,\ m$ & 100, 0 & Routine-work saving per task; agent's iteration cost \\
+$g,\ d,\ \ell,\ \varrho$ & 0.5, 0.1, 0, 0.8 & Learning, depreciation, learning from review, discount factor \\
+$f,\ C(a)$ & Uniform, $c_a a^2/2$ & $c_a$ varied \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Fixed coverage.} Holding coverage fixed, the short-horizon organization's long-run knowledge reaches zero once coverage exceeds about 0.63, before the reversal point. The long-horizon organization keeps knowledge of 1.88 at coverage 0.65 (Figure~\ref{fig:fixed}). The gap between the shares the two delegate rises from 0.08 with no coverage to about 0.4 just above 0.6 and falls to 0.14 at 0.8. At coverage of 0.75 and above, the long-horizon organization operates beyond the reversal point, keeps 4 to 19 percent of tasks in house, and these are the least tacit ones; the value of the knowledge one task builds, $\omega$, is 110 to 118, above the routine-work saving of 100, as Proposition~\ref{prop:routing}(iv) requires. When coverage is chosen, we found no cost of coverage at which the long-horizon organization operates beyond the reversal point while keeping work in house.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.82\linewidth]{fig2_fixed_coverage.png}
+\caption{Figure 2. Delegation and long-run knowledge at fixed coverage. The short-horizon organization's knowledge reaches zero just above coverage 0.6, before the reversal point.}
+
+\label{fig:fixed}
+\end{figure}
+
+\emph{The ratchet.} A short-horizon organization that adopts AI with its pre-adoption knowledge when $c_a=650$ delegates every task from the first period, because experienced engineers make review cheap. It then raises coverage as knowledge declines, from 0.47 to full coverage after 14 periods, by which point knowledge has fallen to about 1.1 (Figure~\ref{fig:ratchet}). The margin $W(K)$ is positive at every knowledge level below the pre-adoption level, so the organization never pulls work back. A long-horizon organization facing the same costs settles at coverage 0.28, delegates 31 percent of tasks, and keeps knowledge at 3.4.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.82\linewidth]{fig3_ratchet.png}
+\caption{Figure 3. The ratchet at $c_a=650$. Left: knowledge and coverage after adoption. Right: the margin $W(K)$ by which full delegation beats the best partial-delegation policy.}
+
+\label{fig:ratchet}
+\end{figure}
+
+\emph{Regimes, hysteresis, and value.} With pre-adoption knowledge, both organizations automate fully below $c_a\approx571$, where deskilling is efficient; only the short-horizon organization does so between 571 and 685; both delegate partially above 685. Knowledge at adoption selects among outcomes: starting without knowledge, the short-horizon threshold rises to 1,335 and the long-horizon one to 862, so systems whose maintainers have left are the most likely to end fully automated. Inside the ratchet region, the short-horizon organization loses 48 to 96 percent of the value AI could create for a long-horizon organization, and above it, 15 to 22 percent through over-delegation (Table~\ref{tab:value}). Across 40 randomly drawn parameter sets, a region in which only the short-horizon organization ratchets exists in every draw; at its midpoint, the median loss is 23 percent of the value of AI, and the short-horizon organization is worse off than without AI in 12 percent of draws. Learning from review barely moves the regime thresholds, and at $c_a=650$ the short-horizon organization still ends with full coverage and no knowledge for every $\ell\in[0,1]$.
+
+\begin{table}[t]
+\caption{Table 2. Value lost to short horizons (present values per unit mass of tasks, $\varrho=0.8$)}\label{tab:value}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$c_a$ & Knowledge at adoption & Value of AI, long horizon & Share lost, short horizon & Short horizon vs.\ no AI \\
+\midrule
+500 & 5 & 154.1 & 0\% & $+154.1$ \\
+600 & 5 & 89.4 & 48\% & $+46.7$ \\
+650 & 5 & 85.6 & 96\% & $+3.3$ \\
+750 & 5 & 80.4 & 22\% & $+62.5$ \\
+1{,}000 & 5 & 73.3 & 17\% & $+60.8$ \\
+1{,}500 & 5 & 67.5 & 15\% & $+57.3$ \\
+1{,}000 & 0 & 11.7 & 25 times & $-277.1$ \\
+1{,}300 & 0 & 10.9 & 93 times & $-1{,}000.2$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Robustness and calibration.} When coverage is a durable stock with a sunk build cost, the long-horizon organization still ends with no more coverage, less delegation, and more knowledge, and a ratchet region remains at moderate build costs. Two experiments constrain the review multiplier $\varphi=1+\chi+(1-\pi)\eta$: the speedup in \citet{Peng2023} implies steering takes 0.44 of the time explicit work would take, and given this the slowdown in \citet{BeckerMETR2025} implies $\varphi$ between 1.5 and 3.7. The baseline of 1.74 to 1.84 is conservative; raising $\varphi$ to the top of the range narrows the ratchet region but does not close it.
+
+%% =====================================================================
+\section{Evidence}\label{sec:evidence}
+
+\emph{Existing studies.} The studies reporting large gains \citep{Peng2023,Cui2025,Nikolov2025} involve tasks with few tacit requirements or strong automated checks; the slowdown in \citet{BeckerMETR2025} involves experienced maintainers in mature repositories with many tacit requirements. Surveys linking AI adoption to higher throughput but persistently higher instability \citep{DORA2024,DORA2025} fit the prediction that coverage and delegation rise together, and the early, fading velocity gains in \citet{He2026} match the pattern of Proposition~\ref{prop:ratchet}, although other mechanisms could produce them.
+
+\emph{Pull-request data.} We use the AIDev-pop release \citep{Li2026}: 33,596 pull requests opened by five agents (OpenAI Codex, Devin, GitHub Copilot, Cursor, Claude Code) in 2,807 repositories with more than 100 stars, plus 6,618 human-authored pull requests from the same repositories, each labeled with a Conventional Commit type. We group types into tacitness tiers on theoretical grounds: documentation and style changes, which leave runtime behavior untouched (low); tests, build, continuous integration, and chores, whose failures mostly surface immediately (middle); and features, fixes, refactorings, and performance changes, which must respect contracts other components rely on (high). Because most public repositories have modest test infrastructure, Proposition~\ref{prop:routing}(i) predicts that acceptance of agent-written changes falls with tacitness.
+
+It does. Among closed agent pull requests, the merge rate is 87.0 percent in the low tier, 79.3 in the middle, and 74.7 in the high tier. In linear probability models with standard errors clustered by repository, the merge probability falls by 4.8 percentage points per tier with agent fixed effects and a size control (s.e.\ 1.0), and by 2.9 points with repository fixed effects (s.e.\ 1.1, $p=0.006$). Human pull requests in the same repositories are merged at 87.2, 79.0, and 84.3 percent, and with repository fixed effects the gap between agent and human acceptance widens by 7.3 points per tier (s.e.\ 1.9, $p<0.001$). We read this as consistent with Proposition~\ref{prop:routing}(i), not as a test of the model's distinctive predictions: the tiers are coarse and were assigned with knowledge of published category-level rates, acceptance is not net value, and the tasks given to agents are themselves selected.
+
+\emph{Testing the reversal.} The distinctive prediction is that the tacitness gradient changes sign with coverage, for agents but much less for newcomers. With a rough proxy for test infrastructure, the share of a repository's other agent pull requests that modify an existing test file, the tier--proxy interaction has the predicted sign without repository fixed effects (6.5 points, s.e.\ 4.1) but cannot be distinguished from zero. A proper test needs coverage reconstructed from repository histories and a sample that separates newcomers from established contributors; the appendix gives the specification. Table~\ref{tab:predictions} lists the predictions.
+
+\begin{table}[t]
+\caption{Table 3. Testable predictions}\label{tab:predictions}
+\small
+\begin{tabular}{@{}p{0.13\linewidth}p{0.5\linewidth}p{0.3\linewidth}@{}}
+\toprule
+Result & Prediction & Data and design \\
+\midrule
+Prop.~\ref{prop:routing} & The agent--human acceptance gap falls with tacitness where coverage is low (supported) and rises with it where coverage is high (untested) & Pull requests; author $\times$ tier $\times$ coverage \\
+Prop.~\ref{prop:routing}(iv) & In well-tested systems, work reserved for juniors is simple; in poorly tested systems, complex & Task assignment by coverage \\
+Prop.~\ref{prop:agents} & Coverage raises acceptance of tacit-heavy changes more for agents than for newcomers & Agent vs.\ newcomer pull requests \\
+Prop.~\ref{prop:horizons} & Longer-horizon organizations delegate less and invest less in tests for AI & Ownership, system lifetime, manager tenure \\
+Prop.~\ref{prop:ratchet} & After adoption, fully delegating teams show rising test investment and falling ownership concentration & Repository panels; event studies \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%% =====================================================================
+\section{Discussion}
+
+\emph{Beyond Bainbridge and complementarity.} \citet{Bainbridge1983} observed that automation leaves operators with the hardest tasks while eroding the skills those tasks require. Our model departs from that account in three ways. The asset that makes automation possible, test coverage, is chosen by the organization, and its value rises as expertise erodes, so erosion feeds back into the decision to automate. Monitoring is itself partly automated, so coverage removes the review through which engineers would learn. And the model identifies which effects require an AI agent rather than any delegate. The complementarity view predicts that firms should build more of the complement; we show that firms valuing expertise should build less, and that those building most are those whose managers have the shortest horizons.
+
+\emph{Implications for practice.} Managers should decide what stays in house before deciding what to delegate: in poorly tested systems, keep tacit-heavy changes in house; in well-tested systems, the changes worth keeping for training are the simple ones. Investment in tests for AI should come with an explicit decision about which work engineers will continue to do themselves. Code review should not be relied on to maintain expertise in highly tested systems, because less remains to be read. Early gains partly draw on knowledge accumulated before AI, so teams should track ownership concentration, debugging performance, and incident resolution time alongside throughput. Delegation decisions deserve a long horizon, and legacy systems whose maintainers have left deserve particular care.
+
+\emph{Limitations.} Net value is linear in tacitness because per-requirement costs are constant and requirements independent; Proposition~\ref{prop:horizons} does not depend on linearity, but routing with interacting requirements remains open. Proposition~\ref{prop:ratchet} is derived for uniform tasks; magnitudes are numerical and parameters illustrative; and the model treats one organization in isolation. When engineers can leave, the firm captures even less of the return to hands-on work, and over-delegation should be larger.
+
+%% =====================================================================
+\section{Conclusion}
+
+Large language models make code cheap to write but not cheap to trust. People who write code check much of it as they write; delegation separates the checking from the writing, and automated tests put the two back together more completely for machines than for people. This asymmetry reverses the usual advice about which tasks to delegate, but only for organizations that keep some work in house to preserve expertise, and it produces a slide into full automation that requires both cheap generation and cheap iteration. Because the tests that make agent-written code trustworthy also make it tempting to delegate everything, organizations that will maintain their systems for years should invest in tests deliberately, keep some maintenance in human hands, give delegation decisions a long horizon, and track what their engineers still know alongside what they ship.
+
+
+\section*{References}
+\end{document}
