@@ -75,3 +75,23 @@ for pi in [0.5, 1.0, 2.0]:
                 v['plat'] += (r1['S'] > r0['S']) and (r1['W'] <= r0['W'])
                 if F == 1e-7: v['limit'] += abs((r1['W'] - r0['W']) - limit_gain(pi, q, k)) > 2e-4
 print("recommender violations:", v, "of", n)
+
+# 5. Strategic recommendation (Propositions 7 and 8)
+from steering import outcomes_x, outcomes, platform_choice
+from scipy.optimize import minimize_scalar
+v = dict(match=0, Smono=0, limit=0, offset=0); n = 0
+for pi in [0.5, 1, 2]:
+    for gam in [0, 0.4, 0.8]:
+        for F in [1e-4, 1e-6]:
+            n += 1
+            r0, b0 = solve(0, F, pi, gam), outcomes(0, 0.0, F, pi, gam)
+            v['match'] += abs(r0['W'] - b0['W']) > 1e-9
+            xs = np.linspace(np.log(gam) if gam > 0 else -pi, 4, 300)
+            S = [outcomes_x(x, F, pi, gam)['S'] for x in xs]
+            v['Smono'] += not np.all(np.diff(S) > 0)
+            xt = -pi
+            res = minimize_scalar(lambda x: -outcomes_x(x, F, pi, gam)['W'], bounds=(xt - 1, xt + 3), method='bounded', options={'xatol': 1e-10})
+            if F == 1e-6: v['limit'] += abs((res.x - xt) - (1 - gam)) > 0.02
+            t0, x0 = platform_choice(0, 0.001, F, pi, gam); t1, x1 = platform_choice(1, 0.001, F, pi, gam)
+            v['offset'] += not (0 < 1 - (x0 - x1) / pi < 1)
+print("strategic-recommendation violations:", v, "of", n)
