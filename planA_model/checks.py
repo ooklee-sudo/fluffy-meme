@@ -39,3 +39,39 @@ for pi in [0.3, 1.0, 2.0]:
                 v['HR'] += not np.all(np.diff(HR) > -1e-12)
                 v['plat'] += ds[np.argmax(S)] > ds[np.argmax(W)] + 1e-9
 print("heterogeneity violations:", v, "of", n)
+
+# 3. Nested logit (Proposition 5)
+from nested import solve_nested
+bad = tot = 0
+for pi in [0.5, 1.0, 2.0]:
+    gstar = pi / (np.exp(pi) - 1)
+    for lam in [1.0, 0.9, 0.7, 0.5]:
+        for gam in [0, 0.2, 0.4]:
+            if gam >= lam: continue
+            last = None
+            for F in np.logspace(-2, -9, 30):
+                r0, r1 = solve_nested(0, F, pi, gam, lam), solve_nested(1, F, pi, gam, lam)
+                if r0 is None or r1 is None: continue
+                tot += 1
+                G = (1 - lam) * np.log(r0['MA'] / r1['MA']) + gam * np.log(r0['N'] / r1['N'])
+                bad += abs((r0['W'] - r1['W']) - (pi * (1 - r0['sA']) - G)) > 1e-8
+                bad += (r1['S'] > r0['S']) != (G > pi)
+                bad += not (1 < r1['HR'] / r0['HR'] <= np.exp(pi) + 1e-9)
+                last = r1['W'] - r0['W']
+            bad += (last > 0) != (gam + 1 - lam > gstar)
+print("nested-logit violations:", bad, "of", tot)
+
+# 4. Recommender microfoundation (Proposition 6)
+from recommender import solve_rec, limit_gain
+v = dict(HR=0, plat=0, limit=0); n = 0
+for pi in [0.5, 1.0, 2.0]:
+    for k in [1, 5, 20]:
+        for q in [0.0, 0.25, 0.5, 0.75, 0.9, 1.0]:
+            for F in [1e-3, 1e-5, 1e-7]:
+                r0, r1 = solve_rec(0, F, pi, q, k), solve_rec(1, F, pi, q, k)
+                if r0 is None or r1 is None: continue
+                n += 1
+                v['HR'] += r1['HR'] <= r0['HR']
+                v['plat'] += (r1['S'] > r0['S']) and (r1['W'] <= r0['W'])
+                if F == 1e-7: v['limit'] += abs((r1['W'] - r0['W']) - limit_gain(pi, q, k)) > 2e-4
+print("recommender violations:", v, "of", n)
