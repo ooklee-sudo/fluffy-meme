@@ -24,6 +24,15 @@ Third, it disciplines the theory with data. We calibrate the model to current pr
 
 We believe the paper fits *Information Systems Research* because it connects generative AI to questions at the core of the field: the economics of technology adoption, the business value of IT, and the design and governance of digital platforms. Its implications reach platforms deciding how to label and rank AI content, producers deciding where AI pays, and regulators drafting disclosure rules.
 
+**Statement of Contribution**
+
+This paper shows that generative AI in creative industries is adopted because it is cheap enough, not because it matches human quality, and it derives the consequences for firms, workers, consumers, and platforms. Its specific contributions are:
+
+1. A cost-based theory of generative AI adoption in hit-driven creative markets. It gives the exact condition under which a lower-quality but cheaper technology tops a chart through volume, and it predicts which sectors and production tiers adopt first.
+2. Conditions under which AI expands rather than shrinks the market for human creators. These conditions turn the debate between market expansion and job displacement into a comparison of two measurable elasticities, and they explain why competition speeds adoption and passes the gains to consumers.
+3. A theory of AI labeling under free entry of AI creators. It establishes a disclosure paradox, a closed-form congestion threshold for labels to benefit consumers, the gap between platform and consumer incentives, and the equivalence of labels and ranking demotion that lets platforms neutralize label mandates.
+4. A structural calibration with current AI prices, streaming payouts, Spotify play-count distributions, and freelance-market estimates, complemented by chart evidence from the first AI-assisted No. 1 song in Korea. Together these locate today's market in the cheap-AI regime, where a label is close to a pure transfer to human creators.
+
 The manuscript is original, has not been published, and is not under consideration at any other journal. All authors have approved the submission, and we have no conflicts of interest to declare. The Melon chart data were collected from publicly available pages, and the replication code and data, together with the code for all numerical results and calibrations, will be made available to the review team on request and publicly upon acceptance. An online appendix contains extensions of the labeling model and their proofs. [Statement on the use of generative AI tools in preparing the manuscript, as required by the journal's policy.]
 
 [Optional: suggested senior editor, associate editors, or reviewers, and any reviewers to exclude.]
