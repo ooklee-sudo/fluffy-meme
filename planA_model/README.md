@@ -28,4 +28,4 @@ Sources: suno.com/pricing; Luminate 2025 Year-End Music Report; Spotify for Arti
 Structural calibration with estimates from prior studies. It fits lognormal appeal distributions to the
 shares of AI and human Spotify tracks reaching 1k, 100k and 10M plays (Wu et al. 2026b), checks the free-entry
 condition against mean AI royalties, and maps freelance-market estimates (Hui et al. 2024; Demirci et al. 2025)
-into κ = (σ − ε)/(σ − 1) from Proposition 7.
+into ω = (σ − ε)/(σ − 1) from Proposition 7.
