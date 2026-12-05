@@ -756,14 +756,110 @@ spillovers, only own effects and a common exogenous acceleration that
 stands in for compute growth.</p>
 <p>At 28 months, the length of our real sample, the estimator reports
 <span class="math inline">\(\rho&gt;1\)</span> in 100% of S samples, 97%
-of N samples, and 23% of M samples. In other words, it almost always
-reports unbounded returns in a world that has no complementarities at
-all. Under N, the false-positive rate for the eigenvalue falls to 13% at
-60 months and to zero at 120 months. The false-positive rate for the
-coding-to-agentic coefficient (exceeding 0.05) under N is 68%, 39%, and
-1% at 28, 60, and 120 months, and at 120 months detection under M is
-100%. Explosive paths under S reach the simulator’s numerical cap beyond
-28 months and are not reported.</p>
+of N samples, and 23% of M samples. In other words, with this strong
+acceleration it almost always reports unbounded returns in a world that
+has no complementarities at all. Under N, the false-positive rate for
+the eigenvalue falls to 13% at 60 months and to zero at 120 months. The
+false-positive rate for the coding-to-agentic coefficient (exceeding
+0.05) under N is 68%, 39%, and 1% at 28, 60, and 120 months, and at 120
+months detection under M is 100%. Explosive paths under S reach the
+simulator’s numerical cap beyond 28 months and are not reported.</p>
+<p>These rates depend on the strength of the common acceleration. In
+world N, log growth rises by <span class="math inline">\(k=0.06\)</span>
+per month in every capability. To see how much this matters, we vary
+<span class="math inline">\(k\)</span> from 0 to 0.075 at 28 months, in
+world N and in world M with the same acceleration added (200
+replications per value). We then measure <span
+class="math inline">\(k\)</span> in the real data from the month effects
+<span class="math inline">\(\tau_{t,i}\)</span> of the developer panel
+with latent compute, which capture the growth component shared by all
+developers: the average slope across capabilities is 0.025 per month
+(90% interval 0.010–0.042), with 0.040 for coding, 0.022 for agentic
+capability, and 0.056 for visual-spatial capability. Table D0 reports
+the results at representative values.</p>
+<div class="tblock"><p><strong>Table D0.</strong> Frontier regression at 28 months: error
+rates by the strength of the common acceleration</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 56%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Common acceleration <span
+class="math inline">\(k\)</span> (per month)</th>
+<th style="text-align: right;">World N: <span
+class="math inline">\(\hat\rho&gt;1\)</span></th>
+<th style="text-align: right;">World N: c→a <span
+class="math inline">\(&gt;0.05\)</span></th>
+<th style="text-align: right;">World M: <span
+class="math inline">\(\hat\rho&gt;1\)</span></th>
+<th style="text-align: right;">World M: <span
+class="math inline">\(\hat\rho\ge1.24\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">0</td>
+<td style="text-align: right;">0.04</td>
+<td style="text-align: right;">0.32</td>
+<td style="text-align: right;">0.24</td>
+<td style="text-align: right;">0.00</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">0.010 (lower end of measured
+interval)</td>
+<td style="text-align: right;">0.09</td>
+<td style="text-align: right;">0.40</td>
+<td style="text-align: right;">0.50</td>
+<td style="text-align: right;">0.00</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">0.025 (measured)</td>
+<td style="text-align: right;">0.27</td>
+<td style="text-align: right;">0.50</td>
+<td style="text-align: right;">0.83</td>
+<td style="text-align: right;">0.03</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">0.042 (upper end of measured
+interval)</td>
+<td style="text-align: right;">0.69</td>
+<td style="text-align: right;">0.63</td>
+<td style="text-align: right;">0.98</td>
+<td style="text-align: right;">0.20</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">0.060 (world N of the simulation
+studies)</td>
+<td style="text-align: right;">0.95</td>
+<td style="text-align: right;">0.68</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">0.56</td>
+</tr>
+</tbody>
+</table>
+<p><em>Notes.</em> Share of 200 synthetic samples. World M has stable
+complementarities (<span class="math inline">\(\rho=0.97\)</span>). The
+last column is the share of samples whose estimate is at least as large
+as the real-data estimate of 1.24.</p></div>
+<p>Three conclusions follow. First, at the measured acceleration the
+frontier regression reports unbounded returns in most samples from a
+world whose complementarities are stable, so a frontier estimate above
+one is weak evidence for H2. Second, the coding-to-agentic coefficient
+exceeds 0.05 in a third of samples from world N even without any
+acceleration, so the frontier regression cannot establish H1 on its own.
+Third, the real-data estimate of 1.24 lies in the upper tail of world M
+at the measured acceleration, so the frontier series are not
+uninformative; they suggest that complementarities exist, which the
+developer panel confirms, but they cannot tell stable from explosive
+dynamics. The value <span class="math inline">\(k=0.06\)</span> used in
+the panel simulations below is more than twice the measured value, so
+the false-positive rates reported there for the panel designs are
+conservative.</p>
 <figure>
 <img src="../figs/fig3_power.png"
 alt="Figure D1. Frontier Monte Carlo: share of samples in which the estimated eigenvalue exceeds one (left) and in which the coding-to-agentic coefficient exceeds 0.05 (right), by world and sample length." />

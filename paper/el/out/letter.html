@@ -35,14 +35,14 @@ Progress with Benchmark Data</h1>
 address]</p>
 <p><strong>Abstract.</strong> When AI systems do AI research, returns to
 compute become unbounded if a loop gain linking capabilities exceeds
-one. A natural test regresses the growth of frontier benchmark
-capabilities on their levels. We show that, in samples of current
-length, this regression reports explosive growth in 97% of simulated
-economies that have no spillovers at all, because a common acceleration
-in compute mimics spillovers. A within-developer Bayesian panel with
-measured compute removes false spillovers and makes the explosion test
-informative in one direction. Applied to ten AI developers, it finds a
-coding-to-agentic spillover but no evidence of explosion.</p>
+one. A natural test regresses frontier benchmark growth on capability
+levels. In samples of current length, its outcome depends on an
+unidentified common acceleration: at the acceleration measured in the
+data, it reports explosion in 82% of simulated economies with stable
+spillovers. A within-developer Bayesian panel with measured compute
+removes false spillovers and makes the explosion test informative in one
+direction. Applied to ten AI developers, it finds a coding-to-agentic
+spillover but no evidence of explosion.</p>
 <p><strong>Keywords:</strong> artificial intelligence; explosive growth;
 recursive self-improvement; compute; spurious regression;
 calibration</p>
@@ -51,8 +51,8 @@ calibration</p>
 <ul>
 <li>Frontier regressions on AI benchmarks spuriously indicate explosive
 growth.</li>
-<li>With 28 months of data the false-positive rate is 97% in a
-no-spillover world.</li>
+<li>At the measured acceleration, 82% of stable economies appear
+explosive.</li>
 <li>A common acceleration in compute masquerades as spillovers between
 capabilities.</li>
 <li>A within-developer panel with measured compute removes false
@@ -68,22 +68,23 @@ supported.</li>
 experiments, and analyze results. If this automated research labor grows
 with compute and with the models’ research ability, progress could
 become self-sustaining, the scenario usually called recursive
-self-improvement. Theory states when this happens: whether compute
-bottlenecks bind depends on the elasticity of substitution between
-compute and research labor (Whitfill and Wu, 2025), and in a network of
-capabilities or sectors on a spectral condition (Liu and Ma, 2021;
-Davidson et al., 2026). The natural way to take these conditions to data
-is to regress the growth of each capability at the frontier on the
-levels of all capabilities and to check whether the implied dominant
-eigenvalue exceeds one.</p>
-<p>This letter shows that, at current sample lengths, this regression is
-close to uninformative, and proposes a design that is not. The problem
-is simple. If all capabilities benefit from a common input, such as
-compute, that accelerates faster than a trend allows, then every
-capability grows fast precisely when every capability is high. In a
-short sample this looks like capabilities feeding one another. In
-simulations calibrated to benchmark data, the frontier regression
-reports explosion in 97% of samples from a world with no spillovers.
+self-improvement. Whether compute bottlenecks bind depends on the
+elasticity of substitution between compute and research labor (Whitfill
+and Wu, 2025), and in a network of capabilities or sectors on a spectral
+condition (Liu and Ma, 2021; Davidson et al., 2026). The natural way to
+take these conditions to data is to regress the growth of each
+capability at the frontier on the levels of all capabilities and to
+check whether the implied dominant eigenvalue exceeds one.</p>
+<p>At current sample lengths this regression is unreliable; we show why
+and propose a design that is not. If all capabilities benefit from a
+common input, such as compute, whose effect accelerates over time, then
+every capability grows fast precisely when every capability is high. In
+a short sample this looks like capabilities feeding one another. How
+much it matters depends on the strength of the acceleration, which the
+frontier data cannot pin down. We measure it from the common component
+of developers’ capability growth. At that strength, the frontier
+regression reports explosion in 82% of simulated samples from a world
+with stable spillovers (<span class="math inline">\(\rho=0.97\)</span>).
 Applied to real data, it reports explosion too (<span
 class="math inline">\(\hat\rho=1.24\)</span>). Comparing developers
 within the same month, with compute measured from satellite-based
@@ -128,7 +129,7 @@ the criterion of Davidson et al. (2026). Part (ii) says that returns are
 unbounded when an extra unit of AI labor, propagated through the
 spillover network, returns more than one unit of research ability. Part
 (iii) makes the test feasible with benchmark scores, which have no
-natural units, and shows that compute belongs in the regression.</p>
+natural units.</p>
 <h1 id="why-frontier-regressions-find-explosions">3. Why frontier
 regressions find explosions</h1>
 <p>We use 4,330 results for 943 models on 56 benchmarks from the Epoch
@@ -142,35 +143,54 @@ pseudo-maximum likelihood (Santos Silva and Tenreyro, 2006), with a
 linear trend in place of compute and non-negative off-diagonal entries,
 as Proposition 1(iii) requires. The estimate is <span
 class="math inline">\(\rho=1.24\)</span>, above one in 92% of
-block-bootstrap replications, and the largest spillover runs from coding
-to agentic capability (0.44).</p>
+block-bootstrap replications.</p>
 <p>To see whether this is evidence, we simulate the model with the real
 data’s release frequency, measurement noise, and missingness, and apply
-the same estimator. In world N there are no spillovers, only own effects
-and a common accelerating input; in world M spillovers are stable (<span
-class="math inline">\(\rho=0.97\)</span>); in world S they are explosive
-(<span class="math inline">\(\rho=1.30\)</span>). Figure 1(a) shows the
-result. At 28 months the estimator reports <span
-class="math inline">\(\rho&gt;1\)</span> in 97% of samples from world N
-and a coding-to-agentic spillover above 0.05 in 68%. The false-positive
-rates fall to 13% and 39% at 60 months and to zero only at 120 months.
-The real-data estimate is therefore what one would expect whether or not
-capabilities feed one another. The mechanism is one-sided: with
-non-negative spillovers, any unmodeled common acceleration can load only
-onto them, pushing <span class="math inline">\(\rho\)</span> up.</p>
+the same estimator. In world N there are no spillovers; in world M
+spillovers are stable (<span class="math inline">\(\rho=0.97\)</span>);
+in world S they are explosive (<span
+class="math inline">\(\rho=1.30\)</span>). Worlds N and M share a common
+acceleration: log growth rises by <span class="math inline">\(k\)</span>
+per month in every capability, as it would if the contribution of
+compute grew over time. The estimator includes a linear trend, yet
+Figure 1(a) shows that its error rates rise steeply with <span
+class="math inline">\(k\)</span>. The frontier cannot identify <span
+class="math inline">\(k\)</span>, so we measure it from the month
+effects of the panel in Section 4, which capture the growth shared by
+all developers: <span class="math inline">\(k=0.025\)</span> per month
+(90% interval 0.010–0.042). At this value the estimator reports <span
+class="math inline">\(\rho&gt;1\)</span> in 82% of samples from world M
+(50–98% across the interval), in 27% from world N (9–69%), and a
+coding-to-agentic spillover above 0.05 in 50% of samples from world N
+(40–63%). Even without any acceleration, a third of world-N samples show
+a spurious spillover. The mechanism is one-sided: with non-negative
+spillovers, an unmodeled common acceleration can load only onto them,
+pushing <span class="math inline">\(\rho\)</span> up. The real-data
+estimate of 1.24 lies in the upper tail of world M (exceeded in 3% of
+samples at the measured <span class="math inline">\(k\)</span> and 20%
+at the upper end of its interval), so the frontier does carry some
+signal, but it cannot separate stable from explosive dynamics when the
+acceleration is uncertain.</p>
 <figure>
 <img src="../figs/fig_el_identification.png"
-alt="Figure 1. Simulated error rates. (a) Frontier regression with a linear trend: share of samples from world N (no spillovers) in which the estimated eigenvalue exceeds one or the coding-to-agentic coefficient exceeds 0.05, by sample length (100 replications per point). (b) At the current sample length: frontier regression (28 months), two-way fixed-effects developer panel (35 months, 40 replications), and the Bayesian developer panel with latent compute (posterior probability above 0.9; 25 converged fits). Worlds S use \rho=1.30 in the first two designs and \rho=1.10 in the third." />
+alt="Figure 1. Simulated error rates. (a) Frontier regression with a linear trend, 28 months: share of samples in which the estimated eigenvalue exceeds one (worlds M and N) or the coding-to-agentic coefficient exceeds 0.05 (world N), by the strength of the common acceleration k (200 replications per point). The shaded band is the 90% interval of the acceleration measured in the developer panel. (b) At the current sample length: frontier regression (28 months, world N at the measured k), two-way fixed-effects developer panel (35 months, 40 replications), and Bayesian developer panel with latent compute (posterior probability above 0.9; 25 converged fits). The two panel designs are evaluated with k=0.06, more than twice the measured value, so their false-positive rates are conservative. Worlds S use \rho=1.30 in the first two designs and \rho=1.10 in the third." />
 <figcaption aria-hidden="true"><strong>Figure 1.</strong> Simulated
-error rates. (a) Frontier regression with a linear trend: share of
-samples from world N (no spillovers) in which the estimated eigenvalue
-exceeds one or the coding-to-agentic coefficient exceeds 0.05, by sample
-length (100 replications per point). (b) At the current sample length:
-frontier regression (28 months), two-way fixed-effects developer panel
-(35 months, 40 replications), and the Bayesian developer panel with
-latent compute (posterior probability above 0.9; 25 converged fits).
-Worlds S use <span class="math inline">\(\rho=1.30\)</span> in the first
-two designs and <span class="math inline">\(\rho=1.10\)</span> in the
+error rates. (a) Frontier regression with a linear trend, 28 months:
+share of samples in which the estimated eigenvalue exceeds one (worlds M
+and N) or the coding-to-agentic coefficient exceeds 0.05 (world N), by
+the strength of the common acceleration <span
+class="math inline">\(k\)</span> (200 replications per point). The
+shaded band is the 90% interval of the acceleration measured in the
+developer panel. (b) At the current sample length: frontier regression
+(28 months, world N at the measured <span
+class="math inline">\(k\)</span>), two-way fixed-effects developer panel
+(35 months, 40 replications), and Bayesian developer panel with latent
+compute (posterior probability above 0.9; 25 converged fits). The two
+panel designs are evaluated with <span
+class="math inline">\(k=0.06\)</span>, more than twice the measured
+value, so their false-positive rates are conservative. Worlds S use
+<span class="math inline">\(\rho=1.30\)</span> in the first two designs
+and <span class="math inline">\(\rho=1.10\)</span> in the
 third.</figcaption>
 </figure>
 <h1 id="a-design-that-works">4. A design that works</h1>
@@ -192,26 +212,25 @@ data-center capacity index built from satellite imagery and permits
 (Epoch AI, 2026b) and by training-run records (Epoch AI, 2026c). The
 estimated error of training-run records is 1.41 <span
 class="math inline">\(\log_{10}\)</span> units, against 0.05 for the
-capacity index, so the conventional measure is nearly noise. Second, the
-prior must be checked on <span class="math inline">\(\rho\)</span>, not
-coefficient by coefficient: independent half-normal priors on the twenty
-off-diagonal entries imply <span
-class="math inline">\(P(\rho&gt;1)=0.9999\)</span>. We use a
+capacity index. Second, the prior must be checked on <span
+class="math inline">\(\rho\)</span>, not coefficient by coefficient:
+independent half-normal priors on the twenty off-diagonal entries imply
+<span class="math inline">\(P(\rho&gt;1)=0.9999\)</span>. We use a
 hierarchical prior that implies <span
 class="math inline">\(P(\rho&gt;1)=0.48\)</span>. Third, the decision
 rules must be calibrated on synthetic economies that reproduce the real
 data’s gaps (Talts et al., 2018).</p>
-<p>Figure 1(b) compares the designs. The obvious frequentist
-alternative, a two-way fixed-effects panel, never reports a false
-explosion, but it also detects a true one in only 25% of samples,
+<p>Figure 1(b) compares the designs. A two-way fixed-effects panel never
+reports a false explosion but detects a true one in only 25% of samples,
 because fixed effects with lagged levels are biased downward in short
 panels (Nickell, 1981). The Bayesian panel with latent compute never
 reports a false coding-to-agentic spillover and always detects a true
-one. Its explosion test is still biased upward: in world N it reports
-<span class="math inline">\(P(\rho&gt;1)&gt;0.9\)</span> in 38% of fits.
-The test is therefore one-sided. A high posterior probability of
-explosion is not evidence, but a low one is, because the bias runs
-toward explosion.</p>
+one. Its explosion test is still biased upward: in world N with <span
+class="math inline">\(k=0.06\)</span> it reports <span
+class="math inline">\(P(\rho&gt;1)&gt;0.9\)</span> in 38% of fits. The
+test is therefore one-sided. A high posterior probability of explosion
+is not evidence, but a low one is, because the bias runs toward
+explosion.</p>
 <h1 id="application">5. Application</h1>
 <p>Table 1 reports the estimates. As the design removes common
 acceleration, the evidence for explosion disappears: <span
@@ -220,13 +239,15 @@ frontier to 0.24 in the developer panel with latent compute, below its
 prior of 0.48. The coding-to-agentic spillover, in contrast, survives
 and becomes more precise (0.50; <span
 class="math inline">\(P&gt;0.05\)</span> of 0.99), passing a rule whose
-simulated false-positive rate is zero. The spillover is not an artifact
-of where the line between coding and agentic benchmarks is drawn: under
-six alternative assignments (moving SWE-bench Verified, METR time
-horizons, and Terminal-Bench to the agentic capability or dropping them,
-and narrowing either capability to its core), its posterior median
-ranges from 0.39 to 0.53 and <span
-class="math inline">\(P&gt;0.05\)</span> stays at 0.98 or above.</p>
+simulated false-positive rate is zero. Because month effects also absorb
+spillovers that travel between developers, the panel speaks to the loop
+within a developer, not to industry-wide diffusion. The spillover does
+not depend on where the line between coding and agentic benchmarks is
+drawn: under six alternative assignments (moving SWE-bench Verified,
+METR time horizons, and Terminal-Bench to the agentic capability or
+dropping them, and narrowing either capability), its median ranges from
+0.39 to 0.53 and <span class="math inline">\(P&gt;0.05\)</span> stays at
+0.98 or above.</p>
 <div class="tblock"><p><strong>Table 1.</strong> Explosion criterion (<span
 class="math inline">\(\rho\)</span>) and coding-to-agentic spillover
 (c→a)</p>
@@ -295,17 +316,17 @@ medians and 90% credible intervals; NUTS sampling (Hoffman and Gelman,
 replications.</p></div>
 <h1 id="conclusion">6. Conclusion</h1>
 <p>Regressions on frontier benchmark series are the obvious way to test
-whether AI progress has become self-sustaining, and at current sample
-lengths they will say that it has whether or not it has. Three practices
-avoid this: identify spillovers from differences between developers
-within a period, measure compute directly rather than through
-training-run records, and check what the prior implies for the
-eigenvalue criterion before reading its posterior. With these practices,
-the data support a real spillover from coding to agentic capability over
-2024–2026, but not self-sustaining returns to compute. Because the
-remaining bias points toward explosion, re-estimating the criterion as
-data accumulate is a conservative way to monitor whether this
-changes.</p>
+whether AI progress has become self-sustaining, but at current sample
+lengths their answer depends mostly on a common acceleration they cannot
+identify. Three practices avoid this: identify spillovers from
+differences between developers within a period, measure compute directly
+rather than through training-run records, and check what the prior
+implies for the eigenvalue criterion before reading its posterior. With
+these practices, the data support a real spillover from coding to
+agentic capability over 2024–2026, but not self-sustaining returns to
+compute. Because the remaining bias points toward explosion,
+re-estimating the criterion as data accumulate is a conservative
+monitor.</p>
 <p><strong>Declaration of generative AI and AI-assisted technologies in
 the writing process.</strong> During the preparation of this work the
 authors used a generative AI system to assist with code development,

@@ -148,7 +148,23 @@ The simulation studies answer a practical question: would our estimators find co
 
 We simulate the continuous-time system (3). Each month brings Poisson(12) model releases. Each release lags the true path by an exponentially distributed amount (mean 0.5), carries Gaussian noise (standard deviation 0.25), and is observed in each capability with probability 0.5. We rebuild running-maximum frontiers and apply the frontier estimator of Section 4.2. We consider three worlds. In world S the truth is the no-trend point estimate ($\rho=1.30$). In world M the spillovers are the same, but the diagonal is shifted so that $\rho=0.97$. In world N there are no spillovers, only own effects and a common exogenous acceleration that stands in for compute growth.
 
-At 28 months, the length of our real sample, the estimator reports $\rho>1$ in 100% of S samples, 97% of N samples, and 23% of M samples. In other words, it almost always reports unbounded returns in a world that has no complementarities at all. Under N, the false-positive rate for the eigenvalue falls to 13% at 60 months and to zero at 120 months. The false-positive rate for the coding-to-agentic coefficient (exceeding 0.05) under N is 68%, 39%, and 1% at 28, 60, and 120 months, and at 120 months detection under M is 100%. Explosive paths under S reach the simulator's numerical cap beyond 28 months and are not reported.
+At 28 months, the length of our real sample, the estimator reports $\rho>1$ in 100% of S samples, 97% of N samples, and 23% of M samples. In other words, with this strong acceleration it almost always reports unbounded returns in a world that has no complementarities at all. Under N, the false-positive rate for the eigenvalue falls to 13% at 60 months and to zero at 120 months. The false-positive rate for the coding-to-agentic coefficient (exceeding 0.05) under N is 68%, 39%, and 1% at 28, 60, and 120 months, and at 120 months detection under M is 100%. Explosive paths under S reach the simulator's numerical cap beyond 28 months and are not reported.
+
+These rates depend on the strength of the common acceleration. In world N, log growth rises by $k=0.06$ per month in every capability. To see how much this matters, we vary $k$ from 0 to 0.075 at 28 months, in world N and in world M with the same acceleration added (200 replications per value). We then measure $k$ in the real data from the month effects $\tau_{t,i}$ of the developer panel with latent compute, which capture the growth component shared by all developers: the average slope across capabilities is 0.025 per month (90% interval 0.010–0.042), with 0.040 for coding, 0.022 for agentic capability, and 0.056 for visual-spatial capability. Table D0 reports the results at representative values.
+
+**Table D0.** Frontier regression at 28 months: error rates by the strength of the common acceleration
+
+| Common acceleration $k$ (per month) | World N: $\hat\rho>1$ | World N: c→a $>0.05$ | World M: $\hat\rho>1$ | World M: $\hat\rho\ge1.24$ |
+|:------------------------------------|------:|------:|------:|------:|
+| 0 | 0.04 | 0.32 | 0.24 | 0.00 |
+| 0.010 (lower end of measured interval) | 0.09 | 0.40 | 0.50 | 0.00 |
+| 0.025 (measured) | 0.27 | 0.50 | 0.83 | 0.03 |
+| 0.042 (upper end of measured interval) | 0.69 | 0.63 | 0.98 | 0.20 |
+| 0.060 (world N of the simulation studies) | 0.95 | 0.68 | 1.00 | 0.56 |
+
+*Notes.* Share of 200 synthetic samples. World M has stable complementarities ($\rho=0.97$). The last column is the share of samples whose estimate is at least as large as the real-data estimate of 1.24.
+
+Three conclusions follow. First, at the measured acceleration the frontier regression reports unbounded returns in most samples from a world whose complementarities are stable, so a frontier estimate above one is weak evidence for H2. Second, the coding-to-agentic coefficient exceeds 0.05 in a third of samples from world N even without any acceleration, so the frontier regression cannot establish H1 on its own. Third, the real-data estimate of 1.24 lies in the upper tail of world M at the measured acceleration, so the frontier series are not uninformative; they suggest that complementarities exist, which the developer panel confirms, but they cannot tell stable from explosive dynamics. The value $k=0.06$ used in the panel simulations below is more than twice the measured value, so the false-positive rates reported there for the panel designs are conservative.
 
 ![**Figure D1.** Frontier Monte Carlo: share of samples in which the estimated eigenvalue exceeds one (left) and in which the coding-to-agentic coefficient exceeds 0.05 (right), by world and sample length.](figs/fig3_power.png)
 

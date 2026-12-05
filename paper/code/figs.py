@@ -256,10 +256,13 @@ def fig_platform():
 
 
 def fig_el_identification():
-    """Economics Letters figure: (a) false positives of the frontier regression by sample length;
-    (b) error rates of three designs at the current sample length (synthetic worlds N, M, S)."""
-    S = pd.DataFrame(json.loads((DATA / "synthetic.json").read_text()))
-    S = S[S.estimator_trend & (S.dgp == "N")].sort_values("T")
+    """Economics Letters figure: (a) false positives of the frontier regression by strength of the common
+    acceleration, with the acceleration measured in the real data; (b) error rates of three designs."""
+    W = json.loads((DATA / "synthetic_sweep.json").read_text())
+    R = pd.DataFrame(W["rows"]); A = W["anchors"]
+    km, (klo, khi) = A["month_effects_slope_median"], A["month_effects_slope_ci90"]
+    at = R.set_index("k_per_month")
+    k0 = min(at.index, key=lambda x: abs(x - km))
     P = pd.DataFrame(json.loads((DATA / "synthetic_panel.json").read_text()))
     C = pd.DataFrame(json.loads((DATA / "calibration.json").read_text()))
     F = pd.DataFrame(json.loads((DATA / "synthetic.json").read_text()))
@@ -267,26 +270,28 @@ def fig_el_identification():
     tw = P[(P.estimator == "twfe") & (P["T"] == 35)].set_index("dgp")
     cl = C[C.variant == "latent"].set_index("dgp")
     designs = ["Frontier\nregression", "Two-way FE\npanel", "Bayesian panel,\nlatent compute"]
-    vals = {  # false explosion (N), false spillover (N), detects explosion (S), detects spillover (M)
-        "False explosion (N)": [F.loc["N", "P_eig_gt_1"], tw.loc["N", "P_eig_gt_1"], cl.loc["N", "share_P_rho_gt_1_above_0.9"]],
-        "False spillover (N)": [F.loc["N", "P_coding_to_agentic_gt_0.05"], tw.loc["N", "P_coding_to_agentic_gt_0.05"], cl.loc["N", "share_P_ca_above_0.9"]],
+    vals = {
+        "False explosion (N)": [at.loc[k0, "P_eig_gt_1"], tw.loc["N", "P_eig_gt_1"], cl.loc["N", "share_P_rho_gt_1_above_0.9"]],
+        "False spillover (N)": [at.loc[k0, "P_ca_gt_005"], tw.loc["N", "P_coding_to_agentic_gt_0.05"], cl.loc["N", "share_P_ca_above_0.9"]],
         "Detects explosion (S)": [F.loc["S", "P_eig_gt_1"], tw.loc["S", "P_eig_gt_1"], cl.loc["S", "share_P_rho_gt_1_above_0.9"]],
         "Detects spillover (M)": [F.loc["M", "P_coding_to_agentic_gt_0.05"], tw.loc["M", "P_coding_to_agentic_gt_0.05"], cl.loc["M", "share_P_ca_above_0.9"]],
     }
     fig, axs = plt.subplots(1, 2, figsize=(8.6, 3.9), gridspec_kw={"width_ratios": [1, 1.45]})
     ax = axs[0]
-    ax.plot(S["T"], S.P_eig_gt_1, "-", color=COL[1], marker="o", ms=5, lw=2, label="explosion ($\\hat\\rho>1$)")
-    ax.plot(S["T"], S["P_coding_to_agentic_gt_0.05"], "--", color=INK, marker="o", ms=5, lw=2, label="coding→agentic spillover")
-    ax.set_xticks([28, 60, 120]); ax.set_xlabel("sample length (months)"); ax.set_ylim(-0.03, 1.05)
-    ax.set_ylabel("false-positive rate in world N")
-    ax.axvline(28, color=MUT, lw=0.8, ls=":"); ax.annotate("current data", (28, 0.22), xytext=(4, 0), textcoords="offset points", color=MUT, fontsize=8)
+    ax.axvspan(klo, khi, color=GRID, lw=0, zorder=0)
+    ax.axvline(km, color=MUT, lw=1, ls=":")
+    ax.annotate("measured\n(90% band)", (khi, 0.04), xytext=(3, 0), textcoords="offset points", color=MUT, fontsize=7.5)
+    ax.plot(R.k_per_month, R.P_eig_gt_1_M, "-", color=COL[0], marker="o", ms=3.5, lw=2, label="false explosion, world M (stable spillovers)")
+    ax.plot(R.k_per_month, R.P_eig_gt_1, "-", color=COL[1], marker="o", ms=3.5, lw=2, label="false explosion, world N (no spillovers)")
+    ax.plot(R.k_per_month, R.P_ca_gt_005, "--", color=INK, marker="o", ms=3.5, lw=2, label="false spillover, world N")
+    ax.set_xlabel("common acceleration $k$ (per month)"); ax.set_ylim(-0.03, 1.05)
+    ax.set_ylabel("share of samples (28 months)")
     ax.set_title("(a) Frontier regression", loc="left", fontsize=9.5, color=INK)
-    ax.legend(frameon=False, fontsize=8); ax.grid(axis="y", color=GRID, lw=0.8); ax.set_axisbelow(True)
+    ax.legend(frameon=False, fontsize=7.5, loc="upper center", bbox_to_anchor=(0.5, -0.2)); ax.grid(axis="y", color=GRID, lw=0.8); ax.set_axisbelow(True)
     ax = axs[1]
     x = np.arange(3); w = 0.2
     cols = [COL[1], INK, "#9ecae1", COL[2]]
     for k, (lab, v) in enumerate(vals.items()):
-        hatch = None if k < 2 else ""
         ax.bar(x + (k - 1.5) * w, v, w, color=cols[k], label=lab)
         for xi, vi in zip(x + (k - 1.5) * w, v):
             if vi < 0.005:
