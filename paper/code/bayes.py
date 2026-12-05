@@ -39,6 +39,43 @@ DATA = ROOT / "data"
 DIMS = P.DIMS
 PRIOR = os.environ.get("PRIOR", "neutral")
 COMPUTE = os.environ.get("COMPUTE", "stale")
+STAFF = os.environ.get("STAFF", "0") == "1"          # control for log10 lab headcount (Epoch AI companies data)
+LABTREND = os.environ.get("LABTREND", "0") == "1"    # lab-by-dimension linear trends in the growth equation
+STAFF_NAME = {"OpenAI": "OpenAI", "Anthropic": "Anthropic", "Google": "Google DeepMind", "DeepSeek": "DeepSeek",
+              "Meta": "Meta AI", "Mistral AI": "Mistral AI", "xAI": "xAI", "Z.ai (Zhipu)": "Z.ai (Zhipu AI)",
+              "Alibaba": "Alibaba", "Moonshot AI": "Moonshot"}
+
+
+def staff_obs():
+    """Headcount reports (company-wide; Google DeepMind as the full AI division), as (lab, month index, log10 staff)."""
+    r = pd.read_csv(DATA / "raw" / "talent" / "ai_companies_staff_reports.csv", parse_dates=["Date"])
+    r = r[r.Company.isin(STAFF_NAME) & r["Staff count"].notna()]
+    r = r[r.Type.isin(["Full company", "Full AI division"]) | (r.Company.eq("Meta") & r.Type.isna())]
+    g = P.grid()
+    r["l"] = r.Company.map(STAFF_NAME).map({l: i for i, l in enumerate(P.LABS)})
+    r["t"] = (r.Date.dt.year - g[0].year) * 12 + r.Date.dt.month - g[0].month
+    return r[["l", "t", "Staff count"]].assign(v=np.log10(r["Staff count"])).drop(columns="Staff count").to_numpy(float)
+
+
+def staff_series(obs, L, T):
+    """Monthly log10 headcount per lab: linear interpolation in logs between reports; outside the reported range,
+    extrapolation at the lab's average reported growth rate (Epoch's own convention for stale figures).
+    Labs without reports get a constant (absorbed by the lab effects). Returned centred."""
+    S = np.zeros((L, T))
+    for l in range(L):
+        o = obs[obs[:, 0] == l]
+        if len(o) == 0:
+            continue
+        o = o[np.argsort(o[:, 1])]
+        t, v = o[:, 1], o[:, 2]
+        if len(o) == 1:
+            S[l] = v[0]; continue
+        slope = (v[-1] - v[0]) / max(t[-1] - t[0], 1)
+        grid = np.arange(T)
+        S[l] = np.interp(grid, t, v)
+        S[l, grid < t[0]] = v[0] + slope * (grid[grid < t[0]] - t[0])
+        S[l, grid > t[-1]] = v[-1] + slope * (grid[grid > t[-1]] - t[-1])
+    return S - S.mean()
 D = len(DIMS)
 
 
@@ -49,7 +86,8 @@ def compute_obs():
     return cap, runs[["l", "t", "log10_flop"]].to_numpy()
 
 
-def build(version, scores=None, lat=None, k_override=None, compute=None, cap=None, runs=None):
+def build(version, scores=None, lat=None, k_override=None, compute=None, cap=None, runs=None,
+          staff=None, use_staff=None, use_trend=None):
     """Assemble index arrays for the model from scores_long.csv (or synthetic equivalents).
     compute (panel only): "stale" = running max of training runs (Section 10), "latent" = latent compute
     measured by the capacity index and by training runs (Section 10.5), "given" = k_override."""
@@ -95,6 +133,14 @@ def build(version, scores=None, lat=None, k_override=None, compute=None, cap=Non
         cv = cap[li, ti]; rv = runs[:, 2]
         comp = dict(latent=1, cap_l=li, cap_t=ti, cap_v=cv - cv.mean(),
                     run_l=runs[:, 0].astype(int), run_t=runs[:, 1].astype(int), run_v=rv - rv.mean())
+    use_staff = STAFF if use_staff is None else use_staff
+    use_trend = LABTREND if use_trend is None else use_trend
+    if version == "panel" and use_staff:
+        S = staff_series(staff_obs(), len(labs), T) if staff is None else np.asarray(staff, float)[:, :T]
+    else:
+        S = np.zeros((len(labs), T))
+    comp.update(staff=S - S.mean(), use_staff=int(bool(use_staff) and version == "panel"),
+                use_trend=int(bool(use_trend) and version == "panel"))
     return dict(**comp, T=T, L=len(labs), labs=labs, y=s.y.to_numpy(), b=s.b.to_numpy(), d=s.d.to_numpy(),
                 pair=s.k.to_numpy(), pair_l=md.l.to_numpy(), pair_t=md.t.to_numpy(), pair_d=md.d.to_numpy(),
                 a_hat=bp.a.to_numpy(), c_hat=bp.c.to_numpy(), b_dim=np.array([DIMS.index(x) for x in bp.dim]),
@@ -102,7 +148,8 @@ def build(version, scores=None, lat=None, k_override=None, compute=None, cap=Non
 
 
 def model(T, L, y, b, d, pair, pair_l, pair_t, pair_d, a_hat, c_hat, b_dim, k, version,
-          latent=0, cap_l=None, cap_t=None, cap_v=None, run_l=None, run_t=None, run_v=None, **_):
+          latent=0, cap_l=None, cap_t=None, cap_v=None, run_l=None, run_t=None, run_v=None,
+          staff=None, use_staff=0, use_trend=0, **_):
     NB = len(a_hat); NP = len(pair_l)
     # benchmark layer
     a = numpyro.sample("a", dist.LogNormal(jnp.log(a_hat), 0.25))
@@ -153,6 +200,13 @@ def model(T, L, y, b, d, pair, pair_l, pair_t, pair_d, a_hat, c_hat, b_dim, k, v
             lam_k = (kk - kk.mean())[:, :-1, None] * lam
         else:
             lam_k = k[:, :-1, None] * lam                                                  # (L, T-1, D)
+        if use_staff:   # headcount (time-varying human talent)
+            lam_s = numpyro.sample("lambda_staff", dist.Normal(0, 0.5).expand([D]))
+            lam_k = lam_k + staff[:, :-1, None] * lam_s
+        if use_trend:   # lab-by-dimension linear trends (any smoothly evolving lab-specific input)
+            s_eta = numpyro.sample("s_eta", dist.HalfNormal(0.3))
+            eta = numpyro.sample("eta_raw", dist.Normal(0, 1).expand([L, D])) * s_eta
+            lam_k = lam_k + (jnp.arange(T - 1) / 12.0)[None, :, None] * eta[:, None, :]
     else:
         gam = jnp.zeros((L, D))
         kap = numpyro.sample("kappa", dist.Normal(0, 0.5).expand([D]))
@@ -225,6 +279,21 @@ def summarise(mcmc, data):
         lam = np.asarray(s["lambda"]).reshape(-1, D)
         out["lambda_median"] = np.median(lam, 0).round(4).tolist()
         out["lambda_ci90"] = np.percentile(lam, [5, 95], axis=0).round(4).tolist()
+    if "lambda_staff" in s:
+        ls = np.asarray(s["lambda_staff"]).reshape(-1, D)
+        out["lambda_staff_median"] = np.median(ls, 0).round(4).tolist()
+        out["lambda_staff_ci90"] = np.percentile(ls, [5, 95], axis=0).round(4).tolist()
+    if "s_eta" in s:
+        out["s_eta_median"] = float(np.median(np.asarray(s["s_eta"])))
+    # specificity: coding->agentic relative to the other off-diagonal couplings
+    off = ~np.eye(D, dtype=bool); off[3, 0] = False
+    other = B[:, off].mean(1)
+    row = B[:, 3, [1, 2, 4]].mean(1)
+    out["ca_minus_mean_other_offdiag_median"] = float(np.median(B[:, 3, 0] - other))
+    out["ca_minus_mean_other_offdiag_ci90"] = np.percentile(B[:, 3, 0] - other, [5, 95]).round(4).tolist()
+    out["P_ca_gt_mean_other_offdiag"] = float((B[:, 3, 0] > other).mean())
+    out["P_ca_gt_other_agentic_inputs"] = float((B[:, 3, 0] > row).mean())
+    out["P_ca_gt_ac"] = float((B[:, 3, 0] > B[:, 0, 3]).mean())
     if "kappa" in s:
         out["kappa_median"] = np.median(np.asarray(s["kappa"]).reshape(-1, D), 0).round(4).tolist()
     return out, rho, B
@@ -239,6 +308,7 @@ if __name__ == "__main__":
     out, rho, B = summarise(mcmc, data)
     U = np.asarray(mcmc.get_samples()["U"])
     tag = version + ("" if PRIOR == "neutral" else "_" + PRIOR) + ("_latentk" if (version == "panel" and COMPUTE == "latent") else "")
+    tag += ("_staff" if (version == "panel" and STAFF) else "") + ("_labtrend" if (version == "panel" and LABTREND) else "")
     smp = mcmc.get_samples()
     if "k_latent" in smp:
         kl = np.asarray(smp["k_latent"])
