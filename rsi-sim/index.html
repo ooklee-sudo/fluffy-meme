@@ -73,6 +73,11 @@ details{margin-top:14px}summary{cursor:pointer;min-height:44px;display:flex;alig
 .mx{display:grid;grid-template-columns:7em repeat(4,minmax(0,1fr));gap:6px;align-items:center;font-size:13px;margin-top:8px}
 .mx input{width:100%;font:inherit;font-size:16px;padding:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:4px;min-height:40px;text-align:right}
 @media(max-width:900px){.md{grid-template-columns:minmax(0,1fr)}.big2{grid-template-columns:minmax(0,1fr)}}
+
+.hw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:18px}
+.hw h3{font-size:16px;margin:0 0 4px;font-weight:500}
+.fig3{position:relative;height:clamp(280px,34vw,360px)}.fig3>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+@media(max-width:900px){.hw{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:820px){.read b{white-space:normal}.read{grid-template-columns:repeat(2,minmax(0,1fr))}.mc,.cols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut)}.stack td:empty{display:none}.scale{height:130px}}
 </style>
@@ -164,6 +169,34 @@ details{margin-top:14px}summary{cursor:pointer;min-height:44px;display:flex;alig
 <p>상한이 없을 때 결합 행렬 A의 스펙트럼 반경 ρ(A)가 1차원의 지수 α를 대신합니다. ρ(A) &gt; 1이면 가중 기하평균이 유한 시간에 발산하고, ρ(A) &lt; 1이면 모든 차원이 다항식 속도로만 자랍니다. A가 기약이 아니면(파급이 한쪽으로만 흐르면) 폭발은 의존 그래프의 <strong>하류로만</strong> 전파되고, 상류 차원은 폭발에서 아무 이득도 얻지 못합니다.</p>
 </div>
 </div>
+</div></section>
+
+<section class="band" id="hw" style="border-top:1px solid var(--line)"><div class="wrap">
+<h2 style="font-size:clamp(26px,3.4vw,38px)">하드웨어 제약: σ가 1을 지나면 정체가 폭발로 바뀐다</h2>
+<p>연구 투입을 연산량 K와 AI 연구 노동 L의 CES 결합으로 둡니다. AI 연구 노동은 소프트웨어 효율 × 추론 연산량(L = A·K)이므로 하드웨어가 양쪽에 다 들어갑니다(Whitfill &amp; Wu 2025 구조).</p>
+<div class="eq">Ȧ = θ·A<sup>φ</sup>·F(K, A·K)<sup>λ</sup>,&nbsp; F = (γK<sup>ρ</sup> + (1−γ)L<sup>ρ</sup>)<sup>1/ρ</sup>,&nbsp; ρ = (σ−1)/σ,&nbsp; K(t) = gᵗ</div>
+<div class="read" style="margin-top:16px">
+  <div class="hot"><b id="hA">–</b><span id="hAl">폭발 조건</span></div>
+  <div><b id="hS">–</b><span>하드웨어 고정 시 최대 가속 S<sub>max</sub> = γ<sup>σ/(σ−1)</sup></span></div>
+  <div><b id="hG">–</b><span>장기 성장률 상한 g<sup>λ/(1−φ)</sup></span></div>
+  <div><b id="hT">–</b><span id="hTl">기간 끝 소프트웨어 수준</span></div>
+</div>
+<div class="ctl">
+  <div><label for="hs">대체탄력성 σ (연산량 ↔ 연구 노동) <output id="hsv"></output></label><input id="hs" type="range" min="0" max="1000"></div>
+  <div><label for="hg">하드웨어(연산량) 증가 배수 g /년 <output id="hgv"></output></label><input id="hg" type="range" min="0" max="1000"></div>
+  <div><label for="hp">아이디어 수확 φ (1−β) <output id="hpv"></output></label><input id="hp" type="range" min="0" max="1.3" step="0.01"></div>
+  <div><label for="hl">병렬화 지수 λ <output id="hlv"></output></label><input id="hl" type="range" min="0.2" max="1" step="0.01"></div>
+</div>
+<div class="row"><div class="pre" id="hpre" style="margin:0"></div>
+<div class="seg" id="hdom"><button data-d="1">1년</button><button data-d="5" aria-pressed="true">5년</button><button data-d="20">20년</button></div></div>
+<div class="hw">
+<div><h3>σ에 따른 기간 끝 소프트웨어 수준 (OOM)</h3><p class="sm mut" style="margin:0 0 6px">30 OOM에 닿으면 발산으로 표시합니다. 주황 점은 현재 σ입니다.</p>
+<div class="fig3" id="f3"><svg id="ch3"></svg><div class="tip" id="tip3"></div></div></div>
+<div><h3>소프트웨어 효율 궤적 (OOM)</h3><p class="sm mut" style="margin:0 0 6px">같은 φ, λ, g에서 σ만 바꾼 비교입니다.</p>
+<div class="fig3"><svg id="ch4"></svg></div>
+<div class="legend"><span><i style="border-color:var(--acc)"></i>현재 σ</span><span><i style="border-color:var(--g3)"></i>σ = 0.3</span><span><i style="border-color:var(--g2)"></i>σ = 0.7</span><span><i style="border-color:var(--g1);border-top-style:dashed"></i>σ = 2.58</span></div></div>
+</div>
+<p class="sm mut" style="margin-top:14px">γ = 0.5(연산량 비중), 초기 속도는 위 1차원 시뮬레이터와 같습니다(소프트웨어 2배당 약 11일). 상한(물리적 한계)은 넣지 않았으므로 정리 H1–H3만 순수하게 보여 줍니다. σ &lt; 1, φ &lt; 1일 때 "정체"는 성장이 멈춘다는 뜻이 아니라 다항식으로 느려진다는 뜻입니다. 초기 속도가 빠르면 그래도 몇 OOM은 오릅니다.</p>
 </div></section>
 <section class="band"><div class="wrap">
 <h2>대입한 경험적 추정치</h2>
@@ -378,6 +411,69 @@ $('sp2').addEventListener('input',e=>{M.s=+e.target.value;drawM()});
 $('mdom').addEventListener('click',e=>{const b=e.target.closest('button');if(b){M.d=+b.dataset.d;drawM()}});
 $('mpre').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;M.dims=DIM0.map(x=>({...x}));M.A=A0.map(r=>r.slice());M.s=1;MP[+b.dataset.i][1](M);mtable();drawM()});
 mtable();const roM=new ResizeObserver(drawM);roM.observe(ch2);
+
+const H={s:0.7,g:1,phi:0.75,lam:0.6,gm:0.5,d:5};
+const HS=[0.05,4],HG=[1,10];
+const HP=[['W&W 프런티어 σ≈0',h=>{h.s=0.05}],['제조업 σ=0.7',h=>{h.s=0.7}],['Davidson σ≈0.9',h=>{h.s=0.9}],['W&W 기본 σ=2.58',h=>{h.s=2.58}],['σ=0.7 + 연산량 4배/년',h=>{h.s=0.7;h.g=4}],['기본값',h=>{Object.assign(h,{s:0.7,g:1,phi:0.75,lam:0.6})}]];
+$('hpre').innerHTML=HP.map((x,i)=>`<button data-i="${i}">${x[0]}</button>`).join('');
+function lnh(a,sg,gm){if(Math.abs(sg-1)<1e-6)return(1-gm)*a;const r=(sg-1)/sg,x=Math.log(gm),y=Math.log(1-gm)+r*a,m=Math.max(x,y);return(m+Math.log(Math.exp(x-m)+Math.exp(y-m)))/r}
+const CAP=30*Math.LN10;
+function run3(sg,T,keep){const th=Math.LN2/(90/8/365),lgg=Math.log(H.g);let a=0,t=0,st=0,k=0;const pts=keep?[[0,0]]:null;
+  while(t<T&&a<CAP&&st<400000){st++;const v=th*Math.exp((H.phi-1)*a+H.lam*(lgg*t+lnh(a,sg,H.gm)));const dt=Math.min(0.01,0.02/v);t+=dt;a=Math.min(CAP,a+v*dt);if(keep&&++k%3===0)pts.push([t,a/Math.LN10])}
+  if(keep)pts.push([t,a/Math.LN10]);return{oom:a/Math.LN10,t,div:a>=CAP-1e-9,pts}}
+let PH=null;
+function hsync(){
+  $('hs').value=Math.round(lg(H.s,HS[0],HS[1])*1000);$('hsv').textContent=H.s.toFixed(2);
+  $('hg').value=Math.round(lg(H.g,HG[0],HG[1])*1000);$('hgv').textContent=H.g.toFixed(2)+'×';
+  $('hp').value=H.phi;$('hpv').textContent=H.phi.toFixed(2);$('hl').value=H.lam;$('hlv').textContent=H.lam.toFixed(2);
+  for(const b of document.querySelectorAll('#hdom button'))b.setAttribute('aria-pressed',+b.dataset.d===H.d);
+  const sg=H.s,eq=Math.abs(sg-1)<0.005;let lhs,need;
+  if(eq){lhs=H.phi+(1-H.gm)*H.lam;need='φ+(1−γ)λ'}else if(sg<1){lhs=H.phi;need='φ'}else{lhs=H.phi+H.lam;need='φ+λ'}
+  const ok=lhs>1;$('hA').textContent=ok?'충족':'미충족';$('hAl').textContent=`폭발 조건 ${need} = ${lhs.toFixed(2)} ${ok?'>':'≤'} 1 (σ ${eq?'=':sg<1?'<':'>'} 1)`;
+  const smax=sg<1?Math.pow(H.gm,sg/(sg-1)):Infinity;$('hS').textContent=smax===Infinity?'무한대':smax<1e4?smax.toFixed(smax<10?1:0)+'배':'10^'+Math.log10(smax).toFixed(0)+'배';
+  $('hG').textContent=sg<1&&H.phi<1?(H.g<=1.0001?'0 (정체)':Math.pow(H.g,H.lam/(1-H.phi)).toFixed(2)+'×/년'):'상한 없음';
+  const o=run3(sg,H.d,false);$('hT').textContent=o.div?fT(o.t)+'에 발산':o.oom.toFixed(1)+' OOM';$('hTl').textContent=o.div?'30 OOM 도달(발산) 시점':H.d+'년 뒤 소프트웨어 수준';
+}
+const ch3=$('ch3'),ch4=$('ch4');
+function hphase(){const N=90;PH=[];for(let i=0;i<=N;i++){const sg=ex(i/N,HS[0],HS[1]),o=run3(sg,H.d,false);PH.push([sg,o.oom,o.div,o.t])}}
+function drawH3(){
+  const W=ch3.clientWidth,Hh=ch3.clientHeight,ml=34,mr=12,mt=22,mb=34,X=v=>ml+lg(v,HS[0],HS[1])*(W-ml-mr),Y=v=>mt+(1-v/30)*(Hh-mt-mb);
+  let s=`<rect x="${X(0.83)}" y="${mt}" width="${X(1)-X(0.83)}" height="${Hh-mt-mb}" fill="var(--line)" opacity=".7"/>`;
+  for(let v=0;v<=30;v+=10)s+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${ml-8}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="var(--mut)">${v}</text>`;
+  s+=[0.1,0.25,0.5,1,2,4].map(v=>`<text x="${X(v)}" y="${Hh-14}" text-anchor="middle" font-size="12" fill="var(--mut)">${v}</text>`).join('')+`<text x="${W-mr}" y="${Hh-1}" text-anchor="end" font-size="12" fill="var(--mut)">σ (로그 눈금)</text>`;
+  s+=`<line x1="${X(1)}" x2="${X(1)}" y1="${mt-8}" y2="${Hh-mb}" stroke="var(--ink)" stroke-width="1.5"/><text x="${X(1)+5}" y="${mt-10}" font-size="12" font-weight="700" fill="var(--ink)">σ = 1</text>`;
+  s+=`<text x="${X(0.83)-4}" y="${Y(16)}" text-anchor="end" font-size="11" fill="var(--mut)" paint-order="stroke" stroke="var(--bg)" stroke-width="4">Davidson 범위 →</text>`;
+  s+=`<polyline fill="none" stroke="var(--ink)" stroke-width="2" points="${PH.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ')}"/>`;
+  const mk=W<520?[[2.58,'W&W 기본']]:[[0.05,'W&W 프런티어 ≈0'],[0.7,'제조업 0.7'],[2.58,'W&W 기본 2.58']];
+  s+=mk.map(([v,t])=>{const p=PH.reduce((b,q)=>Math.abs(Math.log(q[0]/v))<Math.abs(Math.log(b[0]/v))?q:b);const above=p[1]<20;return `<circle cx="${X(v)}" cy="${Y(p[1])}" r="4.5" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/><text x="${Math.min(Math.max(X(v),ml+40),W-mr-40)}" y="${above?Y(p[1])-10:Y(p[1])+18}" text-anchor="middle" font-size="12" fill="var(--ink)" paint-order="stroke" stroke="var(--bg)" stroke-width="4">${t}</text>`}).join('');
+  const cur=run3(H.s,H.d,false);s+=`<circle cx="${X(H.s)}" cy="${Y(cur.oom)}" r="7" fill="var(--acc)" stroke="var(--bg)" stroke-width="2"/>`;
+  s+=`<line id="xh3" x1="0" x2="0" y1="${mt}" y2="${Hh-mb}" stroke="var(--mut)" visibility="hidden"/>`;
+  ch3.innerHTML=s;ch3._g={X,ml,mr,W};
+}
+function drawH4(){
+  const W=ch4.clientWidth,Hh=ch4.clientHeight,ml=34,mr=12,mt=14,mb=30,D=H.d,X=t=>ml+Math.min(t,D)/D*(W-ml-mr),Y=v=>mt+(1-Math.min(v,30)/30)*(Hh-mt-mb);
+  let s='';for(let v=0;v<=30;v+=10)s+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${ml-8}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="var(--mut)">${v}</text>`;
+  const xt=D===1?[0,.25,.5,.75,1]:D===5?[0,1,2,3,4,5]:[0,5,10,15,20];
+  s+=xt.map(t=>`<text x="${X(t)}" y="${Hh-8}" text-anchor="middle" font-size="12" fill="var(--mut)">${D===1?t*12+'개월':t+'년'}</text>`).join('');
+  const line=(sg,st)=>{const o=run3(sg,D*1.001,true);return `<polyline fill="none" ${st} points="${o.pts.map(q=>X(q[0]).toFixed(1)+','+Y(q[1]).toFixed(1)).join(' ')}"/>`};
+  s+=line(0.3,'stroke="var(--g3)" stroke-width="2"')+line(0.7,'stroke="var(--g2)" stroke-width="2"')+line(2.58,'stroke="var(--g1)" stroke-width="2" stroke-dasharray="6 4"')+line(H.s,'stroke="var(--acc)" stroke-width="3.5" stroke-linejoin="round"');
+  ch4.innerHTML=s;
+}
+function hall(full){hsync();if(full)hphase();drawH3();drawH4()}
+const f3=$('f3'),tip3=$('tip3');
+f3.addEventListener('pointermove',e=>{if(!PH)return;const b=f3.getBoundingClientRect(),k=ch3._g,x=e.clientX-b.left;if(x<k.ml||x>k.W-k.mr){tip3.style.display='none';return}
+  const p=PH.reduce((q,r)=>Math.abs(k.X(r[0])-x)<Math.abs(k.X(q[0])-x)?r:q);const xh=$('xh3');xh.setAttribute('x1',k.X(p[0]));xh.setAttribute('x2',k.X(p[0]));xh.setAttribute('visibility','visible');
+  tip3.innerHTML=`<strong>σ = ${p[0].toFixed(2)}</strong><br>${p[2]?fT(p[3])+'에 발산':H.d+'년 뒤 '+p[1].toFixed(1)+' OOM'}`;tip3.style.display='block';
+  tip3.style.left=Math.min(Math.max(0,x+14),b.width-tip3.offsetWidth)+'px';tip3.style.top=Math.max(0,e.clientY-b.top-40)+'px'});
+f3.addEventListener('pointerleave',()=>{tip3.style.display='none';const xh=$('xh3');if(xh)xh.setAttribute('visibility','hidden')});
+let hT;const hdeb=()=>{hall(false);clearTimeout(hT);hT=setTimeout(()=>hall(true),150)};
+$('hs').addEventListener('input',e=>{H.s=+ex(e.target.value/1000,HS[0],HS[1]).toFixed(3);hall(false)});
+$('hg').addEventListener('input',e=>{H.g=+ex(e.target.value/1000,HG[0],HG[1]).toFixed(2);hdeb()});
+$('hp').addEventListener('input',e=>{H.phi=+e.target.value;hdeb()});
+$('hl').addEventListener('input',e=>{H.lam=+e.target.value;hdeb()});
+$('hdom').addEventListener('click',e=>{const b=e.target.closest('button');if(b){H.d=+b.dataset.d;hall(true)}});
+$('hpre').addEventListener('click',e=>{const b=e.target.closest('button');if(b){HP[+b.dataset.i][1](H);hall(true)}});
+hsync();hphase();const roH3=new ResizeObserver(drawH3);roH3.observe(ch3);const roH4=new ResizeObserver(drawH4);roH4.observe(ch4);
 }
 </script>
 </body>
