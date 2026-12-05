@@ -58,15 +58,15 @@ Table 1 reports the estimates. As the design removes common acceleration, the ev
 
 **Table 1.** Explosion criterion ($\rho$) and coding-to-agentic spillover (c→a)
 
-| Design | $\rho$ (90% interval) | $P(\rho>1)$ | c→a (90% interval) | $P(\text{c→a}>0.05)$ |
+| Design | $\rho$ (90% CI) | $P(\rho>1)$ | c→a (90% CI) | $P(\text{c→a}>0.05)$ |
 |:------------------------------------------|------------------:|------------:|------------------:|------------------:|
-| Frontier regression, PPML | 1.24 (0.99–1.30) | 0.92$^a$ | 0.44 (0.02–0.53) | — |
+| Frontier, PPML | 1.24 (0.99–1.30) | 0.92$^a$ | 0.44 (0.02–0.53) | — |
 | Frontier, Bayesian | 1.17 (0.88–1.47) | 0.83 | 0.10 (0.01–0.38) | 0.71 |
-| Developer panel, Bayesian | 0.98 (0.75–1.20) | 0.45 | 0.51 (0.10–0.97) | 0.98 |
-| Developer panel, Bayesian, latent compute | 0.90 (0.66–1.13) | 0.24 | 0.50 (0.14–0.91) | 0.99 |
+| Panel | 0.98 (0.75–1.20) | 0.45 | 0.51 (0.10–0.97) | 0.98 |
+| Panel, latent compute | 0.90 (0.66–1.13) | 0.24 | 0.50 (0.14–0.91) | 0.99 |
 | Prior | 0.43–1.58 | 0.48 | — | 0.41 |
 
-*Notes.* Posterior medians and 90% credible intervals; NUTS sampling (Hoffman and Gelman, 2014). $^a$Share of block-bootstrap replications.
+*Notes.* Panel rows are Bayesian developer panels. Posterior medians and 90% credible intervals; NUTS sampling (Hoffman and Gelman, 2014). $^a$Share of block-bootstrap replications.
 
 # 6. Conclusion
 

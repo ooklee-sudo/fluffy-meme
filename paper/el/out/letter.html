@@ -236,17 +236,17 @@ class="math inline">\(\rho\)</span>) and coding-to-agentic spillover
 <tr class="header">
 <th style="text-align: left;">Design</th>
 <th style="text-align: right;"><span class="math inline">\(\rho\)</span>
-(90% interval)</th>
+(90% CI)</th>
 <th style="text-align: right;"><span
 class="math inline">\(P(\rho&gt;1)\)</span></th>
-<th style="text-align: right;">c→a (90% interval)</th>
+<th style="text-align: right;">c→a (90% CI)</th>
 <th style="text-align: right;"><span
 class="math inline">\(P(\text{c→a}&gt;0.05)\)</span></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Frontier regression, PPML</td>
+<td style="text-align: left;">Frontier, PPML</td>
 <td style="text-align: right;">1.24 (0.99–1.30)</td>
 <td style="text-align: right;">0.92<span
 class="math inline">\(^a\)</span></td>
@@ -261,15 +261,14 @@ class="math inline">\(^a\)</span></td>
 <td style="text-align: right;">0.71</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Developer panel, Bayesian</td>
+<td style="text-align: left;">Panel</td>
 <td style="text-align: right;">0.98 (0.75–1.20)</td>
 <td style="text-align: right;">0.45</td>
 <td style="text-align: right;">0.51 (0.10–0.97)</td>
 <td style="text-align: right;">0.98</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Developer panel, Bayesian, latent
-compute</td>
+<td style="text-align: left;">Panel, latent compute</td>
 <td style="text-align: right;">0.90 (0.66–1.13)</td>
 <td style="text-align: right;">0.24</td>
 <td style="text-align: right;">0.50 (0.14–0.91)</td>
@@ -284,9 +283,9 @@ compute</td>
 </tr>
 </tbody>
 </table>
-<p><em>Notes.</em> Posterior medians and 90% credible intervals; NUTS
-sampling (Hoffman and Gelman, 2014). <span
-class="math inline">\(^a\)</span>Share of block-bootstrap
+<p><em>Notes.</em> Panel rows are Bayesian developer panels. Posterior
+medians and 90% credible intervals; NUTS sampling (Hoffman and Gelman,
+2014). <span class="math inline">\(^a\)</span>Share of block-bootstrap
 replications.</p></div>
 <h1 id="conclusion">6. Conclusion</h1>
 <p>Regressions on frontier benchmark series are the obvious way to test

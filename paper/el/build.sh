@@ -16,3 +16,4 @@ done
 python3 ../isr/keep_tables.py out/letter.html out/online_appendix.html
 python3 ../isr/docx_format.py out/letter.docx out/online_appendix.docx
 OUTDIR=out node ../isr/pdf.js letter online_appendix
+python3 make_tex.py   # LaTeX (elsarticle) version in tex/
