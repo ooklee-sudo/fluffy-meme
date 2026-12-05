@@ -13,6 +13,7 @@ for f in manuscript online_appendix; do
   pandoc out/$f.docx.md --resource-path=. -o out/$f.docx
   rm out/$f.tmp.md out/$f.docx.md
 done
+python3 keep_tables.py out/manuscript.html out/online_appendix.html
 python3 docx_format.py out/manuscript.docx out/online_appendix.docx
 node pdf.js
 # submission documents (editable Word files; not anonymized)

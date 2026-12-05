@@ -71,9 +71,24 @@ for these outlays rests on a feedback argument. Better models write
 better code. Better code, run on more compute, produces better models.
 If that loop is strong enough, each dollar of compute buys not only a
 more capable system but a faster rate of improvement. The industry often
-calls this <em>recursive self-improvement</em>, and it underlies both
+calls this <em>recursive self-improvement</em>. The idea underlies both
 the most optimistic investment theses and some of the most pessimistic
-risk scenarios.</p>
+risk scenarios, and it is increasingly cited in corporate disclosures,
+investor communications, and policy debates about the governance of
+advanced AI.</p>
+<p>Despite its prominence, the argument has rarely been stated precisely
+enough to be tested. It usually comes in one of two forms. In the first,
+AI capability is a single number, and the question is whether its
+returns to itself exceed one. In the second, the argument is a narrative
+about particular milestones: once AI can write production code, it will
+automate machine-learning research, which will in turn accelerate
+everything else. Neither form says what data would confirm or refute it.
+The scalar version ignores the obvious fact that AI systems are much
+better at some things than others, and that progress in one area need
+not carry over to another. The narrative version identifies a specific
+channel, from coding to everything else, but gives no way to measure its
+strength or to separate it from the many other reasons capabilities have
+grown together.</p>
 <p>For information systems research, the argument is a familiar question
 in unfamiliar form. IS scholars have spent three decades asking when and
 how investments in IT capital pay off. They have studied the
@@ -100,23 +115,25 @@ vector, not a scalar. Each dimension grows with its own level, with
 spillovers from other dimensions, and with research input. Research
 input combines compute with AI research labor through a
 constant-elasticity-of-substitution (CES) aggregate whose elasticity may
-differ by dimension. The model delivers a single network criterion.
-Growth with fixed compute explodes in finite time when the spectral
-radius of an effective coupling matrix exceeds one (Theorem 1). AI labor
-enters this matrix only in dimensions where compute and labor are
-substitutes, so complementarity determines which parts of the capability
-network can sustain the loop. When the spillover network alone is
-subcritical, the criterion collapses to a scalar loop gain that has a
-direct reading: the feedback a marginal unit of AI research labor exerts
-on itself through the network (Proposition 2). With growing compute the
-model has a balanced growth path. If data-center power is capped, the
-long-run growth rate is bounded by the growth of chip energy efficiency
-(Theorem 3), which separates the roles of building data centers and
-designing chips. We also give an exact condition under which every
-capability dimension eventually surpasses a human benchmark (Theorem 4).
-The condition is the absence of a “partial trap,” a set of dimensions
-that stays below human level however capable the system becomes
-elsewhere.</p>
+differ by dimension. AI research labor, in turn, is the product of the
+systems’ research ability and the compute on which they run, so the
+artifact supplies its own complement. The model delivers a single
+network criterion. Growth with fixed compute explodes in finite time
+when the spectral radius of an effective coupling matrix exceeds one
+(Theorem 1). AI labor enters this matrix only in dimensions where
+compute and labor are substitutes, so complementarity determines which
+parts of the capability network can sustain the loop. When the spillover
+network alone is subcritical, the criterion collapses to a scalar loop
+gain with a direct reading: the feedback a marginal unit of AI research
+labor exerts on itself through the network (Proposition 2). With growing
+compute the model has a balanced growth path. If data-center power is
+capped, the long-run growth rate is bounded by the growth of chip energy
+efficiency (Theorem 3), which separates the roles of building data
+centers and designing chips. We also give an exact condition under which
+every capability dimension eventually surpasses a human benchmark
+(Theorem 4). The condition is the absence of a “partial trap,” a set of
+dimensions that stays below human level however capable the system
+becomes elsewhere.</p>
 <p>On the second question, the model yields an estimating equation,
 linear in log growth rates. Its explosion test is invariant to the
 arbitrary, dimension-specific units of benchmark-based capability scores
@@ -171,6 +188,16 @@ their limits. The findings also matter for practice. They speak to how
 AI developers and their investors should think about the marginal value
 of compute versus capability-specific investments, and to the design of
 compute measurement for AI governance.</p>
+<p>The rest of the paper is organized as follows. Section 2 reviews
+related work in IS and economics. Section 3 presents the model and its
+main results, with a numerical illustration. Section 4 describes the
+data and the construction of capability and compute measures. Section 5
+sets out the empirical strategy, and Section 6 reports the results,
+including simulation evidence on what each estimator can identify.
+Section 7 discusses alternative explanations and robustness. Section 8
+draws out implications for research, practice, and policy and states the
+limitations. Section 9 concludes. Proofs, data details, and additional
+estimates are in the online appendix.</p>
 <h1 id="related-literature">2. Related Literature</h1>
 <h2 id="it-capital-complementarities-and-the-value-of-it">2.1 IT
 Capital, Complementarities, and the Value of IT</h2>
@@ -181,26 +208,56 @@ showing substantial returns to IT capital once measurement improved
 labor and skills (Tambe and Hitt 2012) and to organizational and
 intangible complements (Melville et al. 2004, Brynjolfsson et al. 2021).
 The resource-based view frames IT capability as a combination of
-infrastructure, human skills, and intangibles (Bharadwaj 2000). Our
-model inherits this logic. Compute is IT capital, AI research labor is
-the complement, and the elasticity of substitution between them governs
-returns. The new feature is that the complement is produced by the
-capital good’s own output: AI research labor is the AI system’s coding
-ability multiplied by the compute it runs on. Complementarity therefore
-becomes a property of a dynamic network rather than of a static
-production function.</p>
+infrastructure, human skills, and intangibles (Bharadwaj 2000). A common
+thread is that IT capital alone rarely explains performance. What
+matters is how capital combines with the people and practices that put
+it to use, and how substitutable those inputs are.</p>
+<p>Our model inherits this logic but changes one premise. Compute is IT
+capital, AI research labor is the complement, and the elasticity of
+substitution between them governs returns. The new feature is that the
+complement is produced by the capital good’s own output: AI research
+labor is the AI system’s coding ability multiplied by the compute it
+runs on. Complementarity therefore becomes a property of a dynamic
+network rather than of a static production function. In the classic
+setting, a firm that lacks skilled IT staff earns low returns on its IT
+investment, and it must hire or train staff to raise them. In ours, a
+lab whose models lack research ability earns low returns on compute, but
+the compute itself, by improving the models, can create the missing
+complement. Whether this happens depends on whether compute and AI labor
+are substitutes in the capability dimensions that matter, which is
+exactly the elasticity that IT-value research has always cared
+about.</p>
+<p>The intangible-capital view of Brynjolfsson et al. (2021) is also
+relevant. They argue that general-purpose technologies require large
+complementary investments that are poorly measured, producing a
+“J-curve” in measured productivity. AI capabilities are a striking
+example of hard-to-measure intangible capital: they are embodied in
+model weights, are assessed only through benchmarks of uncertain
+validity, and have no natural units. Our measurement results can be read
+as a way to draw inferences about the dynamics of such capital without
+first solving the problem of its units.</p>
 <h2 id="ai-as-an-object-of-is-research">2.2 AI as an Object of IS
 Research</h2>
 <p>Berente et al. (2021) characterize AI by autonomy, learning, and
 inscrutability and call for research on how these features change the
 management of IT. Most IS work on AI studies its use and consequences in
-organizations. We study an upstream question: how AI capabilities
-themselves evolve as AI systems are applied to AI development. This
-matters for organizations downstream, because the pace and profile of
-capability growth shape which tasks AI can take over and when. A
-capability network with a strong coding-to-agentic link, for instance,
-implies that progress in software automation will spill quickly into
-autonomous task execution.</p>
+organizations: how algorithms are adopted, how they affect work and
+decisions, and how they should be governed. We study an upstream
+question: how AI capabilities themselves evolve as AI systems are
+applied to AI development. This matters for organizations downstream,
+because the pace and profile of capability growth shape which tasks AI
+can take over and when. A capability network with a strong
+coding-to-agentic link, for instance, implies that progress in software
+automation will spill quickly into autonomous task execution. Managers
+planning for agentic AI in their own organizations should then watch
+coding benchmarks as a leading indicator.</p>
+<p>The question is also of interest because AI developers are themselves
+IT-intensive organizations whose main production input, compute, is IT
+capital. The investment decisions of these firms, and of the cloud
+providers and chip makers who supply them, are among the largest IT
+investment decisions ever made. Understanding the returns to those
+investments is squarely within the scope of the IS discipline, even if
+the “organizations” in question look unusual.</p>
 <h2 id="economic-models-of-ai-driven-growth">2.3 Economic Models of
 AI-Driven Growth</h2>
 <p>Economists have long modeled whether automating research can produce
@@ -222,13 +279,16 @@ networks with automated research and exogenous research effort.</p>
 <p>Our theory is closest to Davidson et al. (2026), and we are careful
 about what is and is not new. Their spectral criterion and balanced
 growth path correspond to our Theorem 1 and Theorem 3 in the special
-case without the AI-labor channel; Remark 1 in Online Appendix A shows
+case without the AI-labor channel; Remark A1 in Online Appendix A shows
 that the criteria coincide. What we add is the endogenous labor channel
 with dimension-specific CES regimes. That channel nests the
 one-dimensional conditions of Whitfill and Wu (2025) and yields the
 scalar loop gain. We also add the power-cap bound, the partial-trap
 characterization of surpassing human level in all dimensions, and the
-measurement results that make the theory testable on benchmark data.</p>
+measurement results that make the theory testable on benchmark data. The
+economics literature has, with few exceptions, calibrated these models
+rather than estimated them. Our empirical work is a step toward
+estimation, and it shows how much care the step requires.</p>
 <h2 id="measuring-ai-capabilities">2.4 Measuring AI Capabilities</h2>
 <p>Work on the structure of language-model capabilities is largely
 cross-sectional. Principal components of benchmark scores (Ruan et
@@ -240,6 +300,14 @@ across domains. Scaling-law research relates capability to compute
 document the growth of training compute. None of these studies estimates
 how the <em>level</em> of one capability affects the <em>growth</em> of
 another, which is the object our theory needs.</p>
+<p>Two features of this literature shape our approach. First, benchmarks
+saturate and are replaced, so any single benchmark covers only a short
+window, and capability series must be stitched together from overlapping
+benchmarks through a latent-variable model. Second, benchmark scores
+have no common units across dimensions: a one-point gain on a coding
+benchmark is not comparable to a one-point gain on a mathematics
+benchmark. Any test of cross-dimension feedback must therefore be robust
+to the choice of units, which motivates our Proposition 5.</p>
 <h1 id="model">3. Model</h1>
 <h2 id="setup">3.1 Setup</h2>
 <p>Let <span class="math inline">\(x(t)\in\mathbb R^d_{&gt;0}\)</span>
@@ -264,12 +332,33 @@ spillovers; we assume <span class="math inline">\(A\ge0\)</span>, <span
 class="math inline">\(\theta_i&gt;0\)</span>, <span
 class="math inline">\(\lambda_i\in(0,1]\)</span>, and <span
 class="math inline">\(\gamma_i\in(0,1)\)</span>.</p>
+<p>Each term has a natural interpretation. The own-return parameter
+<span class="math inline">\(\phi_i\)</span> captures the “standing on
+shoulders” effect within a dimension: a better coding model is a better
+starting point for the next coding model. The spillover <span
+class="math inline">\(a_{ij}\)</span> captures transfer across
+dimensions: stronger coding ability may make it easier to build agents
+that operate software, and stronger mathematics may help with formal
+reasoning in code. The research input <span
+class="math inline">\(F_i\)</span> captures the resources devoted to
+improving dimension <span class="math inline">\(i\)</span>, and <span
+class="math inline">\(\lambda_i\)</span> measures diminishing returns to
+those resources. The weight <span
+class="math inline">\(\gamma_i\)</span> measures how much of research in
+dimension <span class="math inline">\(i\)</span> is compute-bound
+experimentation rather than labor-intensive design.</p>
 <p>The elasticity <span class="math inline">\(\sigma_i\)</span> is the
 IS-relevant parameter. It records whether, in dimension <span
 class="math inline">\(i\)</span>, more automated researchers can
 substitute for compute (<span
 class="math inline">\(\sigma_i&gt;1\)</span>) or are held back by it
-(<span class="math inline">\(\sigma_i&lt;1\)</span>). Let <span
+(<span class="math inline">\(\sigma_i&lt;1\)</span>). When <span
+class="math inline">\(\sigma_i&lt;1\)</span>, adding researchers without
+adding compute eventually yields nothing, because every new idea must be
+tested in experiments that need compute. When <span
+class="math inline">\(\sigma_i&gt;1\)</span>, researchers can work
+around compute limits, for instance by designing better experiments or
+by reasoning more carefully about which experiments to run. Let <span
 class="math inline">\(s_i\)</span> be <span
 class="math inline">\(0\)</span>, <span
 class="math inline">\(1-\gamma_i\)</span>, or <span
@@ -288,7 +377,11 @@ class="math inline">\(\psi_i(t)\)</span> is bounded between positive
 constants (Lemma A1 in Online Appendix A). Complementary dimensions thus
 receive no feedback from AI labor, because their research input is
 capped by compute. Substitutable dimensions receive the full exponent
-<span class="math inline">\(\lambda_i\)</span>.</p>
+<span class="math inline">\(\lambda_i\)</span>. Equation (3) is the
+workhorse of both the theory and the empirics: it shows that, up to
+bounded factors, the log of each growth rate is linear in log
+capabilities, with slope matrix <span class="math inline">\(\bar
+A-I\)</span>.</p>
 <h2 id="when-is-growth-self-sustaining">3.2 When Is Growth
 Self-Sustaining?</h2>
 <p><strong>Theorem 1.</strong> <em>Let <span
@@ -313,6 +406,13 @@ class="math inline">\(\phi+(1-\gamma)\lambda&gt;1\)</span> if <span
 class="math inline">\(\sigma=1\)</span>, and <span
 class="math inline">\(\phi+\lambda&gt;1\)</span> if <span
 class="math inline">\(\sigma&gt;1\)</span>.</p>
+<p>The theorem has a simple intuition. In logs, each capability’s growth
+rate depends on a weighted sum of all capabilities. If the weights are
+large enough that a proportional increase in all capabilities raises
+growth rates by more than in proportion, the system feeds on itself and
+accelerates without bound, even with fixed hardware. The spectral radius
+is the right summary of “large enough” because it measures how much the
+network amplifies a disturbance along its most responsive direction.</p>
 <p>The next result gives the criterion an interpretation that managers
 and policymakers can use.</p>
 <p><strong>Proposition 2 (AI-labor loop gain).</strong> <em>Suppose
@@ -337,7 +437,101 @@ even if compute and labor are complements elsewhere. Second,
 complementary dimensions still matter: they cannot receive AI labor
 directly, but they act as conduits through <span
 class="math inline">\(A\)</span>.</p>
-<h2 id="growing-compute-and-the-power-cap">3.3 Growing Compute and the
+<h2 id="a-numerical-illustration">3.3 A Numerical Illustration</h2>
+<p>A two-dimensional example makes these points concrete. Let dimension
+1 be coding (research ability) and dimension 2 agentic capability, with
+<span
+class="math display">\[A=\begin{pmatrix}0.5&amp;0.1\\0.4&amp;0.6\end{pmatrix},\qquad\lambda=(0.5,\,0.5).\]</span>
+Own returns are below one in both dimensions, coding spills strongly
+into agentic capability (<span
+class="math inline">\(a_{21}=0.4\)</span>), and agentic capability
+spills weakly back into coding (<span
+class="math inline">\(a_{12}=0.1\)</span>). The spillover network alone
+is subcritical, with <span class="math inline">\(\rho(A)=0.76\)</span>.
+Table 1 shows how the outcome depends on which dimensions have compute
+and AI labor as substitutes.</p>
+<div class="tblock"><p><strong>Table 1.</strong> Loop gain and explosion criterion in the
+two-dimensional example</p>
+<table>
+<colgroup>
+<col style="width: 21%" />
+<col style="width: 28%" />
+<col style="width: 28%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Substitutable dimensions (<span
+class="math inline">\(\sigma_i&gt;1\)</span>)</th>
+<th style="text-align: right;"><span
+class="math inline">\(\Gamma\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\rho(\bar
+A)\)</span></th>
+<th>Fixed-compute outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>None (compute bottleneck everywhere)</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.76</td>
+<td>Polynomial growth</td>
+</tr>
+<tr class="even">
+<td>Agentic only</td>
+<td style="text-align: right;">0.31</td>
+<td style="text-align: right;">0.85</td>
+<td>Polynomial growth</td>
+</tr>
+<tr class="odd">
+<td>Both Cobb–Douglas (<span class="math inline">\(\sigma_i=1\)</span>,
+<span class="math inline">\(\gamma_i=0.5\)</span>)</td>
+<td style="text-align: right;">0.78</td>
+<td style="text-align: right;">0.94</td>
+<td>Polynomial growth</td>
+</tr>
+<tr class="even">
+<td>Coding only</td>
+<td style="text-align: right;">1.25</td>
+<td style="text-align: right;">1.08</td>
+<td>Finite-time explosion</td>
+</tr>
+<tr class="odd">
+<td>Both</td>
+<td style="text-align: right;">1.56</td>
+<td style="text-align: right;">1.16</td>
+<td>Finite-time explosion</td>
+</tr>
+</tbody>
+</table>
+<p><em>Notes.</em> <span
+class="math inline">\(\Gamma=e_1^\top(I-A)^{-1}(\lambda\circ
+s)\)</span>; <span class="math inline">\(\rho(\bar A)\)</span> is the
+spectral radius of the effective coupling matrix (2).</p></div>
+<p>Three lessons follow. First, the location of substitutability matters
+more than its extent. Substitutability in coding alone produces an
+explosion, whereas substitutability in agentic capability alone does
+not, because AI labor that improves agentic capability returns to
+research ability only through the weak spillover <span
+class="math inline">\(a_{12}=0.1\)</span>. If that spillover were zero,
+the loop gain from agentic-only substitutability would be exactly zero.
+Second, Proposition 2 holds as stated: in every row <span
+class="math inline">\(\Gamma\)</span> and <span
+class="math inline">\(\rho(\bar A)\)</span> lie on the same side of one.
+Third, moderate substitutability everywhere (the Cobb–Douglas row) can
+leave the system just below criticality, so small changes in parameters
+can tip it over. This sensitivity is one reason an empirical test is
+valuable.</p>
+<p>The example also illustrates Theorem 3 below. With all dimensions
+complementary and compute growing at rate <span
+class="math inline">\(\kappa\)</span>, the balanced growth rates are
+<span class="math inline">\(g=(I-\bar
+A)^{-1}\lambda\kappa=(1.56,\,2.81)\kappa\)</span>. Compute growth alone
+would contribute <span class="math inline">\(0.5\kappa\)</span> to each
+dimension; the network multiplies this threefold for coding and more
+than fivefold for agentic capability, which benefits from both its own
+compute and its spillover from coding.</p>
+<h2 id="growing-compute-and-the-power-cap">3.4 Growing Compute and the
 Power Cap</h2>
 <p><strong>Theorem 3.</strong> <em>Let <span
 class="math inline">\(K(t)=K_0e^{\kappa t}\)</span> and <span
@@ -359,8 +553,18 @@ multiplier <span class="math inline">\((I-\bar A)^{-1}\)</span> alone
 set the long-run pace. For a developer weighing data-center expansion
 against investments that strengthen spillovers, such as better coding
 tools that feed agentic capability, the multiplier makes the trade-off
-explicit.</p>
-<h2 id="surpassing-human-level-in-every-dimension">3.4 Surpassing Human
+explicit. In the numerical example, raising the coding-to-agentic
+spillover changes the long-run growth of agentic capability for any
+given compute growth, whereas additional data centers change it only for
+as long as power remains available.</p>
+<p>The power cap is not hypothetical. Large training clusters now
+require hundreds of megawatts to gigawatts of power, and grid
+connection, generation, and transmission constraints increasingly
+determine where and how fast data centers can be built. The theorem
+implies that, as these constraints bind, the economics of AI capability
+growth will shift from the economics of construction to the economics of
+semiconductor design and of the capability network itself.</p>
+<h2 id="surpassing-human-level-in-every-dimension">3.5 Surpassing Human
 Level in Every Dimension</h2>
 <p>Organizations care less about explosion than about when AI matches
 people across the tasks they need. Let <span
@@ -387,8 +591,12 @@ class="math inline">\(h\)</span> independently of the others. On the
 balanced growth path the time to surpass <span
 class="math inline">\(h\)</span> in all dimensions is governed by the
 slowest dimension. The first dimension to pass human level therefore
-says little about the last.</p>
-<h2 id="from-theory-to-data">3.5 From Theory to Data</h2>
+says little about the last. For organizations planning around AI, this
+means that rapid progress in the most visible capabilities, such as
+coding, is weak evidence about the timing of progress in capabilities
+that depend on physical experimentation, tacit knowledge, or data that
+cannot be generated by the AI system itself.</p>
+<h2 id="from-theory-to-data">3.6 From Theory to Data</h2>
 <p><strong>Proposition 5.</strong> <em>(a) Taking logs of (3) gives</em>
 <span class="math display">\[\ln\dot u_i(t)=c_i+\big((\bar
 A-I)u(t)\big)_i+\lambda_i\ln K(t)+\varepsilon_i(t).\tag{4}\]</span>
@@ -411,31 +619,59 @@ into the condition that makes the explosion test meaningful on benchmark
 scales. Benchmark-based capability measures have no natural units, so
 this invariance is what allows the model to be confronted with data at
 all.</p>
+<p>The proposition also clarifies what cannot be learned without
+anchoring units. The <em>sign</em> of the explosion criterion is
+identified, but its <em>magnitude</em>, the balanced growth rates, and
+the time to human level depend on <span
+class="math inline">\(S\)</span>. Statements such as “AI will match
+human researchers in <span class="math inline">\(n\)</span> years”
+therefore require an external anchor for each dimension’s scale, which
+benchmark data alone do not provide. We restrict our empirical claims
+accordingly.</p>
 <h1 id="data-and-measurement">4. Data and Measurement</h1>
 <h2 id="capability-measures">4.1 Capability Measures</h2>
 <p>We use the Epoch AI Benchmarking Hub (Epoch AI 2026a), retrieved in
 December 2026. We assign 56 benchmarks to five capability dimensions by
 content: coding (13 benchmarks, including SWE-bench Verified,
-Terminal-Bench, Cybench, and METR time horizons), mathematics (9),
-knowledge and scientific reasoning (18), agentic task execution (10,
-including OSWorld, The Agent Company, and GDPval), and visual-spatial
-reasoning (6, including ARC-AGI). Three benchmarks with ambiguous
-content are excluded. For each model and benchmark we keep the best
-reported setting, normalize the score between the benchmark’s random
-baseline and ceiling, clip to <span
+Terminal-Bench, Cybench, and METR time horizons), mathematics (9,
+including GSM8K, MATH level 5, and FrontierMath), knowledge and
+scientific reasoning (18, including GPQA Diamond, MMLU, and SimpleQA),
+agentic task execution (10, including OSWorld, The Agent Company, and
+GDPval), and visual-spatial reasoning (6, including ARC-AGI). Three
+benchmarks with ambiguous content are excluded. For each model and
+benchmark we keep the best reported setting, normalize the score between
+the benchmark’s random baseline and ceiling, clip to <span
 class="math inline">\([0.01,0.99]\)</span>, and take logits. This gives
 4,330 model-benchmark results for 943 models.</p>
+<p>The choice of five dimensions balances two concerns. Finer dimensions
+would better match the theory’s notion of distinct capabilities, but
+each would be measured by fewer benchmarks over shorter windows. Coarser
+dimensions would be better measured but would hide the cross-dimension
+spillovers we want to study. The five dimensions we use correspond to
+distinctions that AI developers themselves draw in model documentation,
+and each has at least six benchmarks with substantial overlap in
+time.</p>
 <p>We fit a dimension-restricted two-parameter latent model, <span
 class="math display">\[\operatorname{logit}p_{mb}=a_b\,\vartheta_{m,d(b)}+c_b+e_{mb},\]</span>
-in which each benchmark loads on the dimension it was assigned to. Each
-dimension is standardized over the models observed in it. The model fits
-well (logit RMSE 0.36, <span class="math inline">\(R^2=0.965\)</span>).
-It is the multidimensional analogue of the unidimensional index of Ho et
+in which each benchmark loads on the dimension it was assigned to, with
+discrimination <span class="math inline">\(a_b\)</span> and difficulty
+<span class="math inline">\(c_b\)</span>. Each dimension is standardized
+over the models observed in it. The model fits well (logit RMSE 0.36,
+<span class="math inline">\(R^2=0.965\)</span>). It is the
+multidimensional analogue of the unidimensional index of Ho et
 al. (2025), with the factor structure fixed by content rather than
-estimated. Industry frontier series take, for each dimension and month,
-the highest <span class="math inline">\(\vartheta\)</span> among models
-released by then with at least two results in that dimension (Figure
-1).</p>
+estimated. Because benchmarks overlap in the models they evaluate, the
+latent model links saturated older benchmarks with newer, harder ones,
+producing continuous capability series even as individual benchmarks
+come and go.</p>
+<p>Industry frontier series take, for each dimension and month, the
+highest <span class="math inline">\(\vartheta\)</span> among models
+released by then with at least two results in that dimension (Figure 1).
+All five series exist from August 2024 to November 2026, giving 28
+monthly observations. The series rise in all five dimensions, but at
+different rates and with different timing. Coding and agentic capability
+show the steepest gains, which is consistent with the industry’s
+emphasis on software engineering and agents over this period.</p>
 <figure>
 <img src="../figs/fig1_frontier.png"
 alt="Figure 1. Frontier latent capability by dimension, August 2024 to November 2026. Units are standard deviations of the cross-model distribution in each dimension." />
@@ -449,19 +685,28 @@ Compute</h2>
 <p>We assign models to ten developers: OpenAI, Anthropic, Google
 DeepMind, Alibaba, DeepSeek, Meta, xAI, Mistral AI, Moonshot, and Z.ai.
 Together they account for 3,544 benchmark results on 743 models released
-between January 2024 and November 2026.</p>
+between January 2024 and November 2026. The ten labs include U.S.,
+European, and Chinese developers, both closed and open-weight, and
+differ widely in their release frequency and in the number of benchmarks
+on which their models are evaluated.</p>
 <p>Lab compute is hard to observe, and measuring it turned out to be
-central to the analysis. We use two independent sources. The first is
-training-run records from Epoch AI’s database of notable models (Epoch
-AI 2026c), which report the estimated training compute of individual
-models. These records are sparse. Several labs have only two to five
-records in the window, and the largest-run series stays flat for a year
-or more. The second source is the Epoch AI Frontier Data Centers hub
-(Epoch AI 2026b), which reconstructs the build-out of large AI data
-centers from satellite imagery, permits, and company disclosures. It
-gives dated capacity in H100-equivalents and lists each site’s users. We
-assign each site’s capacity in equal shares to its users and sum across
-sites. Because users are recorded as of the present, two time-varying
+central to the analysis. Developers rarely disclose the compute they own
+or rent, and what they do disclose is not comparable across firms. We
+use two independent sources. The first is training-run records from
+Epoch AI’s database of notable models (Epoch AI 2026c), which report the
+estimated training compute of individual models. These records are
+sparse: over the window, OpenAI has 5 records, Anthropic 2, xAI 4, and
+Mistral AI 3, while Alibaba has 53 and Google DeepMind 34. The
+largest-run series stays flat for a year or more for several labs.
+Training runs also measure something different from a lab’s compute
+stock: a lab with a large cluster may publish a small model, and a lab
+may train on rented capacity.</p>
+<p>The second source is the Epoch AI Frontier Data Centers hub (Epoch AI
+2026b), which reconstructs the build-out of large AI data centers from
+satellite imagery, permits, and company disclosures. It gives dated
+capacity in H100-equivalents and lists each site’s users. We assign each
+site’s capacity in equal shares to its users and sum across sites.
+Because users are recorded as of the present, two time-varying
 assignments for xAI’s Colossus sites are hand-coded from the sources in
 the data set; Online Appendix B gives details. The resulting capacity
 index covers six labs (OpenAI, Google DeepMind, Meta, and xAI for most
@@ -477,6 +722,11 @@ class="math inline">\(\log_{10}\)</span> H100-equivalents in use).
 Right: posterior median and 90% band of latent compute, combining the
 capacity index with training-run records.</figcaption>
 </figure>
+<p>The satellite-based capacity data are, to our knowledge, new to
+empirical work on AI development. They illustrate a broader point for IS
+research: physical IT infrastructure leaves traces that can be measured
+from outside the firm, and such traces can substitute for disclosures
+that firms are unwilling or unable to make.</p>
 <h1 id="empirical-strategy">5. Empirical Strategy</h1>
 <h2 id="industry-frontier-estimator">5.1 Industry-Frontier
 Estimator</h2>
@@ -487,64 +737,86 @@ where the linear trend <span class="math inline">\(\tau_it\)</span>
 stands in for <span class="math inline">\(\lambda_i\ln K(t)\)</span>
 under exponential compute growth. Running-maximum frontiers produce many
 zero increments, which Poisson pseudo-maximum likelihood (PPML) handles
-consistently (Santos Silva and Tenreyro 2006). We impose <span
+consistently, needing only the conditional mean to be correct (Santos
+Silva and Tenreyro 2006). We impose <span
 class="math inline">\(B_{ij}\ge0\)</span> for <span
 class="math inline">\(i\neq j\)</span>, as Proposition 5 requires, add
-an <span class="math inline">\(L_2\)</span> penalty on slopes, and
-compute moving-block bootstrap intervals.</p>
+an <span class="math inline">\(L_2\)</span> penalty (weight 1) on
+slopes, and compute moving-block bootstrap intervals (block length six
+months, 1,000 replications). With 25 usable observations per equation
+and seven parameters, both the penalty and the constraint are essential,
+and we report how much each matters.</p>
 <h2 id="the-identification-problem">5.2 The Identification Problem</h2>
 <p>A common acceleration in all dimensions, for example from compute
 growth faster than the linear trend allows, raises every dimension’s
 growth when every dimension’s level is high. Over a short sample this
-pattern is hard to tell apart from spillovers. We assess the problem
+pattern is hard to tell apart from spillovers. The problem is not
+specific to our estimator. It arises whenever capability levels trend
+together and an unobserved common factor also trends, which is the
+normal situation in a rapidly growing industry. We assess the problem
 directly by simulation (Section 6.2). The rest of the strategy is
 designed around it.</p>
 <h2 id="hierarchical-bayesian-state-space-model">5.3 Hierarchical
 Bayesian State-Space Model</h2>
-<p>The frontier estimator discards every release that does not set a new
-record, and its bootstrap treats estimated capabilities as data. We
-therefore estimate measurement and dynamics jointly. Each producer <span
-class="math inline">\(l\)</span> has a continuous latent capability
-stock <span class="math inline">\(u_{l,t}\in\mathbb R^5\)</span> that
-evolves as <span
-class="math display">\[u_{l,t+1}=u_{l,t}+g_{l,t},\qquad\ln
+<p>The frontier estimator has three weaknesses beyond the identification
+problem. It discards every release that does not set a new record. Its
+running-maximum series are step functions with many zero increments. And
+its bootstrap treats estimated capabilities as data, so measurement
+error does not reach the interval for <span
+class="math inline">\(B\)</span>. We therefore estimate measurement and
+dynamics jointly. Each producer <span class="math inline">\(l\)</span>
+has a continuous latent capability stock <span
+class="math inline">\(u_{l,t}\in\mathbb R^5\)</span> that evolves as
+<span class="math display">\[u_{l,t+1}=u_{l,t}+g_{l,t},\qquad\ln
 g_{l,t,i}=c_i+\gamma_{l,i}+\tau_{t,i}+\sum_jB_{ij}u_{l,t,j}+\lambda_ik_{l,t}+s_i\varepsilon_{l,t,i}.\tag{5}\]</span>
 A model released by <span class="math inline">\(l\)</span> in month
 <span class="math inline">\(t\)</span> sits below the stock by an
 exponentially distributed gap, <span
-class="math inline">\(\vartheta_{m,d}=u_{l,t,d}-\delta_{m,d}\)</span>.
-Each benchmark result is a noisy linear function of <span
-class="math inline">\(\vartheta\)</span>, with the benchmark parameters
-given informative priors centered on the first-stage estimates to fix
-units. In the <em>industry</em> version there is a single producer,
-<span class="math inline">\(\gamma\equiv0\)</span>, <span
+class="math inline">\(\vartheta_{m,d}=u_{l,t,d}-\delta_{m,d}\)</span>,
+so the stock is the upper envelope of a producer’s releases. This
+captures the fact that labs release smaller and cheaper models alongside
+their flagship models. Each benchmark result is a noisy linear function
+of <span class="math inline">\(\vartheta\)</span>, <span
+class="math inline">\(y_{mb}\sim
+N(a_b\vartheta_{m,d(b)}+c_b,\sigma^2_{d(b)})\)</span>, with the
+benchmark parameters given informative priors centered on the
+first-stage estimates to fix units. In the <em>industry</em> version
+there is a single producer, <span
+class="math inline">\(\gamma\equiv0\)</span>, <span
 class="math inline">\(k\equiv0\)</span>, and <span
-class="math inline">\(\tau_{t,i}=\kappa_it\)</span>. We sample with the
+class="math inline">\(\tau_{t,i}=\kappa_it\)</span>; it uses 3,824
+results on 847 models released from January 2024. We sample with the
 No-U-Turn sampler (Hoffman and Gelman 2014) in NumPyro (Phan et
-al. 2019) and monitor convergence with the rank-normalized <span
+al. 2019), with four chains of 1,000 warm-up and 1,000 retained draws,
+and monitor convergence with the rank-normalized <span
 class="math inline">\(\hat R\)</span> (Vehtari et al. 2021).</p>
 <p>The prior on <span class="math inline">\(B\)</span> needs care. The
 natural “weakly informative” choice, <span
 class="math inline">\(B_{ii}\sim N(0,0.5^2)\)</span> and half-normal
 off-diagonals with scale 0.3, implies a prior probability of 0.9999 that
-<span class="math inline">\(\rho(I+B)&gt;1\)</span>. The reason is that
-the Perron root of a non-negative matrix rises with every off-diagonal
-entry, and twenty small non-negative couplings add up. This is an
-instance of the general point that a prior can only be understood
-together with the quantity it is used to infer (Gelman et al. 2017). We
-use an <em>eigenvalue-neutral</em> hierarchical prior instead. Diagonal
-entries share a common mean, <span
+<span class="math inline">\(\rho(I+B)&gt;1\)</span>, with a prior 90%
+interval of 1.62–2.59. The reason is that the Perron root of a
+non-negative matrix rises with every off-diagonal entry, and twenty
+small non-negative couplings add up. This is an instance of the general
+point that a prior can only be understood together with the quantity it
+is used to infer (Gelman et al. 2017). The point is easy to miss: each
+entry of the diffuse prior looks innocuous, and a researcher who checked
+only marginal priors would not notice that the prior has already
+answered the research question. We use an <em>eigenvalue-neutral</em>
+hierarchical prior instead. Diagonal entries share a common mean, <span
 class="math inline">\(B_{ii}=m+0.15z_i\)</span> with <span
 class="math inline">\(m\sim N(-0.33,0.3^2)\)</span>. Off-diagonal
 entries share a common scale, <span
 class="math inline">\(B_{ij}=s_{\text{off}}|z_{ij}|\)</span> with <span
 class="math inline">\(s_{\text{off}}\sim\text{HalfNormal}(0.1)\)</span>.
 This prior implies <span
-class="math inline">\(P(\rho&gt;1)=0.48\)</span> and a prior probability
-of 0.41 that the coding-to-agentic coefficient exceeds 0.05. We report
-the diffuse prior as a sensitivity check. Throughout, <span
-class="math inline">\(\rho\)</span> denotes the largest real eigenvalue
-of <span class="math inline">\(I+B\)</span>, which equals <span
+class="math inline">\(P(\rho&gt;1)=0.48\)</span>, a prior 90% interval
+of 0.43–1.58, and a prior probability of 0.41 that the coding-to-agentic
+coefficient exceeds 0.05. The shared scale lets the data decide whether
+couplings are generally large or small. We report the diffuse prior as a
+sensitivity check. Throughout, <span class="math inline">\(\rho\)</span>
+denotes the largest real eigenvalue of <span
+class="math inline">\(I+B\)</span>, which equals <span
 class="math inline">\(\rho(\bar A)\)</span> when the diagonal of <span
 class="math inline">\(B\)</span> exceeds <span
 class="math inline">\(-1\)</span> and has the correct sign in all
@@ -557,25 +829,39 @@ running on its <em>own</em> compute. In the <em>panel</em> version of
 (5), the month-by-dimension effects <span
 class="math inline">\(\tau_{t,i}\)</span> follow random walks shared by
 all labs. They absorb any common path, linear or not, including
-industry-wide compute growth, published algorithmic advances, and
-diffusion of capability across labs. Lab effects <span
-class="math inline">\(\gamma_{l,i}\)</span> absorb permanent
-productivity differences. The coupling matrix is then identified only
-from cross-lab differences within a month. If lab X is ahead of lab Y in
-coding this month, does X’s agentic capability subsequently grow faster
-than Y’s, holding their compute fixed? A common trend cannot produce
-this pattern; an own-model feedback loop can.</p>
+industry-wide compute growth, published algorithmic advances, benchmark
+saturation, and diffusion of capability across labs. Lab effects <span
+class="math inline">\(\gamma_{l,i}\sim N(0,s_\gamma^2)\)</span> absorb
+permanent productivity differences and are partially pooled. The
+coupling matrix is then identified only from cross-lab differences
+within a month. If lab X is ahead of lab Y in coding this month, does
+X’s agentic capability subsequently grow faster than Y’s, holding their
+compute fixed? A common trend cannot produce this pattern; an own-model
+feedback loop can.</p>
+<p>The design has a cost. Cross-lab diffusion, which may be an important
+channel through which AI improves AI (for instance through published
+papers, open-weight models, or distillation), is absorbed into the month
+effects and not estimated. The coupling matrix in the panel therefore
+measures the own-model channel only. Because the recursive
+self-improvement argument concerns precisely this channel, and because
+the industry-wide channel is the one confounded with compute trends, we
+regard the trade-off as worthwhile.</p>
 <p>The design is only as good as the measure of lab compute <span
-class="math inline">\(k_{l,t}\)</span>. Our final specification treats
-compute as latent. Log compute follows a random walk with partially
-pooled lab-specific drift. The capacity index measures it with small
-error, floored at 0.05 <span class="math inline">\(\log_{10}\)</span>
-units because the index is a step function. Training-run records measure
-it with a common offset and large error. Months and labs without
-capacity data borrow strength from training runs and from the drift, and
-compute measurement error propagates into <span
-class="math inline">\(B\)</span>. We compare this specification with one
-that uses the running maximum of training-run records.</p>
+class="math inline">\(k_{l,t}\)</span>. Our first specification uses the
+running maximum of training-run records. Our final specification treats
+compute as latent: <span
+class="math display">\[k_{l,t+1}=k_{l,t}+r_l+s_\nu\nu_{l,t},\qquad\text{cap}_{l,t}\sim
+N(k_{l,t},s_{\text{cap}}^2),\qquad\text{run}_j\sim
+N\big(k_{l(j),t(j)}+o_{\text{run}},\,s_{\text{run}}^2\big).\]</span> Log
+compute follows a random walk with partially pooled lab-specific drift
+<span class="math inline">\(r_l\)</span>. The capacity index measures it
+with small error, floored at 0.05 <span
+class="math inline">\(\log_{10}\)</span> units because the index is a
+step function. Training-run records measure it with a common offset and
+large error. Months and labs without capacity data borrow strength from
+training runs and from the drift, and compute measurement error
+propagates into <span class="math inline">\(B\)</span>. The error scales
+are estimated, so the data decide how much to trust each source.</p>
 <h2 id="calibration-study">5.5 Calibration Study</h2>
 <p>The ultimate check is whether the pipeline gives the right answer
 when the answer is known. We simulate ten-lab economies from three
@@ -585,31 +871,41 @@ trend. World M has stable spillovers (<span
 class="math inline">\(\rho=0.97\)</span>, coding-to-agentic coefficient
 0.47). World S has mildly explosive spillovers (<span
 class="math inline">\(\rho=1.10\)</span>). All three include
-lab-specific compute growth and an own-compute effect. Each synthetic
-data set reproduces the real labs’ release counts, the real benchmarks’
-loadings, and the real compute data’s gaps. The capacity index is
-observed exactly where the real one is, with a coverage offset and
-noise, and training-run records appear at the real records’ lab-months,
-below the compute frontier. We draw 16, 10, and 6 data sets from N, M,
-and S. Each is fitted with both compute specifications, for 64 fits in
-all (two chains of 500 warm-up and 500 retained draws each). This
-follows the logic of simulation-based calibration (Talts et al. 2018),
-adapted to the question of whether the decision rules a researcher would
-apply are calibrated. Online Appendix D gives full details.</p>
+lab-specific compute growth and an own-compute effect of 0.3. Each
+synthetic data set reproduces the real labs’ release counts, the real
+benchmarks’ loadings, and the real compute data’s gaps. The capacity
+index is observed exactly where the real one is, with a coverage offset
+and noise, and training-run records appear at the real records’
+lab-months, below the compute frontier. We draw 16, 10, and 6 data sets
+from N, M, and S. Each is fitted with both compute specifications, for
+64 fits in all (two chains of 500 warm-up and 500 retained draws
+each).</p>
+<p>This follows the logic of simulation-based calibration (Talts et
+al. 2018), adapted to a practical question: whether the decision rules a
+researcher would apply are calibrated. We study two rules. The
+<em>coupling rule</em> declares a coding-to-agentic spillover if <span
+class="math inline">\(P(\text{c→a}&gt;0.05)&gt;0.9\)</span>. The
+<em>explosion rule</em> declares a supercritical network if <span
+class="math inline">\(P(\rho&gt;1)&gt;0.9\)</span>. A well-calibrated
+rule should rarely fire when the truth is negative and usually fire when
+it is positive. The worlds are deliberately chosen to be hard: N and M
+differ in whether spillovers exist but have similar eigenvalues, and M
+and S differ in whether the network is explosive but have the same
+spillover from coding to agentic capability.</p>
 <h1 id="results">6. Results</h1>
 <h2 id="industry-frontier">6.1 Industry Frontier</h2>
 <p>Figure 3 reports the frontier estimate of <span
 class="math inline">\(B\)</span>. All own coefficients are negative,
-indicating diminishing returns within a dimension. The largest and most
-precisely estimated spillover runs from coding to agentic capability
-(0.44; 90% interval 0.02–0.53). Agentic growth also loads on mathematics
-and visual-spatial capability. The dominant eigenvalue of <span
-class="math inline">\(I+\hat B\)</span> is 1.24 (0.99–1.30) and exceeds
-one in 92% of bootstrap replications. Taken at face value, the 2024–2026
-capability network was supercritical, with coding as its hub. The
-estimate is robust to adding frontier training compute (1.23) and
-sensitive to the non-negativity constraint (1.19 without it); Online
-Appendix C reports these and other specifications.</p>
+ranging from <span class="math inline">\(-0.07\)</span> to <span
+class="math inline">\(-0.37\)</span>, indicating diminishing returns
+within a dimension. The off-diagonal pattern is economically sensible.
+The largest and most precisely estimated spillover runs from coding to
+agentic capability (0.44; 90% interval 0.02–0.53). Agentic growth also
+loads on mathematics (0.16; 0.05–0.36) and visual-spatial capability
+(0.20; 0.11–0.48), and coding growth loads on mathematics, knowledge,
+and agentic levels. Estimated trends are positive for four of five
+dimensions and largest for coding and agentic capability (0.20 per
+year).</p>
 <figure>
 <img src="../figs/fig2_B.png"
 alt="Figure 3. Industry-frontier estimate of B=\bar A-I (rows: growth of dimension i; columns: level of dimension j). Bold entries have 90% block-bootstrap intervals that exclude zero; intervals are shown below each entry." />
@@ -621,33 +917,137 @@ class="math inline">\(j\)</span>). Bold entries have 90% block-bootstrap
 intervals that exclude zero; intervals are shown below each
 entry.</figcaption>
 </figure>
+<p>The dominant eigenvalue of <span class="math inline">\(I+\hat
+B\)</span> is 1.24 (0.99–1.30) and exceeds one in 92% of bootstrap
+replications. Table 2 shows that this is robust to adding frontier
+training compute as a regressor (1.23) but sensitive to the
+specification. Dropping the trend raises it to 1.30. Dropping the
+non-negativity constraint lowers it to 1.19, and the share of
+replications above one falls to 63%. One-month differences give values
+between 0.97 and 1.11, depending on the penalty. Taken at face value,
+the 2024–2026 capability network was supercritical, with coding as its
+hub.</p>
+<div class="tblock"><p><strong>Table 2.</strong> Dominant eigenvalue of <span
+class="math inline">\(I+\hat B\)</span> under alternative frontier
+specifications</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 26%" />
+<col style="width: 26%" />
+<col style="width: 26%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Specification</th>
+<th style="text-align: right;"><span
+class="math inline">\(\rho\)</span></th>
+<th style="text-align: right;">90% interval</th>
+<th style="text-align: right;">Share <span
+class="math inline">\(&gt;1\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Baseline (non-negative spillovers, trend, <span
+class="math inline">\(h=3\)</span>, ridge 1)</td>
+<td style="text-align: right;">1.24</td>
+<td style="text-align: right;">0.99–1.30</td>
+<td style="text-align: right;">0.92</td>
+</tr>
+<tr class="even">
+<td>No trend</td>
+<td style="text-align: right;">1.30</td>
+<td style="text-align: right;">1.00–1.38</td>
+<td style="text-align: right;">0.94</td>
+</tr>
+<tr class="odd">
+<td>Unconstrained spillovers</td>
+<td style="text-align: right;">1.19</td>
+<td style="text-align: right;">0.92–1.24</td>
+<td style="text-align: right;">0.63</td>
+</tr>
+<tr class="even">
+<td>Adding log frontier training compute</td>
+<td style="text-align: right;">1.23</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(h=1\)</span>; ridge 0.3 / 1 / 3</td>
+<td style="text-align: right;">0.97 / 1.07 / 1.11</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(h=6\)</span>; ridge 0.3 / 1 / 3</td>
+<td style="text-align: right;">1.12 / 1.17 / 1.19</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+</tbody>
+</table>
+<p><em>Notes.</em> <span class="math inline">\(h\)</span> is the
+forecast horizon in months. Intervals and shares are from 1,000
+moving-block bootstrap replications.</p></div>
 <h2 id="why-the-frontier-estimate-is-not-informative">6.2 Why the
 Frontier Estimate Is Not Informative</h2>
 <p>We simulate the continuous-time system, generate noisy model releases
 around the true path, rebuild running-maximum frontiers, and apply the
-estimator. With 28 months of data, a world with no spillovers but a
-common accelerating trend yields an eigenvalue above one in 97% of
-samples, and a coding-to-agentic coefficient above 0.05 in 68%. The
-estimator does reject a stable world with sizable spillovers most of the
-time (23% false positives). Identification improves with length: at 60
-months the no-spillover false-positive rate for the eigenvalue falls to
-13%, and at 120 months to zero (Online Appendix D, Figure D1). The
-frontier estimate of 1.24 is therefore what one would expect
+estimator. Each month brings Poisson(12) releases. Each release lags the
+true path by an exponential amount (mean 0.5), carries Gaussian noise
+(standard deviation 0.25), and is observed in each dimension with
+probability 0.5. There are three worlds. In S the truth is the no-trend
+point estimate, explosive with <span
+class="math inline">\(\rho=1.30\)</span>. In M spillovers are the same,
+but the diagonal is shifted so that <span
+class="math inline">\(\rho=0.97\)</span>. In N there are no spillovers;
+only own effects operate, plus a common exogenous acceleration standing
+in for compute growth.</p>
+<p>Figure 4 gives the central result. With 28 months of data, a world
+with no spillovers but a common accelerating trend yields an eigenvalue
+above one in 97% of samples, and a coding-to-agentic coefficient above
+0.05 in 68%. The estimator does reject a stable world with sizable
+spillovers most of the time (23% false positives). Identification
+improves with length: at 60 months the no-spillover false-positive rate
+for the eigenvalue falls to 13%, and at 120 months to zero. At 120
+months the coding-to-agentic false-positive rate is 1% and detection
+under M is 100%. Explosive paths under S reach the simulator’s numerical
+cap beyond 28 months and are not reported.</p>
+<figure>
+<img src="../figs/fig3_power.png"
+alt="Figure 4. Frontier Monte Carlo: share of samples in which the estimated eigenvalue exceeds one (left) and in which the coding-to-agentic coefficient exceeds 0.05 (right), by world and sample length." />
+<figcaption aria-hidden="true"><strong>Figure 4.</strong> Frontier Monte
+Carlo: share of samples in which the estimated eigenvalue exceeds one
+(left) and in which the coding-to-agentic coefficient exceeds 0.05
+(right), by world and sample length.</figcaption>
+</figure>
+<p>The frontier estimate of 1.24 is therefore what one would expect
 <em>either</em> from a supercritical network <em>or</em> from
-non-interacting capabilities that share an accelerating input. Waiting a
-decade is one remedy. The rest of this section reports the
-alternatives.</p>
-<h2 id="bayesian-panel-and-latent-compute-estimates">6.3 Bayesian,
-Panel, and Latent-Compute Estimates</h2>
-<p>Table 1 collects the estimates. Joint estimation alone weakens the
-frontier evidence. Under the neutral prior the industry-level posterior
-median of <span class="math inline">\(\rho\)</span> is 1.17, and the
-data raise <span class="math inline">\(P(\rho&gt;1)\)</span> from 0.48
-to 0.83. The coding-to-agentic coupling shrinks to 0.10. Under the
-diffuse prior the posterior is far above one, but so is the prior. The
-data pull the eigenvalue down from a prior median of 2.09 to 1.59,
-without changing the conclusion the prior had already imposed.</p>
-<p><strong>Table 1.</strong> Estimates of the explosion criterion and
+non-interacting capabilities that share an accelerating input. The data
+are informative against a stable network with sizable spillovers, and
+little else. The positive coding-to-agentic coefficient is suggestive,
+but its false-positive rate at this sample length is too high to treat
+it as evidence. Waiting a decade is one remedy. The rest of this section
+reports the alternatives.</p>
+<h2 id="bayesian-estimates">6.3 Bayesian Estimates</h2>
+<p>Table 3 collects the estimates from all estimators. Joint estimation
+alone weakens the frontier evidence. Under the neutral prior the
+industry-level posterior median of <span
+class="math inline">\(\rho\)</span> is 1.17 (0.88–1.47), and the data
+raise <span class="math inline">\(P(\rho&gt;1)\)</span> from 0.48 to
+0.83. That is the same direction as the PPML estimate but weaker,
+because measurement uncertainty now propagates. The coding-to-agentic
+coupling shrinks to 0.10 (0.01–0.38), with <span
+class="math inline">\(P(&gt;0.05)=0.71\)</span> against a prior of 0.41.
+Under the diffuse prior the posterior is 1.59 (1.29–1.93), far above
+one, but so is the prior. The data pull the eigenvalue down from a prior
+median of 2.09, without changing the conclusion the prior had already
+imposed. All industry-model chains mix (<span class="math inline">\(\hat
+R\le1.04\)</span>, minimum effective sample size 266 for any entry of
+<span class="math inline">\(B\)</span>), with 10 and 37 divergent
+transitions out of 4,000 under the neutral and diffuse priors.</p>
+<div class="tblock"><p><strong>Table 3.</strong> Estimates of the explosion criterion and
 the coding-to-agentic spillover</p>
 <table>
 <colgroup>
@@ -686,6 +1086,13 @@ class="math inline">\(^a\)</span></td>
 <td style="text-align: right;">0.71</td>
 </tr>
 <tr class="odd">
+<td>Industry, Bayesian, diffuse prior</td>
+<td style="text-align: right;">1.59 (1.29–1.93)</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">0.22 (0.03–0.58)</td>
+<td style="text-align: right;">0.90</td>
+</tr>
+<tr class="even">
 <td>Lab panel, two-way FE PPML</td>
 <td style="text-align: right;">−0.06 (−0.39–0.84)</td>
 <td style="text-align: right;">0.00<span
@@ -693,11 +1100,18 @@ class="math inline">\(^a\)</span></td>
 <td style="text-align: right;">0.00 (0.00–0.39)</td>
 <td style="text-align: right;">—</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Lab panel, Bayesian</td>
 <td style="text-align: right;">0.98 (0.75–1.20)</td>
 <td style="text-align: right;">0.45</td>
 <td style="text-align: right;">0.51 (0.10–0.97)</td>
+<td style="text-align: right;">0.98</td>
+</tr>
+<tr class="even">
+<td>Lab panel, Bayesian, diffuse prior</td>
+<td style="text-align: right;">1.10 (0.90–1.29)</td>
+<td style="text-align: right;">0.80</td>
+<td style="text-align: right;">0.42 (0.09–0.81)</td>
 <td style="text-align: right;">0.98</td>
 </tr>
 <tr class="odd">
@@ -720,77 +1134,209 @@ class="math inline">\(^a\)</span></td>
 largest real eigenvalue of <span class="math inline">\(I+B\)</span>; c→a
 is the effect of the coding level on agentic growth. Bayesian rows
 report posterior medians and 90% credible intervals under the
-eigenvalue-neutral prior. <span class="math inline">\(^a\)</span>Share
-of bootstrap replications. Diffuse-prior results are in Online Appendix
-C.</p>
-<p>Moving to the lab panel changes the picture in two ways (Figure 4).
+eigenvalue-neutral prior unless noted. <span
+class="math inline">\(^a\)</span>Share of bootstrap replications.</p></div>
+<h2 id="lab-panel-estimates">6.4 Lab-Panel Estimates</h2>
+<p>Moving to the lab panel changes the picture in two ways (Figure 5).
 First, once common month effects are removed, the posterior for the
-explosion criterion barely moves from the prior (<span
-class="math inline">\(P(\rho&gt;1)=0.45\)</span>). The industry-level
-evidence for explosion came from the common time path, which is the
-source the identification argument tells us to distrust. Second, the
-coding-to-agentic coupling becomes larger and sharper, at 0.51 with
-<span class="math inline">\(P(&gt;0.05)=0.98\)</span>. More broadly,
-labs that are ahead in one dimension tend to grow faster in others,
-while strong own-dimension mean reversion keeps the network near or
-below criticality.</p>
-<p>The frequentist two-way fixed-effects estimator points the same way
-but cannot be trusted at this sample length. Fixed effects with lagged
-levels in short panels are biased downward (Nickell 1981), and
-running-maximum frontiers make this worse. In simulation the estimator
-detects a true explosion in only a quarter of samples (Online Appendix
-D, Figure D2).</p>
+explosion criterion barely moves from the prior: <span
+class="math inline">\(\rho=0.98\)</span> (0.75–1.20) and <span
+class="math inline">\(P(\rho&gt;1)=0.45\)</span>, against a prior of
+0.48. The industry-level evidence for explosion came from the common
+time path, which is the source the identification argument tells us to
+distrust. Second, the coding-to-agentic coupling becomes larger and
+sharper, at 0.51 with <span
+class="math inline">\(P(&gt;0.05)=0.98\)</span>. More broadly, every
+off-diagonal coefficient lies between 0.19 and 0.51, with posterior
+probabilities of exceeding 0.05 between 0.87 and 0.98, and own
+coefficients are near <span class="math inline">\(-1.2\)</span>. Labs
+that are ahead in one dimension tend to grow faster in others, while
+strong own-dimension mean reversion keeps the network near or below
+criticality. With running-maximum compute, the own-compute coefficients
+are close to zero, with 90% intervals within <span
+class="math inline">\(-0.20\)</span> to <span
+class="math inline">\(0.40\)</span>, which we read as a sign that the
+compute measure is poor. Sampling is clean (no divergences, <span
+class="math inline">\(\hat R\le1.01\)</span>, minimum effective sample
+size 562).</p>
 <figure>
 <img src="../figs/fig4_posterior.png"
-alt="Figure 4. Prior and posterior distributions of the explosion criterion under the eigenvalue-neutral prior: industry model with a linear trend, and lab panel with month effects and own compute (running-maximum compute series)." />
-<figcaption aria-hidden="true"><strong>Figure 4.</strong> Prior and
+alt="Figure 5. Prior and posterior distributions of the explosion criterion under the eigenvalue-neutral prior: industry model with a linear trend, and lab panel with month effects and own compute (running-maximum compute series)." />
+<figcaption aria-hidden="true"><strong>Figure 5.</strong> Prior and
 posterior distributions of the explosion criterion under the
 eigenvalue-neutral prior: industry model with a linear trend, and lab
 panel with month effects and own compute (running-maximum compute
 series).</figcaption>
 </figure>
+<p>The frequentist two-way fixed-effects estimator, applied to 114
+lab-month rows for the seven labs observed in all five dimensions,
+points the same way but cannot be trusted at this sample length. It
+gives own coefficients from <span class="math inline">\(-1.0\)</span> to
+<span class="math inline">\(-2.4\)</span>, <span
+class="math inline">\(\hat\rho=-0.06\)</span>, and a coding-to-agentic
+coefficient at the bound of zero. Fixed effects with lagged levels in
+short panels are biased downward (Nickell 1981), and running-maximum
+frontiers make this worse. In simulation, the estimator detects a true
+explosion in only a quarter of samples at 35 months, and its mean
+eigenvalue under the stable world M is <span
+class="math inline">\(-0.02\)</span> (Online Appendix D, Figure D1). The
+two-way design does reduce false positives for the coupling relative to
+the pooled estimator, from 0.60 to 0.40 at 35 months, which confirms
+that it attacks the right confound. It simply lacks power at current
+sample lengths, which is why we rely on the Bayesian panel.</p>
+<p><strong>Simulation check.</strong> Before the full calibration study,
+we refit both Bayesian models to one synthetic benchmark-level data set
+per world (Table 4). The results foreshadowed what the calibration study
+later confirmed. The panel model recovers a real coupling: under M it
+puts the coding-to-agentic coefficient at 0.35 (true 0.47) and the
+eigenvalue at 0.98 (true 0.97), whereas the industry model misses the
+coupling. But the panel model is not immune to false positives. In world
+N, labs’ compute grows at different rates, and some lab-specific
+acceleration not captured by the compute term is absorbed by the
+couplings: <span class="math inline">\(P(\rho&gt;1)=0.91\)</span>, and
+the coding-to-agentic coefficient is 0.12 with <span
+class="math inline">\(P(&gt;0.05)=0.87\)</span>. When the model is given
+an unrelated compute series, the bias grows. Lab compute is thus the
+weak link of the design, which motivated the compute measure of Section
+4.2.</p>
+<div class="tblock"><p><strong>Table 4.</strong> Bayesian simulation check (one synthetic
+data set per world, neutral prior)</p>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 18%" />
+<col style="width: 18%" />
+<col style="width: 18%" />
+<col style="width: 18%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>World</th>
+<th>Model</th>
+<th style="text-align: right;"><span
+class="math inline">\(\rho\)</span></th>
+<th style="text-align: right;"><span
+class="math inline">\(P(\rho&gt;1)\)</span></th>
+<th style="text-align: right;">c→a</th>
+<th style="text-align: right;"><span
+class="math inline">\(P(\text{c→a}&gt;0.05)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>N</td>
+<td>Industry</td>
+<td style="text-align: right;">1.01 (0.84–1.20)</td>
+<td style="text-align: right;">0.52</td>
+<td style="text-align: right;">0.08 (0.01–0.27)</td>
+<td style="text-align: right;">0.64</td>
+</tr>
+<tr class="even">
+<td>N</td>
+<td>Lab panel</td>
+<td style="text-align: right;">1.09 (0.97–1.20)</td>
+<td style="text-align: right;">0.91</td>
+<td style="text-align: right;">0.12 (0.03–0.25)</td>
+<td style="text-align: right;">0.87</td>
+</tr>
+<tr class="odd">
+<td>N, unrelated compute</td>
+<td>Lab panel</td>
+<td style="text-align: right;">1.15 (1.02–1.26)</td>
+<td style="text-align: right;">0.97</td>
+<td style="text-align: right;">0.15 (0.04–0.30)</td>
+<td style="text-align: right;">0.92</td>
+</tr>
+<tr class="even">
+<td>M</td>
+<td>Industry</td>
+<td style="text-align: right;">0.93 (0.74–1.15)</td>
+<td style="text-align: right;">0.29</td>
+<td style="text-align: right;">0.08 (0.01–0.34)</td>
+<td style="text-align: right;">0.65</td>
+</tr>
+<tr class="odd">
+<td>M</td>
+<td>Lab panel</td>
+<td style="text-align: right;">0.98 (0.88–1.07)</td>
+<td style="text-align: right;">0.33</td>
+<td style="text-align: right;">0.35 (0.15–0.58)</td>
+<td style="text-align: right;">1.00</td>
+</tr>
+<tr class="even">
+<td>S</td>
+<td>Industry</td>
+<td style="text-align: right;">1.79 (1.65–2.02)<span
+class="math inline">\(^\dagger\)</span></td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">0.13 (0.04–0.32)</td>
+<td style="text-align: right;">0.92</td>
+</tr>
+<tr class="odd">
+<td>S</td>
+<td>Lab panel</td>
+<td style="text-align: right;">1.90 (1.80–2.08)<span
+class="math inline">\(^\dagger\)</span></td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">0.54 (0.23–0.82)</td>
+<td style="text-align: right;">1.00</td>
+</tr>
+</tbody>
+</table>
+<p><em>Notes.</em> Posterior medians and 90% intervals. Truth: N has no
+spillovers (<span class="math inline">\(\rho=0.93\)</span>, c→a <span
+class="math inline">\(=0\)</span>); M is stable (<span
+class="math inline">\(\rho=0.97\)</span>, c→a <span
+class="math inline">\(=0.47\)</span>); S is explosive (<span
+class="math inline">\(\rho=1.30\)</span>, c→a <span
+class="math inline">\(=0.47\)</span>). In “unrelated compute,” the model
+is given the real labs’ compute series, which are unrelated to the
+synthetic paths. <span class="math inline">\(^\dagger\)</span>Chains did
+not converge (<span class="math inline">\(\hat R\)</span> of 2.0 and
+3.1); only the direction of these entries is meaningful.</p></div>
+<h2 id="latent-compute">6.5 Latent Compute</h2>
 <p>The latent-compute model changes the measurement more than the
 conclusions (Figure 2, right). Its estimated error scales are telling:
 0.05 <span class="math inline">\(\log_{10}\)</span> units for the
 capacity index (at the floor) against 1.41 for training-run records.
-Training runs are a very noisy proxy for a lab’s compute, which explains
-why the running-maximum series misled. Compute drifts up by about 0.032
-<span class="math inline">\(\log_{10}\)</span> units per month, roughly
+Training runs are a very noisy proxy for a lab’s compute, with errors of
+more than an order of magnitude, which explains why the running-maximum
+series misled. Compute drifts up by about 0.032 <span
+class="math inline">\(\log_{10}\)</span> units per month, roughly
 2.4-fold per year. With better compute, the own-compute coefficients
-become more clearly positive, with medians between 0.02 and 0.31 across
-dimensions. The explosion criterion falls further to <span
+become more clearly positive, with medians of 0.13, 0.02, 0.17, 0.12,
+and 0.31 for coding, mathematics, knowledge, agentic, and visual-spatial
+capability; the interval for visual-spatial capability excludes zero.
+The explosion criterion falls further to <span
+class="math inline">\(\rho=0.90\)</span> (0.66–1.13) and <span
 class="math inline">\(P(\rho&gt;1)=0.24\)</span>, while the
-coding-to-agentic coupling is essentially unchanged (0.50; 0.14–0.91).
-Sampling shows no divergent transitions, and <span
-class="math inline">\(\hat R\le1.03\)</span> for all entries of <span
+coding-to-agentic coupling is essentially unchanged (0.50; 0.14–0.91;
+<span class="math inline">\(P(&gt;0.05)=0.99\)</span>). Sampling shows
+no divergent transitions, and <span class="math inline">\(\hat
+R\le1.03\)</span> for all entries of <span
 class="math inline">\(B\)</span>. The smallest effective sample size for
 an entry of <span class="math inline">\(B\)</span> is 62, however, which
 reflects a trade-off between lab-specific compute drifts and the
 couplings.</p>
-<figure>
-<img src="../figs/fig7_calibration.png"
-alt="Figure 5. Calibration of the Bayesian lab panel across 32 synthetic economies (fits with \hat R&lt;1.1). Left: share of fits in which P(\rho&gt;1)&gt;0.9. Center: share of fits in which P(\text{c→a}&gt;0.05)&gt;0.9. Right: mean posterior median of the coding-to-agentic coefficient, with true values marked. N: no spillovers (\rho=0.93); M: stable spillovers (\rho=0.97); S: mildly explosive spillovers (\rho=1.10)." />
-<figcaption aria-hidden="true"><strong>Figure 5.</strong> Calibration of
-the Bayesian lab panel across 32 synthetic economies (fits with <span
-class="math inline">\(\hat R&lt;1.1\)</span>). Left: share of fits in
-which <span class="math inline">\(P(\rho&gt;1)&gt;0.9\)</span>. Center:
-share of fits in which <span
-class="math inline">\(P(\text{c→a}&gt;0.05)&gt;0.9\)</span>. Right: mean
-posterior median of the coding-to-agentic coefficient, with true values
-marked. N: no spillovers (<span
-class="math inline">\(\rho=0.93\)</span>); M: stable spillovers (<span
-class="math inline">\(\rho=0.97\)</span>); S: mildly explosive
-spillovers (<span
-class="math inline">\(\rho=1.10\)</span>).</figcaption>
-</figure>
-<h2 id="calibration">6.4 Calibration</h2>
-<p>Table 2 and Figure 5 report the calibration study. We exclude fits
+<p>The pattern across specifications is instructive. As the
+specification removes more of the common and lab-specific acceleration,
+through month effects and then through better compute measurement, the
+evidence for explosion steadily weakens: <span
+class="math inline">\(P(\rho&gt;1)\)</span> falls from 0.92 (frontier
+PPML) to 0.83 (industry Bayesian), 0.45 (lab panel), and 0.24 (latent
+compute). The evidence for the coding-to-agentic coupling, in contrast,
+strengthens once common shocks are removed and stays stable thereafter.
+This is what one would expect if the coupling is real and the apparent
+explosion is driven by shared inputs.</p>
+<h2 id="calibration">6.6 Calibration</h2>
+<p>Table 5 and Figure 6 report the calibration study. We exclude fits
 whose largest <span class="math inline">\(\hat R\)</span> for <span
 class="math inline">\(B\)</span> exceeds 1.1. That leaves 16 and 13 fits
 for world N (running-maximum and latent compute), 8 and 9 for M, and 2
 and 3 for S. Explosive synthetic paths remain hard to sample, so the S
 results are indicative only.</p>
-<p><strong>Table 2.</strong> Calibration of the Bayesian lab panel</p>
+<div class="tblock"><p><strong>Table 5.</strong> Calibration of the Bayesian lab panel</p>
 <table>
 <colgroup>
 <col style="width: 11%" />
@@ -876,20 +1422,37 @@ class="math inline">\(&gt;0.9\)</span></th>
 is the share of fits in which the posterior probability exceeds 0.9:
 <span class="math inline">\(P(\rho&gt;1)\)</span> in the first case and
 <span class="math inline">\(P(\text{c→a}&gt;0.05)\)</span> in the
-second. Means are across converged fits.</p>
-<p>The coupling test is well calibrated. In the no-spillover world,
+second. Means are across converged fits.</p></div>
+<figure>
+<img src="../figs/fig7_calibration.png"
+alt="Figure 6. Calibration of the Bayesian lab panel across 32 synthetic economies (fits with \hat R&lt;1.1). Left: share of fits in which P(\rho&gt;1)&gt;0.9. Center: share of fits in which P(\text{c→a}&gt;0.05)&gt;0.9. Right: mean posterior median of the coding-to-agentic coefficient, with true values marked. N: no spillovers (\rho=0.93); M: stable spillovers (\rho=0.97); S: mildly explosive spillovers (\rho=1.10)." />
+<figcaption aria-hidden="true"><strong>Figure 6.</strong> Calibration of
+the Bayesian lab panel across 32 synthetic economies (fits with <span
+class="math inline">\(\hat R&lt;1.1\)</span>). Left: share of fits in
+which <span class="math inline">\(P(\rho&gt;1)&gt;0.9\)</span>. Center:
+share of fits in which <span
+class="math inline">\(P(\text{c→a}&gt;0.05)&gt;0.9\)</span>. Right: mean
+posterior median of the coding-to-agentic coefficient, with true values
+marked. N: no spillovers (<span
+class="math inline">\(\rho=0.93\)</span>); M: stable spillovers (<span
+class="math inline">\(\rho=0.97\)</span>); S: mildly explosive
+spillovers (<span
+class="math inline">\(\rho=1.10\)</span>).</figcaption>
+</figure>
+<p>The coupling rule is well calibrated. In the no-spillover world,
 posterior medians of the coding-to-agentic coefficient are small (0.04
 to 0.14 across fits) but never zero, as one would expect under a
-non-negativity constraint. The rule “declare a spillover if <span
-class="math inline">\(P(\text{c→a}&gt;0.05)&gt;0.9\)</span>” fires in
-none of 13 such data sets with latent compute, and in one of 16 with the
-running maximum. It fires in every data set from M and S. Point
-estimates in M and S are shrunk modestly toward zero (0.39–0.45 against
-a truth of 0.47). The real-data posterior, <span
+non-negativity constraint. The rule fires in none of 13 such data sets
+with latent compute, and in one of 16 with the running maximum. It fires
+in every data set from M and S. Point estimates in M and S are shrunk
+modestly toward zero (0.39–0.45 against a truth of 0.47). The real-data
+posterior, <span
 class="math inline">\(P(\text{c→a}&gt;0.05)=0.99\)</span> with median
 0.50, therefore passes a rule whose simulated false-positive rate is
-about zero and whose power is about one.</p>
-<p>The explosion test is not calibrated. Its posterior is biased upward
+about zero and whose power is about one. The real-data median is also
+seven times the average false-positive magnitude in N (0.07) and close
+to the values recovered in M and S.</p>
+<p>The explosion rule is not calibrated. Its posterior is biased upward
 in every world. In N, where the truth is 0.93, the mean <span
 class="math inline">\(P(\rho&gt;1)\)</span> is 0.91 with the running
 maximum and 0.78 with latent compute. Even with better compute data,
@@ -909,49 +1472,128 @@ from 0.61 to 0.44 in M, and it removes the residual false positives for
 the coupling. The mechanism behind the remaining bias is one-sided.
 Under the non-negativity restriction, any acceleration shared by a lab’s
 dimensions that compute does not capture can load only onto non-negative
-couplings, so the bias always points toward explosion.</p>
-<h1 id="discussion">7. Discussion</h1>
-<h2 id="implications-for-research">7.1 Implications for Research</h2>
+couplings, so the bias always points toward explosion. Further
+improvements in lab compute measurement should therefore be expected to
+lower, not raise, estimated explosion probabilities.</p>
+<h1 id="alternative-explanations-and-robustness">7. Alternative
+Explanations and Robustness</h1>
+<p>The coding-to-agentic finding is a within-lab association,
+conditional on common month effects, permanent lab differences, and
+measured compute. We consider four alternative explanations.</p>
+<p><em>Common shocks and industry trends.</em> Any shock that affects
+all labs in the same month, including industry-wide compute growth,
+published algorithmic advances, and the release of new benchmarks, is
+absorbed by the month effects. Such shocks cannot produce the coupling.
+The simulations under world N, which include a common accelerating
+trend, confirm that the coupling rule does not fire in response to such
+trends.</p>
+<p><em>Lab-specific compute growth.</em> Labs whose compute grows faster
+may improve faster in all dimensions, which could masquerade as
+spillovers if compute is poorly measured. This is the main threat the
+simulation check identified. The latent-compute model addresses it, and
+the calibration study shows that, with this model, the coupling rule
+never fires in a world in which lab-specific compute growth is the only
+source of co-movement. The real-data coupling is unchanged when the
+compute measure is improved (0.51 versus 0.50), whereas the explosion
+criterion, which is sensitive to unmeasured acceleration, falls.</p>
+<p><em>Unmeasured lab-specific inputs.</em> Labs may differ in
+time-varying inputs other than compute, such as research talent, data
+acquisitions, or strategic focus. If a lab that is strong in coding also
+hires agent-focused researchers, the coupling could reflect that
+decision rather than a technological spillover. Permanent differences
+are absorbed by lab effects, but time-varying ones are not. We cannot
+rule this channel out. We note, however, that it would not change the
+managerial reading of the result: in either case, coding leadership
+predicts subsequent agentic progress within a lab.</p>
+<p><em>Measurement artifacts.</em> Some agentic benchmarks involve
+coding tasks, so a lab’s coding ability could mechanically raise its
+measured agentic score. This would produce a contemporaneous correlation
+between levels, which the dimension-specific latent model and the lab
+effects largely absorb. It would not by itself produce the dynamic
+pattern we estimate, in which today’s coding level predicts <em>future
+growth</em> in agentic capability. Benchmark assignment is nonetheless a
+modeling choice, and a finer measurement model with cross-loadings would
+be a useful extension.</p>
+<p>Across specifications, the qualitative conclusions are stable. The
+coding-to-agentic coupling is positive in every specification except the
+underpowered two-way fixed-effects estimator, and its posterior
+probability of exceeding 0.05 is at least 0.98 in every lab-panel
+specification, including the diffuse prior. The explosion criterion, in
+contrast, depends on the estimator, the prior, and the compute measure,
+and it falls whenever common or lab-specific acceleration is better
+controlled.</p>
+<h1 id="discussion">8. Discussion</h1>
+<h2 id="implications-for-research">8.1 Implications for Research</h2>
 <p>For research on IT value, the model shows how a familiar construct,
 the complementarity between IT capital and labor, changes character when
 the artifact supplies its own labor. Complementarity no longer just
 scales returns. Dimension by dimension, it decides whether a capability
 can feed a self-reinforcing loop at all, and the network structure
 decides whether the loop closes. The loop gain <span
-class="math inline">\(\Gamma\)</span> gives this idea a measurable form.
-We see three directions for IS research. First, the same structure may
+class="math inline">\(\Gamma\)</span> gives this idea a measurable form,
+and the numerical illustration shows that the location of
+substitutability can matter more than its average level.</p>
+<p>We see four directions for IS research. First, the same structure may
 describe enterprise settings in which AI tools generate code, data, or
 models that in turn improve the tools, for instance in software
 organizations that use AI coding assistants to build internal AI
-systems. Second, capability measurement deserves more attention as an IS
-problem. Our results depend less on estimators than on how capabilities
-and compute are measured, and the unit-invariance result shows that
-theory can discipline measurement choices. Third, the calibration
-approach, which tests decision rules on synthetic data that reproduce
-the real data’s gaps, is broadly useful for IS studies that work with
-short, noisy series of artifact performance.</p>
-<h2 id="implications-for-practice-and-policy">7.2 Implications for
-Practice and Policy</h2>
+systems, or in platforms whose recommendation models are trained on data
+generated by users responding to earlier recommendations. The loop-gain
+framework could be adapted to ask when such loops are self-reinforcing
+and when they are bounded by a complementary input. Second, capability
+measurement deserves more attention as an IS problem. Our results depend
+less on estimators than on how capabilities and compute are measured,
+and the unit-invariance result shows that theory can discipline
+measurement choices. Third, the calibration approach, which tests
+decision rules on synthetic data that reproduce the real data’s gaps, is
+broadly useful for IS studies that work with short, noisy series of
+artifact performance. Fourth, the prior diagnostic generalizes beyond
+our setting: whenever a study’s target is a nonlinear function of many
+parameters, such as a network centrality, a stability condition, or a
+multiplier, marginal priors that look innocuous can imply a strong prior
+on the target, and researchers should check the implied prior
+directly.</p>
+<h2 id="implications-for-practice">8.2 Implications for Practice</h2>
 <p>For AI developers and their investors, the robust empirical finding
 is a spillover from coding to agentic capability at the lab level.
 Investments that raise a lab’s coding capability appear to accelerate
 that lab’s progress in autonomous task execution, beyond what the lab’s
-compute and industry-wide trends explain. The less robust but
-policy-relevant finding concerns the explosion criterion. Calibrated
-evidence does not support the view that the capability network crossed
-into self-sustaining growth in 2024–2026. Compute continued to matter in
-its own right. The theory adds a forward-looking point. As data centers
-run into power constraints, the long-run return to further physical
-expansion falls toward the return on chip efficiency, and the network
-multiplier becomes the main lever a developer controls.</p>
+compute and industry-wide trends explain. This suggests that coding
+capability is not only a product in its own right but also an input into
+other capabilities, and that its value to a developer is understated if
+it is assessed only by the revenue of coding products.</p>
+<p>The less robust but strategically important finding concerns the
+explosion criterion. Calibrated evidence does not support the view that
+the capability network crossed into self-sustaining growth in 2024–2026.
+Compute continued to matter in its own right, and the latent-compute
+estimates show positive own-compute effects. Investment theses that
+assume AI capability growth will soon become independent of compute
+investment are therefore not supported by the evidence to date. The
+theory adds a forward-looking point. As data centers run into power
+constraints, the long-run return to further physical expansion falls
+toward the return on chip efficiency, and the network multiplier becomes
+the main lever a developer controls.</p>
+<p>For organizations that adopt AI rather than build it, the results
+suggest using progress in coding capability as a leading indicator of
+progress in agentic capability. They also caution, through Theorem 4,
+against extrapolating from the fastest-improving capabilities to the
+slowest: the timing of AI’s arrival in tasks that depend on physical
+experimentation or proprietary data is governed by those tasks’ own
+bottlenecks.</p>
+<h2 id="implications-for-policy">8.3 Implications for Policy</h2>
 <p>For compute governance, the study shows that lab-level compute is
 both decisive for inference and poorly measured. Training-run records,
 the most commonly cited source, have an estimated error of more than one
 order of magnitude as a measure of a lab’s compute. Satellite-based
 capacity data are far more informative. Policies that rely on compute
 thresholds or reporting would benefit from capacity-based measures, and
-from disclosure of which developers use which facilities.</p>
-<h2 id="limitations">7.3 Limitations</h2>
+from disclosure of which developers use which facilities. Monitoring the
+capability network itself, by tracking whether the explosion criterion
+and the coding-to-agentic coupling change as more data accumulate, is a
+low-cost complement to compute-based monitoring. The estimating equation
+and calibrated decision rules developed here could serve that
+purpose.</p>
+<h2 id="limitations">8.4 Limitations</h2>
 <p>Several limitations qualify the findings. Latent capability units are
 standard deviations of the cross-model distribution. The unit-invariance
 result protects only the sign of the explosion criterion, so magnitudes
@@ -963,15 +1605,15 @@ and the most informative labs dominate the evidence. The capacity index
 omits rented capacity without named users and all three Chinese labs in
 our sample, and its user assignments are partly hand-coded. Our
 coding-to-agentic finding is a within-lab association conditional on
-common shocks and measured compute. Unmeasured lab-specific inputs, such
-as research talent or data acquisitions correlated with coding
-capability, could still contribute to it. The calibration covers three
-worlds and 32 synthetic economies, and the explosive world converged in
-only a minority of fits. Finally, the theoretical results assume
-monotone dynamics and non-negative spillovers. Negative spillovers, for
-example from capacity reallocated between capabilities, would require
-different tools.</p>
-<h1 id="conclusion">8. Conclusion</h1>
+common shocks and measured compute; as discussed in Section 7,
+unmeasured time-varying lab inputs could contribute to it. The
+calibration covers three worlds and 32 synthetic economies, the
+explosive world converged in only a minority of fits, and the
+latent-compute fit has a low minimum effective sample size. Finally, the
+theoretical results assume monotone dynamics and non-negative
+spillovers. Negative spillovers, for example from capacity reallocated
+between capabilities, would require different tools.</p>
+<h1 id="conclusion">9. Conclusion</h1>
 <p>Whether AI systems are building better AI systems fast enough to
 sustain their own growth is one of the most consequential questions in
 technology today. It is also a question about the returns to IT capital.

@@ -61,24 +61,13 @@ with priors $r_l\sim N(\bar r,s_r^2)$, $\bar r\sim N(0.04,0.04^2)$, $s_r\sim\tex
 
 ## C.1 Industry-Frontier PPML
 
-All own coefficients are negative, ranging from $-0.07$ to $-0.37$. Besides the coding-to-agentic coefficient, agentic growth loads on mathematics (0.16; 90% interval 0.05–0.36) and visual-spatial capability (0.20; 0.11–0.48), and coding growth loads on mathematics, knowledge, and agentic levels. Estimated trends are 0.197, $-0.053$, 0.098, 0.197, and 0.082 per year for coding, mathematics, knowledge, agentic, and visual-spatial capability. Uncertainty is from a moving-block bootstrap with six-month blocks and 1,000 replications. Table C1 reports alternative specifications.
-
-**Table C1.** Dominant eigenvalue of $I+\hat B$ under alternative frontier specifications
-
-| Specification | $\rho$ | 90% interval | Share $>1$ |
-|---|---:|---:|---:|
-| Baseline (Metzler, trend, $h=3$, ridge 1) | 1.24 | 0.99–1.30 | 0.92 |
-| No trend | 1.30 | 1.00–1.38 | 0.94 |
-| Unconstrained (no Metzler restriction) | 1.19 | 0.92–1.24 | 0.63 |
-| Adding log frontier training compute | 1.23 | — | — |
-| $h=1$; ridge 0.3 / 1 / 3 | 0.97 / 1.07 / 1.11 | — | — |
-| $h=6$; ridge 0.3 / 1 / 3 | 1.12 / 1.17 / 1.19 | — | — |
+All own coefficients are negative, ranging from $-0.07$ to $-0.37$. Besides the coding-to-agentic coefficient, agentic growth loads on mathematics (0.16; 90% interval 0.05–0.36) and visual-spatial capability (0.20; 0.11–0.48), and coding growth loads on mathematics, knowledge, and agentic levels. Estimated trends are 0.197, $-0.053$, 0.098, 0.197, and 0.082 per year for coding, mathematics, knowledge, agentic, and visual-spatial capability. Uncertainty is from a moving-block bootstrap with six-month blocks and 1,000 replications. Table 2 in the main text reports alternative specifications.
 
 ## C.2 Hierarchical Bayesian Models
 
 *Specification.* Each logit score is $y_{mb}\sim N(a_b\vartheta_{m,d(b)}+c_b,\sigma^2_{d(b)})$. Benchmark parameters have informative priors centered on the first-stage estimates (log-scale standard deviation 0.25 for $a_b$ and standard deviation 0.5 for $c_b$). Model gaps are $\delta_{m,d}\sim\text{Exponential}$ with dimension-specific means. Monthly innovations, the initial state, and the gap scale are non-centered. In the panel model, month effects follow a Gaussian random walk per dimension, and lab effects are partially pooled, $\gamma_{l,i}\sim N(0,s_\gamma^2)$. We run four chains with 1,000 warm-up and 1,000 retained draws each, a target acceptance rate of 0.9, and initialization at the prior median. The industry model uses 3,824 observations on 847 models and the panel model 3,544 observations on 743 models.
 
-**Table C2.** Hierarchical Bayesian estimates under the neutral and diffuse priors
+**Table C1.** Hierarchical Bayesian estimates under the neutral and diffuse priors
 
 | Model | Prior | Prior $P(\rho>1)$ | $\rho$ | $P(\rho>1)$ | c→a | $P(\text{c→a}>0.05)$ |
 |---|---|---:|---:|---:|---:|---:|
@@ -106,37 +95,25 @@ We simulate the continuous-time system (3). Each month brings Poisson(12) model 
 
 At 28 months the estimator reports $\rho>1$ in 100% of S samples, 97% of N samples, and 23% of M samples. Under N, the eigenvalue false-positive rate falls to 13% at 60 months and zero at 120 months. The false-positive rate for the coding-to-agentic coefficient (exceeding 0.05) under N is 68%, 39%, and 1% at 28, 60, and 120 months, and at 120 months detection under M is 100%. Explosive paths under S reach the simulator's numerical cap beyond 28 months and are not reported.
 
-![**Figure D1.** Frontier Monte Carlo: share of samples in which the estimated eigenvalue exceeds one and in which the coding-to-agentic coefficient exceeds 0.05, by world and sample length.](figs/fig3_power.png)
+These results are shown in Figure 4 of the main text.
 
 ## D.2 Panel Monte Carlo
 
 The panel simulation has ten labs with lab-specific compute paths, the same release-and-measurement process, and a common accelerating trend under N (40 replications per cell). The two-way fixed-effects estimator reports $\rho>1$ in only 25% of S samples at 35 months, and its mean estimate under M is $-0.02$. It never produces a false explosion under N, but it rarely detects a true one. For the coding-to-agentic coefficient, the two-way design reduces false positives relative to the pooled estimator: under N, from 0.60 to 0.40 at 35 months and from 0.40 to 0.15 at 60 months. Detection under M is 0.53 at 35 months and 0.95 at 120 months. At 120 months the common-trend paths of N reach the simulator's numerical cap, so that cell is excluded.
 
-![**Figure D2.** Panel Monte Carlo: pooled frontier estimator versus two-way fixed-effects lab-panel estimator.](figs/fig5_panel_mc.png)
+![**Figure D1.** Panel Monte Carlo: pooled frontier estimator versus two-way fixed-effects lab-panel estimator.](figs/fig5_panel_mc.png)
 
 ## D.3 Bayesian Simulation Check
 
 Before the full calibration study, we refit both Bayesian models to one synthetic benchmark-level data set per world. The synthetic data reproduce the real labs' release counts and the real benchmarks' loadings, with logit noise of standard deviation 0.5. In cell "N, no compute" the panel model is given the real labs' compute series, which are unrelated to the synthetic paths.
 
-**Table D1.** Bayesian simulation check (neutral prior)
-
-| World | Model | $\rho$ | $P(\rho>1)$ | c→a | $P(\text{c→a}>0.05)$ |
-|---|---|---:|---:|---:|---:|
-| N | Industry | 1.01 (0.84–1.20) | 0.52 | 0.08 (0.01–0.27) | 0.64 |
-| N | Lab panel | 1.09 (0.97–1.20) | 0.91 | 0.12 (0.03–0.25) | 0.87 |
-| N, no compute | Lab panel | 1.15 (1.02–1.26) | 0.97 | 0.15 (0.04–0.30) | 0.92 |
-| M | Industry | 0.93 (0.74–1.15) | 0.29 | 0.08 (0.01–0.34) | 0.65 |
-| M | Lab panel | 0.98 (0.88–1.07) | 0.33 | 0.35 (0.15–0.58) | 1.00 |
-| S | Industry | 1.79 (1.65–2.02)$^\dagger$ | 1.00 | 0.13 (0.04–0.32) | 0.92 |
-| S | Lab panel | 1.90 (1.80–2.08)$^\dagger$ | 1.00 | 0.54 (0.23–0.82) | 1.00 |
-
-*Notes.* Truth: N has no spillovers ($\rho=0.93$, c→a $=0$); M is stable ($\rho=0.97$, c→a $=0.47$); S is explosive ($\rho=1.30$, c→a $=0.47$). $^\dagger$Chains did not converge ($\hat R$ of 2.0 and 3.1), so only the direction of these entries is meaningful.
+Results are reported in Table 4 of the main text.
 
 The check motivated the calibration study and the compute work. The panel model recovers a real coupling under M, but it is not immune to false positives under N: lab-specific acceleration not captured by the compute term loads onto the non-negative couplings. Giving the model an unrelated compute series makes the bias worse.
 
 ## D.4 Calibration Study
 
-World N sets $B$ to the diagonal of the frontier estimate, with a common accelerating trend (rate parameter 0.06). Worlds M and S shift the diagonal of the frontier estimate so that $\rho=0.97$ and $\rho=1.10$. All worlds have an own-compute effect of 0.3 per $\log_{10}$ unit and lab-specific compute growth. Synthetic capacity is observed where the real index is, with a lab-specific offset (standard deviation 0.3) and noise (standard deviation 0.1). Synthetic training runs are placed at the real records' lab-months with value $k+0.5-\text{Exponential}(0.5)+N(0,0.3^2)$, so they sit near or below the compute frontier. The running-maximum series is built from the synthetic runs exactly as in the real data. Each data set is fitted with two chains of 500 warm-up and 500 retained draws. Fits with $\hat R\ge1.1$ for any entry of $B$ are excluded from Table 2. Across converged fits in world N, posterior medians of the coding-to-agentic coefficient range from 0.04 to 0.14.
+World N sets $B$ to the diagonal of the frontier estimate, with a common accelerating trend (rate parameter 0.06). Worlds M and S shift the diagonal of the frontier estimate so that $\rho=0.97$ and $\rho=1.10$. All worlds have an own-compute effect of 0.3 per $\log_{10}$ unit and lab-specific compute growth. Synthetic capacity is observed where the real index is, with a lab-specific offset (standard deviation 0.3) and noise (standard deviation 0.1). Synthetic training runs are placed at the real records' lab-months with value $k+0.5-\text{Exponential}(0.5)+N(0,0.3^2)$, so they sit near or below the compute frontier. The running-maximum series is built from the synthetic runs exactly as in the real data. Each data set is fitted with two chains of 500 warm-up and 500 retained draws. Fits with $\hat R\ge1.1$ for any entry of $B$ are excluded from Table 5 of the main text. Across converged fits in world N, posterior medians of the coding-to-agentic coefficient range from 0.04 to 0.14.
 
 # Appendix E. Replication
 
