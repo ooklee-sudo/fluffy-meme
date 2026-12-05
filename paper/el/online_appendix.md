@@ -3,15 +3,15 @@ title: "Online Appendix: Proofs"
 subtitle: "Are Returns to AI Compute Self-Sustaining? A Calibrated Test with Benchmark Data"
 ---
 
-Equation numbers without a prefix refer to the letter. In (1), the own-capability exponent $a_{ii}$ is written $\phi_i$ below.
+Equation numbers without a prefix refer to the letter. In the law of motion, the own-capability exponent $a_{ii}$ is written $\phi_i$ below.
 
-The proofs rely on one preliminary result. Lemma A1 shows that, in each of the three substitution regimes, the research input $F_i(K,L)$ behaves like a simple power of $L$ up to bounded factors. This is what allows model (1) to be written in the near-linear form (S1).
+The proofs rely on one preliminary result. Lemma A1 shows that, in each of the three substitution regimes, the research input $F_i(K,L)$ behaves like a simple power of $L$ up to bounded factors. This is what allows the law of motion to be written in the near-linear form (S1).
 
 **Lemma A1 (CES regimes).** *Fix $K>0$ and $L_0>0$, and drop the index $i$. There are constants $0<m\le M<\infty$ such that, for all $L\ge L_0$: (a) if $\sigma<1$, then $m\le F(K,L)\le M$; (b) if $\sigma=1$, then $F(K,L)=K^\gamma L^{1-\gamma}$; (c) if $\sigma>1$, then $mL\le F(K,L)\le ML$. Moreover, $F(K,x_1K)=K\,F(1,x_1)$.*
 
 *Proof.* (a) With $\rho<0$, $\gamma K^\rho+(1-\gamma)L^\rho>\gamma K^\rho$, and raising both sides to the power $1/\rho<0$ reverses the inequality, so $F<\gamma^{1/\rho}K=:M$. Monotonicity in $L$ gives $F\ge F(K,L_0)=:m>0$. (c) With $\rho>0$, $F\ge(1-\gamma)^{1/\rho}L$. For $L\ge L_0$, $K^\rho\le(K/L_0)^\rho L^\rho$, so $F\le(\gamma(K/L_0)^\rho+1-\gamma)^{1/\rho}L$. Part (b) and the homogeneity statement are immediate. $\square$
 
-In words, when compute and labor are complements, extra labor eventually adds nothing (case a); when they are substitutes, the research input grows in proportion to labor (case c); the Cobb–Douglas case lies in between. Because every $\dot x_i>0$, $x_1$ never decreases along a solution, so Lemma A1 applies with $L_0=x_1(0)K$. Substituting into (1) gives
+In words, when compute and labor are complements, extra labor eventually adds nothing (case a); when they are substitutes, the research input grows in proportion to labor (case c); the Cobb–Douglas case lies in between. Because every $\dot x_i>0$, $x_1$ never decreases along a solution, so Lemma A1 applies with $L_0=x_1(0)K$. Substituting into the law of motion $\dot x_i=\theta_i\prod_jx_j^{a_{ij}}F_i(K,L)^{\lambda_i}$ gives
 $$\dot u_i=\theta_i\,\psi_i(t)\,K^{\lambda_i}\exp\big(((\bar A-I)u)_i\big),\tag{S1}$$
 with $\psi_i(t)\in[m_i,M_i]$.
 
@@ -29,7 +29,7 @@ For irreducible systems without the labor channel, Davidson et al. (2026, Propos
 
 **Remark A1 (relation to Davidson et al. 2026).** With exogenous labor ($b=0$), the normalized matrix of Davidson et al. (2026) is $F=D^{-1}(A-\operatorname{diag}A)$ with $D=\operatorname{diag}(1-\phi_i)$. For $\phi_i<1$, the regular splitting $I-A=D-(A-\operatorname{diag}A)$ gives $\rho(A)<1\iff\rho(F)<1$ (Varga 2000, regular-splitting theorem). The two criteria therefore coincide, and our framework reduces to theirs when the artifact does not supply its own labor.
 
-**Proof of Proposition 1(iii).** Part (a) follows from taking logs of (S1), with $\varepsilon_i=\ln(\psi_i/\bar\psi_i)$ bounded; under exponential compute growth, $\lambda_i\ln K(t)=\lambda_i\ln K_0+\lambda_i\kappa t$. When $\sigma_i<1$, or once $x_1$ is large, $\psi_i$ is asymptotically constant. For part (b), write the observed score as $\vartheta_j=(u_j-o_j)/\varsigma_j$, with an unknown offset $o_j$ and scale $\varsigma_j>0$. Then (2) holds in $\vartheta$ with slope matrix $(\bar A-I)S$, $S=\operatorname{diag}(\varsigma)$, and the offsets are absorbed in the intercepts. A Metzler matrix $B$ is Hurwitz if and only if there exists $v>0$ with $Bv<0$ (Berman and Plemmons 1994). If $Bv<0$, then $(BS)(S^{-1}v)=Bv<0$ with $S^{-1}v>0$, so $BS$ is Hurwitz; the converse is symmetric. For a Metzler matrix with all diagonal entries above $-1$, $\bar A=I+B\ge0$ and $\rho(\bar A)=1+\alpha(B)$, where $\alpha$ denotes the spectral abscissa. Rescaling scores therefore cannot move the criterion from one side of the threshold to the other. $\square$
+**Proof of Proposition 1(iii).** Equation (1) follows from taking logs of (S1), with $\varepsilon_i=\ln(\psi_i/\bar\psi_i)$ bounded; under exponential compute growth, $\lambda_i\ln K(t)=\lambda_i\ln K_0+\lambda_i\kappa t$. When $\sigma_i<1$, or once $x_1$ is large, $\psi_i$ is asymptotically constant. For the invariance statement, write the observed score as $\vartheta_j=(u_j-o_j)/\varsigma_j$, with an unknown offset $o_j$ and scale $\varsigma_j>0$. Then (1) holds in $\vartheta$ with slope matrix $(\bar A-I)S$, $S=\operatorname{diag}(\varsigma)$, and the offsets are absorbed in the intercepts. A Metzler matrix $B$ is Hurwitz if and only if there exists $v>0$ with $Bv<0$ (Berman and Plemmons 1994). If $Bv<0$, then $(BS)(S^{-1}v)=Bv<0$ with $S^{-1}v>0$, so $BS$ is Hurwitz; the converse is symmetric. For a Metzler matrix with all diagonal entries above $-1$, $\bar A=I+B\ge0$ and $\rho(\bar A)=1+\alpha(B)$, where $\alpha$ denotes the spectral abscissa. Rescaling scores therefore cannot move the criterion from one side of the threshold to the other. $\square$
 
 # References
 
