@@ -29,13 +29,14 @@
 <body>
 <header id="title-block-header">
 <h1 class="title">Online Appendix</h1>
-<p class="subtitle">Does AI Build Better AI? Compute, Capability
-Spillovers, and the Limits of Recursive Self-Improvement</p>
+<p class="subtitle">When IT Produces Its Own Complement: Compute, AI
+Capability Spillovers, and the Limits of Recursive Self-Improvement</p>
 </header>
 <p>This appendix contains the proofs (Appendix A), details of data
-construction (Appendix B), additional estimates (Appendix C), the
-simulation studies (Appendix D), and replication instructions (Appendix
-E). Equation numbers without a prefix refer to the main text.</p>
+construction for Study 1 (Appendix B), additional estimates for Study 1
+(Appendix C), the simulation studies (Appendix D), replication
+instructions (Appendix E), and details of Study 2 (Appendix F). Equation
+numbers without a prefix refer to the main text.</p>
 <h1 id="appendix-a.-proofs">Appendix A. Proofs</h1>
 <p><strong>Lemma A1 (CES regimes).</strong> <em>Fix <span
 class="math inline">\(K&gt;0\)</span> and <span
@@ -288,9 +289,9 @@ has 35 months of coverage for OpenAI, Google DeepMind, and Meta, 28 for
 xAI, 18 for Anthropic, 15 for Alibaba, and 6 for Mistral AI, and none
 for DeepSeek, Moonshot, or Z.ai.</p>
 <p><em>Latent compute model.</em> Latent log compute follows <span
-class="math display">\[k_{l,t+1}=k_{l,t}+r_l+s_\nu\nu_{l,t},\qquad\text{cap}_{l,t}\sim
+class="math display">\[\begin{aligned}&amp;k_{l,t+1}=k_{l,t}+r_l+s_\nu\nu_{l,t},\\&amp;\text{cap}_{l,t}\sim
 N(k_{l,t},s_{\text{cap}}^2),\qquad\text{run}_j\sim
-N\big(k_{l(j),t(j)}+o_{\text{run}},\,s_{\text{run}}^2\big),\]</span>
+N\big(k_{l(j),t(j)}+o_{\text{run}},\,s_{\text{run}}^2\big),\end{aligned}\]</span>
 with priors <span class="math inline">\(r_l\sim N(\bar
 r,s_r^2)\)</span>, <span class="math inline">\(\bar r\sim
 N(0.04,0.04^2)\)</span>, <span
@@ -317,8 +318,70 @@ growth loads on mathematics, knowledge, and agentic levels. Estimated
 trends are 0.197, <span class="math inline">\(-0.053\)</span>, 0.098,
 0.197, and 0.082 per year for coding, mathematics, knowledge, agentic,
 and visual-spatial capability. Uncertainty is from a moving-block
-bootstrap with six-month blocks and 1,000 replications. Table 2 in the
-main text reports alternative specifications.</p>
+bootstrap with six-month blocks and 1,000 replications. Table C1 reports
+alternative specifications.</p>
+<div class="tblock"><p><strong>Table C1.</strong> Dominant eigenvalue of <span
+class="math inline">\(I+\hat B\)</span> under alternative frontier
+specifications</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 26%" />
+<col style="width: 26%" />
+<col style="width: 26%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Specification</th>
+<th style="text-align: right;"><span
+class="math inline">\(\rho\)</span></th>
+<th style="text-align: right;">90% interval</th>
+<th style="text-align: right;">Share <span
+class="math inline">\(&gt;1\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Baseline (non-negative spillovers, trend, <span
+class="math inline">\(h=3\)</span>, ridge 1)</td>
+<td style="text-align: right;">1.24</td>
+<td style="text-align: right;">0.99–1.30</td>
+<td style="text-align: right;">0.92</td>
+</tr>
+<tr class="even">
+<td>No trend</td>
+<td style="text-align: right;">1.30</td>
+<td style="text-align: right;">1.00–1.38</td>
+<td style="text-align: right;">0.94</td>
+</tr>
+<tr class="odd">
+<td>Unconstrained spillovers</td>
+<td style="text-align: right;">1.19</td>
+<td style="text-align: right;">0.92–1.24</td>
+<td style="text-align: right;">0.63</td>
+</tr>
+<tr class="even">
+<td>Adding log frontier training compute</td>
+<td style="text-align: right;">1.23</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(h=1\)</span>; ridge 0.3 / 1 / 3</td>
+<td style="text-align: right;">0.97 / 1.07 / 1.11</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(h=6\)</span>; ridge 0.3 / 1 / 3</td>
+<td style="text-align: right;">1.12 / 1.17 / 1.19</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+</tbody>
+</table>
+<p><em>Notes.</em> <span class="math inline">\(h\)</span> is the
+forecast horizon in months.</p></div>
 <h2 id="c.2-hierarchical-bayesian-models">C.2 Hierarchical Bayesian
 Models</h2>
 <p><em>Specification.</em> Each logit score is <span
@@ -338,7 +401,7 @@ N(0,s_\gamma^2)\)</span>. We run four chains with 1,000 warm-up and
 initialization at the prior median. The industry model uses 3,824
 observations on 847 models and the panel model 3,544 observations on 743
 models.</p>
-<div class="tblock"><p><strong>Table C1.</strong> Hierarchical Bayesian estimates under the
+<div class="tblock"><p><strong>Table C2.</strong> Hierarchical Bayesian estimates under the
 neutral and diffuse priors</p>
 <table>
 <colgroup>
@@ -473,7 +536,14 @@ false-positive rate for the coding-to-agentic coefficient (exceeding
 0.05) under N is 68%, 39%, and 1% at 28, 60, and 120 months, and at 120
 months detection under M is 100%. Explosive paths under S reach the
 simulator’s numerical cap beyond 28 months and are not reported.</p>
-<p>These results are shown in Figure 4 of the main text.</p>
+<figure>
+<img src="../figs/fig3_power.png"
+alt="Figure D1. Frontier Monte Carlo: share of samples in which the estimated eigenvalue exceeds one (left) and in which the coding-to-agentic coefficient exceeds 0.05 (right), by world and sample length." />
+<figcaption aria-hidden="true"><strong>Figure D1.</strong> Frontier
+Monte Carlo: share of samples in which the estimated eigenvalue exceeds
+one (left) and in which the coding-to-agentic coefficient exceeds 0.05
+(right), by world and sample length.</figcaption>
+</figure>
 <h2 id="d.2-panel-monte-carlo">D.2 Panel Monte Carlo</h2>
 <p>The panel simulation has ten labs with lab-specific compute paths,
 the same release-and-measurement process, and a common accelerating
@@ -490,8 +560,8 @@ paths of N reach the simulator’s numerical cap, so that cell is
 excluded.</p>
 <figure>
 <img src="../figs/fig5_panel_mc.png"
-alt="Figure D1. Panel Monte Carlo: pooled frontier estimator versus two-way fixed-effects lab-panel estimator." />
-<figcaption aria-hidden="true"><strong>Figure D1.</strong> Panel Monte
+alt="Figure D2. Panel Monte Carlo: pooled frontier estimator versus two-way fixed-effects lab-panel estimator." />
+<figcaption aria-hidden="true"><strong>Figure D2.</strong> Panel Monte
 Carlo: pooled frontier estimator versus two-way fixed-effects lab-panel
 estimator.</figcaption>
 </figure>
@@ -500,10 +570,104 @@ Check</h2>
 <p>Before the full calibration study, we refit both Bayesian models to
 one synthetic benchmark-level data set per world. The synthetic data
 reproduce the real labs’ release counts and the real benchmarks’
-loadings, with logit noise of standard deviation 0.5. In cell “N, no
-compute” the panel model is given the real labs’ compute series, which
-are unrelated to the synthetic paths.</p>
-<p>Results are reported in Table 4 of the main text.</p>
+loadings, with logit noise of standard deviation 0.5. In cell “N,
+unrelated compute” the panel model is given the real labs’ compute
+series, which are unrelated to the synthetic paths.</p>
+<div class="tblock"><p><strong>Table D1.</strong> Bayesian simulation check (one synthetic
+data set per world, neutral prior)</p>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 18%" />
+<col style="width: 18%" />
+<col style="width: 18%" />
+<col style="width: 18%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>World</th>
+<th>Model</th>
+<th style="text-align: right;"><span
+class="math inline">\(\rho\)</span></th>
+<th style="text-align: right;"><span
+class="math inline">\(P(\rho&gt;1)\)</span></th>
+<th style="text-align: right;">c→a</th>
+<th style="text-align: right;"><span
+class="math inline">\(P(\text{c→a}&gt;0.05)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>N</td>
+<td>Industry</td>
+<td style="text-align: right;">1.01 (0.84–1.20)</td>
+<td style="text-align: right;">0.52</td>
+<td style="text-align: right;">0.08 (0.01–0.27)</td>
+<td style="text-align: right;">0.64</td>
+</tr>
+<tr class="even">
+<td>N</td>
+<td>Lab panel</td>
+<td style="text-align: right;">1.09 (0.97–1.20)</td>
+<td style="text-align: right;">0.91</td>
+<td style="text-align: right;">0.12 (0.03–0.25)</td>
+<td style="text-align: right;">0.87</td>
+</tr>
+<tr class="odd">
+<td>N, unrelated compute</td>
+<td>Lab panel</td>
+<td style="text-align: right;">1.15 (1.02–1.26)</td>
+<td style="text-align: right;">0.97</td>
+<td style="text-align: right;">0.15 (0.04–0.30)</td>
+<td style="text-align: right;">0.92</td>
+</tr>
+<tr class="even">
+<td>M</td>
+<td>Industry</td>
+<td style="text-align: right;">0.93 (0.74–1.15)</td>
+<td style="text-align: right;">0.29</td>
+<td style="text-align: right;">0.08 (0.01–0.34)</td>
+<td style="text-align: right;">0.65</td>
+</tr>
+<tr class="odd">
+<td>M</td>
+<td>Lab panel</td>
+<td style="text-align: right;">0.98 (0.88–1.07)</td>
+<td style="text-align: right;">0.33</td>
+<td style="text-align: right;">0.35 (0.15–0.58)</td>
+<td style="text-align: right;">1.00</td>
+</tr>
+<tr class="even">
+<td>S</td>
+<td>Industry</td>
+<td style="text-align: right;">1.79 (1.65–2.02)<span
+class="math inline">\(^\dagger\)</span></td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">0.13 (0.04–0.32)</td>
+<td style="text-align: right;">0.92</td>
+</tr>
+<tr class="odd">
+<td>S</td>
+<td>Lab panel</td>
+<td style="text-align: right;">1.90 (1.80–2.08)<span
+class="math inline">\(^\dagger\)</span></td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">0.54 (0.23–0.82)</td>
+<td style="text-align: right;">1.00</td>
+</tr>
+</tbody>
+</table>
+<p><em>Notes.</em> Posterior medians and 90% intervals. Truth: N has no
+spillovers (<span class="math inline">\(\rho=0.93\)</span>, c→a <span
+class="math inline">\(=0\)</span>); M is stable (<span
+class="math inline">\(\rho=0.97\)</span>, c→a <span
+class="math inline">\(=0.47\)</span>); S is explosive (<span
+class="math inline">\(\rho=1.30\)</span>, c→a <span
+class="math inline">\(=0.47\)</span>). <span
+class="math inline">\(^\dagger\)</span>Chains did not converge (<span
+class="math inline">\(\hat R\)</span> of 2.0 and 3.1); only the
+direction of these entries is meaningful.</p></div>
 <p>The check motivated the calibration study and the compute work. The
 panel model recovers a real coupling under M, but it is not immune to
 false positives under N: lab-specific acceleration not captured by the
@@ -527,23 +691,128 @@ series is built from the synthetic runs exactly as in the real data.
 Each data set is fitted with two chains of 500 warm-up and 500 retained
 draws. Fits with <span class="math inline">\(\hat R\ge1.1\)</span> for
 any entry of <span class="math inline">\(B\)</span> are excluded from
-Table 5 of the main text. Across converged fits in world N, posterior
+Table 3 of the main text. Across converged fits in world N, posterior
 medians of the coding-to-agentic coefficient range from 0.04 to
 0.14.</p>
 <h1 id="appendix-e.-replication">Appendix E. Replication</h1>
 <p>All numbers, tables, and figures are produced by a single script that
 runs the following steps: downloading the Epoch AI data; fitting the
 measurement model; building frontier series and running PPML with the
-bootstrap; the frontier Monte Carlo; the lab panel and two-way
+bootstrap; the frontier Monte Carlo; the developer panel and two-way
 fixed-effects PPML; the hierarchical Bayesian models (industry and
 panel, neutral and diffuse priors); the panel Monte Carlo and Bayesian
 simulation check; building the lab compute data and fitting the
-latent-compute model; the calibration study; and the figures. The
+latent-compute model; the calibration study; collecting the platform
+statistics and estimating the Study 2 regressions; and the figures. The
 software is Python 3 with NumPy, pandas, SciPy, and Matplotlib, plus JAX
 and NumPyro for the Bayesian models. The frequentist steps take about
 two minutes. Each Bayesian fit takes 3–10 minutes on four CPU cores, the
 Monte Carlo studies about two hours, and the calibration study about two
-hours on four cores. The replication package will be deposited upon
-acceptance.</p>
+hours on four cores. Collecting the platform statistics takes about 30
+minutes. Because the platform reports only the most recent 30 days, the
+raw platform files collected for this study will be included in the
+replication package, which will be deposited upon acceptance.</p>
+<h1 id="appendix-f.-study-2-details">Appendix F. Study 2 Details</h1>
+<h2 id="f.1-data-collection">F.1 Data Collection</h2>
+<p>OpenRouter’s public model pages display, for each listed model, daily
+usage over the most recent 30 days and the top five applications using
+the model. We retrieved these statistics, together with the public model
+catalog (prices, context length, open-weights status, and listing date),
+for all 361 listed models on December 5, 2026, covering November 5 to
+December 5, 2026. Requests were spaced out to limit load on the service.
+Daily records report requests, prompt and completion tokens, and tool
+calls. Application records report tokens and requests over the window
+and the application’s categories, which are assigned by the platform.
+Among the top applications of all models, the most common categories are
+CLI agents, personal agents, role-play, general chat, programming tools,
+IDE extensions, games, and cloud agents; many applications are
+uncategorized. We classify CLI agents, personal agents, cloud agents,
+IDE extensions, and programming tools as agentic applications.
+Uncategorized applications are counted as non-agentic, which makes the
+agentic application share conservative.</p>
+<h2 id="f.2-matching-to-capability-estimates">F.2 Matching to Capability
+Estimates</h2>
+<p>Benchmark records in Study 1 often appear in several reasoning
+settings (for example, low, high, and maximum effort). We collapse them
+to base models, taking the highest capability score across settings in
+each dimension. We match platform listings to base models by normalized
+name (lowercase, alphanumeric characters only, with trailing date stamps
+and variant suffixes removed). Free, batch, and other variants of the
+same listing are dropped as duplicates, and dated and undated aliases
+that map to the same base model are pooled, summing usage and taking a
+token-weighted average of the agentic application share. We keep models
+with at least 1,000 requests in the window. Of the 316 paid models with
+usage, 140 match a base model, and 78 of these have coding, agentic, and
+knowledge scores. The blended price is <span
+class="math inline">\(0.75\times\)</span> the input price plus <span
+class="math inline">\(0.25\times\)</span> the output price per million
+tokens.</p>
+<h2 id="f.3-additional-results">F.3 Additional Results</h2>
+<p>With standard errors clustered by developer (13 clusters), the coding
+coefficient for adoption is 1.78 (0.39), the coding and agentic
+coefficients for agentic use intensity are 0.071 (0.037) and 0.080
+(0.028), the coding × agentic interaction is 0.036 (0.011), and the
+agentic coefficient for the agentic application share is 0.194 (0.041).
+With so few clusters, these standard errors should be read with caution,
+and the main text reports heteroskedasticity-robust standard errors.
+Table F1 reports estimates in two subsamples.</p>
+<div class="tblock"><p><strong>Table F1.</strong> Study 2: Subsample estimates (developer
+effects and controls included)</p>
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Sample</th>
+<th style="text-align: right;"><span
+class="math inline">\(N\)</span></th>
+<th style="text-align: right;">Log tokens: coding</th>
+<th style="text-align: right;">Tool use: coding</th>
+<th style="text-align: right;">Tool use: agentic</th>
+<th style="text-align: right;">Tool use: coding × agentic</th>
+<th style="text-align: right;">App share: agentic</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Full sample</td>
+<td style="text-align: right;">78</td>
+<td style="text-align: right;">1.784 (0.431)</td>
+<td style="text-align: right;">0.071 (0.034)</td>
+<td style="text-align: right;">0.080 (0.029)</td>
+<td style="text-align: right;">0.036 (0.015)</td>
+<td style="text-align: right;">0.194 (0.062)</td>
+</tr>
+<tr class="even">
+<td>At least two results per capability</td>
+<td style="text-align: right;">55</td>
+<td style="text-align: right;">1.831 (0.508)</td>
+<td style="text-align: right;">0.051 (0.039)</td>
+<td style="text-align: right;">0.104 (0.037)</td>
+<td style="text-align: right;">0.034 (0.021)</td>
+<td style="text-align: right;">0.262 (0.091)</td>
+</tr>
+<tr class="odd">
+<td>Listed in the last 12 months</td>
+<td style="text-align: right;">61</td>
+<td style="text-align: right;">1.305 (0.373)</td>
+<td style="text-align: right;">0.034 (0.028)</td>
+<td style="text-align: right;">0.029 (0.030)</td>
+<td style="text-align: right;">0.018 (0.015)</td>
+<td style="text-align: right;">0.078 (0.074)</td>
+</tr>
+</tbody>
+</table>
+<p><em>Notes.</em> Heteroskedasticity-robust standard errors in
+parentheses. The interaction column is from the specification with the
+interaction term; other columns are from the main specification.
+Capabilities are standardized within each sample.</p></div>
 </body>
 </html>

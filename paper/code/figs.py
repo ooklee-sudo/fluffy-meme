@@ -219,6 +219,42 @@ def fig_calibration():
     fig.tight_layout(rect=(0, 0.08, 1, 1)); fig.savefig(FIGS / "fig7_calibration.png", dpi=200); plt.close(fig)
 
 
+def fig_platform():
+    """Study 2: partial-residual plot of usage on coding, and the coding x agentic interaction."""
+    import adoption as AD
+    df = pd.read_csv(DATA / "platform_models.csv", parse_dates=["listed"])
+    est = json.loads((DATA / "platform_estimates.json").read_text())
+    caps = ["coding", "agentic", "knowledge"]
+    sub = df.dropna(subset=caps).copy()
+    for c in caps:
+        sub[c] = (sub[c] - sub[c].mean()) / sub[c].std()
+    fig, axs = plt.subplots(1, 2, figsize=(9.6, 3.9))
+    # (a) partial residuals: log tokens on coding, net of other regressors
+    X, names = AD.design(sub, caps, True)
+    y = sub.log_tokens.to_numpy(float)
+    Xc = np.column_stack([np.ones(len(y)), X]); b, *_ = np.linalg.lstsq(Xc, y, rcond=None)
+    res = y - Xc @ b + b[1] * sub.coding.to_numpy()
+    ax = axs[0]
+    ax.scatter(sub.coding, res - res.mean(), s=16, color=COL[0], alpha=0.7, edgecolor="none")
+    g = np.linspace(sub.coding.min(), sub.coding.max(), 50)
+    ax.plot(g, b[1] * (g - sub.coding.mean()), color=INK, lw=1.5)
+    ax.set_xlabel("coding capability (SD)"); ax.set_ylabel("log tokens, partial residual")
+    ax.set_title("(a) Usage and coding capability", loc="left", fontsize=9.5, color=INK)
+    ax.grid(color=GRID, lw=0.8); ax.set_axisbelow(True)
+    # (b) predicted tool calls per request across coding, at low and high agentic capability
+    r = est["log_tool_rate|interaction"]
+    g = np.linspace(-2, sub.coding.max(), 50)
+    ax = axs[1]
+    for a_, c, lab in ((-1, MUT, "agentic capability −1 SD"), (1, COL[1], "agentic capability +1 SD")):
+        pred = r["coding"]["b"] * g + r["agentic"]["b"] * a_ + r["coding_x_agentic"]["b"] * g * a_
+        base = np.log1p(sub.tool_rate.mean())
+        ax.plot(g, np.expm1(base + pred), color=c, lw=2, label=lab)
+    ax.set_xlabel("coding capability (SD)"); ax.set_ylabel("predicted tool calls per request")
+    ax.set_title("(b) Agentic use: coding × agentic complementarity", loc="left", fontsize=9.5, color=INK)
+    ax.legend(frameon=False, fontsize=8.5); ax.grid(color=GRID, lw=0.8); ax.set_axisbelow(True)
+    fig.tight_layout(); fig.savefig(FIGS / "fig8_platform.png", dpi=200); plt.close(fig)
+
+
 if __name__ == "__main__":
     fig_frontier(); fig_B(); fig_power(); fig_posterior()
     if (DATA / "synthetic_panel.json").exists():
@@ -227,4 +263,6 @@ if __name__ == "__main__":
         fig_compute()
     if (DATA / "calibration.json").exists():
         fig_calibration()
+    if (DATA / "platform_estimates.json").exists():
+        fig_platform()
     print("figures written")

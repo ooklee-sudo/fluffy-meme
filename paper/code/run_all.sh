@@ -17,4 +17,6 @@ bash fetch_compute.sh            # Epoch Frontier Data Centers hub
 python3 compute_data.py          # lab capacity index + training-run records
 COMPUTE=latent python3 bayes.py panel 1000   # latent-compute panel (~10 min)
 bash run_calib.sh                # calibration study (~2 h)
+python3 platform_fetch.py        # Study 2: OpenRouter public statistics (last 30 days; resumable)
+python3 adoption.py              # Study 2: matching and regressions
 python3 figs.py

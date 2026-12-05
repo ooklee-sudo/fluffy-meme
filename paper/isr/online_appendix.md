@@ -1,9 +1,9 @@
 ---
 title: "Online Appendix"
-subtitle: "Does AI Build Better AI? Compute, Capability Spillovers, and the Limits of Recursive Self-Improvement"
+subtitle: "When IT Produces Its Own Complement: Compute, AI Capability Spillovers, and the Limits of Recursive Self-Improvement"
 ---
 
-This appendix contains the proofs (Appendix A), details of data construction (Appendix B), additional estimates (Appendix C), the simulation studies (Appendix D), and replication instructions (Appendix E). Equation numbers without a prefix refer to the main text.
+This appendix contains the proofs (Appendix A), details of data construction for Study 1 (Appendix B), additional estimates for Study 1 (Appendix C), the simulation studies (Appendix D), replication instructions (Appendix E), and details of Study 2 (Appendix F). Equation numbers without a prefix refer to the main text.
 
 # Appendix A. Proofs
 
@@ -54,20 +54,33 @@ The latent measurement model is fitted by alternating least squares, with a ridg
 *Capacity.* From the Frontier Data Centers hub we take each site's dated series of operational capacity in H100-equivalents, treated as a step function, and its listed users. A site's capacity in a month is split equally among its users and summed by lab. Users are recorded as of the retrieval date, so we hand-code two time-varying assignments from the sources cited in the data set. xAI is the sole user of Colossus 1 and Colossus 2 until June 2026. From then on, Colossus 1 is assigned to Anthropic, and Colossus 2 is shared among xAI, Anthropic, and two smaller users. The June 2026 switch date for Colossus 1 is our assumption, aligned with the documented date for Colossus 2. The index has 35 months of coverage for OpenAI, Google DeepMind, and Meta, 28 for xAI, 18 for Anthropic, 15 for Alibaba, and 6 for Mistral AI, and none for DeepSeek, Moonshot, or Z.ai.
 
 *Latent compute model.* Latent log compute follows
-$$k_{l,t+1}=k_{l,t}+r_l+s_\nu\nu_{l,t},\qquad\text{cap}_{l,t}\sim N(k_{l,t},s_{\text{cap}}^2),\qquad\text{run}_j\sim N\big(k_{l(j),t(j)}+o_{\text{run}},\,s_{\text{run}}^2\big),$$
+$$\begin{aligned}&k_{l,t+1}=k_{l,t}+r_l+s_\nu\nu_{l,t},\\&\text{cap}_{l,t}\sim N(k_{l,t},s_{\text{cap}}^2),\qquad\text{run}_j\sim N\big(k_{l(j),t(j)}+o_{\text{run}},\,s_{\text{run}}^2\big),\end{aligned}$$
 with priors $r_l\sim N(\bar r,s_r^2)$, $\bar r\sim N(0.04,0.04^2)$, $s_r\sim\text{HalfNormal}(0.03)$, $s_\nu\sim\text{HalfNormal}(0.05)$, $k_{l,0}\sim N(0,1)$ after centering, $s_{\text{cap}}=0.05+\text{HalfNormal}(0.2)$, $o_{\text{run}}\sim N(0,1)$, and $s_{\text{run}}\sim\text{HalfNormal}(0.7)$. The floor on $s_{\text{cap}}$ is needed because the capacity index is a step function; without it the error scale collapses toward zero and the sampler produces divergent transitions (221 in an initial run, none with the floor).
 
 # Appendix C. Additional Estimates
 
 ## C.1 Industry-Frontier PPML
 
-All own coefficients are negative, ranging from $-0.07$ to $-0.37$. Besides the coding-to-agentic coefficient, agentic growth loads on mathematics (0.16; 90% interval 0.05–0.36) and visual-spatial capability (0.20; 0.11–0.48), and coding growth loads on mathematics, knowledge, and agentic levels. Estimated trends are 0.197, $-0.053$, 0.098, 0.197, and 0.082 per year for coding, mathematics, knowledge, agentic, and visual-spatial capability. Uncertainty is from a moving-block bootstrap with six-month blocks and 1,000 replications. Table 2 in the main text reports alternative specifications.
+All own coefficients are negative, ranging from $-0.07$ to $-0.37$. Besides the coding-to-agentic coefficient, agentic growth loads on mathematics (0.16; 90% interval 0.05–0.36) and visual-spatial capability (0.20; 0.11–0.48), and coding growth loads on mathematics, knowledge, and agentic levels. Estimated trends are 0.197, $-0.053$, 0.098, 0.197, and 0.082 per year for coding, mathematics, knowledge, agentic, and visual-spatial capability. Uncertainty is from a moving-block bootstrap with six-month blocks and 1,000 replications. Table C1 reports alternative specifications.
+
+**Table C1.** Dominant eigenvalue of $I+\hat B$ under alternative frontier specifications
+
+| Specification | $\rho$ | 90% interval | Share $>1$ |
+|---|---:|---:|---:|
+| Baseline (non-negative spillovers, trend, $h=3$, ridge 1) | 1.24 | 0.99–1.30 | 0.92 |
+| No trend | 1.30 | 1.00–1.38 | 0.94 |
+| Unconstrained spillovers | 1.19 | 0.92–1.24 | 0.63 |
+| Adding log frontier training compute | 1.23 | — | — |
+| $h=1$; ridge 0.3 / 1 / 3 | 0.97 / 1.07 / 1.11 | — | — |
+| $h=6$; ridge 0.3 / 1 / 3 | 1.12 / 1.17 / 1.19 | — | — |
+
+*Notes.* $h$ is the forecast horizon in months.
 
 ## C.2 Hierarchical Bayesian Models
 
 *Specification.* Each logit score is $y_{mb}\sim N(a_b\vartheta_{m,d(b)}+c_b,\sigma^2_{d(b)})$. Benchmark parameters have informative priors centered on the first-stage estimates (log-scale standard deviation 0.25 for $a_b$ and standard deviation 0.5 for $c_b$). Model gaps are $\delta_{m,d}\sim\text{Exponential}$ with dimension-specific means. Monthly innovations, the initial state, and the gap scale are non-centered. In the panel model, month effects follow a Gaussian random walk per dimension, and lab effects are partially pooled, $\gamma_{l,i}\sim N(0,s_\gamma^2)$. We run four chains with 1,000 warm-up and 1,000 retained draws each, a target acceptance rate of 0.9, and initialization at the prior median. The industry model uses 3,824 observations on 847 models and the panel model 3,544 observations on 743 models.
 
-**Table C1.** Hierarchical Bayesian estimates under the neutral and diffuse priors
+**Table C2.** Hierarchical Bayesian estimates under the neutral and diffuse priors
 
 | Model | Prior | Prior $P(\rho>1)$ | $\rho$ | $P(\rho>1)$ | c→a | $P(\text{c→a}>0.05)$ |
 |---|---|---:|---:|---:|---:|---:|
@@ -95,26 +108,63 @@ We simulate the continuous-time system (3). Each month brings Poisson(12) model 
 
 At 28 months the estimator reports $\rho>1$ in 100% of S samples, 97% of N samples, and 23% of M samples. Under N, the eigenvalue false-positive rate falls to 13% at 60 months and zero at 120 months. The false-positive rate for the coding-to-agentic coefficient (exceeding 0.05) under N is 68%, 39%, and 1% at 28, 60, and 120 months, and at 120 months detection under M is 100%. Explosive paths under S reach the simulator's numerical cap beyond 28 months and are not reported.
 
-These results are shown in Figure 4 of the main text.
+
+![**Figure D1.** Frontier Monte Carlo: share of samples in which the estimated eigenvalue exceeds one (left) and in which the coding-to-agentic coefficient exceeds 0.05 (right), by world and sample length.](figs/fig3_power.png)
 
 ## D.2 Panel Monte Carlo
 
 The panel simulation has ten labs with lab-specific compute paths, the same release-and-measurement process, and a common accelerating trend under N (40 replications per cell). The two-way fixed-effects estimator reports $\rho>1$ in only 25% of S samples at 35 months, and its mean estimate under M is $-0.02$. It never produces a false explosion under N, but it rarely detects a true one. For the coding-to-agentic coefficient, the two-way design reduces false positives relative to the pooled estimator: under N, from 0.60 to 0.40 at 35 months and from 0.40 to 0.15 at 60 months. Detection under M is 0.53 at 35 months and 0.95 at 120 months. At 120 months the common-trend paths of N reach the simulator's numerical cap, so that cell is excluded.
 
-![**Figure D1.** Panel Monte Carlo: pooled frontier estimator versus two-way fixed-effects lab-panel estimator.](figs/fig5_panel_mc.png)
+![**Figure D2.** Panel Monte Carlo: pooled frontier estimator versus two-way fixed-effects lab-panel estimator.](figs/fig5_panel_mc.png)
 
 ## D.3 Bayesian Simulation Check
 
-Before the full calibration study, we refit both Bayesian models to one synthetic benchmark-level data set per world. The synthetic data reproduce the real labs' release counts and the real benchmarks' loadings, with logit noise of standard deviation 0.5. In cell "N, no compute" the panel model is given the real labs' compute series, which are unrelated to the synthetic paths.
+Before the full calibration study, we refit both Bayesian models to one synthetic benchmark-level data set per world. The synthetic data reproduce the real labs' release counts and the real benchmarks' loadings, with logit noise of standard deviation 0.5. In cell "N, unrelated compute" the panel model is given the real labs' compute series, which are unrelated to the synthetic paths.
 
-Results are reported in Table 4 of the main text.
+**Table D1.** Bayesian simulation check (one synthetic data set per world, neutral prior)
+
+| World | Model | $\rho$ | $P(\rho>1)$ | c→a | $P(\text{c→a}>0.05)$ |
+|---|---|---:|---:|---:|---:|
+| N | Industry | 1.01 (0.84–1.20) | 0.52 | 0.08 (0.01–0.27) | 0.64 |
+| N | Lab panel | 1.09 (0.97–1.20) | 0.91 | 0.12 (0.03–0.25) | 0.87 |
+| N, unrelated compute | Lab panel | 1.15 (1.02–1.26) | 0.97 | 0.15 (0.04–0.30) | 0.92 |
+| M | Industry | 0.93 (0.74–1.15) | 0.29 | 0.08 (0.01–0.34) | 0.65 |
+| M | Lab panel | 0.98 (0.88–1.07) | 0.33 | 0.35 (0.15–0.58) | 1.00 |
+| S | Industry | 1.79 (1.65–2.02)$^\dagger$ | 1.00 | 0.13 (0.04–0.32) | 0.92 |
+| S | Lab panel | 1.90 (1.80–2.08)$^\dagger$ | 1.00 | 0.54 (0.23–0.82) | 1.00 |
+
+*Notes.* Posterior medians and 90% intervals. Truth: N has no spillovers ($\rho=0.93$, c→a $=0$); M is stable ($\rho=0.97$, c→a $=0.47$); S is explosive ($\rho=1.30$, c→a $=0.47$). $^\dagger$Chains did not converge ($\hat R$ of 2.0 and 3.1); only the direction of these entries is meaningful.
 
 The check motivated the calibration study and the compute work. The panel model recovers a real coupling under M, but it is not immune to false positives under N: lab-specific acceleration not captured by the compute term loads onto the non-negative couplings. Giving the model an unrelated compute series makes the bias worse.
 
 ## D.4 Calibration Study
 
-World N sets $B$ to the diagonal of the frontier estimate, with a common accelerating trend (rate parameter 0.06). Worlds M and S shift the diagonal of the frontier estimate so that $\rho=0.97$ and $\rho=1.10$. All worlds have an own-compute effect of 0.3 per $\log_{10}$ unit and lab-specific compute growth. Synthetic capacity is observed where the real index is, with a lab-specific offset (standard deviation 0.3) and noise (standard deviation 0.1). Synthetic training runs are placed at the real records' lab-months with value $k+0.5-\text{Exponential}(0.5)+N(0,0.3^2)$, so they sit near or below the compute frontier. The running-maximum series is built from the synthetic runs exactly as in the real data. Each data set is fitted with two chains of 500 warm-up and 500 retained draws. Fits with $\hat R\ge1.1$ for any entry of $B$ are excluded from Table 5 of the main text. Across converged fits in world N, posterior medians of the coding-to-agentic coefficient range from 0.04 to 0.14.
+World N sets $B$ to the diagonal of the frontier estimate, with a common accelerating trend (rate parameter 0.06). Worlds M and S shift the diagonal of the frontier estimate so that $\rho=0.97$ and $\rho=1.10$. All worlds have an own-compute effect of 0.3 per $\log_{10}$ unit and lab-specific compute growth. Synthetic capacity is observed where the real index is, with a lab-specific offset (standard deviation 0.3) and noise (standard deviation 0.1). Synthetic training runs are placed at the real records' lab-months with value $k+0.5-\text{Exponential}(0.5)+N(0,0.3^2)$, so they sit near or below the compute frontier. The running-maximum series is built from the synthetic runs exactly as in the real data. Each data set is fitted with two chains of 500 warm-up and 500 retained draws. Fits with $\hat R\ge1.1$ for any entry of $B$ are excluded from Table 3 of the main text. Across converged fits in world N, posterior medians of the coding-to-agentic coefficient range from 0.04 to 0.14.
 
 # Appendix E. Replication
 
-All numbers, tables, and figures are produced by a single script that runs the following steps: downloading the Epoch AI data; fitting the measurement model; building frontier series and running PPML with the bootstrap; the frontier Monte Carlo; the lab panel and two-way fixed-effects PPML; the hierarchical Bayesian models (industry and panel, neutral and diffuse priors); the panel Monte Carlo and Bayesian simulation check; building the lab compute data and fitting the latent-compute model; the calibration study; and the figures. The software is Python 3 with NumPy, pandas, SciPy, and Matplotlib, plus JAX and NumPyro for the Bayesian models. The frequentist steps take about two minutes. Each Bayesian fit takes 3–10 minutes on four CPU cores, the Monte Carlo studies about two hours, and the calibration study about two hours on four cores. The replication package will be deposited upon acceptance.
+All numbers, tables, and figures are produced by a single script that runs the following steps: downloading the Epoch AI data; fitting the measurement model; building frontier series and running PPML with the bootstrap; the frontier Monte Carlo; the developer panel and two-way fixed-effects PPML; the hierarchical Bayesian models (industry and panel, neutral and diffuse priors); the panel Monte Carlo and Bayesian simulation check; building the lab compute data and fitting the latent-compute model; the calibration study; collecting the platform statistics and estimating the Study 2 regressions; and the figures. The software is Python 3 with NumPy, pandas, SciPy, and Matplotlib, plus JAX and NumPyro for the Bayesian models. The frequentist steps take about two minutes. Each Bayesian fit takes 3–10 minutes on four CPU cores, the Monte Carlo studies about two hours, and the calibration study about two hours on four cores. Collecting the platform statistics takes about 30 minutes. Because the platform reports only the most recent 30 days, the raw platform files collected for this study will be included in the replication package, which will be deposited upon acceptance.
+
+# Appendix F. Study 2 Details
+
+## F.1 Data Collection
+
+OpenRouter's public model pages display, for each listed model, daily usage over the most recent 30 days and the top five applications using the model. We retrieved these statistics, together with the public model catalog (prices, context length, open-weights status, and listing date), for all 361 listed models on December 5, 2026, covering November 5 to December 5, 2026. Requests were spaced out to limit load on the service. Daily records report requests, prompt and completion tokens, and tool calls. Application records report tokens and requests over the window and the application's categories, which are assigned by the platform. Among the top applications of all models, the most common categories are CLI agents, personal agents, role-play, general chat, programming tools, IDE extensions, games, and cloud agents; many applications are uncategorized. We classify CLI agents, personal agents, cloud agents, IDE extensions, and programming tools as agentic applications. Uncategorized applications are counted as non-agentic, which makes the agentic application share conservative.
+
+## F.2 Matching to Capability Estimates
+
+Benchmark records in Study 1 often appear in several reasoning settings (for example, low, high, and maximum effort). We collapse them to base models, taking the highest capability score across settings in each dimension. We match platform listings to base models by normalized name (lowercase, alphanumeric characters only, with trailing date stamps and variant suffixes removed). Free, batch, and other variants of the same listing are dropped as duplicates, and dated and undated aliases that map to the same base model are pooled, summing usage and taking a token-weighted average of the agentic application share. We keep models with at least 1,000 requests in the window. Of the 316 paid models with usage, 140 match a base model, and 78 of these have coding, agentic, and knowledge scores. The blended price is $0.75\times$ the input price plus $0.25\times$ the output price per million tokens.
+
+## F.3 Additional Results
+
+With standard errors clustered by developer (13 clusters), the coding coefficient for adoption is 1.78 (0.39), the coding and agentic coefficients for agentic use intensity are 0.071 (0.037) and 0.080 (0.028), the coding × agentic interaction is 0.036 (0.011), and the agentic coefficient for the agentic application share is 0.194 (0.041). With so few clusters, these standard errors should be read with caution, and the main text reports heteroskedasticity-robust standard errors. Table F1 reports estimates in two subsamples.
+
+**Table F1.** Study 2: Subsample estimates (developer effects and controls included)
+
+| Sample | $N$ | Log tokens: coding | Tool use: coding | Tool use: agentic | Tool use: coding × agentic | App share: agentic |
+|---|---:|---:|---:|---:|---:|---:|
+| Full sample | 78 | 1.784 (0.431) | 0.071 (0.034) | 0.080 (0.029) | 0.036 (0.015) | 0.194 (0.062) |
+| At least two results per capability | 55 | 1.831 (0.508) | 0.051 (0.039) | 0.104 (0.037) | 0.034 (0.021) | 0.262 (0.091) |
+| Listed in the last 12 months | 61 | 1.305 (0.373) | 0.034 (0.028) | 0.029 (0.030) | 0.018 (0.015) | 0.078 (0.074) |
+
+*Notes.* Heteroskedasticity-robust standard errors in parentheses. The interaction column is from the specification with the interaction term; other columns are from the main specification. Capabilities are standardized within each sample.
