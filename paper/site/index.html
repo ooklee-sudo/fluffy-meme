@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="[Author name and affiliation]" />
+  <title>RSI coupling paper draft</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+  :root{color-scheme:light dark;--bg:light-dark(#ffffff,#16171a);--ink:light-dark(#1f2328,#e6e7e9);--mut:light-dark(#5b6067,#a0a4aa);--line:light-dark(#e3e5e8,#2c2e33)}
+  :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+  *{box-sizing:border-box;min-width:0}
+  body{margin:0 auto;max-width:860px;padding:40px max(5vw,16px) 80px;background:var(--bg);color:var(--ink);font:17px/1.65 "Source Serif 4",Georgia,serif;overflow-x:clip}
+  h1.title{font:700 clamp(26px,3.6vw,36px)/1.15 "Source Sans 3",system-ui,sans-serif;text-wrap:balance;margin:0 0 10px}
+  .author,.date{color:var(--mut);margin:0;font-family:"Source Sans 3",system-ui,sans-serif}
+  h1{font:700 24px/1.2 "Source Sans 3",system-ui,sans-serif;margin:44px 0 12px;border-top:1px solid var(--line);padding-top:22px}
+  h2{font:700 19px/1.3 "Source Sans 3",system-ui,sans-serif;margin:30px 0 8px}
+  figure{margin:24px 0}img{max-width:100%;height:auto;display:block;background:#fff;border-radius:4px}figcaption{display:none}
+  table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0;display:block;overflow-x:auto}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+  td:nth-child(n+2),th:nth-child(n+2){text-align:right}
+  code{font-size:14px;overflow-wrap:anywhere}mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+  a{color:inherit;text-decoration-color:#257de0}
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;700&family=Source+Serif+4:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script
+  src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Coupled Capability Growth, Compute Bottlenecks, and
+Surpassing Human Level in Every Dimension: Theory and a First Estimate
+of the Cross-Capability Coupling Matrix</h1>
+<p class="author">[Author name and affiliation]</p>
+<p class="date">Working draft, December 2026</p>
+</header>
+<p><strong>Abstract.</strong> We study recursive self-improvement of AI
+as a <em>vector</em> of capabilities whose growth rates depend on each
+other, on compute, and on AI research labour that itself scales with AI
+capability. The model nests the one-dimensional compute-bottleneck
+conditions of Whitfill and Wu (2025) and the network growth results of
+Davidson, Halperin, Houlden and Korinek (2026). We make four theoretical
+points. (i) With compute fixed, finite-time explosion is governed by the
+spectral radius of an <em>effective</em> coupling matrix <span
+class="math inline">\(\bar A = A + (\lambda\circ s)\,e_1^\top\)</span>,
+where the rank-one term carries AI research labour into the network only
+for capability dimensions in which compute and labour are substitutes
+(<span class="math inline">\(\sigma_i&gt;1\)</span>). When the spillover
+network alone is subcritical, explosion holds if and only if a scalar
+<em>AI-labour feedback multiplier</em> <span
+class="math inline">\(\Gamma = e_1^\top (I-A)^{-1}(\lambda\circ
+s)\)</span> exceeds one. (ii) With compute growing at rate <span
+class="math inline">\(\kappa\)</span>, and in particular after a power
+cap when <span class="math inline">\(\kappa\)</span> equals the growth
+of chip energy efficiency, capabilities follow growth vector <span
+class="math inline">\((I-\bar A)^{-1}\lambda\kappa\)</span>. (iii)
+Surpassing human level in <em>all</em> dimensions has an exact necessary
+and sufficient condition: the absence of a <em>partial trap</em>, a
+subset of dimensions that stays at or below human level however large
+the other dimensions become. (iv) The model yields an estimating
+equation, <span class="math inline">\(\ln \dot u_i = c_i + \big((\bar A
+- I)u\big)_i + \lambda_i\kappa t\)</span>, whose explosion criterion is
+invariant to the unknown, dimension-specific units of benchmark-based
+capability measures whenever spillovers are non-negative. We take the
+equation to the Epoch AI Benchmarking Hub (56 benchmarks, 943 models).
+We fit a dimension-restricted latent capability model with five
+dimensions (coding, mathematics, knowledge, agentic, visual-spatial),
+build monthly frontier series for August 2024 to November 2026, and
+estimate the coupling matrix by constrained Poisson pseudo-maximum
+likelihood. The point estimate of the dominant eigenvalue of <span
+class="math inline">\(\bar A\)</span> is 1.24 (90% block-bootstrap
+interval 0.99–1.30). The clearest spillover runs from coding to agentic
+capability (0.44; 0.02–0.53). A Monte Carlo study, however, shows that
+with 28 months of data the estimator cannot distinguish explosive
+spillovers from a common exogenous acceleration such as compute growth.
+Separating the two requires roughly five to ten years of frontier data.
+The present estimates are therefore a demonstration of the method and a
+power analysis, not evidence of an intelligence explosion.</p>
+<p><strong>국문 초록.</strong> 본 연구는 AI의 재귀적 자기개선을 서로의
+성장률에 영향을 주는 능력 <em>벡터</em>의 동역학으로 모형화한다. 이
+모형에서 각 능력의 성장은 연산량과, AI 능력에 비례해 커지는 AI 연구
+노동에 의존한다. 이론 기여는 네 가지다. (i) 연산량이 고정되어 있을 때
+유한시간 폭발 여부는 유효 결합 행렬 <span class="math inline">\(\bar A =
+A + (\lambda\circ s)e_1^\top\)</span>의 스펙트럼 반경이 결정한다. 여기서
+랭크-1 항은 연산량과 노동이 대체재(<span
+class="math inline">\(\sigma_i&gt;1\)</span>)인 차원에서만 AI 연구
+노동을 연결망 안으로 끌어들인다. 파급 연결망 자체가 임계 미만이면,
+폭발할 필요충분조건은 스칼라 승수 <span class="math inline">\(\Gamma =
+e_1^\top (I-A)^{-1}(\lambda\circ s)\)</span>가 1보다 큰 것이다. (ii)
+연산량이 연간 <span class="math inline">\(\kappa\)</span>로 늘면, 특히
+전력 상한에 닿은 뒤 <span class="math inline">\(\kappa\)</span>가 칩
+에너지 효율 증가율과 같아지면, 각 능력은 성장률 벡터 <span
+class="math inline">\((I-\bar A)^{-1}\lambda\kappa\)</span>로 성장한다.
+(iii) 모든 차원에서 인간 수준을 넘을 필요충분조건은 <em>부분 함정</em>이
+없는 것이다. 부분 함정이란 다른 차원이 아무리 커져도 인간 수준을 넘지
+못하는 차원 부분집합을 말한다. (iv) 모형에서 추정식이 도출되며, 파급
+효과가 음이 아니면 이 추정식의 폭발 판정은 벤치마크 측정 단위와
+무관하다. Epoch AI 벤치마크 자료(벤치마크 56개, 모델 943개)로 다섯
+차원(코딩, 수학, 지식, 에이전트, 시각·공간)의 프런티어 시계열(2024년
+8월–2026년 11월)을 구성하고 결합 행렬을 추정했다. <span
+class="math inline">\(\bar A\)</span>의 지배 고윳값 추정치는 1.24(90%
+구간 0.99–1.30)이고, 가장 뚜렷한 파급은 코딩에서 에이전트 능력으로 가는
+경로(0.44; 0.02–0.53)다. 그러나 몬테카를로 실험 결과, 28개월 자료로는
+폭발적 파급과 공통 외생 가속(예: 연산량 증가)을 구분할 수 없고, 둘을
+구분하려면 5–10년치 자료가 필요하다. 따라서 이번 추정은 방법론 시연이자
+검정력 분석이며, 지능 폭발의 증거가 아니다.</p>
+<p><em>Disclosure.</em> The analysis, code and first draft were produced
+with the assistance of an AI system (Claude). The author is responsible
+for verifying every derivation, number and citation before
+submission.</p>
+<h1 id="introduction">1. Introduction</h1>
+<p>Whether automating AI research produces explosive growth is now
+usually studied with one-dimensional models of “software” or
+“algorithmic efficiency”. Examples are the semi-endogenous
+returns-to-research models of Erdil, Besiroglu and Ho (2024), Davidson
+and Houlden (2025) and Whitfill and Wu (2025), and the compute-centric
+framework of Davidson (2023). Davidson (2023) notes explicitly that a
+one-dimensional model ignores comparative advantage across tasks. Two
+questions follow that a scalar model cannot pose:</p>
+<ol type="1">
+<li>AI capabilities improve at different speeds: coding, mathematics,
+agentic computer use and visual-spatial reasoning do not move together.
+Is an explosion in AI research ability enough to drag every other
+capability past human level, or can one slow dimension block “human
+level in everything”?</li>
+<li>Compute is an input to research experiments and the substrate on
+which AI researchers run. How do compute bottlenecks (Whitfill and Wu,
+2025) interact with spillovers across capabilities?</li>
+</ol>
+<p>Davidson, Halperin, Houlden and Korinek (2026, henceforth DHHK) give
+the closest existing answer. They study a network of idea-production
+equations with exogenous research effort. They show that the spectral
+radius of a normalised spillover matrix separates balanced growth from
+finite-time explosion, and they analyse CES bottlenecks across sectors.
+Aghion, Jones and Jones (2019) give the two-equation ancestor of that
+condition and the Baumol logic of growth being limited by “what is
+essential but hard to improve”.</p>
+<p>This paper makes three contributions relative to that literature.</p>
+<p><strong>Theory.</strong> We make AI research labour endogenous:
+labour equals AI research ability times inference compute. Each
+capability dimension combines compute and labour through its own CES
+aggregate with elasticity <span class="math inline">\(\sigma_i\)</span>.
+The resulting explosion criterion (Theorem 1) is the spectral radius of
+<span class="math inline">\(\bar A = A + (\lambda\circ
+s)e_1^\top\)</span>. Here <span class="math inline">\(A\)</span> is the
+spillover/diminishing-returns matrix and <span
+class="math inline">\(s_i\in\{0,1-\gamma_i,1\}\)</span> records whether
+dimension <span class="math inline">\(i\)</span> treats compute and
+labour as complements, Cobb–Douglas, or substitutes. For <span
+class="math inline">\(d=1\)</span> this is exactly the Whitfill–Wu
+condition. For exogenous labour it reduces to the DHHK condition.
+Proposition 2 turns the rank-one structure into a scalar test, <span
+class="math inline">\(\Gamma = e_1^\top(I-A)^{-1}(\lambda\circ s) &gt;
+1\)</span>. Theorem 3 adds growing compute and a power cap: once power
+is capped, the long-run growth vector is <span
+class="math inline">\((I-\bar A)^{-1}\lambda g_\eta\)</span>, with <span
+class="math inline">\(g_\eta\)</span> the growth rate of chip energy
+efficiency. Theorem 4 characterises exactly when every dimension
+surpasses a human threshold. It rules out <em>partial traps</em>, sets
+of dimensions that stay at or below human level even if all other
+capabilities become arbitrarily large. As far as we can tell this
+human-threshold and partial-trap characterisation is new; DHHK and
+Aghion et al. treat bottlenecks qualitatively or through CES output
+aggregation.</p>
+<p><strong>Measurement and identification.</strong> Proposition 5
+derives an estimating equation, linear in log growth rates, from the
+model. It shows that the sign of the dominant eigenvalue of <span
+class="math inline">\(\bar A - I\)</span>, which is the explosion
+criterion, is invariant to the arbitrary, dimension-specific units of
+latent capability scales. The condition is that spillovers are
+non-negative, i.e. <span class="math inline">\(\bar A - I\)</span> is a
+Metzler matrix. This lets us use benchmark-based latent capabilities,
+whose units are not orders of magnitude of anything, to test a criterion
+stated in orders of magnitude.</p>
+<p><strong>Empirics.</strong> To our knowledge we give the first
+estimate of a <em>dynamic</em> cross-capability coupling matrix from
+benchmark data. Existing work on the structure of language-model
+capabilities is cross-sectional: principal components (Ruan, Maddison
+and Hashimoto, 2024), factor analysis (Burnell et al., 2023),
+unidimensional item-response models such as the Epoch Capabilities Index
+(Ho et al., 2025), or multidimensional item-response models with
+per-axis trend extrapolation. We also show, by simulation, that current
+data are too short to identify the explosion criterion. That negative
+result is as important as the point estimates.</p>
+<h1 id="related-literature">2. Related literature</h1>
+<p><em>Growth theory with AI.</em> Aghion, Jones and Jones (2019)
+analyse automation in task-based growth models. They show that Baumol
+effects can prevent singularities unless all essential tasks are
+automated, and give a two-equation condition for a Type II singularity
+(corrected proof in Jones, 2026). Trammell and Korinek (2023) survey
+growth under transformative AI. Erdil and Besiroglu (2023) review
+arguments for and against explosive growth. Liu and Ma (2021) show that
+the spectral radius of an innovation-network matrix separates endogenous
+from semi-endogenous growth. DHHK (2026) extend this to finite-time
+explosion in innovation networks with automated research. Our Theorem
+1(i) and Theorem 3 are close relatives of DHHK’s Proposition 1: our
+<span class="math inline">\(\bar A\)</span> is their spillover matrix
+augmented by an endogenous labour channel, and their Jacobi
+normalisation <span class="math inline">\(F_{ij}=p_{ij}/b_i\)</span> has
+spectral radius below one exactly when ours does (Remark 1).</p>
+<p><em>Compute bottlenecks.</em> Whitfill and Wu (2025) prove the
+one-dimensional conditions: explosion requires <span
+class="math inline">\(\phi&gt;1\)</span> if <span
+class="math inline">\(\sigma&lt;1\)</span>, <span
+class="math inline">\(\phi+(1-\gamma)\lambda&gt;1\)</span> if <span
+class="math inline">\(\sigma=1\)</span>, and <span
+class="math inline">\(\phi+\lambda&gt;1\)</span> if <span
+class="math inline">\(\sigma&gt;1\)</span>. They estimate <span
+class="math inline">\(\sigma\)</span> from four AI labs. Their estimate
+is 2.58 in a baseline specification and about 0 when frontier
+experiments are controlled for. Davidson (2025) argues that economy-wide
+CES estimates transfer poorly to AI research.</p>
+<p><em>Takeoff models.</em> Davidson (2023), Davidson and Houlden (2025)
+and the AI Futures Project model a single software state or a sequence
+of milestones (coding automation, then research taste). They do not
+model a coupled capability vector.</p>
+<p><em>Structure of capabilities.</em> Ruan et al. (2024) find that
+three principal components explain about 97% of benchmark variance
+across 77 base models. Burnell et al. (2023) find three factors. Ho et
+al. (2025) build a unidimensional item-response index across 38
+benchmarks. METR (2025) compares time-horizon growth across nine domains
+and finds similar doubling times but large level differences. None
+estimates how the <em>level</em> of one capability affects the
+<em>growth</em> of another.</p>
+<h1 id="model">3. Model</h1>
+<p>Capabilities are <span class="math inline">\(x(t)\in\mathbb
+R^d_{&gt;0}\)</span> with logs <span class="math inline">\(u=\ln
+x\)</span>. Dimension 1 is AI research ability, the capability that lets
+AI systems do the research that improves AI. Compute is <span
+class="math inline">\(K(t)\)</span>. AI research labour is <span
+class="math display">\[L(t) = x_1(t)\,K(t),\]</span> AI research ability
+times the compute on which AI researchers run (cf. Whitfill and Wu’s
+<span class="math inline">\(A\cdot K_{\inf}/c\)</span>, with human
+labour dropped as negligible after automation). Each dimension evolves
+as <span class="math display">\[\dot x_i = \theta_i\,
+x_i^{\phi_i}\prod_{j\neq i} x_j^{a_{ij}}\; F_i(K,L)^{\lambda_i},\qquad
+F_i(K,L)=\big(\gamma_i
+K^{\rho_i}+(1-\gamma_i)L^{\rho_i}\big)^{1/\rho_i},\quad
+\rho_i=\tfrac{\sigma_i-1}{\sigma_i}, \tag{1}\]</span> with the
+Cobb–Douglas limit <span
+class="math inline">\(F_i=K^{\gamma_i}L^{1-\gamma_i}\)</span> at <span
+class="math inline">\(\sigma_i=1\)</span>. Collect <span
+class="math inline">\(A=(a_{ij})\)</span> with <span
+class="math inline">\(a_{ii}=\phi_i\)</span>. Throughout we assume <span
+class="math inline">\(A\ge 0\)</span> entrywise: spillovers are
+non-negative and own-returns <span
+class="math inline">\(\phi_i\in[0,1)\)</span> are typical. We also
+assume <span class="math inline">\(\theta_i&gt;0\)</span>, <span
+class="math inline">\(\lambda_i\in(0,1]\)</span>, <span
+class="math inline">\(\gamma_i\in(0,1)\)</span>.</p>
+<p>Define the CES regime indicator <span
+class="math display">\[s_i=\begin{cases}0 &amp; \sigma_i&lt;1 \text{
+(complements)}\\ 1-\gamma_i &amp; \sigma_i=1\\ 1 &amp; \sigma_i&gt;1
+\text{ (substitutes)}\end{cases}\]</span> and the effective coupling
+matrix <span class="math display">\[\bar A = A + (\lambda\circ
+s)\,e_1^\top, \tag{2}\]</span> which adds <span
+class="math inline">\(s_i\lambda_i\)</span> to column 1, the channel
+through which AI research ability supplies research labour to dimension
+<span class="math inline">\(i\)</span>.</p>
+<h1 id="theory">4. Theory</h1>
+<p><strong>Lemma 1 (CES regimes).</strong> Fix <span
+class="math inline">\(K&gt;0\)</span> and <span
+class="math inline">\(L_0&gt;0\)</span>. There are constants <span
+class="math inline">\(0&lt;m\le M&lt;\infty\)</span> such that for all
+<span class="math inline">\(L\ge L_0\)</span>: (a) if <span
+class="math inline">\(\sigma&lt;1\)</span>, then <span
+class="math inline">\(m\le F(K,L)\le M\)</span>; (b) if <span
+class="math inline">\(\sigma=1\)</span>, then <span
+class="math inline">\(F(K,L)=K^\gamma L^{1-\gamma}\)</span>; (c) if
+<span class="math inline">\(\sigma&gt;1\)</span>, then <span
+class="math inline">\(mL\le F(K,L)\le ML\)</span>. Moreover <span
+class="math inline">\(F(K,x_1K)=K\,F(1,x_1)\)</span> by homogeneity of
+degree one.</p>
+<p><em>Proof.</em> (a) With <span
+class="math inline">\(\rho&lt;0\)</span>, <span
+class="math inline">\(\gamma K^\rho+(1-\gamma)L^\rho&gt;\gamma
+K^\rho\)</span>, and raising to <span
+class="math inline">\(1/\rho&lt;0\)</span> reverses the inequality, so
+<span class="math inline">\(F&lt;\gamma^{1/\rho}K=:M\)</span>.
+Monotonicity in <span class="math inline">\(L\)</span> gives <span
+class="math inline">\(F\ge F(K,L_0)=:m&gt;0\)</span>. (c) With <span
+class="math inline">\(\rho&gt;0\)</span>, <span
+class="math inline">\(F\ge (1-\gamma)^{1/\rho}L\)</span>. For <span
+class="math inline">\(L\ge L_0\)</span>, <span
+class="math inline">\(K^\rho\le (K/L_0)^\rho L^\rho\)</span>, so <span
+class="math inline">\(F\le (\gamma
+(K/L_0)^\rho+1-\gamma)^{1/\rho}L\)</span>. (b) and homogeneity are
+immediate. <span class="math inline">\(\square\)</span></p>
+<p>Because every <span class="math inline">\(\dot x_i&gt;0\)</span>,
+<span class="math inline">\(x_1\)</span> is non-decreasing, so Lemma 1
+applies along solutions with <span
+class="math inline">\(L_0=x_1(0)K\)</span>. Substituting into (1), there
+are bounded positive functions <span
+class="math inline">\(\psi_i(t)\in[m_i,M_i]\)</span> such that <span
+class="math display">\[\dot
+u_i=\theta_i\,\psi_i(t)\,K^{\lambda_i}\exp\!\Big(\big((\bar
+A-I)u\big)_i\Big). \tag{3}\]</span> The CES aggregate thus enters the
+exponent matrix only through <span class="math inline">\(s_i\)</span>.
+Complementary dimensions get no feedback from AI labour (their research
+input is capped by compute), and substitutable dimensions get the full
+exponent <span class="math inline">\(\lambda_i\)</span>.</p>
+<h2 id="fixed-compute-explosion">4.1 Fixed compute: explosion</h2>
+<p><strong>Theorem 1.</strong> Let <span
+class="math inline">\(K\)</span> be constant and <span
+class="math inline">\(\bar A\ge0\)</span> irreducible, and choose units
+so that <span class="math inline">\(x(0)\ge \mathbf 1\)</span>. (i) If
+<span class="math inline">\(\rho(\bar A)&gt;1\)</span>, the weighted
+geometric mean <span class="math inline">\(\prod_i x_i^{w_i}\)</span>,
+with <span class="math inline">\(w\)</span> the left Perron vector of
+<span class="math inline">\(\bar A\)</span>, diverges in finite time, at
+or before <span class="math inline">\(t^*=e^{-(\rho-1)w\cdot
+u(0)}/\big(c(\rho-1)\big)\)</span> with <span
+class="math inline">\(c=\min_i\theta_i m_iK^{\lambda_i}\)</span>. (ii)
+If <span class="math inline">\(\rho(\bar A)&lt;1\)</span>, the solution
+exists for all <span class="math inline">\(t\ge0\)</span> and every
+<span class="math inline">\(x_i(t)\)</span> is bounded by a polynomial
+in <span class="math inline">\(t\)</span>.</p>
+<p><em>Proof.</em> (i) Normalise <span
+class="math inline">\(w&gt;0\)</span> with <span
+class="math inline">\(\sum_i w_i=1\)</span> and <span
+class="math inline">\(w^\top\bar A=\rho w^\top\)</span>, and set <span
+class="math inline">\(v=w\cdot u\)</span>. By (3) and Jensen’s
+inequality for the convex exponential, <span class="math display">\[\dot
+v=\sum_i w_i\theta_i\psi_iK^{\lambda_i}e^{((\bar A-I)u)_i}\ \ge\
+c\,\exp\Big(\sum_i w_i((\bar A-I)u)_i\Big)=c\,e^{(\rho-1)v}.\]</span>
+Comparison with <span class="math inline">\(\dot
+y=c\,e^{(\rho-1)y}\)</span>, <span
+class="math inline">\(y(0)=v(0)\)</span>, gives divergence of <span
+class="math inline">\(v\)</span> no later than <span
+class="math inline">\(t^*\)</span>. (ii) Let <span
+class="math inline">\(r&gt;0\)</span> be the right Perron vector, <span
+class="math inline">\(\bar Ar=\rho r\)</span>, and <span
+class="math inline">\(\mu(t)=\max_i u_i(t)/r_i\ge0\)</span>. At an index
+<span class="math inline">\(i\)</span> attaining the maximum, <span
+class="math inline">\(u\le\mu r\)</span> and <span
+class="math inline">\(\bar A\ge0\)</span> give <span
+class="math inline">\(((\bar A-I)u)_i\le \mu\rho r_i-\mu
+r_i=-(1-\rho)\mu r_i\)</span>. Hence the upper Dini derivative satisfies
+<span class="math inline">\(D^+\mu\le C e^{-k\mu}\)</span> with <span
+class="math inline">\(C=\max_i\theta_iM_iK^{\lambda_i}/r_i\)</span> and
+<span class="math inline">\(k=(1-\rho)\min_i r_i&gt;0\)</span>.
+Integrating, <span class="math inline">\(e^{k\mu(t)}\le
+e^{k\mu(0)}+kCt\)</span>, so <span class="math inline">\(u_i\le
+r_i\mu=O(\ln t)\)</span> and <span
+class="math inline">\(x_i=O(t^{r_i/k})\)</span>. <span
+class="math inline">\(\square\)</span></p>
+<p>With irreducibility, DHHK (2026, Proposition 1) show that every
+component diverges at the same finite time, and that the boundary case
+<span class="math inline">\(\rho=1\)</span> is bounded by
+double-exponential growth. Our proof of (i) is shorter but delivers
+divergence of the weighted mean only.</p>
+<p><strong>Corollary 1 (Whitfill–Wu as the case <span
+class="math inline">\(d=1\)</span>).</strong> For <span
+class="math inline">\(d=1\)</span>, <span class="math inline">\(\bar
+A=\phi+s\lambda\)</span>. Explosion therefore requires <span
+class="math inline">\(\phi&gt;1\)</span> if <span
+class="math inline">\(\sigma&lt;1\)</span>, <span
+class="math inline">\(\phi+(1-\gamma)\lambda&gt;1\)</span> if <span
+class="math inline">\(\sigma=1\)</span>, and <span
+class="math inline">\(\phi+\lambda&gt;1\)</span> if <span
+class="math inline">\(\sigma&gt;1\)</span>, which are the conditions of
+Whitfill and Wu (2025).</p>
+<p><strong>Proposition 2 (AI-labour feedback multiplier).</strong>
+Suppose <span class="math inline">\(A\ge0\)</span> with <span
+class="math inline">\(\rho(A)&lt;1\)</span>, let <span
+class="math inline">\(b=\lambda\circ s\ge0\)</span>, and suppose <span
+class="math inline">\(\bar A\)</span> is irreducible. Define <span
+class="math inline">\(\Gamma=e_1^\top(I-A)^{-1}b\)</span>. Then <span
+class="math inline">\(\rho(\bar A)&lt;1\)</span> if <span
+class="math inline">\(\Gamma&lt;1\)</span>, and <span
+class="math inline">\(\rho(\bar A)&gt;1\)</span> if <span
+class="math inline">\(\Gamma&gt;1\)</span>.</p>
+<p><em>Proof.</em> By the matrix determinant lemma, <span
+class="math inline">\(\det(I-A-\tau
+be_1^\top)=\det(I-A)\,(1-\tau\Gamma)\)</span>, and <span
+class="math inline">\(\det(I-A)&gt;0\)</span> because <span
+class="math inline">\(I-A\)</span> is a nonsingular M-matrix. The map
+<span class="math inline">\(\tau\mapsto\rho(A+\tau be_1^\top)\)</span>
+is continuous and non-decreasing on <span
+class="math inline">\([0,1]\)</span>, and starts below one. Since <span
+class="math inline">\(\rho\)</span> of a non-negative matrix is an
+eigenvalue, <span class="math inline">\(\rho\)</span> can reach one only
+where the determinant vanishes, i.e. at <span
+class="math inline">\(\tau=1/\Gamma\)</span>. If <span
+class="math inline">\(\Gamma&lt;1\)</span> this point lies outside <span
+class="math inline">\([0,1]\)</span>, so <span
+class="math inline">\(\rho(\bar A)&lt;1\)</span>. If <span
+class="math inline">\(\Gamma&gt;1\)</span>, then <span
+class="math inline">\(\rho=1\)</span> at <span
+class="math inline">\(\tau=1/\Gamma&lt;1\)</span>, and strict
+monotonicity for irreducible matrices gives <span
+class="math inline">\(\rho(\bar A)&gt;1\)</span>. <span
+class="math inline">\(\square\)</span></p>
+<p><span class="math inline">\(\Gamma\)</span> has a direct reading.
+<span class="math inline">\((I-A)^{-1}b\)</span> is the long-run
+response of every capability to a unit increase in AI research labour,
+propagated through the spillover network. Its first component is the
+resulting feedback on AI research ability itself. Explosion with fixed
+hardware occurs when that loop gain exceeds one. Complementary
+dimensions (<span class="math inline">\(s_i=0\)</span>) contribute to
+<span class="math inline">\(\Gamma\)</span> only indirectly, as conduits
+through <span class="math inline">\(A\)</span>.</p>
+<p><em>Remark 1 (relation to DHHK).</em> With exogenous labour (<span
+class="math inline">\(b=0\)</span>), DHHK’s normalised matrix is <span
+class="math inline">\(F=D^{-1}(A-\operatorname{diag}A)\)</span> with
+<span class="math inline">\(D=\operatorname{diag}(1-\phi_i)\)</span>.
+For <span class="math inline">\(\phi_i&lt;1\)</span> the regular
+splitting <span
+class="math inline">\(I-A=D-(A-\operatorname{diag}A)\)</span> gives
+<span class="math inline">\(\rho(A)&lt;1\iff\rho(F)&lt;1\)</span>
+(regular-splitting theorem; Varga, 2000). The criteria therefore
+coincide.</p>
+<h2 id="growing-compute-and-the-power-cap">4.2 Growing compute and the
+power cap</h2>
+<p><strong>Theorem 3.</strong> Let <span
+class="math inline">\(K(t)=K_0e^{\kappa t}\)</span>. If <span
+class="math inline">\(\rho(\bar A)&lt;1\)</span>, system (3) admits a
+balanced growth path along which <span class="math display">\[\dot u = g
+= (I-\bar A)^{-1}\lambda\,\kappa \ \ (\ge 0). \tag{4}\]</span> If
+compute is the product of power and energy efficiency, <span
+class="math inline">\(K=P\eta\)</span>, and power is bounded, <span
+class="math inline">\(P\le P_{\max}\)</span>, then the long-run compute
+growth rate is at most <span class="math inline">\(g_\eta\)</span>. The
+long-run capability growth vector is then at most <span
+class="math inline">\((I-\bar A)^{-1}\lambda g_\eta\)</span>.</p>
+<p><em>Proof (sketch).</em> Along a balanced growth path the exponent in
+(3), <span class="math inline">\(((\bar A-I)u)_i+\lambda_i\kappa
+t\)</span>, must be constant. That holds for <span
+class="math inline">\(u=u_0+gt\)</span> exactly when <span
+class="math inline">\((\bar A-I)g+\lambda\kappa=0\)</span>, which is
+(4); <span class="math inline">\((I-\bar A)^{-1}=\sum_k\bar
+A^k\ge0\)</span> when <span class="math inline">\(\rho(\bar
+A)&lt;1\)</span>. For the cap, <span class="math inline">\(\ln
+K(t)\le\ln P_{\max}+\ln\eta(t)\)</span>, so <span
+class="math inline">\(\limsup_t t^{-1}\ln K(t)\le g_\eta\)</span>.
+Monotonicity of (3) in <span class="math inline">\(\kappa\)</span> and
+the comparison principle carry the bound to <span
+class="math inline">\(u\)</span>. <span
+class="math inline">\(\square\)</span></p>
+<p>Convergence of every solution to the path follows as in DHHK (2026,
+Prop. 1). For <span class="math inline">\(d=1\)</span> and <span
+class="math inline">\(\sigma&lt;1\)</span>, (4) is the familiar <span
+class="math inline">\(\lambda\kappa/(1-\phi)\)</span>. The theorem
+formalises a practical point: building more data centres raises <span
+class="math inline">\(P\)</span>, but once <span
+class="math inline">\(P\)</span> is capped, <em>only chip design</em>
+(through <span class="math inline">\(g_\eta\)</span>) and the network
+multiplier <span class="math inline">\((I-\bar A)^{-1}\)</span> set the
+long-run pace.</p>
+<h2 id="surpassing-human-level-in-every-dimension">4.3 Surpassing human
+level in every dimension</h2>
+<p>Let <span class="math inline">\(h\in\mathbb R^d\)</span> be human
+level and work with a generation map <span
+class="math inline">\(x_{n+1}=\mathcal F(x_n)\)</span>. The flow map of
+(1) over a fixed interval is one example; discrete self-improvement
+cycles are another. Assume <span class="math inline">\(\mathcal
+F\)</span> is continuous and monotone (componentwise order-preserving),
+and that <span class="math inline">\(\mathcal F(x_0)\ge
+x_0\)</span>.</p>
+<p><strong>Definition.</strong> A <em>partial trap</em> is a non-empty
+index set <span class="math inline">\(J\)</span> and a vector <span
+class="math inline">\(c_J\ge x_{0,J}\)</span> with <span
+class="math inline">\(c_i\le h_i\)</span> for some <span
+class="math inline">\(i\in J\)</span>, such that <span
+class="math inline">\(\mathcal F_J(c_J,y_{-J})\le c_J\)</span> for
+<strong>every</strong> <span class="math inline">\(y_{-J}\)</span>.</p>
+<p><strong>Theorem 4.</strong> The sequence <span
+class="math inline">\(x_n\)</span> satisfies <span
+class="math inline">\(x_n&gt;h\)</span> (all dimensions strictly above
+human level) for some finite <span class="math inline">\(n\)</span> if
+and only if no partial trap exists. If moreover <span
+class="math inline">\(\mathcal F_i(x)-x_i\ge\delta&gt;0\)</span> for all
+<span class="math inline">\(i\)</span> and all <span
+class="math inline">\(x\in[x_0,h]\)</span>, then <span
+class="math inline">\(n\le\max_i\lceil(h_i-x_{0,i})/\delta\rceil\)</span>.</p>
+<p><em>Proof.</em> (Trap <span
+class="math inline">\(\Rightarrow\)</span> never.) If <span
+class="math inline">\(x_{n,J}\le c_J\)</span>, then <span
+class="math inline">\(x_{n+1,J}=\mathcal
+F_J(x_{n,J},x_{n,-J})\le\mathcal F_J(c_J,x_{n,-J})\le c_J\)</span>, so
+by induction <span class="math inline">\(x_{n,i}\le c_i\le h_i\)</span>
+for all <span class="math inline">\(n\)</span>. (Never <span
+class="math inline">\(\Rightarrow\)</span> trap.) By monotonicity and
+<span class="math inline">\(\mathcal F(x_0)\ge x_0\)</span>, <span
+class="math inline">\(x_n\)</span> is non-decreasing and has a limit
+<span class="math inline">\(x_\infty\in(0,\infty]^d\)</span>. Let <span
+class="math inline">\(J\)</span> be the set of coordinates with finite
+limit and <span class="math inline">\(c_J=x_{\infty,J}\)</span>. If
+<span class="math inline">\(x_n&gt;h\)</span> never holds, some
+coordinate satisfies <span class="math inline">\(x_{\infty,i}\le
+h_i\)</span> and belongs to <span class="math inline">\(J\)</span>. Fix
+any <span class="math inline">\(y_{-J}\)</span>. Since <span
+class="math inline">\(x_{n,-J}\to\infty\)</span>, eventually <span
+class="math inline">\(x_{n,-J}\ge y_{-J}\)</span>, and then <span
+class="math inline">\(\mathcal F_J(x_{n,J},y_{-J})\le\mathcal
+F_J(x_n)=x_{n+1,J}\le c_J\)</span>. Letting <span
+class="math inline">\(n\to\infty\)</span> and using continuity gives
+<span class="math inline">\(\mathcal F_J(c_J,y_{-J})\le c_J\)</span>.
+(Finite time.) If no trap exists, every coordinate’s limit exceeds <span
+class="math inline">\(h_i\)</span>, so each crosses at a finite <span
+class="math inline">\(n_i\)</span>; take <span
+class="math inline">\(\max_i n_i\)</span>. The bound follows by applying
+the scalar argument to <span class="math inline">\(\min(x_n,h)\)</span>
+coordinatewise. <span class="math inline">\(\square\)</span></p>
+<p>The theorem replaces the scalar notion of a fixed point with a
+<em>bottleneck that survives infinite capability elsewhere</em>. An
+explosion in AI research ability guarantees human-level performance
+everywhere only if no dimension (for example physical manipulation
+limited by real-world experimentation) is capped below <span
+class="math inline">\(h\)</span> independently of the others. On the
+balanced growth path of Theorem 3 the time to dominate every dimension
+is asymptotically <span class="math inline">\(\max_i
+(h_i-u_i(0))/g_i\)</span>. This is a “slowest-dimension” rule, which
+also explains why the first dimension to pass human level carries little
+information about the last.</p>
+<h2 id="from-the-model-to-data">4.4 From the model to data</h2>
+<p><strong>Proposition 5 (estimating equation and unit
+invariance).</strong> (a) Taking logs of (3), <span
+class="math display">\[\ln\dot u_i(t)=c_i+\big((\bar
+A-I)u(t)\big)_i+\lambda_i\kappa\,t+\varepsilon_i(t),\tag{5}\]</span>
+with <span
+class="math inline">\(\varepsilon_i=\ln(\psi_i/\bar\psi_i)\)</span>
+bounded. When <span class="math inline">\(\sigma_i&lt;1\)</span>, or
+once <span class="math inline">\(x_1\)</span> is large, <span
+class="math inline">\(\psi_i\)</span> is asymptotically constant. (b)
+Suppose capabilities are observed only up to dimension-specific affine
+transformations, <span
+class="math inline">\(\vartheta_j=(u_j-o_j)/\varsigma_j\)</span> with
+unknown <span class="math inline">\(\varsigma_j&gt;0\)</span>. Then (5)
+holds in <span class="math inline">\(\vartheta\)</span> with slope
+matrix <span class="math inline">\(B_\vartheta=(\bar A-I)\,S\)</span>,
+<span class="math inline">\(S=\operatorname{diag}(\varsigma)\)</span>,
+and offsets absorbed into intercepts. If <span
+class="math inline">\(B=\bar A-I\)</span> is Metzler (non-negative
+off-diagonal), then <span class="math inline">\(B\)</span> and <span
+class="math inline">\(BS\)</span> have spectral abscissae of the same
+sign. Hence the explosion criterion <span
+class="math inline">\(\rho(\bar A)\gtrless1\)</span> is identified from
+data on latent scales of arbitrary units.</p>
+<p><em>Proof.</em> (a) is immediate. For (b), a Metzler matrix <span
+class="math inline">\(B\)</span> is Hurwitz iff there is <span
+class="math inline">\(v&gt;0\)</span> with <span
+class="math inline">\(Bv&lt;0\)</span> (Berman and Plemmons, 1994). If
+<span class="math inline">\(Bv&lt;0\)</span>, then <span
+class="math inline">\((BS)(S^{-1}v)=Bv&lt;0\)</span> with <span
+class="math inline">\(S^{-1}v&gt;0\)</span>, so <span
+class="math inline">\(BS\)</span> is Hurwitz, and the converse is
+symmetric. For a Metzler matrix with all diagonal entries above <span
+class="math inline">\(-1\)</span>, <span class="math inline">\(\bar
+A=I+B\ge0\)</span> and <span class="math inline">\(\rho(\bar
+A)=1+\alpha(B)\)</span>, where <span
+class="math inline">\(\alpha\)</span> is the spectral abscissa. <span
+class="math inline">\(\square\)</span></p>
+<p>Proposition 5 has two practical implications. First, the
+intercept-plus-trend structure of (5) is part of the theory: the term
+<span class="math inline">\(\lambda_i\kappa t\)</span> is the compute
+channel. Omitting it attributes common compute-driven acceleration to
+spillovers. Section 8 shows how severe this confound is. Second,
+imposing <span class="math inline">\(B_{ij}\ge0\)</span> for <span
+class="math inline">\(i\ne j\)</span> is not only a prior: it is what
+makes the eigenvalue sign meaningful on benchmark scales.</p>
+<h1 id="data-and-measurement">5. Data and measurement</h1>
+<p>We use the Epoch AI Benchmarking Hub (retrieved December 2026, CC BY
+4.0). We keep the 56 benchmarks whose content we could assign to one of
+five dimensions and drop three of unclear content. The dimensions are:
+<strong>coding</strong> (13 benchmarks, e.g. SWE-bench Verified,
+Terminal-Bench, Cybench, METR time horizons);
+<strong>mathematics</strong> (9; GSM8K, MATH level 5, OTIS mock AIME,
+FrontierMath variants, ProofBench); <strong>knowledge</strong> (18; GPQA
+Diamond, MMLU, SimpleQA, BBH and others); <strong>agentic</strong> (10;
+OSWorld, The Agent Company, APEX-Agents, Remote Labor Index, GDPval);
+and <strong>visual-spatial</strong> (6; VPCT, GeoBench, CadEval,
+Furniture Assembly, ARC-AGI 1–2). For each model and benchmark we take
+the best reported setting. We normalise scores by the random baseline
+and ceiling in Epoch’s metadata, clip to <span
+class="math inline">\([0.01,0.99]\)</span>, and take logits. The result
+is 4,330 model–benchmark observations on 943 models.</p>
+<p><strong>Latent capabilities.</strong> We fit a dimension-restricted
+two-parameter model, <span
+class="math display">\[\operatorname{logit}p_{mb}=a_b\,\vartheta_{m,d(b)}+c_b+e_{mb},\]</span>
+by alternating least squares, with a ridge penalty on <span
+class="math inline">\(\vartheta\)</span> and each dimension standardised
+over the models observed in it. The fit has a logit RMSE of 0.36 and
+<span class="math inline">\(R^2=0.965\)</span>. This is the
+multidimensional analogue of the unidimensional index of Ho et
+al. (2025), with the factor structure fixed by benchmark content instead
+of estimated.</p>
+<p><strong>Frontier series.</strong> For each dimension and month we
+take the maximum <span class="math inline">\(\vartheta\)</span> among
+models released by that month that have at least two benchmark results
+in the dimension. All five series exist from August 2024 to November
+2026, giving 28 monthly observations (Figure 1).</p>
+<figure>
+<img src="figs/fig1_frontier.png"
+alt="Frontier latent capability by dimension." />
+<figcaption aria-hidden="true">Frontier latent capability by
+dimension.</figcaption>
+</figure>
+<h1 id="estimation">6. Estimation</h1>
+<p>Equation (5) is estimated on the monthly grid with a three-month
+forward difference: <span class="math display">\[\mathbb
+E\big[\vartheta_i(t+3)-\vartheta_i(t)\,\big|\,\vartheta(t)\big]=\exp\Big(c_i+\sum_j
+B_{ij}\vartheta_j(t)+\tau_i t\Big).\]</span> Running-maximum frontiers
+produce many zero increments. Poisson pseudo-maximum likelihood (PPML)
+handles these consistently, needing only the conditional mean to be
+correct. We estimate each equation by PPML with an <span
+class="math inline">\(L_2\)</span> penalty (weight 1) on slopes and the
+Metzler constraint <span class="math inline">\(B_{ij}\ge0\)</span> for
+<span class="math inline">\(i\ne j\)</span> (Proposition 5b).
+Uncertainty comes from a moving-block bootstrap (block length 6 months,
+1,000 replications). With 25 usable observations per equation and seven
+parameters, the penalty and the constraint are both essential. We report
+how much each matters.</p>
+<h1 id="results">7. Results</h1>
+<p>Figure 2 reports <span class="math inline">\(\hat B\)</span>. All
+own-level coefficients are negative (diminishing returns within a
+dimension; <span class="math inline">\(\hat B_{ii}\)</span> from <span
+class="math inline">\(-0.07\)</span> to <span
+class="math inline">\(-0.37\)</span>). The off-diagonal pattern is
+economically sensible. The largest and most precisely estimated
+spillover is from <strong>coding to agentic</strong> capability (<span
+class="math inline">\(0.44\)</span>; 90% interval <span
+class="math inline">\(0.02\)</span>–<span
+class="math inline">\(0.53\)</span>). Agentic growth also loads on
+mathematics (<span class="math inline">\(0.16\)</span>; <span
+class="math inline">\(0.05\)</span>–<span
+class="math inline">\(0.36\)</span>) and visual-spatial capability
+(<span class="math inline">\(0.20\)</span>; <span
+class="math inline">\(0.11\)</span>–<span
+class="math inline">\(0.48\)</span>). Coding growth loads on
+mathematics, knowledge and agentic levels. The estimated time trends are
+positive for four of five dimensions, and largest for coding and agentic
+(<span class="math inline">\(0.20\)</span> per year).</p>
+<figure>
+<img src="figs/fig2_B.png" alt="Estimated coupling matrix." />
+<figcaption aria-hidden="true">Estimated coupling matrix.</figcaption>
+</figure>
+<p>The dominant eigenvalue of <span class="math inline">\(\hat{\bar
+A}=I+\hat B\)</span> is <strong>1.24</strong> (90% interval 0.99–1.30).
+It exceeds one in 92% of bootstrap replications. Table 1 shows that this
+is robust to the compute regressor but sensitive to the specification.
+Dropping the trend raises it to 1.30. Dropping the Metzler constraint
+lowers it to 1.19, and the share of replications above one falls to 63%.
+One-month differences give values between 0.97 and 1.11.</p>
+<p><strong>Table 1.</strong> Dominant eigenvalue of <span
+class="math inline">\(\hat{\bar A}\)</span> under alternative
+specifications.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Specification</th>
+<th style="text-align: right;"><span
+class="math inline">\(\rho(\hat{\bar A})\)</span></th>
+<th style="text-align: right;">90% interval</th>
+<th style="text-align: right;">share &gt; 1</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Baseline (Metzler, trend, <span class="math inline">\(h=3\)</span>,
+ridge 1)</td>
+<td style="text-align: right;">1.24</td>
+<td style="text-align: right;">0.99–1.30</td>
+<td style="text-align: right;">0.92</td>
+</tr>
+<tr class="even">
+<td>No trend</td>
+<td style="text-align: right;">1.30</td>
+<td style="text-align: right;">1.00–1.38</td>
+<td style="text-align: right;">0.94</td>
+</tr>
+<tr class="odd">
+<td>Unconstrained (no Metzler)</td>
+<td style="text-align: right;">1.19</td>
+<td style="text-align: right;">0.92–1.24</td>
+<td style="text-align: right;">0.63</td>
+</tr>
+<tr class="even">
+<td>+ log frontier training compute</td>
+<td style="text-align: right;">1.23</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(h=1\)</span>, ridge 0.3 / 1 / 3</td>
+<td style="text-align: right;">0.97 / 1.07 / 1.11</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(h=6\)</span>, ridge 0.3 / 1 / 3</td>
+<td style="text-align: right;">1.12 / 1.17 / 1.19</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+</tbody>
+</table>
+<p>Read at face value, these numbers say the capability network was
+supercritical over 2024–2026, with coding as the hub. Section 8 shows
+that this reading is not warranted.</p>
+<h1 id="identification-what-28-months-can-and-cannot-tell-us">8.
+Identification: what 28 months can and cannot tell us</h1>
+<p>We simulate the continuous-time system (3), generate noisy model
+releases around the true path, rebuild running-maximum frontiers, and
+apply the estimator. Each month brings Poisson(12) releases. Each
+release lags the true path by an exponential (mean 0.5) and carries
+Gaussian noise (s.d. 0.25), and is observed in each dimension with
+probability 0.5. There are three data-generating processes. In
+<strong>S</strong> the truth is the no-trend point estimate, explosive
+with <span class="math inline">\(\rho=1.30\)</span>. In
+<strong>M</strong> spillovers are the same but the diagonal is shifted
+so that <span class="math inline">\(\rho=0.97\)</span> (stable). In
+<strong>N</strong> there are <em>no spillovers</em>; only own effects
+operate, plus a common exogenous acceleration standing in for compute
+growth.</p>
+<figure>
+<img src="figs/fig3_power.png"
+alt="Monte Carlo identification study." />
+<figcaption aria-hidden="true">Monte Carlo identification
+study.</figcaption>
+</figure>
+<p>Figure 3 gives the central result. With the current sample length (28
+months), the estimator reports an eigenvalue above one in 100% of S
+samples and in <strong>97% of N samples</strong>: it cannot tell
+explosive spillovers from a common trend. It does reject the
+stable-spillover world M most of the time (23% false positives). The
+coding→agentic coefficient exceeds 0.05 in 68% of N samples although its
+true value is zero. Identification improves quickly with length. At 60
+months the false-positive rate for the eigenvalue under N falls to 13%,
+and at 120 months it falls to 0%. At 120 months the coding→agentic
+false-positive rate is 1% while detection under M is 100%. (Explosive
+paths under S hit the simulator’s numerical cap beyond 28 months and are
+not reported.)</p>
+<p>The empirical eigenvalue of 1.24 is therefore what one would expect
+<em>either</em> from a supercritical capability network <em>or</em> from
+five dimensions that do not interact but share an accelerating input.
+The data are informative against a stable network with sizeable
+spillovers, and little else. The positive coding→agentic coefficient is
+suggestive, but its false-positive rate at this sample length is too
+high to treat it as evidence.</p>
+<h1 id="discussion-and-limitations">9. Discussion and limitations</h1>
+<p><em>What the theory says about policy-relevant claims.</em> (1)
+“Hardware is the binding constraint” corresponds to <span
+class="math inline">\(s_i=0\)</span> for the dimensions that matter and
+<span class="math inline">\(\Gamma&lt;1\)</span>. It is a statement
+about the network, not about any single elasticity. A single dimension
+with <span class="math inline">\(\sigma_i&gt;1\)</span> and a strong
+path back to AI research ability can make <span
+class="math inline">\(\Gamma&gt;1\)</span>. (2) Data centres and chip
+design play different roles: until power binds, <span
+class="math inline">\(\kappa\)</span> can exceed <span
+class="math inline">\(g_\eta\)</span>; afterwards, Theorem 3 makes <span
+class="math inline">\(g_\eta\)</span> and <span
+class="math inline">\((I-\bar A)^{-1}\)</span> the only levers. (3)
+Human-level performance in all dimensions is a partial-trap question.
+Explosive growth in the coding/research block is neither necessary nor
+sufficient for it.</p>
+<p><em>Measurement.</em> Latent units are standard deviations of
+cross-model spread. Proposition 5(b) protects only the <em>sign</em> of
+the explosion criterion. Magnitudes, including the time to human level,
+require anchoring the scales to orders of magnitude of effective
+compute, which we do not attempt. The assignment of benchmarks to
+dimensions is a modelling choice. Benchmark saturation and selection
+(benchmarks are created where models are about to improve) bias frontier
+growth in ways our model does not capture.</p>
+<p><em>Estimation.</em> Twenty-five observations per equation are few.
+The Metzler constraint and ridge penalty shape the estimates, and the
+bootstrap understates uncertainty from the latent-measurement step. A
+Bayesian joint model of measurement and dynamics, using all model
+releases rather than the frontier, with lab-level panels and shared
+hyperpriors on <span class="math inline">\(B\)</span>, is the natural
+next step.</p>
+<p><em>Identification.</em> The decisive problem is the confound between
+spillovers and common inputs. Two strategies could help before ten years
+of data accumulate. One is exploiting cross-lab variation in compute
+(lab-level <span class="math inline">\(K\)</span> in place of a common
+trend). The other is natural experiments in which one capability jumps
+for idiosyncratic reasons, such as a domain-specific dataset or tool
+release, followed by tracking of the others.</p>
+<h1 id="conclusion">10. Conclusion</h1>
+<p>A vector view of recursive self-improvement changes the questions one
+can ask. Explosion depends on a network quantity, the spectral radius of
+<span class="math inline">\(\bar A\)</span> or equivalently the
+AI-labour loop gain <span class="math inline">\(\Gamma\)</span>. Compute
+bottlenecks act dimension by dimension through the CES regime. Hardware
+enters the long run through chip energy efficiency once power is capped.
+Human-level performance everywhere is governed by partial traps, not by
+the fastest dimension. The theory delivers an estimating equation with a
+unit-free explosion test. Applied to current benchmark data it gives a
+supercritical point estimate centred on a coding-to-agentic spillover.
+Our own simulations show this estimate is not yet distinguishable from
+common compute-driven acceleration. With five to ten years of frontier
+data, or lab-level compute variation, the same equation should be able
+to settle the question.</p>
+<h1 id="references">References</h1>
+<ul>
+<li>Aghion, P., Jones, B. F. and Jones, C. I. (2019). Artificial
+intelligence and economic growth. In A. Agrawal, J. Gans and A. Goldfarb
+(eds.), <em>The Economics of Artificial Intelligence: An Agenda</em>.
+University of Chicago Press. (NBER WP 23928.)</li>
+<li>Berman, A. and Plemmons, R. J. (1994). <em>Nonnegative Matrices in
+the Mathematical Sciences</em>. SIAM.</li>
+<li>Burnell, R., Hao, H., Conway, A. R. A. and Hernández-Orallo, J.
+(2023). Revealing the structure of language model capabilities.
+arXiv:2306.10062.</li>
+<li>Davidson, T. (2023). What a compute-centric framework says about
+takeoff speeds. Open Philanthropy report.</li>
+<li>Davidson, T. (2025). Will compute bottlenecks prevent a software
+intelligence explosion? Forethought.</li>
+<li>Davidson, T. and Houlden, T. (2025). How quick and big would a
+software intelligence explosion be? Forethought.</li>
+<li>Davidson, T., Halperin, B., Houlden, T. and Korinek, A. (2026). When
+does automating AI research produce explosive growth? Feedback loops in
+innovation networks. NBER WP 35155.</li>
+<li>Epoch AI (2026). Capabilities &amp; benchmarking (Benchmarking Hub
+data). https://epoch.ai/benchmarks.</li>
+<li>Erdil, E., Besiroglu, T. and Ho, A. (2024). Do the returns to
+software R&amp;D point towards a singularity? Epoch AI.</li>
+<li>Erdil, E. and Besiroglu, T. (2023). Explosive growth from AI
+automation: A review of the arguments. arXiv:2309.11690.</li>
+<li>Ho et al. (2025). A Rosetta Stone for AI benchmarks.
+arXiv:2512.00193.</li>
+<li>Jones, C. I. (1995). R&amp;D-based models of economic growth.
+<em>Journal of Political Economy</em> 103(4).</li>
+<li>Jones, C. I. (2026). A.I., automation, and explosive growth: A
+condition for finite-time blow-up. Research note, Stanford.</li>
+<li>Liu, E. and Ma, S. (2021). Innovation networks and R&amp;D
+allocation. NBER WP 29607.</li>
+<li>METR (2025). How does time horizon vary across domains? metr.org
+blog, 14 July 2025.</li>
+<li>Ruan, Y., Maddison, C. J. and Hashimoto, T. (2024). Observational
+scaling laws and the predictability of language model performance.
+NeurIPS 2024; arXiv:2405.10938.</li>
+<li>Trammell, P. and Korinek, A. (2023). Economic growth under
+transformative AI. NBER WP 31815.</li>
+<li>Varga, R. S. (2000). <em>Matrix Iterative Analysis</em>, 2nd
+ed. Springer.</li>
+<li>Whitfill, P. and Wu, C. (2025). Will compute bottlenecks prevent an
+intelligence explosion? arXiv:2507.23181.</li>
+</ul>
+<h1 id="appendix-replication">Appendix: replication</h1>
+<p>All numbers and figures are produced by
+<code>code/run_all.sh</code>:</p>
+<ol type="1">
+<li><code>fetch_data.sh</code> downloads the Epoch data.</li>
+<li><code>latent.py</code> fits the measurement model.</li>
+<li><code>estimate.py</code> builds the frontier series and runs the
+PPML and bootstrap.</li>
+<li><code>synth.py</code> runs the Monte Carlo study.</li>
+<li><code>figs.py</code> draws the figures.</li>
+</ol>
+<p>Intermediate outputs are in <code>data/</code>:
+<code>latent_capability.csv</code>, <code>frontier_monthly.csv</code>,
+<code>estimates.json</code> and <code>synthetic.json</code>. The
+software is Python 3 with NumPy, pandas, SciPy and Matplotlib. Runtime
+is under one minute.</p>
+</body>
+</html>
