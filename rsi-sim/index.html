@@ -227,6 +227,29 @@ details{margin-top:14px}summary{cursor:pointer;min-height:44px;display:flex;alig
 <p class="sm" id="cCt" style="margin-top:8px"></p></div>
 </div>
 <p class="sm mut" style="margin-top:14px">전력 추정: 훈련 100일, 칩 효율은 H100(1.4×10¹² FLOP/J)에서 칩 성능과 같은 속도(연 1.41배)로 좋아진다고 가정했습니다. Epoch는 단일 캠퍼스 1–5 GW를 현실적인 범위로 봅니다. 이 계산은 정리 H1의 장기 상한에서 나온 필요조건이며, 하드웨어 고정 시 초기 가속(S<sub>max</sub>)은 반영하지 않았습니다.</p>
+<h2 style="font-size:24px;margin-top:40px">전력 상한: 데이터센터 증설이 멈추면 성장률은 칩 효율 속도로 꺾인다</h2>
+<p>연산 속도 = 전력 × 에너지 효율(R = P·η)이므로, 전력이 상한 P<sub>max</sub>에 닿으면 그 뒤 연산량은 칩 효율만큼만 늘어납니다(정리 D1). 위의 격차 D, 알고리즘 속도, Δ, φ, λ 설정을 그대로 씁니다.</p>
+<div class="ctl">
+  <div><label for="pg">원하는 연산량 증가 (×/년) <output id="pgv"></output></label><input id="pg" type="range" min="0" max="1000"></div>
+  <div><label for="pe">칩 에너지 효율 향상 g<sub>η</sub> (×/년) <output id="pev"></output></label><input id="pe" type="range" min="0" max="1000"></div>
+  <div><label for="pm">훈련 1회 전력 상한 P<sub>max</sub> <output id="pmv"></output></label><input id="pm" type="range" min="0" max="1000"></div>
+</div>
+<div class="read" style="margin-top:14px">
+  <div class="hot"><b id="pY">–</b><span>전력 상한에 닿는 해</span></div>
+  <div><b id="pR">–</b><span>그 뒤 연산량 증가율 (= g<sub>η</sub>)</span></div>
+  <div><b id="pH">–</b><span id="pHl">인간 수준(격차 D) 도달</span></div>
+  <div><b id="pC">–</b><span id="pCl">상한 뒤 RSI로 Δ OOM 오르는 최소 기간</span></div>
+</div>
+<div class="hw">
+<div><h3>최대 훈련 규모 (FLOP, 로그 눈금)</h3><p class="sm mut" style="margin:0 0 6px">점선은 전력 상한이 없을 때, 주황선은 상한이 있을 때입니다. 가로선은 인간 수준에 필요한 하드웨어 연산량(알고리즘 몫을 뺀 값)입니다.</p>
+<div class="fig3" id="f7"><svg id="ch7"></svg><div class="tip" id="tip7"></div></div>
+<div class="legend"><span><i style="border-color:var(--acc)"></i>전력 상한 있음</span><span><i style="border-color:var(--ink);border-top-style:dashed"></i>상한 없음</span><span><i style="border-color:var(--g2);border-top-style:dotted"></i>인간 수준 기준선</span></div></div>
+<div><h3>필요 전력과 상한</h3><p class="sm mut" style="margin:0 0 6px">원하는 증가율을 유지하는 데 필요한 전력(점선)이 상한(가로선)을 넘는 순간부터 실제 전력은 상한에 묶입니다.</p>
+<div class="fig3"><svg id="ch8"></svg></div>
+<div class="legend"><span><i style="border-color:var(--acc)"></i>실제 사용 전력</span><span><i style="border-color:var(--ink);border-top-style:dashed"></i>필요 전력</span></div></div>
+</div>
+<p class="sm mut" style="margin-top:14px">2026년 최대 훈련은 약 40 MW(5×10²⁶ FLOP, 100일, H100 효율 1.4×10¹² FLOP/J)에서 시작합니다. 가동률과 냉각 부하를 넣으면 실제 전력은 2–3배 큽니다. 참고로 미국 전체 발전 설비는 약 1,300 GW입니다.</p>
+
 </div></section>
 <section class="band"><div class="wrap">
 <h2>대입한 경험적 추정치</h2>
@@ -547,7 +570,7 @@ function drawC6(){
   s+=`<circle cx="${X(C.tau)}" cy="${Y(reqC(C.tau))}" r="6" fill="var(--acc)" stroke="var(--bg)" stroke-width="2"/>`;
   ch6.innerHTML=s;
 }
-function call(){csync();drawC5();drawC6()}
+function call(){csync();drawC5();drawC6();if(typeof drawP==='function'&&ch7.clientWidth)drawP()}
 const f5=$('f5'),tip5=$('tip5');
 f5.addEventListener('pointermove',e=>{const b=f5.getBoundingClientRect(),k=ch5._g,x=e.clientX-b.left;if(!k||x<k.ml||x>k.W-k.mr){tip5.style.display='none';return}
   const y=Math.round(2027+(x-k.ml)/(k.W-k.ml-k.mr)*13),xh=$('xh5');xh.setAttribute('x1',k.X(y));xh.setAttribute('x2',k.X(y));xh.setAttribute('visibility','visible');
@@ -557,6 +580,56 @@ f5.addEventListener('pointerleave',()=>{tip5.style.display='none';const xh=$('xh
 [['cy','y'],['cd','D'],['ca','a'],['cr','R'],['ct','tau'],['cp','phi'],['cl','lam']].forEach(([id,k])=>$(id).addEventListener('input',e=>{C[k]=+e.target.value;call()}));
 $('csc').addEventListener('click',e=>{const b=e.target.closest('button');if(b){C.g=+b.dataset.g;call()}});
 csync();const roC5=new ResizeObserver(drawC5);roC5.observe(ch5);const roC6=new ResizeObserver(drawC6);roC6.observe(ch6);
+
+const PW={G:4.3,ge:1.41,Pm:10e9},P0=E0/8.64e6/1.4e12,YE=2045;
+const PGr=[1.5,8],PEr=[1.05,4],PMr=[0.3e9,2000e9];
+function ptraj(){const out=[];let cap=null;for(let y=NOW;y<=YE+1e-9;y+=0.05){const t=y-NOW,need=P0*Math.pow(PW.G/PW.ge,t),P=Math.min(need,PW.Pm);if(cap==null&&need>=PW.Pm)cap=y;
+  const Ed=E0*Math.pow(PW.G,t),Ea=P*8.64e6*1.4e12*Math.pow(PW.ge,t);out.push([y,need,P,Ed,Ea])}return{out,cap}}
+function hitYear(tr,col){const thr=E0*Math.pow(10,0);for(const r of tr){const t=r[0]-NOW;if(Math.log10(r[col]/E0)+C.a*t>=C.D)return r[0]}return null}
+function psync(){
+  $('pg').value=Math.round(lg(PW.G,...PGr)*1000);$('pgv').textContent=PW.G.toFixed(2)+'×';
+  $('pe').value=Math.round(lg(PW.ge,...PEr)*1000);$('pev').textContent=PW.ge.toFixed(2)+'×';
+  $('pm').value=Math.round(lg(PW.Pm,...PMr)*1000);$('pmv').textContent=fW(PW.Pm);
+  const{out,cap}=ptraj();
+  $('pY').textContent=PW.G<=PW.ge?'닿지 않음':cap==null?YE+'년 이후':cap<=NOW+0.01?'이미 초과':cap.toFixed(1)+'년';
+  $('pR').textContent=PW.G<=PW.ge?fx(PW.G)+'/년':fx(PW.ge)+'/년';
+  const hA=hitYear(out,4),hD=hitYear(out,3);
+  $('pH').textContent=hA?hA.toFixed(1)+'년':YE+'년 이후';$('pHl').textContent='인간 수준(D='+C.D+') 도달 · 상한 없으면 '+(hD?hD.toFixed(1)+'년':YE+'년 이후');
+  const tau=PW.ge>1?(1-C.phi)*C.R*Math.LN10/(C.lam*Math.log(PW.ge)):Infinity;
+  $('pC').textContent=tau===Infinity?'무한대':tau.toFixed(1)+'년';$('pCl').textContent='상한 뒤 RSI로 Δ='+C.R+' OOM 오르는 최소 기간 (σ<1 가정)';
+  return{out,cap}
+}
+const ch7=$('ch7'),ch8=$('ch8');let PT=null;
+function drawP(){
+  const r=psync();PT=r.out;
+  {const W=ch7.clientWidth,H=ch7.clientHeight,ml=40,mr=12,mt=14,mb=30,lo=26,hi=36,X=y=>ml+(y-NOW)/(YE-NOW)*(W-ml-mr),Y=v=>mt+(1-(Math.min(Math.max(Math.log10(v),lo),hi)-lo)/(hi-lo))*(H-mt-mb);
+    let s='';for(let v=lo;v<=hi;v+=2)s+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(10**v)}" y2="${Y(10**v)}" stroke="var(--line)"/><text x="${ml-8}" y="${Y(10**v)+4}" text-anchor="end" font-size="12" fill="var(--mut)">10^${v}</text>`;
+    s+=[2026,2030,2035,2040,2045].map(y=>`<text x="${X(y)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--mut)">${y}</text>`).join('');
+    if(r.cap&&r.cap>NOW)s+=`<line x1="${X(r.cap)}" x2="${X(r.cap)}" y1="${mt}" y2="${H-mb}" stroke="var(--mut)" stroke-dasharray="2 3"/><text x="${X(r.cap)+5}" y="${mt+12}" font-size="12" fill="var(--ink)" paint-order="stroke" stroke="var(--bg)" stroke-width="4">전력 상한 ${r.cap.toFixed(1)}</text>`;
+    const thr=y=>E0*Math.pow(10,C.D-C.a*(y-NOW));
+    s+=`<polyline fill="none" stroke="var(--g2)" stroke-width="1.5" stroke-dasharray="1 4" stroke-linecap="round" points="${PT.filter(q=>{const L=Math.log10(thr(q[0]));return L>=lo-0.01&&L<=hi+0.01}).map(q=>X(q[0]).toFixed(1)+','+Y(thr(q[0])).toFixed(1)).join(' ')}"/>`;
+    s+=`<polyline fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="6 4" points="${PT.filter(q=>{const L=Math.log10(q[3]);return L>=lo-0.01&&L<=hi+0.01}).map(q=>X(q[0]).toFixed(1)+','+Y(q[3]).toFixed(1)).join(' ')}"/>`;
+    s+=`<polyline fill="none" stroke="var(--acc)" stroke-width="3" points="${PT.filter(q=>{const L=Math.log10(q[4]);return L>=lo-0.01&&L<=hi+0.01}).map(q=>X(q[0]).toFixed(1)+','+Y(q[4]).toFixed(1)).join(' ')}"/>`;
+    s+=`<line id="xh7" x1="0" x2="0" y1="${mt}" y2="${H-mb}" stroke="var(--mut)" visibility="hidden"/>`;ch7.innerHTML=s;ch7._g={X,ml,mr,W};}
+  {const W=ch8.clientWidth,H=ch8.clientHeight,ml=52,mr=12,mt=14,mb=30,lo=7,hi=13,X=y=>ml+(y-NOW)/(YE-NOW)*(W-ml-mr),Y=v=>mt+(1-(Math.min(Math.max(Math.log10(v),lo),hi)-lo)/(hi-lo))*(H-mt-mb);
+    let s='';[[1e7,'10 MW'],[1e8,'100 MW'],[1e9,'1 GW'],[1e10,'10 GW'],[1e11,'100 GW'],[1e12,'1 TW'],[1e13,'10 TW']].forEach(([v,t])=>{s+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${ml-8}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="var(--mut)">${t}</text>`});
+    s+=[2026,2030,2035,2040,2045].map(y=>`<text x="${X(y)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--mut)">${y}</text>`).join('');
+    s+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(1.3e12)}" y2="${Y(1.3e12)}" stroke="var(--g2)" stroke-dasharray="1 4" stroke-linecap="round" stroke-width="1.5"/><text x="${ml+6}" y="${Y(1.3e12)-6}" font-size="12" fill="var(--mut)" paint-order="stroke" stroke="var(--bg)" stroke-width="4">미국 전체 발전 설비</text>`;
+    s+=`<polyline fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="6 4" points="${PT.filter(q=>{const L=Math.log10(q[1]);return L>=lo-0.01&&L<=hi+0.01}).map(q=>X(q[0]).toFixed(1)+','+Y(q[1]).toFixed(1)).join(' ')}"/>`;
+    s+=`<polyline fill="none" stroke="var(--acc)" stroke-width="3" points="${PT.filter(q=>{const L=Math.log10(q[2]);return L>=lo-0.01&&L<=hi+0.01}).map(q=>X(q[0]).toFixed(1)+','+Y(q[2]).toFixed(1)).join(' ')}"/>`;
+    s+=`<text x="${W-mr-4}" y="${Y(PW.Pm)+16}" text-anchor="end" font-size="12" font-weight="700" fill="var(--ink)" paint-order="stroke" stroke="var(--bg)" stroke-width="4">상한 ${fW(PW.Pm)}</text>`;ch8.innerHTML=s;}
+}
+const f7=$('f7'),tip7=$('tip7');
+f7.addEventListener('pointermove',e=>{const b=f7.getBoundingClientRect(),k=ch7._g,x=e.clientX-b.left;if(!k||!PT||x<k.ml||x>k.W-k.mr){tip7.style.display='none';return}
+  const y=NOW+(x-k.ml)/(k.W-k.ml-k.mr)*(YE-NOW);let q=PT[0];for(const r of PT){if(r[0]>y)break;q=r}
+  const xh=$('xh7');xh.setAttribute('x1',x);xh.setAttribute('x2',x);xh.setAttribute('visibility','visible');
+  tip7.innerHTML=`<strong>${q[0].toFixed(1)}년</strong><br>상한 있음 10^${Math.log10(q[4]).toFixed(1)} FLOP<br>상한 없음 10^${Math.log10(q[3]).toFixed(1)} FLOP<br>전력 ${fW(q[2])}${q[1]>q[2]?' (필요 '+fW(q[1])+')':''}`;
+  tip7.style.display='block';tip7.style.left=Math.min(Math.max(0,x+14),b.width-tip7.offsetWidth)+'px';tip7.style.top=Math.max(0,e.clientY-b.top-40)+'px'});
+f7.addEventListener('pointerleave',()=>{tip7.style.display='none';const xh=$('xh7');if(xh)xh.setAttribute('visibility','hidden')});
+$('pg').addEventListener('input',e=>{PW.G=+ex(e.target.value/1000,...PGr).toFixed(2);drawP()});
+$('pe').addEventListener('input',e=>{PW.ge=+ex(e.target.value/1000,...PEr).toFixed(2);drawP()});
+$('pm').addEventListener('input',e=>{PW.Pm=ex(e.target.value/1000,...PMr);drawP()});
+const roP7=new ResizeObserver(drawP);roP7.observe(ch7);const roP8=new ResizeObserver(drawP);roP8.observe(ch8);
 }
 </script>
 </body>
