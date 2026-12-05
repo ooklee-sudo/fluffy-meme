@@ -5,7 +5,7 @@
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="[Author name and affiliation]" />
-  <title>RSI coupling paper draft</title>
+  <title>Coupled Capability Growth, Compute Bottlenecks, and Surpassing Human Level in Every Dimension: Theory and a First Estimate of the Cross-Capability Coupling Matrix</title>
   <style>
     html {
       color: #1a1a1a;
@@ -163,22 +163,22 @@
       vertical-align: middle;
     }
   </style>
-  <style>
-  :root{color-scheme:light dark;--bg:light-dark(#ffffff,#16171a);--ink:light-dark(#1f2328,#e6e7e9);--mut:light-dark(#5b6067,#a0a4aa);--line:light-dark(#e3e5e8,#2c2e33)}
-  :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-  *{box-sizing:border-box;min-width:0}
-  body{margin:0 auto;max-width:860px;padding:40px max(5vw,16px) 80px;background:var(--bg);color:var(--ink);font:17px/1.65 "Source Serif 4",Georgia,serif;overflow-x:clip}
-  h1.title{font:700 clamp(26px,3.6vw,36px)/1.15 "Source Sans 3",system-ui,sans-serif;text-wrap:balance;margin:0 0 10px}
-  .author,.date{color:var(--mut);margin:0;font-family:"Source Sans 3",system-ui,sans-serif}
-  h1{font:700 24px/1.2 "Source Sans 3",system-ui,sans-serif;margin:44px 0 12px;border-top:1px solid var(--line);padding-top:22px}
-  h2{font:700 19px/1.3 "Source Sans 3",system-ui,sans-serif;margin:30px 0 8px}
-  figure{margin:24px 0}img{max-width:100%;height:auto;display:block;background:#fff;border-radius:4px}figcaption{display:none}
-  table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0;display:block;overflow-x:auto}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
-  td:nth-child(n+2),th:nth-child(n+2){text-align:right}
-  code{font-size:14px;overflow-wrap:anywhere}mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
-  a{color:inherit;text-decoration-color:#257de0}
-  </style>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;700&family=Source+Serif+4:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+    :root{color-scheme:light dark;--bg:light-dark(#ffffff,#16171a);--ink:light-dark(#1f2328,#e6e7e9);--mut:light-dark(#5b6067,#a0a4aa);--line:light-dark(#e3e5e8,#2c2e33)}
+    :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+    *{box-sizing:border-box;min-width:0}
+    body{margin:0 auto;max-width:860px;padding:40px max(5vw,16px) 80px;background:var(--bg);color:var(--ink);font:17px/1.65 "Source Serif 4",Georgia,serif;overflow-x:clip}
+    h1.title{font:700 clamp(26px,3.6vw,36px)/1.15 "Source Sans 3",system-ui,sans-serif;text-wrap:balance;margin:0 0 10px}
+    .author,.date{color:var(--mut);margin:0;font-family:"Source Sans 3",system-ui,sans-serif}
+    h1{font:700 24px/1.2 "Source Sans 3",system-ui,sans-serif;margin:44px 0 12px;border-top:1px solid var(--line);padding-top:22px}
+    h2{font:700 19px/1.3 "Source Sans 3",system-ui,sans-serif;margin:30px 0 8px}
+    figure{margin:24px 0}img{max-width:100%;height:auto;display:block;background:#fff;border-radius:4px}figcaption{display:none}
+    table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0;display:block;overflow-x:auto}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+    td:nth-child(n+2),th:nth-child(n+2){text-align:right}
+    code{font-size:14px;overflow-wrap:anywhere}mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+    a{color:inherit;text-decoration-color:#257de0}
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;700&family=Source+Serif+4:wght@400;700&display=swap" rel="stylesheet">
   <script
   src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"
   type="text/javascript"></script>
@@ -230,9 +230,22 @@ interval 0.99–1.30). The clearest spillover runs from coding to agentic
 capability (0.44; 0.02–0.53). A Monte Carlo study, however, shows that
 with 28 months of data the estimator cannot distinguish explosive
 spillovers from a common exogenous acceleration such as compute growth.
-Separating the two requires roughly five to ten years of frontier data.
-The present estimates are therefore a demonstration of the method and a
-power analysis, not evidence of an intelligence explosion.</p>
+Separating the two from frontier series alone requires roughly five to
+ten years of data. We then implement two remedies. First, a hierarchical
+Bayesian state-space model estimates measurement and dynamics jointly
+from all 3,824 observations. We show that an entry-wise diffuse prior on
+the coupling matrix puts 99.99% of its mass on explosion, and we use an
+eigenvalue-neutral prior instead. With it, the posterior probability
+that the dominant eigenvalue exceeds one is 0.83 at the industry level
+(prior 0.48). Second, a ten-lab panel with month effects absorbs any
+common trend and identifies the own-model feedback loop from cross-lab
+differences. In this panel the posterior for the explosion criterion
+stays at the prior (0.45). A positive coding→agentic coupling remains
+(0.51; 0.10–0.97). On synthetic data the panel model recovers a true
+coupling of this kind, but it also shows that lab-specific acceleration
+the model cannot see biases couplings toward explosion. The estimates
+are a demonstration of the method and an account of what current data
+can and cannot identify, not evidence of an intelligence explosion.</p>
 <p><strong>국문 초록.</strong> 본 연구는 AI의 재귀적 자기개선을 서로의
 성장률에 영향을 주는 능력 <em>벡터</em>의 동역학으로 모형화한다. 이
 모형에서 각 능력의 성장은 연산량과, AI 능력에 비례해 커지는 AI 연구
@@ -258,9 +271,21 @@ class="math inline">\((I-\bar A)^{-1}\lambda\kappa\)</span>로 성장한다.
 class="math inline">\(\bar A\)</span>의 지배 고윳값 추정치는 1.24(90%
 구간 0.99–1.30)이고, 가장 뚜렷한 파급은 코딩에서 에이전트 능력으로 가는
 경로(0.44; 0.02–0.53)다. 그러나 몬테카를로 실험 결과, 28개월 자료로는
-폭발적 파급과 공통 외생 가속(예: 연산량 증가)을 구분할 수 없고, 둘을
-구분하려면 5–10년치 자료가 필요하다. 따라서 이번 추정은 방법론 시연이자
-검정력 분석이며, 지능 폭발의 증거가 아니다.</p>
+폭발적 파급과 공통 외생 가속(예: 연산량 증가)을 구분할 수 없고, 프런티어
+시계열만으로 둘을 구분하려면 5–10년치 자료가 필요하다. 이를 보완하기
+위해 두 가지 방법을 적용했다. 첫째, 측정과 동역학을 함께 추정하는 계층
+베이지안 상태공간 모형에 관측치 3,824개 전부를 사용했다. 이때 결합
+행렬의 원소별 산만(diffuse) 사전분포가 폭발에 99.99%의 사전확률을
+부여한다는 점을 보이고, 고윳값 중립 사전분포를 대신 사용했다. 그 결과
+산업 수준에서 지배 고윳값이 1을 넘을 사후확률은 0.83이다(사전 0.48).
+둘째, 10개 연구소 패널에 월 고정효과를 넣어 모든 공통 추세를 흡수하고,
+연구소 간 차이로 자기 모델 피드백을 식별했다. 이 경우 폭발 판정의
+사후확률은 사전과 같은 0.45로 남는다. 코딩→에이전트 결합(0.51;
+0.10–0.97)은 여전히 양이다. 모의 자료 검증에서 패널 모형은 실제로
+존재하는 결합을 복원했다. 그러나 모형이 관측하지 못하는 연구소별 가속이
+있으면 결합 추정치가 폭발 방향으로 치우친다는 점도 확인했다. 따라서 이번
+추정은 방법론 시연이자 현재 자료로 무엇을 식별할 수 있고 없는지에 대한
+분석이며, 지능 폭발의 증거가 아니다.</p>
 <p><em>Disclosure.</em> The analysis, code and first draft were produced
 with the assistance of an AI system (Claude). The author is responsible
 for verifying every derivation, number and citation before
@@ -337,8 +362,14 @@ and Hashimoto, 2024), factor analysis (Burnell et al., 2023),
 unidimensional item-response models such as the Epoch Capabilities Index
 (Ho et al., 2025), or multidimensional item-response models with
 per-axis trend extrapolation. We also show, by simulation, that current
-data are too short to identify the explosion criterion. That negative
-result is as important as the point estimates.</p>
+frontier data are too short to identify the explosion criterion. That
+negative result is as important as the point estimates. We then take two
+steps toward identification. The first is a hierarchical Bayesian
+state-space model that uses every release and propagates measurement
+error (Section 9). Along the way we show that entry-wise diffuse priors
+on coupling matrices are strongly informative about their spectral
+radius. The second is a lab panel whose month effects absorb any common
+trend (Section 10).</p>
 <h1 id="related-literature">2. Related literature</h1>
 <p><em>Growth theory with AI.</em> Aghion, Jones and Jones (2019)
 analyse automation in task-based growth models. They show that Baumol
@@ -894,8 +925,404 @@ five dimensions that do not interact but share an accelerating input.
 The data are informative against a stable network with sizeable
 spillovers, and little else. The positive coding→agentic coefficient is
 suggestive, but its false-positive rate at this sample length is too
-high to treat it as evidence.</p>
-<h1 id="discussion-and-limitations">9. Discussion and limitations</h1>
+high to treat it as evidence. Sections 9 and 10 take two steps toward
+identification without waiting a decade.</p>
+<h1 id="remedy-1-a-hierarchical-bayesian-state-space-model">9. Remedy 1:
+a hierarchical Bayesian state-space model</h1>
+<p>The two-step estimator of Section 6 has three weaknesses. It discards
+every release that does not set a new frontier. Its running-maximum
+series are step functions with many zero increments. Its bootstrap
+treats the latent capabilities as data, so measurement error does not
+reach the interval for <span class="math inline">\(B\)</span>. We
+therefore estimate measurement and dynamics jointly.</p>
+<p><strong>Model.</strong> Let <span class="math inline">\(l\)</span>
+index the producer of a model; in this section there is one producer,
+the industry. The latent <em>capability stock</em> <span
+class="math inline">\(u_{l,t}\in\mathbb R^5\)</span> is continuous and
+evolves monthly as the discrete-time analogue of (5), <span
+class="math display">\[u_{l,t+1}=u_{l,t}+g_{l,t},\qquad \ln
+g_{l,t,i}=c_i+\gamma_{l,i}+\tau_{t,i}+\sum_j B_{ij}u_{l,t,j}+\lambda_i
+k_{l,t}+s_i\varepsilon_{l,t,i},\tag{6}\]</span> with <span
+class="math inline">\(\varepsilon\sim N(0,1)\)</span>. A model <span
+class="math inline">\(m\)</span> released by producer <span
+class="math inline">\(l(m)\)</span> in month <span
+class="math inline">\(t(m)\)</span> has capability <span
+class="math inline">\(\vartheta_{m,d}=u_{l(m),t(m),d}-\delta_{m,d}\)</span>
+with <span
+class="math inline">\(\delta_{m,d}\sim\text{Exponential}\)</span> (mean
+<span class="math inline">\(\mu_d\)</span>). Released models therefore
+sit at or below the stock, and the stock is their upper envelope. Each
+observed logit score is <span class="math display">\[y_{mb}\sim
+N\big(a_b\,\vartheta_{m,d(b)}+c_b,\;\sigma^2_{d(b)}\big).\]</span> All
+3,824 model–benchmark observations from January 2024 to November 2026
+enter, not only frontier-setting ones. The benchmark parameters <span
+class="math inline">\(a_b,c_b\)</span> have informative priors centred
+on the first-stage estimates (log-scale s.d. 0.25 for <span
+class="math inline">\(a_b\)</span>, s.d. 0.5 for <span
+class="math inline">\(c_b\)</span>). These priors fix the units of <span
+class="math inline">\(\vartheta\)</span> to those of Section 5, which is
+harmless for the sign of the explosion criterion by Proposition 5(b). In
+the industry version, <span
+class="math inline">\(\gamma\equiv0\)</span>, <span
+class="math inline">\(k\equiv0\)</span> and <span
+class="math inline">\(\tau_{t,i}=\kappa_i t\)</span>, the linear trend
+of Section 6. We sample with the No-U-Turn sampler in NumPyro: four
+chains, 1,000 warm-up and 1,000 retained draws each. Monthly
+innovations, the initial state and the gap scale are non-centred.</p>
+<p><strong>A lesson about priors.</strong> A prior that is diffuse entry
+by entry is not diffuse about the explosion criterion. Take <span
+class="math inline">\(B_{ii}\sim N(0,0.5^2)\)</span> and <span
+class="math inline">\(B_{ij}\sim\text{HalfNormal}(0.3)\)</span> for
+<span class="math inline">\(i\ne j\)</span>, a natural “weakly
+informative” Metzler prior. In five dimensions it implies <span
+class="math inline">\(P(\rho&gt;1)=0.9999\)</span>, with a prior 90%
+interval for <span class="math inline">\(\rho\)</span> of 1.62–2.59. The
+reason is that the Perron root of a non-negative matrix rises with every
+off-diagonal entry. With 20 non-negative couplings, even small ones add
+up. Our baseline is therefore an <em>eigenvalue-neutral</em>
+hierarchical prior: <span
+class="math display">\[B_{ii}=m+0.15\,z_i,\quad m\sim
+N(-0.33,0.3^2);\qquad B_{ij}=s_{\text{off}}\,|z_{ij}|,\quad
+s_{\text{off}}\sim\text{HalfNormal}(0.1).\]</span> It implies <span
+class="math inline">\(P(\rho&gt;1)=0.48\)</span> (90% prior interval
+0.43–1.58) and <span
+class="math inline">\(P(B_{\text{agentic},\text{coding}}&gt;0.05)=0.41\)</span>.
+The shared scale <span class="math inline">\(s_{\text{off}}\)</span>
+lets the data decide whether couplings are generally large or small. We
+report the diffuse prior as a sensitivity check. Throughout, “<span
+class="math inline">\(\rho\)</span>” denotes <span
+class="math inline">\(1+\alpha(B)\)</span>, the largest real eigenvalue
+of <span class="math inline">\(I+B\)</span>. It equals <span
+class="math inline">\(\rho(\bar A)\)</span> whenever <span
+class="math inline">\(B_{ii}&gt;-1\)</span> and has the right sign in
+all cases.</p>
+<p><strong>Results.</strong> Table 2 summarises the posterior.
+“Industry” is the industry-frontier model with a linear trend; “lab
+panel” is the model of Section 10.4, with month effects and own compute.
+Under the neutral prior, the industry-level posterior median of <span
+class="math inline">\(\rho\)</span> is 1.17 (90% credible interval
+0.88–1.47). The data move <span
+class="math inline">\(P(\rho&gt;1)\)</span> from 0.48 to 0.83. That is
+the same direction as the PPML estimate but weaker, because measurement
+uncertainty now propagates. The coding→agentic coupling is 0.10
+(0.01–0.38), with <span class="math inline">\(P(&gt;0.05)=0.71\)</span>
+against a prior 0.41. Under the diffuse prior the posterior is 1.59
+(1.29–1.93). The data pull the eigenvalue down from the prior median of
+2.09, but the prior still decides whether it exceeds one. All chains mix
+(<span class="math inline">\(\hat R\le1.04\)</span>, minimum effective
+sample size 266 for any entry of <span class="math inline">\(B\)</span>;
+10 and 37 divergent transitions out of 4,000 under the neutral and
+diffuse priors).</p>
+<p><strong>Table 2.</strong> Hierarchical Bayesian estimates (posterior
+medians, 90% credible intervals; c→a = coding→agentic).</p>
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 15%" />
+<col style="width: 15%" />
+<col style="width: 15%" />
+<col style="width: 15%" />
+<col style="width: 15%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Model</th>
+<th>Prior</th>
+<th style="text-align: right;">Prior <span
+class="math inline">\(P(\rho&gt;1)\)</span></th>
+<th style="text-align: right;"><span
+class="math inline">\(\rho\)</span></th>
+<th style="text-align: right;"><span
+class="math inline">\(P(\rho&gt;1)\)</span></th>
+<th style="text-align: right;">c→a</th>
+<th style="text-align: right;"><span
+class="math inline">\(P(\text{c→a}&gt;0.05)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Industry</td>
+<td>neutral</td>
+<td style="text-align: right;">0.48</td>
+<td style="text-align: right;">1.17 (0.88–1.47)</td>
+<td style="text-align: right;">0.83</td>
+<td style="text-align: right;">0.10 (0.01–0.38)</td>
+<td style="text-align: right;">0.71</td>
+</tr>
+<tr class="even">
+<td>Industry</td>
+<td>diffuse</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">1.59 (1.29–1.93)</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">0.22 (0.03–0.58)</td>
+<td style="text-align: right;">0.90</td>
+</tr>
+<tr class="odd">
+<td>Lab panel</td>
+<td>neutral</td>
+<td style="text-align: right;">0.48</td>
+<td style="text-align: right;">0.98 (0.75–1.20)</td>
+<td style="text-align: right;">0.45</td>
+<td style="text-align: right;">0.51 (0.10–0.97)</td>
+<td style="text-align: right;">0.98</td>
+</tr>
+<tr class="even">
+<td>Lab panel</td>
+<td>diffuse</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">1.10 (0.90–1.29)</td>
+<td style="text-align: right;">0.80</td>
+<td style="text-align: right;">0.42 (0.09–0.81)</td>
+<td style="text-align: right;">0.98</td>
+</tr>
+</tbody>
+</table>
+<p>Taking the posterior at face value would be premature. Section 8
+showed that, at this sample length, a common trend can masquerade as
+spillovers in the frontier data. The Bayesian model does not change what
+the data contain; it only propagates uncertainty correctly. Section 10.4
+checks it on synthetic data.</p>
+<h1 id="remedy-2-cross-lab-variation">10. Remedy 2: cross-lab
+variation</h1>
+<h2 id="identification">10.1 Identification</h2>
+<p>Recursive self-improvement, as modelled in Section 3, is a
+<em>within-producer</em> loop. A lab’s research labour is <span
+class="math inline">\(L_l=x_{1,l}K_l\)</span>: its <em>own</em> models
+running on its <em>own</em> compute. A common shock moves every lab in
+the same month. Examples are industry-wide compute growth, a published
+algorithmic advance, or the saturation of a benchmark. The panel
+analogue of (5) is <span class="math display">\[\ln\dot
+u_{l,i}(t)=\gamma_{l,i}+\tau_{i}(t)+\big((\bar
+A-I)u_l(t)\big)_i+\lambda_i\ln K_l(t).\tag{7}\]</span> The
+month-by-dimension effects <span
+class="math inline">\(\tau_i(t)\)</span> absorb <em>any</em> common
+path, linear or not, including diffusion of capability across labs. The
+lab effects <span class="math inline">\(\gamma_{l,i}\)</span> absorb
+permanent differences in research productivity, and own compute enters
+directly. <span class="math inline">\(B=\bar A-I\)</span> is then
+identified only from <em>cross-lab differences within a month</em>. If
+lab X is ahead of lab Y in coding this month, does X’s agentic
+capability grow faster over the next months than Y’s, holding their
+compute fixed? A pure common trend cannot produce that pattern; an
+own-model feedback loop does. The price is that cross-lab diffusion,
+which may be important, is absorbed into <span
+class="math inline">\(\tau\)</span> and not estimated. <span
+class="math inline">\(B\)</span> in (7) is the own-model channel, which
+is the one the RSI argument is about.</p>
+<h2 id="data">10.2 Data</h2>
+<p>We assign models to ten labs: OpenAI, Anthropic, Google DeepMind,
+Alibaba, DeepSeek, Meta AI, xAI, Mistral AI, Moonshot and Z.ai. The
+window is January 2024 to November 2026 (35 months). Lab compute <span
+class="math inline">\(k_{l,t}\)</span> is <span
+class="math inline">\(\log_{10}\)</span> of the largest training run the
+lab had published by month <span class="math inline">\(t\)</span>, from
+Epoch’s notable-models database. Coverage is uneven. For example,
+Anthropic’s last estimated training run in the database is from February
+2025, so its series is flat afterwards. Lab compute is therefore
+measured with substantial error, a point we return to below. In the
+frequentist version we use lab-level running-maximum frontiers. Only
+seven labs are observed in all five dimensions for long enough, which
+leaves 114 lab-month rows. The Bayesian version uses every release of
+the ten labs (3,544 observations on 743 models). It treats unobserved
+lab-dimension-months as latent.</p>
+<h2 id="two-way-fixed-effects-ppml">10.3 Two-way fixed-effects PPML</h2>
+<p>Estimating (7) by PPML with lab and month fixed effects gives own
+coefficients from <span class="math inline">\(-1.0\)</span> to <span
+class="math inline">\(-2.4\)</span> and <span
+class="math inline">\(\hat\rho=-0.06\)</span> (block-bootstrap interval
+<span class="math inline">\(-0.39\)</span> to <span
+class="math inline">\(0.84\)</span>). The coding→agentic coefficient is
+at the Metzler bound of zero (0–0.39). Taken literally, the network is
+far from explosive. The Monte Carlo study in Figure 5 shows why this is
+not informative either. The simulation has ten labs with lab-specific
+compute paths, a common accelerating trend under N, and the same
+release-and-measurement process as before. Fixed effects with lagged
+levels in a short panel are biased downward (the Nickell bias), and
+running-maximum frontiers make it worse. Under the explosive world S,
+the estimator reports <span class="math inline">\(\rho&gt;1\)</span> in
+only 25% of samples at 35 months. Under the stable world M (<span
+class="math inline">\(\rho=0.97\)</span>) its mean is <span
+class="math inline">\(-0.02\)</span>. It never produces a false
+explosion under N, but it rarely detects a true one. For the
+coding→agentic coefficient the two-way design halves the false-positive
+rate relative to the pooled estimator: under N it falls from 0.60 to
+0.40 at 35 months and from 0.40 to 0.15 at 60 months. Detection under M
+is 0.53 at 35 months and 0.95 at 120 months. (At 120 months the
+common-trend paths of N reach the simulator’s numerical cap, so that
+cell is not reported.) The panel design attacks the right confound, but
+the frequentist estimator has too little power at current sample
+lengths.</p>
+<figure>
+<img src="figs/fig5_panel_mc.png"
+alt="Monte Carlo: pooled versus lab-panel estimator." />
+<figcaption aria-hidden="true">Monte Carlo: pooled versus lab-panel
+estimator.</figcaption>
+</figure>
+<h2 id="bayesian-lab-panel">10.4 Bayesian lab panel</h2>
+<p>The hierarchical model of Section 9 extends directly to (7). Each lab
+has its own capability stock and shares <span
+class="math inline">\(B\)</span>, <span class="math inline">\(c\)</span>
+and month effects <span class="math inline">\(\tau_{t,i}\)</span>, which
+follow a Gaussian random walk per dimension. Lab effects <span
+class="math inline">\(\gamma_{l,i}\sim N(0,s_\gamma^2)\)</span> are
+partially pooled. Because the latent stock is continuous, the model
+avoids both the running maximum and the requirement that every dimension
+be observed. Sampling is clean (no divergences, <span
+class="math inline">\(\hat R\le1.01\)</span>, minimum effective sample
+size 562).</p>
+<p>Once common month effects are removed, the posterior for the
+explosion criterion is essentially the prior (Figure 4): <span
+class="math inline">\(\rho=0.98\)</span> (0.75–1.20) and <span
+class="math inline">\(P(\rho&gt;1)=0.45\)</span>, against a prior 0.48.
+The industry-level evidence for <span
+class="math inline">\(\rho&gt;1\)</span> therefore came from the common
+time path, which is exactly the source the identification argument says
+to distrust. The coupling pattern does change. Every off-diagonal
+coefficient is between 0.19 and 0.51 with posterior <span
+class="math inline">\(P(&gt;0.05)\)</span> of 0.87–0.98, and own
+coefficients are near <span class="math inline">\(-1.2\)</span>. The
+largest coupling is still coding→agentic (0.51; 0.10–0.97). Read
+literally, labs that are ahead in any dimension grow faster in all
+others, while strong own-dimension mean reversion keeps the network near
+critical. The own-compute coefficients <span
+class="math inline">\(\lambda_i\)</span> are all close to zero with wide
+intervals (90% intervals within <span
+class="math inline">\(-0.20\)</span> to <span
+class="math inline">\(0.40\)</span>), consistent with the measurement
+problems in <span class="math inline">\(k_{l,t}\)</span>.</p>
+<figure>
+<img src="figs/fig4_posterior.png"
+alt="Prior and posterior of the explosion criterion." />
+<figcaption aria-hidden="true">Prior and posterior of the explosion
+criterion.</figcaption>
+</figure>
+<p><strong>Simulation check.</strong> We refit both Bayesian models to
+synthetic benchmark-level data. The synthetic data have the real labs’
+release counts, real benchmark loadings and logit noise of s.d. 0.5, and
+they are generated from the lab-level DGPs of Section 10.3. There is one
+data set per world, so this is a check of the whole pipeline, not a
+calibration study. Table 3 gives the results.</p>
+<p><strong>Table 3.</strong> Bayesian simulation check (one synthetic
+data set per world, neutral prior; posterior medians, 90% intervals; c→a
+= coding→agentic). Truth: N has no spillovers (<span
+class="math inline">\(\rho=0.93\)</span>, c→a <span
+class="math inline">\(=0\)</span>); M is stable (<span
+class="math inline">\(\rho=0.97\)</span>, c→a <span
+class="math inline">\(=0.47\)</span>); S is explosive (<span
+class="math inline">\(\rho=1.30\)</span>, c→a <span
+class="math inline">\(=0.47\)</span>).</p>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 18%" />
+<col style="width: 18%" />
+<col style="width: 18%" />
+<col style="width: 18%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>World</th>
+<th>Model</th>
+<th style="text-align: right;"><span
+class="math inline">\(\rho\)</span></th>
+<th style="text-align: right;"><span
+class="math inline">\(P(\rho&gt;1)\)</span></th>
+<th style="text-align: right;">c→a</th>
+<th style="text-align: right;"><span
+class="math inline">\(P(\text{c→a}&gt;0.05)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>N</td>
+<td>industry</td>
+<td style="text-align: right;">1.01 (0.84–1.20)</td>
+<td style="text-align: right;">0.52</td>
+<td style="text-align: right;">0.08 (0.01–0.27)</td>
+<td style="text-align: right;">0.64</td>
+</tr>
+<tr class="even">
+<td>N</td>
+<td>lab panel</td>
+<td style="text-align: right;">1.09 (0.97–1.20)</td>
+<td style="text-align: right;">0.91</td>
+<td style="text-align: right;">0.12 (0.03–0.25)</td>
+<td style="text-align: right;">0.87</td>
+</tr>
+<tr class="odd">
+<td>N, no compute</td>
+<td>lab panel</td>
+<td style="text-align: right;">1.15 (1.02–1.26)</td>
+<td style="text-align: right;">0.97</td>
+<td style="text-align: right;">0.15 (0.04–0.30)</td>
+<td style="text-align: right;">0.92</td>
+</tr>
+<tr class="even">
+<td>M</td>
+<td>industry</td>
+<td style="text-align: right;">0.93 (0.74–1.15)</td>
+<td style="text-align: right;">0.29</td>
+<td style="text-align: right;">0.08 (0.01–0.34)</td>
+<td style="text-align: right;">0.65</td>
+</tr>
+<tr class="odd">
+<td>M</td>
+<td>lab panel</td>
+<td style="text-align: right;">0.98 (0.88–1.07)</td>
+<td style="text-align: right;">0.33</td>
+<td style="text-align: right;">0.35 (0.15–0.58)</td>
+<td style="text-align: right;">1.00</td>
+</tr>
+<tr class="even">
+<td>S</td>
+<td>industry</td>
+<td style="text-align: right;">1.79 (1.65–2.02)<span
+class="math inline">\(^\dagger\)</span></td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">0.13 (0.04–0.32)</td>
+<td style="text-align: right;">0.92</td>
+</tr>
+<tr class="odd">
+<td>S</td>
+<td>lab panel</td>
+<td style="text-align: right;">1.90 (1.80–2.08)<span
+class="math inline">\(^\dagger\)</span></td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">0.54 (0.23–0.82)</td>
+<td style="text-align: right;">1.00</td>
+</tr>
+</tbody>
+</table>
+<p><span class="math inline">\(^\dagger\)</span> Chains did not converge
+(<span class="math inline">\(\hat R\)</span> of 2.0 and 3.1). Explosive
+synthetic paths create a difficult posterior geometry, so only the
+direction of these entries is meaningful.</p>
+<p>Three findings stand out. First, the panel model recovers a real
+coupling: under M it puts the coding→agentic coefficient at 0.35 (true
+0.47) and the eigenvalue at 0.98 (true 0.97). The industry model misses
+the coupling. Second, the panel model is <em>not</em> immune to false
+positives. In the no-spillover world N, labs’ compute grows at different
+rates. Some of that lab-specific acceleration is not captured by <span
+class="math inline">\(\lambda_i k_{l,t}\)</span> and is absorbed by the
+couplings: <span class="math inline">\(P(\rho&gt;1)=0.91\)</span>, and
+the coding→agentic coefficient is 0.12 with <span
+class="math inline">\(P(&gt;0.05)=0.87\)</span>. When the model is given
+an unrelated compute series, the bias grows. The mechanism is one-sided.
+Under the Metzler restriction any unmodelled acceleration shared by a
+lab’s dimensions can only load onto non-negative couplings, so the bias
+always points toward explosion. Third, the real data do not look like
+world N. In N the panel posterior for <span
+class="math inline">\(\rho\)</span> moved <em>up</em>, to <span
+class="math inline">\(P(\rho&gt;1)=0.91\)</span>; with real data it
+stayed at the prior (0.45), as in the stable-coupling world M (0.33).
+The real coding→agentic median (0.51) is also four times the
+false-positive magnitude in N (0.12). It is close to the values
+recovered in M and S, though its interval (0.10–0.97) overlaps N’s
+(0.03–0.25).</p>
+<h1 id="discussion-and-limitations">11. Discussion and limitations</h1>
 <p><em>What the theory says about policy-relevant claims.</em> (1)
 “Hardware is the binding constraint” corresponds to <span
 class="math inline">\(s_i=0\)</span> for the dimensions that matter and
@@ -919,22 +1346,25 @@ require anchoring the scales to orders of magnitude of effective
 compute, which we do not attempt. The assignment of benchmarks to
 dimensions is a modelling choice. Benchmark saturation and selection
 (benchmarks are created where models are about to improve) bias frontier
-growth in ways our model does not capture.</p>
-<p><em>Estimation.</em> Twenty-five observations per equation are few.
-The Metzler constraint and ridge penalty shape the estimates, and the
-bootstrap understates uncertainty from the latent-measurement step. A
-Bayesian joint model of measurement and dynamics, using all model
-releases rather than the frontier, with lab-level panels and shared
-hyperpriors on <span class="math inline">\(B\)</span>, is the natural
-next step.</p>
-<p><em>Identification.</em> The decisive problem is the confound between
-spillovers and common inputs. Two strategies could help before ten years
-of data accumulate. One is exploiting cross-lab variation in compute
-(lab-level <span class="math inline">\(K\)</span> in place of a common
-trend). The other is natural experiments in which one capability jumps
-for idiosyncratic reasons, such as a domain-specific dataset or tool
-release, followed by tracking of the others.</p>
-<h1 id="conclusion">10. Conclusion</h1>
+growth in ways our model does not capture. Benchmark coverage also
+differs by lab: smaller labs are evaluated on fewer and older
+benchmarks.</p>
+<p><em>Priors.</em> Section 9 shows that entry-wise diffuse priors on a
+coupling matrix are strongly informative about its spectral radius. Any
+Bayesian analysis of explosion conditions, in this setting or in
+innovation-network models generally, should report the prior-implied
+distribution of the criterion alongside the posterior.</p>
+<p><em>Identification.</em> Two strategies address the confound between
+spillovers and common inputs: longer series (Section 8) and cross-lab
+variation (Section 10). The second is only as good as lab-level compute
+data. With compute mismeasured, a lab whose compute grows faster looks
+like a lab whose capabilities feed each other. Better lab compute
+series, or instruments for them such as announced cluster build-outs or
+chip deliveries, are the most valuable data improvement. A third
+strategy is natural experiments: one capability jumps for idiosyncratic
+reasons, such as a domain-specific dataset or tool release, and the
+others are tracked afterwards.</p>
+<h1 id="conclusion">12. Conclusion</h1>
 <p>A vector view of recursive self-improvement changes the questions one
 can ask. Explosion depends on a network quantity, the spectral radius of
 <span class="math inline">\(\bar A\)</span> or equivalently the
@@ -943,12 +1373,22 @@ bottlenecks act dimension by dimension through the CES regime. Hardware
 enters the long run through chip energy efficiency once power is capped.
 Human-level performance everywhere is governed by partial traps, not by
 the fastest dimension. The theory delivers an estimating equation with a
-unit-free explosion test. Applied to current benchmark data it gives a
+unit-free explosion test. Applied to the industry frontier it gives a
 supercritical point estimate centred on a coding-to-agentic spillover.
-Our own simulations show this estimate is not yet distinguishable from
-common compute-driven acceleration. With five to ten years of frontier
-data, or lab-level compute variation, the same equation should be able
-to settle the question.</p>
+Our simulations show that this estimate cannot yet be told apart from
+common compute-driven acceleration. A hierarchical Bayesian model that
+propagates measurement uncertainty weakens the evidence. A lab panel
+that removes common month effects leaves the explosion criterion where
+the prior put it. What remains is a robust positive association between
+a lab’s lead in one dimension and its subsequent growth in the others,
+with coding→agentic the largest. On synthetic data the panel model
+recovers such a coupling when it exists, and the real-data pattern
+resembles a stable coupled network more than a no-spillover world. The
+same check shows that lab-specific acceleration the model cannot see
+biases couplings upward, so the association is not yet causal evidence.
+Settling the question needs either several more years of data or much
+better lab-level compute series; the estimating equation and the code
+are ready for both.</p>
 <h1 id="references">References</h1>
 <ul>
 <li>Aghion, P., Jones, B. F. and Jones, C. I. (2019). Artificial
@@ -971,12 +1411,14 @@ does automating AI research produce explosive growth? Feedback loops in
 innovation networks. NBER WP 35155.</li>
 <li>Epoch AI (2026). Capabilities &amp; benchmarking (Benchmarking Hub
 data). https://epoch.ai/benchmarks.</li>
-<li>Erdil, E., Besiroglu, T. and Ho, A. (2024). Do the returns to
-software R&amp;D point towards a singularity? Epoch AI.</li>
 <li>Erdil, E. and Besiroglu, T. (2023). Explosive growth from AI
 automation: A review of the arguments. arXiv:2309.11690.</li>
+<li>Erdil, E., Besiroglu, T. and Ho, A. (2024). Do the returns to
+software R&amp;D point towards a singularity? Epoch AI.</li>
 <li>Ho et al. (2025). A Rosetta Stone for AI benchmarks.
 arXiv:2512.00193.</li>
+<li>Hoffman, M. D. and Gelman, A. (2014). The No-U-Turn sampler.
+<em>Journal of Machine Learning Research</em> 15.</li>
 <li>Jones, C. I. (1995). R&amp;D-based models of economic growth.
 <em>Journal of Political Economy</em> 103(4).</li>
 <li>Jones, C. I. (2026). A.I., automation, and explosive growth: A
@@ -985,6 +1427,11 @@ condition for finite-time blow-up. Research note, Stanford.</li>
 allocation. NBER WP 29607.</li>
 <li>METR (2025). How does time horizon vary across domains? metr.org
 blog, 14 July 2025.</li>
+<li>Nickell, S. (1981). Biases in dynamic models with fixed effects.
+<em>Econometrica</em> 49(6).</li>
+<li>Phan, D., Pradhan, N. and Jankowiak, M. (2019). Composable effects
+for flexible and accelerated probabilistic programming in NumPyro.
+arXiv:1912.11554.</li>
 <li>Ruan, Y., Maddison, C. J. and Hashimoto, T. (2024). Observational
 scaling laws and the predictability of language model performance.
 NeurIPS 2024; arXiv:2405.10938.</li>
@@ -1004,12 +1451,23 @@ intelligence explosion? arXiv:2507.23181.</li>
 <li><code>estimate.py</code> builds the frontier series and runs the
 PPML and bootstrap.</li>
 <li><code>synth.py</code> runs the Monte Carlo study.</li>
+<li><code>panel.py</code> builds the lab panel and runs the two-way
+fixed-effects PPML.</li>
+<li><code>bayes.py</code> fits the hierarchical Bayesian models:
+<code>pooled</code> or <code>panel</code>, with <code>PRIOR=wide</code>
+for the diffuse prior.</li>
+<li><code>synth_panel.py</code> runs the panel Monte Carlo study, and
+<code>bayes_check.py</code> runs the Bayesian simulation check.</li>
 <li><code>figs.py</code> draws the figures.</li>
 </ol>
 <p>Intermediate outputs are in <code>data/</code>:
 <code>latent_capability.csv</code>, <code>frontier_monthly.csv</code>,
-<code>estimates.json</code> and <code>synthetic.json</code>. The
-software is Python 3 with NumPy, pandas, SciPy and Matplotlib. Runtime
-is under one minute.</p>
+<code>estimates.json</code>, <code>synthetic.json</code>,
+<code>panel_estimates.json</code>, <code>bayes_*.json</code>,
+<code>synthetic_panel.json</code> and <code>bayes_check.json</code>. The
+software is Python 3 with NumPy, pandas, SciPy and Matplotlib, plus JAX
+and NumPyro for the Bayesian models. Steps 1–5 take about two minutes.
+The Bayesian fits take 3–10 minutes each on four CPU cores, and the
+Monte Carlo studies about two hours in total.</p>
 </body>
 </html>

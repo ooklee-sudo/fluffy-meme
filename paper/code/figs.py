@@ -91,5 +91,68 @@ def fig_power():
     fig.tight_layout(rect=(0, 0.08, 1, 1)); fig.savefig(FIGS / "fig3_power.png", dpi=200); plt.close(fig)
 
 
+def _kde(x, grid, bw=None):
+    x = np.asarray(x); bw = bw or 1.06 * x.std() * len(x) ** -0.2
+    return np.exp(-0.5 * ((grid[:, None] - x[None]) / bw) ** 2).sum(1) / (len(x) * bw * np.sqrt(2 * np.pi))
+
+
+def fig_posterior():
+    """Prior vs posterior of the dominant eigenvalue of A (hierarchical Bayesian models)."""
+    import os
+    os.environ.setdefault("PRIOR", "neutral")
+    import sys; sys.path.insert(0, str(Path(__file__).parent))
+    r = np.random.default_rng(0); n = 40000; i = np.arange(5)
+    Bp = np.abs(r.normal(0, 1, (n, 5, 5))) * np.abs(r.normal(0, 0.1, n))[:, None, None]
+    Bp[:, i, i] = r.normal(-0.33, 0.3, n)[:, None] + 0.15 * r.normal(0, 1, (n, 5))
+    prior = np.max(np.linalg.eigvals(np.eye(5) + Bp).real, 1)
+    g = np.linspace(0, 2.2, 400)
+    fig, ax = plt.subplots(figsize=(7.2, 3.9))
+    ax.fill_between(g, _kde(prior, g), color=GRID, lw=0, label="prior (P(ρ>1) = %.2f)" % (prior > 1).mean())
+    for tag, c, lab in [("pooled", COL[1], "industry frontier, linear trend"), ("panel", COL[0], "lab panel, month effects + own compute")]:
+        f = DATA / f"bayes_{tag}_draws.npz"
+        if f.exists():
+            rho = np.load(f)["rho"]
+            ax.plot(g, _kde(rho, g), color=c, lw=2.2, label=f"{lab} (P(ρ>1) = {(rho > 1).mean():.2f})")
+    ax.set_ylim(0, ax.get_ylim()[1] * 1.45)
+    ax.axvline(1, color=INK, lw=0.9, ls="--")
+    ax.text(0.98, ax.get_ylim()[1] * 0.04, "explosion\nthreshold", color=MUT, fontsize=8, ha="right")
+    ax.set_xlabel("dominant eigenvalue of A"); ax.set_yticks([])
+    ax.spines["left"].set_visible(False)
+    ax.legend(frameon=False, fontsize=8.5, loc="upper right")
+    ax.set_title("Figure 4. Hierarchical Bayesian posterior of the explosion criterion (eigenvalue-neutral prior)",
+                 loc="left", fontsize=10.5, color=INK)
+    fig.tight_layout(); fig.savefig(FIGS / "fig4_posterior.png", dpi=200); plt.close(fig)
+
+
+def fig_panel_mc():
+    S = pd.DataFrame(json.loads((DATA / "synthetic_panel.json").read_text()))
+    names = {"N": "N: no spillovers, common trend", "M": "M: stable spillovers (ρ = 0.97)", "S": "S: explosive (ρ = 1.30)"}
+    fig, axs = plt.subplots(2, 2, figsize=(8.6, 6.6), sharey=True, sharex=True)
+    cols = [("pooled", "Industry frontier + linear trend"), ("twfe", "Lab panel, two-way FE + own compute")]
+    rows = [("P_eig_gt_1", "P(estimated dominant\neigenvalue > 1)"), ("P_coding_to_agentic_gt_0.05", "P(estimated\ncoding→agentic > 0.05)")]
+    for c_, (est, ttl) in enumerate(cols):
+        for r_, (col, ylab) in enumerate(rows):
+            ax = axs[r_, c_]
+            for dgp, c, ls in [("S", COL[0], "-"), ("M", COL[2], "-"), ("N", INK, "--")]:
+                x = S[(S.dgp == dgp) & (S.estimator == est)].sort_values("T")
+                if dgp == "N":
+                    x = x[x["T"] < 120]  # common-trend paths hit the simulator's numerical cap at 120 months
+                ax.plot(x["T"], x[col], ls, color=c, marker="o", ms=5, lw=2, label=names[dgp])
+            if r_ == 0:
+                ax.set_title(ttl, loc="left", fontsize=9.5, color=INK)
+            if c_ == 0:
+                ax.set_ylabel(ylab, fontsize=9)
+            ax.set_ylim(-0.03, 1.05); ax.set_xticks([35, 60, 120])
+            if r_ == 1:
+                ax.set_xlabel("sample length (months)")
+            ax.grid(axis="y", color=GRID, lw=0.8); ax.set_axisbelow(True); ax.axvline(35, color=MUT, lw=0.8, ls=":")
+    fig.legend(*axs[0, 0].get_legend_handles_labels(), frameon=False, fontsize=8.5, ncol=3, loc="lower center")
+    fig.suptitle("Figure 5. Monte Carlo, 10 labs, 40 replications per cell: pooled vs lab-panel estimator",
+                 x=0.01, ha="left", fontsize=10.5, color=INK)
+    fig.tight_layout(rect=(0, 0.05, 1, 1)); fig.savefig(FIGS / "fig5_panel_mc.png", dpi=200); plt.close(fig)
+
 if __name__ == "__main__":
-    fig_frontier(); fig_B(); fig_power(); print("figures written")
+    fig_frontier(); fig_B(); fig_power(); fig_posterior()
+    if (DATA / "synthetic_panel.json").exists():
+        fig_panel_mc()
+    print("figures written")
