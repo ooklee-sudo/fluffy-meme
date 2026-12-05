@@ -87,14 +87,14 @@ def compute_obs():
 
 
 def build(version, scores=None, lat=None, k_override=None, compute=None, cap=None, runs=None,
-          staff=None, use_staff=None, use_trend=None):
+          staff=None, use_staff=None, use_trend=None, bpar=None):
     """Assemble index arrays for the model from scores_long.csv (or synthetic equivalents).
     compute (panel only): "stale" = running max of training runs (Section 10), "latent" = latent compute
     measured by the capacity index and by training runs (Section 10.5), "given" = k_override."""
     """Assemble index arrays for the model from scores_long.csv (or synthetic equivalents)."""
     g = P.grid(); T = len(g)
     scores = pd.read_csv(DATA / "scores_long.csv", parse_dates=["release"]) if scores is None else scores
-    bpar = pd.read_csv(DATA / "benchmark_params.csv")
+    bpar = pd.read_csv(DATA / "benchmark_params.csv") if bpar is None else bpar
     s = scores.copy()
     s["lab"] = s.org.map(P.lab_of)
     s = s[(s.release >= g[0]) & (s.release < g[-1] + pd.offsets.MonthBegin(1))]
