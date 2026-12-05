@@ -32,12 +32,22 @@
 <p class="subtitle">When IT Produces Its Own Complement: Compute, AI
 Capability Spillovers, and the Limits of Recursive Self-Improvement</p>
 </header>
-<p>This appendix contains the proofs (Appendix A), details of data
-construction for Study 1 (Appendix B), additional estimates for Study 1
-(Appendix C), the simulation studies (Appendix D), replication
-instructions (Appendix E), and details of Study 2 (Appendix F). Equation
-numbers without a prefix refer to the main text.</p>
+<p>This appendix supports the main text in six parts. Appendix A proves
+the formal results of Section 3. Appendix B explains how the benchmark
+and compute data for Study 1 were built, including the full assignment
+of benchmarks to capabilities. Appendix C reports additional estimates
+for Study 1, among them a check of whether the H1 result depends on how
+benchmarks are assigned to capabilities. Appendix D describes the
+simulation studies that motivate the empirical design. Appendix E
+explains how to reproduce the results, and Appendix F gives details of
+Study 2. Equation numbers without a prefix refer to the main text.</p>
 <h1 id="appendix-a.-proofs">Appendix A. Proofs</h1>
+<p>The proofs rely on one preliminary result. Lemma A1 shows that, in
+each of the three substitution regimes, the research input <span
+class="math inline">\(F_i(K,L)\)</span> behaves like a simple power of
+<span class="math inline">\(L\)</span> up to bounded factors. This is
+what allows the general model (1) to be written in the near-linear form
+(3).</p>
 <p><strong>Lemma A1 (CES regimes).</strong> <em>Fix <span
 class="math inline">\(K&gt;0\)</span> and <span
 class="math inline">\(L_0&gt;0\)</span>, and drop the index <span
@@ -66,14 +76,22 @@ class="math inline">\(K^\rho\le(K/L_0)^\rho L^\rho\)</span>, so <span
 class="math inline">\(F\le(\gamma(K/L_0)^\rho+1-\gamma)^{1/\rho}L\)</span>.
 Part (b) and the homogeneity statement are immediate. <span
 class="math inline">\(\square\)</span></p>
-<p>Because every <span class="math inline">\(\dot x_i&gt;0\)</span>,
-<span class="math inline">\(x_1\)</span> is non-decreasing along
-solutions, so Lemma A1 applies with <span
+<p>In words, when compute and labor are complements, extra labor
+eventually adds nothing (case a); when they are substitutes, the
+research input grows in proportion to labor (case c); the Cobb–Douglas
+case lies in between. Because every <span class="math inline">\(\dot
+x_i&gt;0\)</span>, <span class="math inline">\(x_1\)</span> never
+decreases along a solution, so Lemma A1 applies with <span
 class="math inline">\(L_0=x_1(0)K\)</span>. Substituting into (1) yields
 (3) with <span class="math inline">\(\psi_i(t)\in[m_i,M_i]\)</span>.</p>
-<p><strong>Proof of Theorem 1.</strong> Choose units so that <span
-class="math inline">\(x(0)\ge\mathbf 1\)</span>. (i) Normalize the left
-Perron vector <span class="math inline">\(w&gt;0\)</span> so that <span
+<p><strong>Proof of Theorem 1.</strong> The idea is to follow a single
+summary of the capability vector, a weighted average of log
+capabilities, and to show that it satisfies a scalar inequality whose
+solution either explodes or grows only logarithmically. Choose units so
+that <span class="math inline">\(x(0)\ge\mathbf 1\)</span>.</p>
+<ol type="i">
+<li><p>Normalize the left Perron vector <span
+class="math inline">\(w&gt;0\)</span> so that <span
 class="math inline">\(\sum_iw_i=1\)</span> and <span
 class="math inline">\(w^\top\bar A=\rho w^\top\)</span>, and set <span
 class="math inline">\(v=w\cdot u\)</span>. By (3) and Jensen’s
@@ -86,12 +104,11 @@ Comparison with <span class="math inline">\(\dot
 y=c\,e^{(\rho-1)y}\)</span>, <span
 class="math inline">\(y(0)=v(0)\)</span>, shows that <span
 class="math inline">\(v\)</span> diverges no later than <span
-class="math inline">\(t^*=e^{-(\rho-1)v(0)}/(c(\rho-1))\)</span>.</p>
-<ol start="2" type="i">
-<li>Let <span class="math inline">\(r&gt;0\)</span> be the right Perron
-vector, <span class="math inline">\(\bar Ar=\rho r\)</span>, and let
-<span class="math inline">\(\mu(t)=\max_iu_i(t)/r_i\ge0\)</span>. At an
-index <span class="math inline">\(i\)</span> attaining the maximum,
+class="math inline">\(t^*=e^{-(\rho-1)v(0)}/(c(\rho-1))\)</span>.</p></li>
+<li><p>Let <span class="math inline">\(r&gt;0\)</span> be the right
+Perron vector, <span class="math inline">\(\bar Ar=\rho r\)</span>, and
+let <span class="math inline">\(\mu(t)=\max_iu_i(t)/r_i\ge0\)</span>. At
+an index <span class="math inline">\(i\)</span> attaining the maximum,
 <span class="math inline">\(u\le\mu r\)</span> and <span
 class="math inline">\(\bar A\ge0\)</span> give <span
 class="math inline">\(((\bar A-I)u)_i\le\mu\rho r_i-\mu r_i=-(1-\rho)\mu
@@ -103,16 +120,15 @@ Integrating, <span class="math inline">\(e^{k\mu(t)}\le
 e^{k\mu(0)}+kCt\)</span>, so <span class="math inline">\(u_i\le
 r_i\mu=O(\ln t)\)</span> and <span
 class="math inline">\(x_i=O(t^{r_i/k})\)</span>. <span
-class="math inline">\(\square\)</span></li>
+class="math inline">\(\square\)</span></p></li>
 </ol>
 <p>For irreducible systems without the labor channel, Davidson et
 al. (2026, Proposition 1) show that every component diverges at the same
 finite time and that the boundary case <span
 class="math inline">\(\rho=1\)</span> is bounded by double-exponential
-growth. Our proof of part (i) is shorter but delivers divergence of the
-weighted mean only.</p>
-<p><strong>Corollary A1 (the case <span
-class="math inline">\(d=1\)</span>).</strong> <em>For <span
+growth. Our proof of part (i) is shorter but establishes divergence of
+the weighted mean only.</p>
+<p><strong>Corollary A1 (a single capability).</strong> <em>For <span
 class="math inline">\(d=1\)</span>, <span class="math inline">\(\bar
 A=\phi+s\lambda\)</span>, so explosion requires <span
 class="math inline">\(\phi&gt;1\)</span> if <span
@@ -122,9 +138,13 @@ class="math inline">\(\sigma=1\)</span>, and <span
 class="math inline">\(\phi+\lambda&gt;1\)</span> if <span
 class="math inline">\(\sigma&gt;1\)</span>. These are the conditions of
 Whitfill and Wu (2025).</em></p>
-<p><strong>Proof of Proposition 2.</strong> Let <span
-class="math inline">\(b=\lambda\circ s\ge0\)</span>. By the matrix
-determinant lemma, <span class="math inline">\(\det(I-A-\tau
+<p><strong>Proof of Proposition 2.</strong> The idea is to switch on the
+labor channel gradually, multiplying it by <span
+class="math inline">\(\tau\in[0,1]\)</span>, and to locate the value of
+<span class="math inline">\(\tau\)</span> at which the spectral radius
+crosses one. Let <span class="math inline">\(b=\lambda\circ
+s\ge0\)</span>. By the matrix determinant lemma, <span
+class="math inline">\(\det(I-A-\tau
 be_1^\top)=\det(I-A)(1-\tau\Gamma)\)</span>, and <span
 class="math inline">\(\det(I-A)&gt;0\)</span> because <span
 class="math inline">\(I-A\)</span> is a nonsingular M-matrix (Berman and
@@ -153,8 +173,9 @@ For <span class="math inline">\(\phi_i&lt;1\)</span>, the regular
 splitting <span
 class="math inline">\(I-A=D-(A-\operatorname{diag}A)\)</span> gives
 <span class="math inline">\(\rho(A)&lt;1\iff\rho(F)&lt;1\)</span> (Varga
-2000, regular-splitting theorem). The two criteria therefore
-coincide.</p>
+2000, regular-splitting theorem). The two criteria therefore coincide,
+and our framework reduces to theirs when the artifact does not supply
+its own labor.</p>
 <p><strong>Proof of Theorem 3 (sketch).</strong> Along a balanced growth
 path the exponent in (3), <span class="math inline">\(((\bar
 A-I)u)_i+\lambda_i\kappa t\)</span>, must be constant. For <span
@@ -166,8 +187,8 @@ class="math inline">\((I-\bar A)^{-1}=\sum_k\bar A^k\ge0\)</span> when
 cap, <span class="math inline">\(\ln K(t)\le\ln
 P_{\max}+\ln\eta(t)\)</span>, so <span
 class="math inline">\(\limsup_tt^{-1}\ln K(t)\le g_\eta\)</span>.
-Monotonicity of (3) in <span class="math inline">\(\kappa\)</span> and
-the comparison principle carry the bound to <span
+Because (3) is monotone in <span class="math inline">\(\kappa\)</span>,
+the comparison principle carries this bound to <span
 class="math inline">\(u\)</span>. Convergence of every solution to the
 path follows as in Davidson et al. (2026, Proposition 1). For <span
 class="math inline">\(d=1\)</span> and <span
@@ -180,24 +201,25 @@ class="math inline">\(\mathcal F\)</span> is continuous and monotone
 (componentwise order-preserving), with <span
 class="math inline">\(\mathcal F(x_0)\ge x_0\)</span>, and require in
 the definition of a partial trap that <span class="math inline">\(c_J\ge
-x_{0,J}\)</span>.</p>
-<p><em>A trap implies never.</em> If <span
+x_{0,J}\)</span>. The proof has three steps.</p>
+<p><em>A trap rules out surpassing <span
+class="math inline">\(h\)</span>.</em> If <span
 class="math inline">\(x_{n,J}\le c_J\)</span>, then <span
 class="math inline">\(x_{n+1,J}=\mathcal
 F_J(x_{n,J},x_{n,-J})\le\mathcal F_J(c_J,x_{n,-J})\le c_J\)</span>. By
 induction, <span class="math inline">\(x_{n,i}\le c_i\le h_i\)</span>
 for all <span class="math inline">\(n\)</span>.</p>
-<p><em>Never implies a trap.</em> By monotonicity and <span
-class="math inline">\(\mathcal F(x_0)\ge x_0\)</span>, the sequence
-<span class="math inline">\(x_n\)</span> is non-decreasing and has a
-limit <span class="math inline">\(x_\infty\in(0,\infty]^d\)</span>. Let
-<span class="math inline">\(J\)</span> be the set of coordinates with a
-finite limit, and let <span
-class="math inline">\(c_J=x_{\infty,J}\)</span>. If <span
-class="math inline">\(x_n&gt;h\)</span> never holds, some coordinate
-satisfies <span class="math inline">\(x_{\infty,i}\le h_i\)</span> and
-belongs to <span class="math inline">\(J\)</span>. Fix any <span
-class="math inline">\(y_{-J}\)</span>. Since <span
+<p><em>Failing to surpass <span class="math inline">\(h\)</span> implies
+a trap.</em> By monotonicity and <span class="math inline">\(\mathcal
+F(x_0)\ge x_0\)</span>, the sequence <span
+class="math inline">\(x_n\)</span> is non-decreasing and has a limit
+<span class="math inline">\(x_\infty\in(0,\infty]^d\)</span>. Let <span
+class="math inline">\(J\)</span> be the set of coordinates with a finite
+limit, and let <span class="math inline">\(c_J=x_{\infty,J}\)</span>. If
+<span class="math inline">\(x_n&gt;h\)</span> never holds, some
+coordinate satisfies <span class="math inline">\(x_{\infty,i}\le
+h_i\)</span> and belongs to <span class="math inline">\(J\)</span>. Fix
+any <span class="math inline">\(y_{-J}\)</span>. Since <span
 class="math inline">\(x_{n,-J}\to\infty\)</span>, eventually <span
 class="math inline">\(x_{n,-J}\ge y_{-J}\)</span>, and then <span
 class="math inline">\(\mathcal F_J(x_{n,J},y_{-J})\le\mathcal
@@ -212,12 +234,13 @@ class="math inline">\(\max_in_i\)</span>. If, in addition, <span
 class="math inline">\(\mathcal F_i(x)-x_i\ge\delta&gt;0\)</span> for all
 <span class="math inline">\(i\)</span> and all <span
 class="math inline">\(x\in[x_0,h]\)</span>, applying the scalar argument
-coordinatewise to <span class="math inline">\(\min(x_n,h)\)</span> gives
-<span
+coordinate by coordinate to <span
+class="math inline">\(\min(x_n,h)\)</span> gives <span
 class="math inline">\(n\le\max_i\lceil(h_i-x_{0,i})/\delta\rceil\)</span>.
 On the balanced growth path of Theorem 3, the time to exceed <span
 class="math inline">\(h\)</span> in every dimension is asymptotically
-<span class="math inline">\(\max_i(h_i-u_i(0))/g_i\)</span>. <span
+<span class="math inline">\(\max_i(h_i-u_i(0))/g_i\)</span>, which is
+governed by the slowest capability. <span
 class="math inline">\(\square\)</span></p>
 <p><strong>Proof of Proposition 5.</strong> Part (a) follows from taking
 logs of (3), with <span
@@ -227,12 +250,14 @@ class="math inline">\(\lambda_i\ln K(t)=\lambda_i\ln K_0+\lambda_i\kappa
 t\)</span>. When <span class="math inline">\(\sigma_i&lt;1\)</span>, or
 once <span class="math inline">\(x_1\)</span> is large, <span
 class="math inline">\(\psi_i\)</span> is asymptotically constant. For
-(b), write <span
-class="math inline">\(\vartheta_j=(u_j-o_j)/\varsigma_j\)</span>. Then
-(4) holds in <span class="math inline">\(\vartheta\)</span> with slope
-matrix <span class="math inline">\((\bar A-I)S\)</span>, <span
-class="math inline">\(S=\operatorname{diag}(\varsigma)\)</span>, and
-offsets absorbed in the intercepts. A Metzler matrix <span
+part (b), write the observed score as <span
+class="math inline">\(\vartheta_j=(u_j-o_j)/\varsigma_j\)</span>, with
+an unknown offset <span class="math inline">\(o_j\)</span> and scale
+<span class="math inline">\(\varsigma_j&gt;0\)</span>. Then (4) holds in
+<span class="math inline">\(\vartheta\)</span> with slope matrix <span
+class="math inline">\((\bar A-I)S\)</span>, <span
+class="math inline">\(S=\operatorname{diag}(\varsigma)\)</span>, and the
+offsets are absorbed in the intercepts. A Metzler matrix <span
 class="math inline">\(B\)</span> is Hurwitz if and only if there exists
 <span class="math inline">\(v&gt;0\)</span> with <span
 class="math inline">\(Bv&lt;0\)</span> (Berman and Plemmons 1994). If
@@ -245,49 +270,113 @@ class="math inline">\(-1\)</span>, <span class="math inline">\(\bar
 A=I+B\ge0\)</span> and <span class="math inline">\(\rho(\bar
 A)=1+\alpha(B)\)</span>, where <span
 class="math inline">\(\alpha\)</span> denotes the spectral abscissa.
-<span class="math inline">\(\square\)</span></p>
+Rescaling scores therefore cannot move the criterion from one side of
+the threshold to the other. <span
+class="math inline">\(\square\)</span></p>
 <h1 id="appendix-b.-data-construction">Appendix B. Data
 Construction</h1>
-<h2 id="b.1-benchmarks-and-dimensions">B.1 Benchmarks and
-Dimensions</h2>
-<p>The five dimensions and their benchmarks are: coding (13 benchmarks,
-e.g., SWE-bench Verified, Terminal-Bench, Cybench, METR time horizons);
-mathematics (9; GSM8K, MATH level 5, OTIS mock AIME, FrontierMath
-variants, ProofBench); knowledge and scientific reasoning (18; GPQA
-Diamond, MMLU, SimpleQA, BBH, and others); agentic task execution (10;
-OSWorld, The Agent Company, APEX-Agents, Remote Labor Index, GDPval);
-and visual-spatial reasoning (6; VPCT, GeoBench, CadEval, Furniture
-Assembly, ARC-AGI 1 and 2). Scores are normalized by the random baseline
-and ceiling recorded in Epoch’s metadata.</p>
+<h2 id="b.1-benchmarks-and-capabilities">B.1 Benchmarks and
+Capabilities</h2>
+<p>Table B1 lists the 56 benchmarks and the capability to which each is
+assigned, with the number of model results for each. Scores are
+normalized between the random-guessing baseline and the ceiling recorded
+in Epoch AI’s benchmark metadata. When a model has several results on
+the same benchmark (for example, with different scaffolds), we keep the
+best one, as Epoch AI does.</p>
+<div class="tblock"><p><strong>Table B1.</strong> Assignment of benchmarks to capabilities
+(number of model results in parentheses)</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Capability</th>
+<th>Benchmarks</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Coding (13)</td>
+<td>WeirdML (170), Aider polyglot (71), Terminal-Bench (59), MirrorCode
+(52), FrontierCode (46), METR time horizons (45), GSO-Bench (42),
+SWE-bench Verified (33), FrontierSWE (27), WeirdML v3 (27),
+PostTrainBench (25), Cybench (22), ExploitBench (9)</td>
+</tr>
+<tr class="even">
+<td>Mathematics (9)</td>
+<td>OTIS Mock AIME 2024–2025 (325), FrontierMath Tiers 1–3 v2 (134),
+MATH level 5 (108), FrontierMath 2025-02-28 (101), FrontierMath Tier 4
+v2 (90), GSM8K (85), ProofBench (83), FrontierMath Tier 4 2025-07-01
+(72), Surface Evolver Bench (29)</td>
+</tr>
+<tr class="odd">
+<td>Knowledge and scientific reasoning (18)</td>
+<td>GPQA Diamond (347), DTBench (256), MMLU (135), SimpleBench (130),
+SimpleQA Verified (113), Winogrande (80), ARC AI2 (76), HellaSwag (70),
+Fiction.LiveBench (61), PIQA (59), BBH (50), OpenBookQA (42), TriviaQA
+(38), LAMBADA (26), CL-bench (22), CL-bench Life (16), ANLI (11),
+SuperGLUE (1)</td>
+</tr>
+<tr class="even">
+<td>Agentic task execution (10)</td>
+<td>Mystery Game Puzzles (155), APEX-Agents (72), DeepResearch Bench
+(41), Balrog (40), Remote Labor Index (21), SpireClimb (18), OSWorld 2.0
+(14), The Agent Company (14), GDPval (11), OSWorld (9)</td>
+</tr>
+<tr class="odd">
+<td>Visual-spatial reasoning (6)</td>
+<td>ARC-AGI (305), ARC-AGI-2 (293), GeoBench (49), Furniture Assembly
+(48), VPCT (38), CadEval (14)</td>
+</tr>
+</tbody>
+</table>
+<p><em>Notes.</em> Counts are results over all 943 models, before
+restricting to the ten developers and the 2024–2026 window.</p></div>
+<p>The assignment follows a simple rule: a benchmark belongs to the
+capability that its tasks are designed to measure. Most cases are clear,
+but a few lie near the boundary between coding and agentic capability.
+SWE-bench Verified, Terminal-Bench, and METR time horizons ask models to
+complete software tasks over many steps in a realistic environment, so
+they measure both. We assign them to coding because the task outcome, a
+working piece of software, is a coding outcome, and because METR’s
+time-horizon suite consists mainly of software and machine-learning
+engineering tasks. Conversely, the agentic capability includes game and
+puzzle environments (Balrog, SpireClimb, Mystery Game Puzzles) and
+research tasks (DeepResearch Bench) in addition to computer use and
+economically valuable work. Since H1 concerns precisely the link between
+coding and agentic capability, Appendix C.4 checks whether the H1 result
+depends on these choices.</p>
 <p>The latent measurement model is fitted by alternating least squares,
 with a ridge penalty on <span class="math inline">\(\vartheta\)</span>
-and each dimension standardized over the models observed in it. Frontier
-series exist for all five dimensions from August 2024 to November 2026,
-which gives 28 monthly observations and 25 usable three-month
-differences per equation.</p>
-<h2 id="b.2-lab-compute">B.2 Lab Compute</h2>
-<p><em>Training runs.</em> For each lab we take the <span
-class="math inline">\(\log_{10}\)</span> training compute (FLOP) of
+and each capability standardized over the models observed in it.
+Frontier series exist for all five capabilities from August 2024 to
+November 2026, which gives 28 monthly observations and 25 usable
+three-month differences per equation.</p>
+<h2 id="b.2-developer-compute">B.2 Developer Compute</h2>
+<p><em>Training runs.</em> For each developer we take the <span
+class="math inline">\(\log_{10}\)</span> training compute (in FLOP) of
 every model in Epoch AI’s notable-models database published between
 January 2024 and November 2026. The numbers of records are OpenAI 5,
 Anthropic 2, Google DeepMind 34, Alibaba 53, DeepSeek 25, Meta 18, xAI
 4, Mistral AI 3, Moonshot 6, and Z.ai 9. The “running-maximum” compute
-series used in the main text is the largest run published by each month,
-carried backward to the start of the window for months before the first
-record.</p>
+series used in the main text is the largest run published by each month.
+For months before a developer’s first record, we carry the first record
+backward to the start of the window.</p>
 <p><em>Capacity.</em> From the Frontier Data Centers hub we take each
 site’s dated series of operational capacity in H100-equivalents, treated
-as a step function, and its listed users. A site’s capacity in a month
-is split equally among its users and summed by lab. Users are recorded
-as of the retrieval date, so we hand-code two time-varying assignments
-from the sources cited in the data set. xAI is the sole user of Colossus
-1 and Colossus 2 until June 2026. From then on, Colossus 1 is assigned
-to Anthropic, and Colossus 2 is shared among xAI, Anthropic, and two
-smaller users. The June 2026 switch date for Colossus 1 is our
-assumption, aligned with the documented date for Colossus 2. The index
-has 35 months of coverage for OpenAI, Google DeepMind, and Meta, 28 for
-xAI, 18 for Anthropic, 15 for Alibaba, and 6 for Mistral AI, and none
-for DeepSeek, Moonshot, or Z.ai.</p>
+as a step function, and the companies listed as its users. A site’s
+capacity in a month is split equally among its users and summed by
+developer. Users are recorded as of the retrieval date, so we hand-code
+two assignments that change over time, using the sources cited in the
+data set. xAI is the sole user of Colossus 1 and Colossus 2 until June
+2026. From then on, Colossus 1 is assigned to Anthropic, and Colossus 2
+is shared among xAI, Anthropic, and two smaller users. The June 2026
+switch date for Colossus 1 is our assumption, chosen to match the
+documented date for Colossus 2. The index covers 35 months for OpenAI,
+Google DeepMind, and Meta, 28 for xAI, 18 for Anthropic, 15 for Alibaba,
+6 for Mistral AI, and none for DeepSeek, Moonshot, or Z.ai.</p>
 <p><em>Latent compute model.</em> Latent log compute follows <span
 class="math display">\[\begin{aligned}&amp;k_{l,t+1}=k_{l,t}+r_l+s_\nu\nu_{l,t},\\&amp;\text{cap}_{l,t}\sim
 N(k_{l,t},s_{\text{cap}}^2),\qquad\text{run}_j\sim
@@ -303,9 +392,9 @@ class="math inline">\(s_{\text{cap}}=0.05+\text{HalfNormal}(0.2)\)</span>,
 <span
 class="math inline">\(s_{\text{run}}\sim\text{HalfNormal}(0.7)\)</span>.
 The floor on <span class="math inline">\(s_{\text{cap}}\)</span> is
-needed because the capacity index is a step function; without it the
-error scale collapses toward zero and the sampler produces divergent
-transitions (221 in an initial run, none with the floor).</p>
+needed because the capacity index moves in discrete steps. Without the
+floor, the error scale collapses toward zero and the sampler produces
+divergent transitions (221 in an initial run, none with the floor).</p>
 <h1 id="appendix-c.-additional-estimates">Appendix C. Additional
 Estimates</h1>
 <h2 id="c.1-industry-frontier-ppml">C.1 Industry-Frontier PPML</h2>
@@ -314,12 +403,15 @@ class="math inline">\(-0.07\)</span> to <span
 class="math inline">\(-0.37\)</span>. Besides the coding-to-agentic
 coefficient, agentic growth loads on mathematics (0.16; 90% interval
 0.05–0.36) and visual-spatial capability (0.20; 0.11–0.48), and coding
-growth loads on mathematics, knowledge, and agentic levels. Estimated
-trends are 0.197, <span class="math inline">\(-0.053\)</span>, 0.098,
-0.197, and 0.082 per year for coding, mathematics, knowledge, agentic,
-and visual-spatial capability. Uncertainty is from a moving-block
-bootstrap with six-month blocks and 1,000 replications. Table C1 reports
-alternative specifications.</p>
+growth loads on the levels of mathematics, knowledge, and agentic
+capability. The estimated trends are 0.197, <span
+class="math inline">\(-0.053\)</span>, 0.098, 0.197, and 0.082 per year
+for coding, mathematics, knowledge, agentic, and visual-spatial
+capability. Uncertainty comes from a moving-block bootstrap with
+six-month blocks and 1,000 replications. Table C1 shows how the dominant
+eigenvalue responds to changes in the specification. It stays above one
+in most specifications, but, as Appendix D.1 shows, this is also what a
+world without complementarities would produce.</p>
 <div class="tblock"><p><strong>Table C1.</strong> Dominant eigenvalue of <span
 class="math inline">\(I+\hat B\)</span> under alternative frontier
 specifications</p>
@@ -390,17 +482,19 @@ N(a_b\vartheta_{m,d(b)}+c_b,\sigma^2_{d(b)})\)</span>. Benchmark
 parameters have informative priors centered on the first-stage estimates
 (log-scale standard deviation 0.25 for <span
 class="math inline">\(a_b\)</span> and standard deviation 0.5 for <span
-class="math inline">\(c_b\)</span>). Model gaps are <span
-class="math inline">\(\delta_{m,d}\sim\text{Exponential}\)</span> with
-dimension-specific means. Monthly innovations, the initial state, and
-the gap scale are non-centered. In the panel model, month effects follow
-a Gaussian random walk per dimension, and lab effects are partially
-pooled, <span class="math inline">\(\gamma_{l,i}\sim
-N(0,s_\gamma^2)\)</span>. We run four chains with 1,000 warm-up and
-1,000 retained draws each, a target acceptance rate of 0.9, and
-initialization at the prior median. The industry model uses 3,824
-observations on 847 models and the panel model 3,544 observations on 743
-models.</p>
+class="math inline">\(c_b\)</span>), which fixes the units of each
+capability. The gap between a released model and its developer’s
+capability stock, <span class="math inline">\(\delta_{m,d}\)</span>, is
+exponentially distributed with a mean specific to each capability.
+Monthly innovations, the initial state, and the gap scale are
+parameterized in non-centered form, which improves sampling. In the
+panel model, month effects follow a Gaussian random walk for each
+capability, and developer effects are partially pooled, <span
+class="math inline">\(\gamma_{l,i}\sim N(0,s_\gamma^2)\)</span>. We run
+four chains with 1,000 warm-up and 1,000 retained draws each, a target
+acceptance rate of 0.9, and initialization at the prior median. The
+industry model uses 3,824 observations on 847 models, and the panel
+model uses 3,544 observations on 743 models.</p>
 <div class="tblock"><p><strong>Table C2.</strong> Hierarchical Bayesian estimates under the
 neutral and diffuse priors</p>
 <table>
@@ -448,7 +542,7 @@ class="math inline">\(P(\text{c→a}&gt;0.05)\)</span></th>
 <td style="text-align: right;">0.90</td>
 </tr>
 <tr class="odd">
-<td>Lab panel</td>
+<td>Developer panel</td>
 <td>Neutral</td>
 <td style="text-align: right;">0.48</td>
 <td style="text-align: right;">0.98 (0.75–1.20)</td>
@@ -457,7 +551,7 @@ class="math inline">\(P(\text{c→a}&gt;0.05)\)</span></th>
 <td style="text-align: right;">0.98</td>
 </tr>
 <tr class="even">
-<td>Lab panel</td>
+<td>Developer panel</td>
 <td>Diffuse</td>
 <td style="text-align: right;">1.00</td>
 <td style="text-align: right;">1.10 (0.90–1.29)</td>
@@ -466,7 +560,7 @@ class="math inline">\(P(\text{c→a}&gt;0.05)\)</span></th>
 <td style="text-align: right;">0.98</td>
 </tr>
 <tr class="odd">
-<td>Lab panel, latent compute</td>
+<td>Developer panel, latent compute</td>
 <td>Neutral</td>
 <td style="text-align: right;">0.48</td>
 <td style="text-align: right;">0.90 (0.66–1.13)</td>
@@ -481,61 +575,195 @@ the diffuse prior, the prior median of <span
 class="math inline">\(\rho\)</span> is 2.09 and its prior 90% interval
 is 1.62–2.59.</p></div>
 <p><em>Diagnostics.</em> Industry models: <span
-class="math inline">\(\hat R\le1.04\)</span>, minimum effective sample
-size 266 for any entry of <span class="math inline">\(B\)</span>, and 10
-(neutral) and 37 (diffuse) divergent transitions out of 4,000. Lab panel
-(running-maximum compute): no divergences, <span
-class="math inline">\(\hat R\le1.01\)</span>, minimum effective sample
-size 562. Latent compute: no divergences, <span
-class="math inline">\(\hat R\le1.03\)</span>, minimum effective sample
-size 62.</p>
-<p><em>Lab panel coefficients.</em> With running-maximum compute, every
-off-diagonal coefficient lies between 0.19 and 0.51, with posterior
-probabilities of exceeding 0.05 between 0.87 and 0.98. Own coefficients
-are near <span class="math inline">\(-1.2\)</span>. The own-compute
-coefficients are close to zero, with 90% intervals within <span
-class="math inline">\(-0.20\)</span> to <span
+class="math inline">\(\hat R\le1.04\)</span>, a minimum effective sample
+size of 266 for any entry of <span class="math inline">\(B\)</span>, and
+10 (neutral) and 37 (diffuse) divergent transitions out of 4,000.
+Developer panel with running-maximum compute: no divergences, <span
+class="math inline">\(\hat R\le1.01\)</span>, and a minimum effective
+sample size of 562. Latent compute: no divergences, <span
+class="math inline">\(\hat R\le1.03\)</span>, and a minimum effective
+sample size of 62.</p>
+<p><em>Developer panel coefficients.</em> With running-maximum compute,
+every off-diagonal coefficient lies between 0.19 and 0.51, with
+posterior probabilities of exceeding 0.05 between 0.87 and 0.98. Own
+coefficients are near <span class="math inline">\(-1.2\)</span>. The
+own-compute coefficients are close to zero, with 90% intervals within
+<span class="math inline">\(-0.20\)</span> to <span
 class="math inline">\(0.40\)</span>. With latent compute, their medians
 are 0.13, 0.02, 0.17, 0.12, and 0.31 for coding, mathematics, knowledge,
 agentic, and visual-spatial capability; only the visual-spatial interval
-excludes zero. The estimated latent-compute parameters are <span
-class="math inline">\(s_{\text{cap}}=0.054\)</span>, <span
+excludes zero. The estimated parameters of the latent-compute model are
+<span class="math inline">\(s_{\text{cap}}=0.054\)</span>, <span
 class="math inline">\(s_{\text{run}}=1.41\)</span>, and <span
 class="math inline">\(\bar r=0.032\)</span> <span
 class="math inline">\(\log_{10}\)</span> units per month.</p>
 <h2 id="c.3-two-way-fixed-effects-ppml">C.3 Two-Way Fixed-Effects
 PPML</h2>
-<p>Estimating the panel analogue of (4) by PPML with lab and month fixed
-effects uses 114 lab-month rows for the seven labs observed in all five
-dimensions long enough to form running-maximum frontiers. Own
-coefficients range from <span class="math inline">\(-1.0\)</span> to
-<span class="math inline">\(-2.4\)</span>, the dominant eigenvalue is
-<span class="math inline">\(-0.06\)</span> (block-bootstrap interval
-<span class="math inline">\(-0.39\)</span> to <span
+<p>Estimating the panel analogue of (4) by PPML with developer and month
+fixed effects uses 114 developer-month rows for the seven developers
+observed in all five capabilities long enough to form running-maximum
+frontiers. Own coefficients range from <span
+class="math inline">\(-1.0\)</span> to <span
+class="math inline">\(-2.4\)</span>, the dominant eigenvalue is <span
+class="math inline">\(-0.06\)</span> (block-bootstrap interval <span
+class="math inline">\(-0.39\)</span> to <span
 class="math inline">\(0.84\)</span>), and the coding-to-agentic
-coefficient is at the bound of zero (0–0.39).</p>
+coefficient is at its lower bound of zero (0–0.39). As Appendix D.2
+shows, this estimator is biased downward at this sample length and has
+little power.</p>
+<h2 id="c.4-sensitivity-to-the-assignment-of-benchmarks">C.4 Sensitivity
+to the Assignment of Benchmarks</h2>
+<p>A natural concern about H1 is that the result might reflect where we
+drew the line between coding and agentic capability. If benchmarks that
+measure agentic skill were classified as coding, for instance, the
+estimated link from coding to agentic capability could partly reflect
+agentic capability predicting its own growth. We address this concern by
+repeating the main specification of Study 1, the Bayesian developer
+panel with latent compute, under six alternative assignments. For each
+assignment we refit both the first-stage measurement model and the full
+Bayesian panel with the same priors, compute data, and sampler settings
+as in the main text.</p>
+<p>The six alternatives fall into three groups. The first group moves
+boundary benchmarks from coding to agentic capability: SWE-bench
+Verified alone, METR time horizons alone, and SWE-bench Verified, METR
+time horizons, and Terminal-Bench together. These are the benchmarks
+most often described as “agentic coding.” The second group drops these
+three benchmarks altogether, so that neither capability is measured by
+them. The third group narrows each capability to its core. The narrow
+agentic capability excludes game, puzzle, and research benchmarks
+(Balrog, SpireClimb, Mystery Game Puzzles, and DeepResearch Bench) and
+keeps only computer use and economically valuable work. The narrow
+coding capability excludes cybersecurity and machine-learning research
+benchmarks (Cybench, ExploitBench, PostTrainBench, WeirdML, and WeirdML
+v3) and keeps only software engineering.</p>
+<div class="tblock"><p><strong>Table C3.</strong> Sensitivity of the H1 coefficient to the
+assignment of benchmarks (developer panel, latent compute)</p>
+<table>
+<colgroup>
+<col style="width: 40%" />
+<col style="width: 11%" />
+<col style="width: 24%" />
+<col style="width: 13%" />
+<col style="width: 11%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Assignment</th>
+<th style="text-align: right;">Coding / agentic benchmarks</th>
+<th style="text-align: right;">c→a (90% interval)</th>
+<th style="text-align: right;"><span
+class="math inline">\(P(\text{c→a}&gt;0.05)\)</span></th>
+<th style="text-align: right;"><span
+class="math inline">\(P(\rho&gt;1)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Baseline (Table B1)</td>
+<td style="text-align: right;">13 / 10</td>
+<td style="text-align: right;">0.50 (0.14–0.91)</td>
+<td style="text-align: right;">0.99</td>
+<td style="text-align: right;">0.24</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">SWE-bench Verified moved to agentic</td>
+<td style="text-align: right;">12 / 11</td>
+<td style="text-align: right;">0.49 (0.12–0.94)</td>
+<td style="text-align: right;">0.98</td>
+<td style="text-align: right;">0.22</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">METR time horizons moved to agentic</td>
+<td style="text-align: right;">12 / 11</td>
+<td style="text-align: right;">0.49 (0.13–0.93)</td>
+<td style="text-align: right;">0.99</td>
+<td style="text-align: right;">0.23</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">SWE-bench Verified, METR, Terminal-Bench
+moved to agentic</td>
+<td style="text-align: right;">10 / 13</td>
+<td style="text-align: right;">0.53 (0.14–0.97)</td>
+<td style="text-align: right;">0.99</td>
+<td style="text-align: right;">0.23</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">SWE-bench Verified, METR, Terminal-Bench
+dropped</td>
+<td style="text-align: right;">10 / 10</td>
+<td style="text-align: right;">0.49 (0.11–0.92)</td>
+<td style="text-align: right;">0.99</td>
+<td style="text-align: right;">0.21</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Agentic restricted to computer use and
+work tasks</td>
+<td style="text-align: right;">13 / 6</td>
+<td style="text-align: right;">0.39 (0.09–0.76)</td>
+<td style="text-align: right;">0.98</td>
+<td style="text-align: right;">0.18</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Coding restricted to software
+engineering</td>
+<td style="text-align: right;">8 / 10</td>
+<td style="text-align: right;">0.41 (0.09–0.83)</td>
+<td style="text-align: right;">0.98</td>
+<td style="text-align: right;">0.25</td>
+</tr>
+</tbody>
+</table>
+<p><em>Notes.</em> Bayesian developer panel with latent compute and the
+eigenvalue-neutral prior; posterior medians and 90% credible intervals.
+Each row refits the first-stage measurement model and the full panel.
+All fits have <span class="math inline">\(\hat R\le1.02\)</span> for
+every entry of <span class="math inline">\(B\)</span>; the two narrowed
+assignments have 3 divergent transitions out of 4,000 draws, the others
+none.</p></div>
+<p>The H1 result does not depend on these choices. Across the six
+alternatives, the posterior median of the coding-to-agentic coefficient
+ranges from 0.39 to 0.53, against 0.50 in the baseline, and the
+posterior probability that it exceeds 0.05 stays between 0.98 and 0.99.
+Moving the boundary benchmarks to the agentic capability, or dropping
+them, changes the coefficient by less than 0.04. Narrowing either
+capability to its core lowers the median to about 0.4 and widens the
+interval, as expected when a capability is measured by fewer benchmarks,
+but the lower end of the 90% interval stays above 0.08. If the H1
+estimate reflected agentic content misclassified as coding, moving the
+agentic-coding benchmarks out of the coding capability should have
+weakened it; it does not. The evidence against unbounded returns is
+equally stable: <span class="math inline">\(P(\rho&gt;1)\)</span> lies
+between 0.18 and 0.25 in every alternative.</p>
 <h1 id="appendix-d.-simulation-studies">Appendix D. Simulation
 Studies</h1>
+<p>The simulation studies answer a practical question: would our
+estimators find complementarities, or unbounded returns, in a world
+where none exist? Each study generates synthetic data with known
+parameters and the same gaps and noise as the real data, applies the
+estimator, and records how often it reaches the right conclusion.</p>
 <h2 id="d.1-frontier-monte-carlo">D.1 Frontier Monte Carlo</h2>
 <p>We simulate the continuous-time system (3). Each month brings
 Poisson(12) model releases. Each release lags the true path by an
-exponential amount (mean 0.5), carries Gaussian noise (standard
-deviation 0.25), and is observed in each dimension with probability 0.5.
-We rebuild running-maximum frontiers and apply the estimator of Section
-5.1. In world S the truth is the no-trend point estimate (<span
-class="math inline">\(\rho=1.30\)</span>). In world M spillovers are the
-same, but the diagonal is shifted so that <span
+exponentially distributed amount (mean 0.5), carries Gaussian noise
+(standard deviation 0.25), and is observed in each capability with
+probability 0.5. We rebuild running-maximum frontiers and apply the
+frontier estimator of Section 4.2. We consider three worlds. In world S
+the truth is the no-trend point estimate (<span
+class="math inline">\(\rho=1.30\)</span>). In world M the spillovers are
+the same, but the diagonal is shifted so that <span
 class="math inline">\(\rho=0.97\)</span>. In world N there are no
-spillovers, only own effects and a common exogenous acceleration
-standing in for compute growth.</p>
-<p>At 28 months the estimator reports <span
-class="math inline">\(\rho&gt;1\)</span> in 100% of S samples, 97% of N
-samples, and 23% of M samples. Under N, the eigenvalue false-positive
-rate falls to 13% at 60 months and zero at 120 months. The
-false-positive rate for the coding-to-agentic coefficient (exceeding
-0.05) under N is 68%, 39%, and 1% at 28, 60, and 120 months, and at 120
-months detection under M is 100%. Explosive paths under S reach the
-simulator’s numerical cap beyond 28 months and are not reported.</p>
+spillovers, only own effects and a common exogenous acceleration that
+stands in for compute growth.</p>
+<p>At 28 months, the length of our real sample, the estimator reports
+<span class="math inline">\(\rho&gt;1\)</span> in 100% of S samples, 97%
+of N samples, and 23% of M samples. In other words, it almost always
+reports unbounded returns in a world that has no complementarities at
+all. Under N, the false-positive rate for the eigenvalue falls to 13% at
+60 months and to zero at 120 months. The false-positive rate for the
+coding-to-agentic coefficient (exceeding 0.05) under N is 68%, 39%, and
+1% at 28, 60, and 120 months, and at 120 months detection under M is
+100%. Explosive paths under S reach the simulator’s numerical cap beyond
+28 months and are not reported.</p>
 <figure>
 <img src="../figs/fig3_power.png"
 alt="Figure D1. Frontier Monte Carlo: share of samples in which the estimated eigenvalue exceeds one (left) and in which the coding-to-agentic coefficient exceeds 0.05 (right), by world and sample length." />
@@ -545,11 +773,12 @@ one (left) and in which the coding-to-agentic coefficient exceeds 0.05
 (right), by world and sample length.</figcaption>
 </figure>
 <h2 id="d.2-panel-monte-carlo">D.2 Panel Monte Carlo</h2>
-<p>The panel simulation has ten labs with lab-specific compute paths,
-the same release-and-measurement process, and a common accelerating
-trend under N (40 replications per cell). The two-way fixed-effects
-estimator reports <span class="math inline">\(\rho&gt;1\)</span> in only
-25% of S samples at 35 months, and its mean estimate under M is <span
+<p>The panel simulation has ten developers with developer-specific
+compute paths, the same release-and-measurement process, and a common
+accelerating trend under N (40 replications per cell). The two-way
+fixed-effects estimator reports <span
+class="math inline">\(\rho&gt;1\)</span> in only 25% of S samples at 35
+months, and its mean estimate under M is <span
 class="math inline">\(-0.02\)</span>. It never produces a false
 explosion under N, but it rarely detects a true one. For the
 coding-to-agentic coefficient, the two-way design reduces false
@@ -557,22 +786,24 @@ positives relative to the pooled estimator: under N, from 0.60 to 0.40
 at 35 months and from 0.40 to 0.15 at 60 months. Detection under M is
 0.53 at 35 months and 0.95 at 120 months. At 120 months the common-trend
 paths of N reach the simulator’s numerical cap, so that cell is
-excluded.</p>
+excluded. These results explain why we do not rely on the frequentist
+panel estimator in the main text.</p>
 <figure>
 <img src="../figs/fig5_panel_mc.png"
-alt="Figure D2. Panel Monte Carlo: pooled frontier estimator versus two-way fixed-effects lab-panel estimator." />
+alt="Figure D2. Panel Monte Carlo: pooled frontier estimator versus two-way fixed-effects developer-panel estimator." />
 <figcaption aria-hidden="true"><strong>Figure D2.</strong> Panel Monte
-Carlo: pooled frontier estimator versus two-way fixed-effects lab-panel
-estimator.</figcaption>
+Carlo: pooled frontier estimator versus two-way fixed-effects
+developer-panel estimator.</figcaption>
 </figure>
 <h2 id="d.3-bayesian-simulation-check">D.3 Bayesian Simulation
 Check</h2>
 <p>Before the full calibration study, we refit both Bayesian models to
 one synthetic benchmark-level data set per world. The synthetic data
-reproduce the real labs’ release counts and the real benchmarks’
-loadings, with logit noise of standard deviation 0.5. In cell “N,
-unrelated compute” the panel model is given the real labs’ compute
-series, which are unrelated to the synthetic paths.</p>
+reproduce the real developers’ release counts and the real benchmarks’
+loadings, with logit noise of standard deviation 0.5. In the cell “N,
+unrelated compute,” the panel model is given the real developers’
+compute series, which bear no relation to the synthetic capability
+paths.</p>
 <div class="tblock"><p><strong>Table D1.</strong> Bayesian simulation check (one synthetic
 data set per world, neutral prior)</p>
 <table>
@@ -608,7 +839,7 @@ class="math inline">\(P(\text{c→a}&gt;0.05)\)</span></th>
 </tr>
 <tr class="even">
 <td>N</td>
-<td>Lab panel</td>
+<td>Developer panel</td>
 <td style="text-align: right;">1.09 (0.97–1.20)</td>
 <td style="text-align: right;">0.91</td>
 <td style="text-align: right;">0.12 (0.03–0.25)</td>
@@ -616,7 +847,7 @@ class="math inline">\(P(\text{c→a}&gt;0.05)\)</span></th>
 </tr>
 <tr class="odd">
 <td>N, unrelated compute</td>
-<td>Lab panel</td>
+<td>Developer panel</td>
 <td style="text-align: right;">1.15 (1.02–1.26)</td>
 <td style="text-align: right;">0.97</td>
 <td style="text-align: right;">0.15 (0.04–0.30)</td>
@@ -632,7 +863,7 @@ class="math inline">\(P(\text{c→a}&gt;0.05)\)</span></th>
 </tr>
 <tr class="odd">
 <td>M</td>
-<td>Lab panel</td>
+<td>Developer panel</td>
 <td style="text-align: right;">0.98 (0.88–1.07)</td>
 <td style="text-align: right;">0.33</td>
 <td style="text-align: right;">0.35 (0.15–0.58)</td>
@@ -649,7 +880,7 @@ class="math inline">\(^\dagger\)</span></td>
 </tr>
 <tr class="odd">
 <td>S</td>
-<td>Lab panel</td>
+<td>Developer panel</td>
 <td style="text-align: right;">1.90 (1.80–2.08)<span
 class="math inline">\(^\dagger\)</span></td>
 <td style="text-align: right;">1.00</td>
@@ -668,94 +899,102 @@ class="math inline">\(=0.47\)</span>). <span
 class="math inline">\(^\dagger\)</span>Chains did not converge (<span
 class="math inline">\(\hat R\)</span> of 2.0 and 3.1); only the
 direction of these entries is meaningful.</p></div>
-<p>The check motivated the calibration study and the compute work. The
-panel model recovers a real coupling under M, but it is not immune to
-false positives under N: lab-specific acceleration not captured by the
-compute term loads onto the non-negative couplings. Giving the model an
-unrelated compute series makes the bias worse.</p>
+<p>This check shaped the rest of the design. The panel model recovers a
+real coupling under M, but it is not immune to false positives under N:
+acceleration specific to a developer that the compute term does not
+capture loads onto the non-negative couplings. Giving the model an
+unrelated compute series makes the bias worse. We therefore invested in
+better compute measurement (Appendix B.2) and in a full calibration
+study.</p>
 <h2 id="d.4-calibration-study">D.4 Calibration Study</h2>
 <p>World N sets <span class="math inline">\(B\)</span> to the diagonal
-of the frontier estimate, with a common accelerating trend (rate
+of the frontier estimate and adds a common accelerating trend (rate
 parameter 0.06). Worlds M and S shift the diagonal of the frontier
 estimate so that <span class="math inline">\(\rho=0.97\)</span> and
 <span class="math inline">\(\rho=1.10\)</span>. All worlds have an
 own-compute effect of 0.3 per <span
-class="math inline">\(\log_{10}\)</span> unit and lab-specific compute
-growth. Synthetic capacity is observed where the real index is, with a
-lab-specific offset (standard deviation 0.3) and noise (standard
-deviation 0.1). Synthetic training runs are placed at the real records’
-lab-months with value <span
+class="math inline">\(\log_{10}\)</span> unit and developer-specific
+compute growth. Synthetic capacity is observed wherever the real index
+is observed, with a developer-specific offset (standard deviation 0.3)
+and noise (standard deviation 0.1). Synthetic training runs are placed
+at the developer-months of the real records, with value <span
 class="math inline">\(k+0.5-\text{Exponential}(0.5)+N(0,0.3^2)\)</span>,
-so they sit near or below the compute frontier. The running-maximum
+so that they sit near or below the compute frontier. The running-maximum
 series is built from the synthetic runs exactly as in the real data.
 Each data set is fitted with two chains of 500 warm-up and 500 retained
 draws. Fits with <span class="math inline">\(\hat R\ge1.1\)</span> for
 any entry of <span class="math inline">\(B\)</span> are excluded from
 Table 3 of the main text. Across converged fits in world N, posterior
-medians of the coding-to-agentic coefficient range from 0.04 to
-0.14.</p>
+medians of the coding-to-agentic coefficient range from 0.04 to 0.14,
+well below the real-data estimate of 0.50.</p>
 <h1 id="appendix-e.-replication">Appendix E. Replication</h1>
-<p>All numbers, tables, and figures are produced by a single script that
-runs the following steps: downloading the Epoch AI data; fitting the
-measurement model; building frontier series and running PPML with the
-bootstrap; the frontier Monte Carlo; the developer panel and two-way
+<p>A single script produces every number, table, and figure. It runs the
+following steps in order: downloading the Epoch AI data; fitting the
+measurement model; building the frontier series and running PPML with
+the bootstrap; the frontier Monte Carlo; the developer panel and two-way
 fixed-effects PPML; the hierarchical Bayesian models (industry and
-panel, neutral and diffuse priors); the panel Monte Carlo and Bayesian
-simulation check; building the lab compute data and fitting the
-latent-compute model; the calibration study; collecting the platform
-statistics and estimating the Study 2 regressions; and the figures. The
-software is Python 3 with NumPy, pandas, SciPy, and Matplotlib, plus JAX
-and NumPyro for the Bayesian models. The frequentist steps take about
-two minutes. Each Bayesian fit takes 3–10 minutes on four CPU cores, the
-Monte Carlo studies about two hours, and the calibration study about two
-hours on four cores. Collecting the platform statistics takes about 30
-minutes. Because the platform reports only the most recent 30 days, the
-raw platform files collected for this study will be included in the
-replication package, which will be deposited upon acceptance.</p>
+panel, neutral and diffuse priors); the panel Monte Carlo and the
+Bayesian simulation check; building the developer compute data and
+fitting the latent-compute model; the calibration study; the sensitivity
+analysis of Appendix C.4; collecting the platform statistics and
+estimating the Study 2 regressions; and the figures. The software is
+Python 3 with NumPy, pandas, SciPy, and Matplotlib, plus JAX and NumPyro
+for the Bayesian models. The frequentist steps take about two minutes.
+Each Bayesian fit takes 3–20 minutes on four CPU cores, the Monte Carlo
+studies take about two hours, the calibration study about two hours, and
+the sensitivity analysis about one hour. Collecting the platform
+statistics takes about 30 minutes. Because the platform reports only the
+most recent 30 days, the raw platform files collected for this study
+will be included in the replication package, which will be deposited
+upon acceptance.</p>
 <h1 id="appendix-f.-study-2-details">Appendix F. Study 2 Details</h1>
 <h2 id="f.1-data-collection">F.1 Data Collection</h2>
-<p>OpenRouter’s public model pages display, for each listed model, daily
-usage over the most recent 30 days and the top five applications using
-the model. We retrieved these statistics, together with the public model
-catalog (prices, context length, open-weights status, and listing date),
-for all 361 listed models on December 5, 2026, covering November 5 to
-December 5, 2026. Requests were spaced out to limit load on the service.
-Daily records report requests, prompt and completion tokens, and tool
-calls. Application records report tokens and requests over the window
-and the application’s categories, which are assigned by the platform.
+<p>OpenRouter’s public model pages show, for each listed model, daily
+usage over the most recent 30 days and the five applications that use
+the model most. We retrieved these statistics, together with the public
+model catalog (prices, context length, open-weights status, and listing
+date), for all 361 listed models on December 5, 2026, covering November
+5 to December 5, 2026. Requests were spaced out to limit the load on the
+service. Daily records report requests, prompt and completion tokens,
+and tool calls. Application records report tokens and requests over the
+window and the categories the platform assigns to each application.
 Among the top applications of all models, the most common categories are
 CLI agents, personal agents, role-play, general chat, programming tools,
 IDE extensions, games, and cloud agents; many applications are
 uncategorized. We classify CLI agents, personal agents, cloud agents,
 IDE extensions, and programming tools as agentic applications.
 Uncategorized applications are counted as non-agentic, which makes the
-agentic application share conservative.</p>
+agentic application share a conservative measure.</p>
 <h2 id="f.2-matching-to-capability-estimates">F.2 Matching to Capability
 Estimates</h2>
-<p>Benchmark records in Study 1 often appear in several reasoning
-settings (for example, low, high, and maximum effort). We collapse them
-to base models, taking the highest capability score across settings in
-each dimension. We match platform listings to base models by normalized
-name (lowercase, alphanumeric characters only, with trailing date stamps
-and variant suffixes removed). Free, batch, and other variants of the
-same listing are dropped as duplicates, and dated and undated aliases
-that map to the same base model are pooled, summing usage and taking a
-token-weighted average of the agentic application share. We keep models
-with at least 1,000 requests in the window. Of the 316 paid models with
-usage, 140 match a base model, and 78 of these have coding, agentic, and
-knowledge scores. The blended price is <span
-class="math inline">\(0.75\times\)</span> the input price plus <span
-class="math inline">\(0.25\times\)</span> the output price per million
-tokens.</p>
+<p>Benchmark records in Study 1 often cover several reasoning settings
+of the same model (for example, low, high, and maximum effort). We
+collapse them to base models, taking the highest capability score across
+settings in each capability. We match platform listings to base models
+by normalized name: lowercase, alphanumeric characters only, with
+trailing date stamps and variant suffixes removed. Free, batch, and
+other variants of the same listing are dropped as duplicates. Dated and
+undated aliases that map to the same base model are pooled, summing
+usage and taking a token-weighted average of the agentic application
+share. We keep models with at least 1,000 requests in the window. Of the
+316 paid models with usage, 140 match a base model, and 78 of these have
+coding, agentic, and knowledge scores. The blended price is <span
+class="math inline">\(0.75\)</span> times the input price plus <span
+class="math inline">\(0.25\)</span> times the output price per million
+tokens, reflecting the typical mix of input and output tokens.</p>
 <h2 id="f.3-additional-results">F.3 Additional Results</h2>
 <p>With standard errors clustered by developer (13 clusters), the coding
-coefficient for adoption is 1.78 (0.39), the coding and agentic
+coefficient for adoption is 1.78 (0.39); the coding and agentic
 coefficients for agentic use intensity are 0.071 (0.037) and 0.080
-(0.028), the coding × agentic interaction is 0.036 (0.011), and the
+(0.028); the coding × agentic interaction is 0.036 (0.011); and the
 agentic coefficient for the agentic application share is 0.194 (0.041).
 With so few clusters, these standard errors should be read with caution,
-and the main text reports heteroskedasticity-robust standard errors.
-Table F1 reports estimates in two subsamples.</p>
+which is why the main text reports heteroskedasticity-robust standard
+errors. Table F1 reports estimates in two subsamples. The first keeps
+only models whose capability scores rest on at least two benchmark
+results per capability, which reduces measurement error. The second
+keeps only recently listed models, whose usage is least affected by the
+time they have had to build a user base.</p>
 <div class="tblock"><p><strong>Table F1.</strong> Study 2: Subsample estimates (developer
 effects and controls included)</p>
 <table>

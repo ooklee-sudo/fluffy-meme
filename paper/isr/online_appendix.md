@@ -126,9 +126,19 @@ The six alternatives fall into three groups. The first group moves boundary benc
 
 **Table C3.** Sensitivity of the H1 coefficient to the assignment of benchmarks (developer panel, latent compute)
 
-SENSITIVITY_TABLE
+| Assignment | Coding / agentic benchmarks | c→a (90% interval) | $P(\text{c→a}>0.05)$ | $P(\rho>1)$ |
+|:-----------------------------------|---------:|---------------------:|-----------:|---------:|
+| Baseline (Table B1) | 13 / 10 | 0.50 (0.14–0.91) | 0.99 | 0.24 |
+| SWE-bench Verified moved to agentic | 12 / 11 | 0.49 (0.12–0.94) | 0.98 | 0.22 |
+| METR time horizons moved to agentic | 12 / 11 | 0.49 (0.13–0.93) | 0.99 | 0.23 |
+| SWE-bench Verified, METR, Terminal-Bench moved to agentic | 10 / 13 | 0.53 (0.14–0.97) | 0.99 | 0.23 |
+| SWE-bench Verified, METR, Terminal-Bench dropped | 10 / 10 | 0.49 (0.11–0.92) | 0.99 | 0.21 |
+| Agentic restricted to computer use and work tasks | 13 / 6 | 0.39 (0.09–0.76) | 0.98 | 0.18 |
+| Coding restricted to software engineering | 8 / 10 | 0.41 (0.09–0.83) | 0.98 | 0.25 |
 
-SENSITIVITY_TEXT
+*Notes.* Bayesian developer panel with latent compute and the eigenvalue-neutral prior; posterior medians and 90% credible intervals. Each row refits the first-stage measurement model and the full panel. All fits have $\hat R\le1.02$ for every entry of $B$; the two narrowed assignments have 3 divergent transitions out of 4,000 draws, the others none.
+
+The H1 result does not depend on these choices. Across the six alternatives, the posterior median of the coding-to-agentic coefficient ranges from 0.39 to 0.53, against 0.50 in the baseline, and the posterior probability that it exceeds 0.05 stays between 0.98 and 0.99. Moving the boundary benchmarks to the agentic capability, or dropping them, changes the coefficient by less than 0.04. Narrowing either capability to its core lowers the median to about 0.4 and widens the interval, as expected when a capability is measured by fewer benchmarks, but the lower end of the 90% interval stays above 0.08. If the H1 estimate reflected agentic content misclassified as coding, moving the agentic-coding benchmarks out of the coding capability should have weakened it; it does not. The evidence against unbounded returns is equally stable: $P(\rho>1)$ lies between 0.18 and 0.25 in every alternative.
 
 # Appendix D. Simulation Studies
 
@@ -174,7 +184,7 @@ World N sets $B$ to the diagonal of the frontier estimate and adds a common acce
 
 # Appendix E. Replication
 
-A single script produces every number, table, and figure. It runs the following steps in order: downloading the Epoch AI data; fitting the measurement model; building the frontier series and running PPML with the bootstrap; the frontier Monte Carlo; the developer panel and two-way fixed-effects PPML; the hierarchical Bayesian models (industry and panel, neutral and diffuse priors); the panel Monte Carlo and the Bayesian simulation check; building the developer compute data and fitting the latent-compute model; the calibration study; the sensitivity analysis of Appendix C.4; collecting the platform statistics and estimating the Study 2 regressions; and the figures. The software is Python 3 with NumPy, pandas, SciPy, and Matplotlib, plus JAX and NumPyro for the Bayesian models. The frequentist steps take about two minutes. Each Bayesian fit takes 3–20 minutes on four CPU cores, the Monte Carlo studies take about two hours, the calibration study about two hours, and the sensitivity analysis about SENS_HOURS hours. Collecting the platform statistics takes about 30 minutes. Because the platform reports only the most recent 30 days, the raw platform files collected for this study will be included in the replication package, which will be deposited upon acceptance.
+A single script produces every number, table, and figure. It runs the following steps in order: downloading the Epoch AI data; fitting the measurement model; building the frontier series and running PPML with the bootstrap; the frontier Monte Carlo; the developer panel and two-way fixed-effects PPML; the hierarchical Bayesian models (industry and panel, neutral and diffuse priors); the panel Monte Carlo and the Bayesian simulation check; building the developer compute data and fitting the latent-compute model; the calibration study; the sensitivity analysis of Appendix C.4; collecting the platform statistics and estimating the Study 2 regressions; and the figures. The software is Python 3 with NumPy, pandas, SciPy, and Matplotlib, plus JAX and NumPyro for the Bayesian models. The frequentist steps take about two minutes. Each Bayesian fit takes 3–20 minutes on four CPU cores, the Monte Carlo studies take about two hours, the calibration study about two hours, and the sensitivity analysis about one hour. Collecting the platform statistics takes about 30 minutes. Because the platform reports only the most recent 30 days, the raw platform files collected for this study will be included in the replication package, which will be deposited upon acceptance.
 
 # Appendix F. Study 2 Details
 
