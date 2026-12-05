@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Are Returns to AI Compute Self-Sustaining? A Calibrated Test with Benchmark Data</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="../../isr/print.css" />
+  <script
+  src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Are Returns to AI Compute Self-Sustaining? A
+Calibrated Test with Benchmark Data</h1>
+</header>
+<p>[Author name(s), affiliation(s), and corresponding author’s
+address]</p>
+<p><strong>Abstract.</strong> When AI systems do AI research, compute
+generates its own complementary research labor. We show that returns to
+a fixed stock of compute are unbounded if and only if a loop gain, which
+combines spillovers between capabilities with capability-specific
+substitutability of compute and labor, exceeds one, and that the test
+does not depend on the arbitrary units of benchmark scores. In a
+Bayesian panel of ten AI developers (2024–2026) with satellite-based
+compute measures, coding capability raises later agentic capability
+growth, but unbounded returns are not supported (posterior probability
+0.24). Calibration on synthetic economies shows why industry-level
+estimates spuriously suggest explosion.</p>
+<p><strong>Keywords:</strong> artificial intelligence; recursive
+self-improvement; compute; explosive growth; innovation networks;
+Bayesian panel</p>
+<p><strong>JEL codes:</strong> O33, O41, O47, C11, C23</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>AI that does AI research supplies its own complementary research
+labor.</li>
+<li>Unbounded returns to fixed compute require a loop gain above
+one.</li>
+<li>The test is invariant to the arbitrary units of benchmark
+scores.</li>
+<li>A developer’s coding capability raises its later agentic capability
+growth.</li>
+<li>Calibrated panel estimates do not support self-sustaining
+returns.</li>
+</ul>
+<div class="pagebreak">
+
+</div>
+<h1 id="introduction">1. Introduction</h1>
+<p>AI developers increasingly use their own models to write code, run
+experiments, and analyze results. If automated research labor grows with
+both compute and the models’ research ability, a larger compute stock
+raises capability, which raises the research labor that compute
+supports, which raises capability further. Growth could then become
+self-sustaining without further investment, the scenario usually called
+recursive self-improvement. Whether compute bottlenecks rule this out
+depends on the elasticity of substitution between compute and research
+labor (Whitfill and Wu, 2025) and, when innovation takes place in a
+network of sectors, on a spectral condition (Liu and Ma, 2021; Davidson
+et al., 2026). This work is theoretical or calibrated; the key
+parameters have not been estimated.</p>
+<p>This letter makes two contributions. First, we combine the two
+strands. With several capabilities, each with its own elasticity of
+substitution between compute and labor, the condition for unbounded
+returns to a fixed compute stock reduces to a scalar loop gain, and its
+sign is identified from benchmark scores measured in arbitrary units.
+Second, we estimate it. Estimates for the industry frontier appear to
+indicate explosion, but simulations show that they are uninformative:
+over a short sample, a common acceleration in compute looks just like
+spillovers between capabilities. A hierarchical Bayesian panel of ten
+developers, with month effects, latent compute measured from
+satellite-based data-center capacity, a prior that is neutral on the
+eigenvalue criterion, and calibration on synthetic economies, yields a
+well-identified spillover from coding to agentic capability and no
+support for unbounded returns.</p>
+<h1 id="model">2. Model</h1>
+<p>Let <span class="math inline">\(x\in\mathbb R^d_{&gt;0}\)</span> be a
+vector of AI capabilities with logs <span class="math inline">\(u=\ln
+x\)</span>. Capability 1 is research ability, proxied by coding. Compute
+is <span class="math inline">\(K\)</span>, and research labor is
+supplied by the AI itself, <span class="math inline">\(L=x_1K\)</span>.
+Each capability evolves as <span class="math display">\[\dot
+x_i=\theta_i\prod_jx_j^{a_{ij}}\,F_i(K,L)^{\lambda_i},\qquad
+F_i=\big(\gamma_iK^{\rho_i}+(1-\gamma_i)L^{\rho_i}\big)^{1/\rho_i},\tag{1}\]</span>
+with elasticity <span
+class="math inline">\(\sigma_i=1/(1-\rho_i)\)</span>, <span
+class="math inline">\(A=(a_{ij})\ge0\)</span>, and <span
+class="math inline">\(\lambda_i\in(0,1]\)</span>. Let <span
+class="math inline">\(s_i\)</span> equal 0, <span
+class="math inline">\(1-\gamma_i\)</span>, or 1 as <span
+class="math inline">\(\sigma_i\)</span> is below, equal to, or above
+one, and define <span class="math inline">\(\bar A=A+(\lambda\circ
+s)e_1^\top\)</span>. The second term is the self-supplied labor channel:
+research ability feeds capability <span class="math inline">\(i\)</span>
+only to the extent that labor can substitute for compute there.</p>
+<p><strong>Proposition 1.</strong> <em>(i) Let <span
+class="math inline">\(K\)</span> be constant and <span
+class="math inline">\(\bar A\)</span> irreducible. If <span
+class="math inline">\(\rho(\bar A)&gt;1\)</span>, a weighted geometric
+mean of capabilities diverges in finite time; if <span
+class="math inline">\(\rho(\bar A)&lt;1\)</span>, every capability is
+bounded by a polynomial in <span class="math inline">\(t\)</span>. (ii)
+If <span class="math inline">\(\rho(A)&lt;1\)</span>, then <span
+class="math inline">\(\rho(\bar A)\gtrless1\)</span> as <span
+class="math inline">\(\Gamma\gtrless1\)</span>, where <span
+class="math inline">\(\Gamma=e_1^\top(I-A)^{-1}(\lambda\circ
+s)\)</span>. (iii) If capabilities are observed only up to increasing
+affine transformations and <span class="math inline">\(B=\bar
+A-I\)</span> has non-negative off-diagonal entries, the sign of <span
+class="math inline">\(\rho(\bar A)-1\)</span> is identified.</em></p>
+<p>Proofs are in the online appendix. For <span
+class="math inline">\(d=1\)</span>, part (i) reproduces the conditions
+of Whitfill and Wu (2025); without the labor channel it reduces to the
+criterion of Davidson et al. (2026). The loop gain <span
+class="math inline">\(\Gamma\)</span> has a simple reading. An extra
+unit of AI-supplied labor raises progress wherever it can substitute for
+compute; the effect propagates through the spillover network, summed by
+<span class="math inline">\((I-A)^{-1}\)</span>; <span
+class="math inline">\(\Gamma\)</span> is the part that returns to
+research ability. Where substitution is possible matters more than how
+much of it there is. With <span
+class="math inline">\(a_{11}=0.5\)</span>, <span
+class="math inline">\(a_{12}=0.1\)</span>, <span
+class="math inline">\(a_{21}=0.4\)</span>, <span
+class="math inline">\(a_{22}=0.6\)</span>, and <span
+class="math inline">\(\lambda=(0.5,0.5)\)</span>, substitutability in
+coding alone gives <span class="math inline">\(\Gamma=1.25\)</span> and
+explosion, while substitutability in agentic capability alone gives
+<span class="math inline">\(\Gamma=0.31\)</span> and bounded growth.</p>
+<p>Up to bounded terms, (1) implies the estimating equation <span
+class="math display">\[\ln\dot u_i=c_i+\big((\bar
+A-I)u\big)_i+\lambda_i\ln K+\varepsilon_i.\tag{2}\]</span> Omitting
+compute would attribute its common acceleration to spillovers.</p>
+<h1 id="data-and-estimation">3. Data and estimation</h1>
+<p>We use 4,330 results for 943 models on 56 benchmarks from the Epoch
+AI Benchmarking Hub (Epoch AI, 2026a), assigned by content to five
+capabilities: coding, mathematics, knowledge, agentic task execution,
+and visual-spatial reasoning. A latent-variable model links saturating
+and newer benchmarks into continuous scores standardized within each
+capability. Ten developers account for 3,544 results on 743 models
+released between January 2024 and November 2026.</p>
+<p>For developer <span class="math inline">\(l\)</span> in month <span
+class="math inline">\(t\)</span>, latent capability <span
+class="math inline">\(u_{l,t}\)</span> evolves as <span
+class="math inline">\(u_{l,t+1}=u_{l,t}+g_{l,t}\)</span> with <span
+class="math display">\[\ln
+g_{l,t,i}=c_i+\gamma_{l,i}+\tau_{t,i}+\textstyle\sum_jB_{ij}u_{l,t,j}+\lambda_ik_{l,t}+s_i\varepsilon_{l,t,i}.\tag{3}\]</span>
+Month effects <span class="math inline">\(\tau_{t,i}\)</span> absorb
+everything developers share, including industry compute growth and
+diffusion, so <span class="math inline">\(B\)</span> is identified from
+differences between developers within a month. Benchmark results are
+noisy measurements of released models, which lie below their developer’s
+latent stock. Developer compute <span
+class="math inline">\(k_{l,t}\)</span> is latent: a random walk measured
+by a data-center capacity index built from satellite imagery and permits
+(Epoch AI, 2026b) and by sparse training-run records (Epoch AI, 2026c),
+with error scales estimated.</p>
+<p>Priors need care. Independent weakly informative priors (<span
+class="math inline">\(B_{ii}\sim N(0,0.5^2)\)</span>, half-normal
+off-diagonals with scale 0.3) imply <span
+class="math inline">\(P(\rho&gt;1)=0.9999\)</span>, because the Perron
+root rises with every off-diagonal entry. We use a hierarchical prior
+that implies <span class="math inline">\(P(\rho&gt;1)=0.48\)</span>.
+Here <span class="math inline">\(\rho\)</span> is the largest real
+eigenvalue of <span class="math inline">\(I+B\)</span>. We sample with
+NUTS (Hoffman and Gelman, 2014).</p>
+<p>To check the decision rules, we simulate economies that reproduce the
+real release counts, benchmark loadings, and compute data gaps (Talts et
+al., 2018). World N has no spillovers (<span
+class="math inline">\(\rho=0.93\)</span>) but a common accelerating
+trend; world M has stable spillovers (<span
+class="math inline">\(\rho=0.97\)</span>, coding-to-agentic coefficient
+0.47); world S is explosive (<span
+class="math inline">\(\rho=1.10\)</span>). We fit 32 synthetic
+economies. The H1 rule declares a coding-to-agentic spillover if <span
+class="math inline">\(P(B_{\text{a,c}}&gt;0.05)&gt;0.9\)</span>; the H2
+rule declares unbounded returns if <span
+class="math inline">\(P(\rho&gt;1)&gt;0.9\)</span>.</p>
+<h1 id="results">4. Results</h1>
+<p>Table 1 summarizes the results. The industry frontier, estimated by
+Poisson pseudo-maximum likelihood (Santos Silva and Tenreyro, 2006) with
+a linear trend, gives <span class="math inline">\(\rho=1.24\)</span>,
+above one in 92% of bootstrap replications. This is not evidence of
+explosion: with 28 months of data, world N produces <span
+class="math inline">\(\rho&gt;1\)</span> in 97% of simulated
+samples.</p>
+<div class="tblock"><p><strong>Table 1.</strong> Unbounded returns (<span
+class="math inline">\(\rho\)</span>) and the coding-to-agentic spillover
+(c→a)</p>
+<table>
+<colgroup>
+<col style="width: 38%" />
+<col style="width: 16%" />
+<col style="width: 11%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;"><span class="math inline">\(\rho\)</span>
+(90% interval)</th>
+<th style="text-align: right;"><span
+class="math inline">\(P(\rho&gt;1)\)</span></th>
+<th style="text-align: right;">c→a (90% interval)</th>
+<th style="text-align: right;"><span
+class="math inline">\(P(\text{c→a}&gt;0.05)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><em>A. Real data</em></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Industry frontier, PPML</td>
+<td style="text-align: right;">1.24 (0.99–1.30)</td>
+<td style="text-align: right;">0.92<span
+class="math inline">\(^a\)</span></td>
+<td style="text-align: right;">0.44 (0.02–0.53)</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Industry, Bayesian</td>
+<td style="text-align: right;">1.17 (0.88–1.47)</td>
+<td style="text-align: right;">0.83</td>
+<td style="text-align: right;">0.10 (0.01–0.38)</td>
+<td style="text-align: right;">0.71</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Developer panel</td>
+<td style="text-align: right;">0.98 (0.75–1.20)</td>
+<td style="text-align: right;">0.45</td>
+<td style="text-align: right;">0.51 (0.10–0.97)</td>
+<td style="text-align: right;">0.98</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Developer panel, latent compute</td>
+<td style="text-align: right;">0.90 (0.66–1.13)</td>
+<td style="text-align: right;">0.24</td>
+<td style="text-align: right;">0.50 (0.14–0.91)</td>
+<td style="text-align: right;">0.99</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Prior</td>
+<td style="text-align: right;">0.43–1.58</td>
+<td style="text-align: right;">0.48</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">0.41</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><em>B. Calibration (latent
+compute)</em></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">Share H2 rule fires</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">Share H1 rule fires</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">World N (no spillovers), 13 fits</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">0.38</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">0.00</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">World M (stable), 9 fits</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">1.00</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">World S (explosive), 3 fits</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">1.00</td>
+</tr>
+</tbody>
+</table>
+<p><em>Notes.</em> Posterior medians and 90% credible intervals. <span
+class="math inline">\(^a\)</span>Share of block-bootstrap replications.
+Panel B reports converged fits (<span class="math inline">\(\hat
+R&lt;1.1\)</span>).</p></div>
+<p>Removing common shocks changes the picture. In the developer panel,
+<span class="math inline">\(P(\rho&gt;1)\)</span> barely moves from the
+prior (0.45), and with latent compute it falls to 0.24. The
+coding-to-agentic coefficient, by contrast, rises to 0.50 with <span
+class="math inline">\(P&gt;0.05\)</span> of 0.99. A developer that is
+ahead in coding this month grows faster in agentic capability over the
+following months, relative to other developers and holding compute
+fixed.</p>
+<p>The calibration supports this reading. The H1 rule never fires in
+world N and always fires in worlds M and S. The H2 rule is biased
+upward: in world N the mean <span
+class="math inline">\(P(\rho&gt;1)\)</span> is 0.78, and the rule fires
+in 38% of fits. The bias is one-sided, because acceleration that
+measured compute misses can load only onto non-negative spillovers. The
+real-data value of 0.24 is therefore, if anything, too high.</p>
+<p>Compute measurement matters. The estimated error scale of
+training-run records is 1.41 <span
+class="math inline">\(\log_{10}\)</span> units, against 0.05 for the
+capacity index. With latent compute, own-compute effects are positive,
+and developer compute grows about 2.4-fold per year.</p>
+<h1 id="conclusion">5. Conclusion</h1>
+<p>Self-supplied research labor makes returns to AI compute depend on a
+loop gain that combines spillovers with capability-specific
+substitutability. Benchmark data identify its sign but, over short
+samples, only within-developer comparisons with good compute measures do
+so reliably. Over 2024–2026, coding capability accelerated agentic
+progress, but the loop was not strong enough to make returns to compute
+self-sustaining. The H1 estimate could partly reflect other inputs that
+vary within developers, such as hiring, which current data cannot
+control for. Re-estimating both quantities as data accumulate offers a
+simple way to monitor whether this changes.</p>
+<p><strong>Declaration of generative AI and AI-assisted technologies in
+the writing process.</strong> During the preparation of this work the
+authors used a generative AI system to assist with code development,
+data analysis, and drafting and editing. After using this tool, the
+authors reviewed and edited the content as needed and take full
+responsibility for the content of the publication.</p>
+<p><strong>Data availability.</strong> Data are publicly available from
+Epoch AI (CC BY 4.0). Code will be made available on publication.</p>
+<h1 id="references">References</h1>
+<p>Davidson, T., Halperin, B., Houlden, T., Korinek, A., 2026. When does
+automating AI research produce explosive growth? Feedback loops in
+innovation networks. NBER Working Paper 35155.</p>
+<p>Epoch AI, 2026a. Benchmarking hub. https://epoch.ai/benchmarks
+(accessed December 2026).</p>
+<p>Epoch AI, 2026b. Frontier data centers hub.
+https://epoch.ai/data/data-centers (accessed December 2026).</p>
+<p>Epoch AI, 2026c. Data on AI models. https://epoch.ai/data (accessed
+December 2026).</p>
+<p>Hoffman, M.D., Gelman, A., 2014. The No-U-Turn sampler: Adaptively
+setting path lengths in Hamiltonian Monte Carlo. J. Mach. Learn. Res.
+15, 1593–1623.</p>
+<p>Liu, E., Ma, S., 2021. Innovation networks and R&amp;D allocation.
+NBER Working Paper 29607.</p>
+<p>Santos Silva, J.M.C., Tenreyro, S., 2006. The log of gravity.
+Rev. Econ. Stat. 88, 641–658.</p>
+<p>Talts, S., Betancourt, M., Simpson, D., Vehtari, A., Gelman, A.,
+2018. Validating Bayesian inference algorithms with simulation-based
+calibration. arXiv:1804.06788.</p>
+<p>Whitfill, P., Wu, C., 2025. Will compute bottlenecks prevent an
+intelligence explosion? arXiv:2507.23181.</p>
+</body>
+</html>

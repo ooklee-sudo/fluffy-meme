@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Online Appendix: Proofs</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="../../isr/print.css" />
+  <script
+  src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Online Appendix: Proofs</h1>
+<p class="subtitle">Are Returns to AI Compute Self-Sustaining? A
+Calibrated Test with Benchmark Data</p>
+</header>
+<p>Equation numbers without a prefix refer to the letter. In (1), the
+own-capability exponent <span class="math inline">\(a_{ii}\)</span> is
+written <span class="math inline">\(\phi_i\)</span> below.</p>
+<p>The proofs rely on one preliminary result. Lemma A1 shows that, in
+each of the three substitution regimes, the research input <span
+class="math inline">\(F_i(K,L)\)</span> behaves like a simple power of
+<span class="math inline">\(L\)</span> up to bounded factors. This is
+what allows model (1) to be written in the near-linear form (S1).</p>
+<p><strong>Lemma A1 (CES regimes).</strong> <em>Fix <span
+class="math inline">\(K&gt;0\)</span> and <span
+class="math inline">\(L_0&gt;0\)</span>, and drop the index <span
+class="math inline">\(i\)</span>. There are constants <span
+class="math inline">\(0&lt;m\le M&lt;\infty\)</span> such that, for all
+<span class="math inline">\(L\ge L_0\)</span>: (a) if <span
+class="math inline">\(\sigma&lt;1\)</span>, then <span
+class="math inline">\(m\le F(K,L)\le M\)</span>; (b) if <span
+class="math inline">\(\sigma=1\)</span>, then <span
+class="math inline">\(F(K,L)=K^\gamma L^{1-\gamma}\)</span>; (c) if
+<span class="math inline">\(\sigma&gt;1\)</span>, then <span
+class="math inline">\(mL\le F(K,L)\le ML\)</span>. Moreover, <span
+class="math inline">\(F(K,x_1K)=K\,F(1,x_1)\)</span>.</em></p>
+<p><em>Proof.</em> (a) With <span
+class="math inline">\(\rho&lt;0\)</span>, <span
+class="math inline">\(\gamma K^\rho+(1-\gamma)L^\rho&gt;\gamma
+K^\rho\)</span>, and raising both sides to the power <span
+class="math inline">\(1/\rho&lt;0\)</span> reverses the inequality, so
+<span class="math inline">\(F&lt;\gamma^{1/\rho}K=:M\)</span>.
+Monotonicity in <span class="math inline">\(L\)</span> gives <span
+class="math inline">\(F\ge F(K,L_0)=:m&gt;0\)</span>. (c) With <span
+class="math inline">\(\rho&gt;0\)</span>, <span
+class="math inline">\(F\ge(1-\gamma)^{1/\rho}L\)</span>. For <span
+class="math inline">\(L\ge L_0\)</span>, <span
+class="math inline">\(K^\rho\le(K/L_0)^\rho L^\rho\)</span>, so <span
+class="math inline">\(F\le(\gamma(K/L_0)^\rho+1-\gamma)^{1/\rho}L\)</span>.
+Part (b) and the homogeneity statement are immediate. <span
+class="math inline">\(\square\)</span></p>
+<p>In words, when compute and labor are complements, extra labor
+eventually adds nothing (case a); when they are substitutes, the
+research input grows in proportion to labor (case c); the Cobb–Douglas
+case lies in between. Because every <span class="math inline">\(\dot
+x_i&gt;0\)</span>, <span class="math inline">\(x_1\)</span> never
+decreases along a solution, so Lemma A1 applies with <span
+class="math inline">\(L_0=x_1(0)K\)</span>. Substituting into (1) gives
+<span class="math display">\[\dot
+u_i=\theta_i\,\psi_i(t)\,K^{\lambda_i}\exp\big(((\bar
+A-I)u)_i\big),\tag{S1}\]</span> with <span
+class="math inline">\(\psi_i(t)\in[m_i,M_i]\)</span>.</p>
+<p><strong>Proof of Proposition 1(i).</strong> The idea is to follow a
+single summary of the capability vector, a weighted average of log
+capabilities, and to show that it satisfies a scalar inequality whose
+solution either explodes or grows only logarithmically. Choose units so
+that <span class="math inline">\(x(0)\ge\mathbf 1\)</span>.</p>
+<ol type="i">
+<li><p>Normalize the left Perron vector <span
+class="math inline">\(w&gt;0\)</span> so that <span
+class="math inline">\(\sum_iw_i=1\)</span> and <span
+class="math inline">\(w^\top\bar A=\rho w^\top\)</span>, and set <span
+class="math inline">\(v=w\cdot u\)</span>. By (S1) and Jensen’s
+inequality for the convex exponential, <span class="math display">\[\dot
+v=\sum_iw_i\theta_i\psi_iK^{\lambda_i}e^{((\bar A-I)u)_i}\ \ge\
+c\,\exp\Big(\sum_iw_i((\bar A-I)u)_i\Big)=c\,e^{(\rho-1)v},\]</span>
+with <span
+class="math inline">\(c=\min_i\theta_im_iK^{\lambda_i}\)</span>.
+Comparison with <span class="math inline">\(\dot
+y=c\,e^{(\rho-1)y}\)</span>, <span
+class="math inline">\(y(0)=v(0)\)</span>, shows that <span
+class="math inline">\(v\)</span> diverges no later than <span
+class="math inline">\(t^*=e^{-(\rho-1)v(0)}/(c(\rho-1))\)</span>.</p></li>
+<li><p>Let <span class="math inline">\(r&gt;0\)</span> be the right
+Perron vector, <span class="math inline">\(\bar Ar=\rho r\)</span>, and
+let <span class="math inline">\(\mu(t)=\max_iu_i(t)/r_i\ge0\)</span>. At
+an index <span class="math inline">\(i\)</span> attaining the maximum,
+<span class="math inline">\(u\le\mu r\)</span> and <span
+class="math inline">\(\bar A\ge0\)</span> give <span
+class="math inline">\(((\bar A-I)u)_i\le\mu\rho r_i-\mu r_i=-(1-\rho)\mu
+r_i\)</span>. Hence the upper Dini derivative satisfies <span
+class="math inline">\(D^+\mu\le Ce^{-k\mu}\)</span>, with <span
+class="math inline">\(C=\max_i\theta_iM_iK^{\lambda_i}/r_i\)</span> and
+<span class="math inline">\(k=(1-\rho)\min_ir_i&gt;0\)</span>.
+Integrating, <span class="math inline">\(e^{k\mu(t)}\le
+e^{k\mu(0)}+kCt\)</span>, so <span class="math inline">\(u_i\le
+r_i\mu=O(\ln t)\)</span> and <span
+class="math inline">\(x_i=O(t^{r_i/k})\)</span>. <span
+class="math inline">\(\square\)</span></p></li>
+</ol>
+<p>For irreducible systems without the labor channel, Davidson et
+al. (2026, Proposition 1) show that every component diverges at the same
+finite time and that the boundary case <span
+class="math inline">\(\rho=1\)</span> is bounded by double-exponential
+growth. Our proof of part (i) is shorter but establishes divergence of
+the weighted mean only.</p>
+<p><strong>Proof of Proposition 1(ii).</strong> The idea is to switch on
+the labor channel gradually, multiplying it by <span
+class="math inline">\(\tau\in[0,1]\)</span>, and to locate the value of
+<span class="math inline">\(\tau\)</span> at which the spectral radius
+crosses one. Let <span class="math inline">\(b=\lambda\circ
+s\ge0\)</span>. By the matrix determinant lemma, <span
+class="math inline">\(\det(I-A-\tau
+be_1^\top)=\det(I-A)(1-\tau\Gamma)\)</span>, and <span
+class="math inline">\(\det(I-A)&gt;0\)</span> because <span
+class="math inline">\(I-A\)</span> is a nonsingular M-matrix (Berman and
+Plemmons 1994). The map <span
+class="math inline">\(\tau\mapsto\rho(A+\tau be_1^\top)\)</span> is
+continuous and non-decreasing on <span
+class="math inline">\([0,1]\)</span> and starts below one. Because the
+spectral radius of a non-negative matrix is an eigenvalue, it can reach
+one only where the determinant vanishes, that is, at <span
+class="math inline">\(\tau=1/\Gamma\)</span>. If <span
+class="math inline">\(\Gamma&lt;1\)</span>, this point lies outside
+<span class="math inline">\([0,1]\)</span>, so <span
+class="math inline">\(\rho(\bar A)&lt;1\)</span>. If <span
+class="math inline">\(\Gamma&gt;1\)</span>, then <span
+class="math inline">\(\rho=1\)</span> at <span
+class="math inline">\(\tau=1/\Gamma&lt;1\)</span>, and strict
+monotonicity of the spectral radius for irreducible matrices gives <span
+class="math inline">\(\rho(\bar A)&gt;1\)</span>. <span
+class="math inline">\(\square\)</span></p>
+<p><strong>Remark A1 (relation to Davidson et al. 2026).</strong> With
+exogenous labor (<span class="math inline">\(b=0\)</span>), the
+normalized matrix of Davidson et al. (2026) is <span
+class="math inline">\(F=D^{-1}(A-\operatorname{diag}A)\)</span> with
+<span class="math inline">\(D=\operatorname{diag}(1-\phi_i)\)</span>.
+For <span class="math inline">\(\phi_i&lt;1\)</span>, the regular
+splitting <span
+class="math inline">\(I-A=D-(A-\operatorname{diag}A)\)</span> gives
+<span class="math inline">\(\rho(A)&lt;1\iff\rho(F)&lt;1\)</span> (Varga
+2000, regular-splitting theorem). The two criteria therefore coincide,
+and our framework reduces to theirs when the artifact does not supply
+its own labor.</p>
+<p><strong>Proof of Proposition 1(iii).</strong> Part (a) follows from
+taking logs of (S1), with <span
+class="math inline">\(\varepsilon_i=\ln(\psi_i/\bar\psi_i)\)</span>
+bounded; under exponential compute growth, <span
+class="math inline">\(\lambda_i\ln K(t)=\lambda_i\ln K_0+\lambda_i\kappa
+t\)</span>. When <span class="math inline">\(\sigma_i&lt;1\)</span>, or
+once <span class="math inline">\(x_1\)</span> is large, <span
+class="math inline">\(\psi_i\)</span> is asymptotically constant. For
+part (b), write the observed score as <span
+class="math inline">\(\vartheta_j=(u_j-o_j)/\varsigma_j\)</span>, with
+an unknown offset <span class="math inline">\(o_j\)</span> and scale
+<span class="math inline">\(\varsigma_j&gt;0\)</span>. Then (2) holds in
+<span class="math inline">\(\vartheta\)</span> with slope matrix <span
+class="math inline">\((\bar A-I)S\)</span>, <span
+class="math inline">\(S=\operatorname{diag}(\varsigma)\)</span>, and the
+offsets are absorbed in the intercepts. A Metzler matrix <span
+class="math inline">\(B\)</span> is Hurwitz if and only if there exists
+<span class="math inline">\(v&gt;0\)</span> with <span
+class="math inline">\(Bv&lt;0\)</span> (Berman and Plemmons 1994). If
+<span class="math inline">\(Bv&lt;0\)</span>, then <span
+class="math inline">\((BS)(S^{-1}v)=Bv&lt;0\)</span> with <span
+class="math inline">\(S^{-1}v&gt;0\)</span>, so <span
+class="math inline">\(BS\)</span> is Hurwitz; the converse is symmetric.
+For a Metzler matrix with all diagonal entries above <span
+class="math inline">\(-1\)</span>, <span class="math inline">\(\bar
+A=I+B\ge0\)</span> and <span class="math inline">\(\rho(\bar
+A)=1+\alpha(B)\)</span>, where <span
+class="math inline">\(\alpha\)</span> denotes the spectral abscissa.
+Rescaling scores therefore cannot move the criterion from one side of
+the threshold to the other. <span
+class="math inline">\(\square\)</span></p>
+<h1 id="references">References</h1>
+<p>Berman, A., Plemmons, R.J., 1994. Nonnegative Matrices in the
+Mathematical Sciences. SIAM, Philadelphia.</p>
+<p>Davidson, T., Halperin, B., Houlden, T., Korinek, A., 2026. When does
+automating AI research produce explosive growth? Feedback loops in
+innovation networks. NBER Working Paper 35155.</p>
+<p>Varga, R.S., 2000. Matrix Iterative Analysis, 2nd ed. Springer,
+Berlin.</p>
+</body>
+</html>
