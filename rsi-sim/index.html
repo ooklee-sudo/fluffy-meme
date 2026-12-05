@@ -60,6 +60,19 @@ a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
 .eq{font-family:Geist,monospace;font-size:17px;background:var(--panel);border-left:3px solid var(--acc);padding:12px 16px;margin:12px 0;overflow-x:auto;white-space:nowrap}
 .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,56px)}
 ul{padding-left:1.2em;max-width:70ch}li{margin-bottom:8px}
+
+:root{--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--s4:light-dark(#f2a600,#d28e05)}
+.md{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start;margin-top:18px}
+.fig2{position:relative;height:clamp(300px,40vw,420px)}.fig2>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--line);padding:8px 10px;font-size:13px;line-height:1.5;display:none;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.12);z-index:2}
+.tip i,.dt i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.dt td input{width:4.6em;font:inherit;font-size:16px;padding:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:4px;min-height:40px;text-align:right}
+.big2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.big2>div{background:var(--panel);padding:12px 14px}.big2 b{display:block;font-size:clamp(22px,2.6vw,30px);line-height:1.15;font-variant-numeric:tabular-nums}.big2 span{font-size:13px;color:var(--mut)}
+details{margin-top:14px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500}
+.mx{display:grid;grid-template-columns:7em repeat(4,minmax(0,1fr));gap:6px;align-items:center;font-size:13px;margin-top:8px}
+.mx input{width:100%;font:inherit;font-size:16px;padding:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:4px;min-height:40px;text-align:right}
+@media(max-width:900px){.md{grid-template-columns:minmax(0,1fr)}.big2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:820px){.read b{white-space:normal}.read{grid-template-columns:repeat(2,minmax(0,1fr))}.mc,.cols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut)}.stack td:empty{display:none}.scale{height:130px}}
 </style>
@@ -113,6 +126,45 @@ ul{padding-left:1.2em;max-width:70ch}li{margin-bottom:8px}
 </div>
 </div></section>
 
+
+<section class="band" id="multi"><div class="wrap">
+<h2 style="font-size:clamp(26px,3.4vw,38px)">다차원으로 넓히면: 전 차원 지배는 가장 느린 차원이 정한다</h2>
+<p>지능을 벡터 x = (x₁,…,x<sub>d</sub>)로 두고, 각 차원의 성장이 다른 차원에서 오는 파급에 의존한다고 봅니다. 연구 능력이 폭발해도 실험 데이터나 하드웨어가 필요한 차원은 상한과 결합 강도에 묶입니다. 아래 수치는 <strong>설명을 위한 가상값</strong>이고 경험적 추정치가 아닙니다.</p>
+<div class="eq">u̇ᵢ = gᵢ · 10<sup>Σⱼ Aᵢⱼuⱼ − uᵢ</sup> · (1 − uᵢ/Kᵢ),&nbsp;&nbsp; uᵢ = log₁₀ xᵢ (시작점 대비 OOM)</div>
+<div class="row"><div class="pre" id="mpre" style="margin:0"></div>
+<div class="seg" id="mdom"><button data-d="1">1년</button><button data-d="5" aria-pressed="true">5년</button><button data-d="20">20년</button></div></div>
+<div class="md">
+<div>
+<div class="fig2" id="f2"><svg id="ch2"></svg><div class="tip" id="tip"></div></div>
+<div class="legend" id="lg2"></div>
+<p class="sm mut" style="margin-top:8px">세로축은 각 차원을 그 차원의 인간 수준으로 나눈 값(uᵢ/hᵢ)이라 모든 차원에서 인간 수준이 1입니다.</p>
+</div>
+<div>
+<div class="big2">
+ <div><b id="q1">–</b><span>첫 차원이 인간 초과</span></div>
+ <div><b id="q2">–</b><span>종합 지수(평균) 초과</span></div>
+ <div style="background:var(--ink);color:var(--bg)"><b id="q3">–</b><span style="color:inherit;opacity:.75">모든 차원 인간 초과</span></div>
+</div>
+<label style="display:block;font-size:14px;color:var(--mut);margin-top:16px" for="sp2">차원 간 파급 강도 (A의 비대각 성분 배수) <output id="sp2v" style="float:right;color:var(--ink);font-weight:500"></output></label>
+<input id="sp2" type="range" min="0" max="2" step="0.05">
+<p class="sm" style="margin:6px 0 0">스펙트럼 반경 ρ(A) = <strong id="rho"></strong> <span class="mut" id="rhol"></span></p>
+</div>
+</div>
+<table class="dt stack" style="margin-top:18px"><thead><tr><th>차원</th><th>초기 속도 g (OOM/년)</th><th>상한 K (OOM)</th><th>인간 수준 h (OOM)</th><th>인간 초과 시점</th></tr></thead><tbody id="dtb"></tbody></table>
+<details><summary>결합 행렬 A 직접 편집 (행 i = 차원 i가 어느 차원에서 성장 동력을 받는가)</summary><div class="mx" id="mx"></div>
+<p class="sm mut" style="margin-top:8px">대각 성분 Aᵢᵢ는 자기 강화 지수입니다(1차원 시뮬레이터의 1 + p(1−1/r)에 해당). 비대각 성분은 위 파급 강도 슬라이더가 곱해집니다.</p></details>
+<div class="cols" style="margin-top:28px">
+<div>
+<h2 style="font-size:20px">정리 V1 (다차원 돌파의 필요충분조건)</h2>
+<p>F가 연속이고 성분별로 단조이며 첫 단계가 어느 차원도 후퇴시키지 않을 때(F(x₀) ≥ x₀), xₙ이 유한 단계에 모든 차원에서 h를 넘을 필요충분조건은 <strong>부분 함정</strong>이 없는 것입니다. 부분 함정이란 차원 집합 J와 값 c<sub>J</sub> ≥ x₀<sub>J</sub>(J 안의 어떤 i에서 cᵢ ≤ hᵢ)가 있어서, <strong>나머지 차원이 아무리 커져도</strong> F<sub>J</sub>(c<sub>J</sub>, x<sub>−J</sub>) ≤ c<sub>J</sub>인 경우입니다.</p>
+<p class="mut sm">1차원 정리의 "고정점"이 "다른 차원이 무한대여도 빠져나올 수 없는 병목"으로 바뀝니다.</p>
+</div>
+<div>
+<h2 style="font-size:20px">정리 V2 (속도: 스펙트럼 반경)</h2>
+<p>상한이 없을 때 결합 행렬 A의 스펙트럼 반경 ρ(A)가 1차원의 지수 α를 대신합니다. ρ(A) &gt; 1이면 가중 기하평균이 유한 시간에 발산하고, ρ(A) &lt; 1이면 모든 차원이 다항식 속도로만 자랍니다. A가 기약이 아니면(파급이 한쪽으로만 흐르면) 폭발은 의존 그래프의 <strong>하류로만</strong> 전파되고, 상류 차원은 폭발에서 아무 이득도 얻지 못합니다.</p>
+</div>
+</div>
+</div></section>
 <section class="band"><div class="wrap">
 <h2>대입한 경험적 추정치</h2>
 <table class="stack"><thead><tr><th>출처</th><th>영역 / 방법</th><th>r 추정치</th><th>비고</th></tr></thead><tbody id="est"></tbody></table>
@@ -264,6 +316,68 @@ scEl.addEventListener('pointermove',e=>{if(drag)setFromX(e.clientX)});
 scEl.addEventListener('pointerup',()=>{drag=false});
 scEl.addEventListener('keydown',e=>{const f=e.key==='ArrowRight'||e.key==='ArrowUp'?1.03:e.key==='ArrowLeft'||e.key==='ArrowDown'?1/1.03:0;if(f){e.preventDefault();S.r=Math.min(RMAX,Math.max(RMIN,+(S.r*f).toFixed(3)));all()}});
 all();
+
+const DIM0=[{n:'AI 연구·코딩',g:10,K:11,h:3},{n:'일반 추론',g:3,K:10,h:3},{n:'과학 실험 (실세계 데이터)',g:0.5,K:6,h:3},{n:'로봇·물리 조작',g:0.3,K:3.5,h:3}];
+const A0=[[1.05,0,0,0],[0.3,0.7,0,0],[0.15,0.1,0.65,0],[0.05,0.05,0.1,0.7]];
+const SC=['var(--s1)','var(--s2)','var(--s3)','var(--s4)'];
+const M={dims:DIM0.map(x=>({...x})),A:A0.map(r=>r.slice()),s:1,d:5};
+const MP=[['기본',()=>{}],['강한 파급',m=>{m.s=1.6}],['파급 없음',m=>{m.s=0}],['물리 세계 병목',m=>{m.dims[3].K=2.5}],['연구도 수확체감',m=>{m.A[0][0]=0.95}]];
+$('mpre').innerHTML=MP.map((x,i)=>`<button data-i="${i}">${x[0]}</button>`).join('');
+function run2(T,G){const D=M.dims,d=D.length,u=new Array(d).fill(0),tc=new Array(d).fill(null);let t=0,st=0,tAvg=null,nx=0;const tr=[];
+  while(t<T&&st<300000){st++;
+    if(G&&t>=nx){tr.push([t,...u.map((v,i)=>v/D[i].h)]);nx+=G}
+    const r=D.map((x,i)=>{let e=-u[i];for(let j=0;j<d;j++)e+=(i===j?M.A[i][j]:M.A[i][j]*M.s)*u[j];return x.g*Math.pow(10,Math.min(e,12))*Math.max(0,1-u[i]/x.K)});
+    const dt=Math.min(0.02,0.01/Math.max(Math.max(...r),1e-9));t+=dt;
+    for(let i=0;i<d;i++){u[i]=Math.min(D[i].K,u[i]+r[i]*dt);if(tc[i]==null&&u[i]>=D[i].h)tc[i]=t}
+    if(tAvg==null&&u.reduce((a,v,i)=>a+v/D[i].h,0)/d>=1)tAvg=t;
+  }
+  if(G)tr.push([t,...u.map((v,i)=>v/D[i].h)]);
+  return{tc,tAvg,tr,u};
+}
+function rho(){const d=4,B=M.A.map((r,i)=>r.map((v,j)=>(i===j?v:v*M.s)+(i===j?1:0)));let v=[1,1,1,1],l=0;for(let k=0;k<300;k++){const w=B.map(r=>r.reduce((a,x,j)=>a+x*v[j],0));l=Math.max(...w);v=w.map(x=>x/l)}return l-1}
+function mtable(){
+  $('dtb').innerHTML=M.dims.map((x,i)=>`<tr><td><i style="background:${SC[i]}"></i>${x.n}</td><td><input type="number" step="0.1" min="0.01" data-i="${i}" data-k="g" value="${x.g}" aria-label="${x.n} 초기 속도"></td><td><input type="number" step="0.5" min="0.5" data-i="${i}" data-k="K" value="${x.K}" aria-label="${x.n} 상한"></td><td><input type="number" step="0.5" min="0.5" data-i="${i}" data-k="h" value="${x.h}" aria-label="${x.n} 인간 수준"></td><td class="n" id="tc${i}">–</td></tr>`).join('');
+  $('mx').innerHTML='<span></span>'+M.dims.map((x,j)=>`<span class="mut">← ${x.n.split(' ')[0]}</span>`).join('')+M.dims.map((x,i)=>`<span>${x.n.split(' (')[0]}</span>`+M.A[i].map((v,j)=>`<input type="number" step="0.05" min="0" max="2" data-r="${i}" data-c="${j}" value="${v}" aria-label="A ${i+1},${j+1}">`).join('')).join('');
+  $('lg2').innerHTML=M.dims.map((x,i)=>`<span><i style="border-color:${SC[i]}"></i>${x.n}</span>`).join('');
+}
+const ch2=$('ch2');let TR=null;
+function drawM(){
+  const o=run2(Math.max(M.d,50)*1.0,null),D=M.d,g=run2(D*1.001,D/400);TR=g.tr;
+  M.dims.forEach((x,i)=>{$('tc'+i).textContent=x.K<x.h?'불가 (K < h)':(o.tc[i]==null?'50년 내 못 함':fT(o.tc[i]))});
+  const fin=o.tc.filter(v=>v!=null);$('q1').textContent=fin.length?fT(Math.min(...fin)):'50년 내 못 함';
+  $('q2').textContent=o.tAvg==null?'50년 내 못 함':fT(o.tAvg);$('q3').textContent=o.tc.every(v=>v!=null)?fT(Math.max(...o.tc)):'불가능';
+  const rr=rho();$('rho').textContent=rr.toFixed(3);$('rhol').textContent=rr>1.0005?'· 상한이 없으면 유한시간 폭발':rr<0.9995?'· 상한이 없어도 다항식 성장':'· 지수 성장';
+  $('sp2').value=M.s;$('sp2v').textContent=M.s.toFixed(2)+'×';
+  for(const b of document.querySelectorAll('#mdom button'))b.setAttribute('aria-pressed',+b.dataset.d===M.d);
+  const W=ch2.clientWidth,H=ch2.clientHeight,ml=36,mr=W<520?12:118,mt=14,mb=30;
+  const ymax=Math.min(4,Math.ceil(Math.max(...M.dims.map(x=>x.K/x.h))*2)/2+0.25);
+  const X=t=>ml+t/D*(W-ml-mr),Y=v=>mt+(1-Math.min(v,ymax)/ymax)*(H-mt-mb);
+  let s='';for(let v=0;v<=ymax+1e-9;v+=0.5)s+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${ml-8}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="var(--mut)">${v}</text>`;
+  const xt=D===1?[0,.25,.5,.75,1]:D===5?[0,1,2,3,4,5]:[0,5,10,15,20];
+  s+=xt.map(t=>`<text x="${X(t)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--mut)">${D===1?t*12+'개월':t+'년'}</text>`).join('');
+  s+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(1)}" y2="${Y(1)}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="6 4"/><text x="${W-mr-6}" y="${Y(1)+17}" text-anchor="end" font-size="12" font-weight="700" fill="var(--ink)" paint-order="stroke" stroke="var(--bg)" stroke-width="4">인간 수준</text>`;
+  const ends=[];
+  M.dims.forEach((x,i)=>{const pts=TR.filter(q=>q[0]<=D).map(q=>X(q[0]).toFixed(1)+','+Y(q[i+1]).toFixed(1));s+=`<polyline fill="none" stroke="${SC[i]}" stroke-width="2.5" stroke-linejoin="round" points="${pts.join(' ')}"/>`;
+    const last=TR.filter(q=>q[0]<=D).pop();ends.push({i,y:Y(last[i+1])});
+    if(o.tc[i]!=null&&o.tc[i]<=D)s+=`<circle cx="${X(o.tc[i])}" cy="${Y(1)}" r="5" fill="${SC[i]}" stroke="var(--bg)" stroke-width="2"/>`});
+  if(W>=520){ends.sort((a,b)=>a.y-b.y);for(let k=1;k<ends.length;k++)if(ends[k].y-ends[k-1].y<15)ends[k].y=ends[k-1].y+15;
+    s+=ends.map(e=>`<text x="${W-mr+6}" y="${e.y+4}" font-size="12" fill="var(--ink)">${M.dims[e.i].n.split(' (')[0]}</text>`).join('');}
+  s+=`<line id="xh" x1="0" x2="0" y1="${mt}" y2="${H-mb}" stroke="var(--mut)" visibility="hidden"/>`;
+  ch2.innerHTML=s;ch2._g={X,ml,mr,W,D};
+}
+const f2=$('f2'),tip=$('tip');
+f2.addEventListener('pointermove',e=>{if(!TR)return;const b=f2.getBoundingClientRect(),k=ch2._g,x=e.clientX-b.left;if(x<k.ml||x>k.W-k.mr){tip.style.display='none';return}
+  const t=(x-k.ml)/(k.W-k.ml-k.mr)*k.D;let q=TR[0];for(const r of TR){if(r[0]>t)break;q=r}
+  const xh=$('xh');xh.setAttribute('x1',x);xh.setAttribute('x2',x);xh.setAttribute('visibility','visible');
+  tip.innerHTML=`<strong>${fT(q[0])}</strong><br>`+M.dims.map((d,i)=>`<i style="background:${SC[i]}"></i>${d.n.split(' (')[0]} ${q[i+1].toFixed(2)}× 인간`).join('<br>');
+  tip.style.display='block';const tw=tip.offsetWidth;tip.style.left=Math.min(Math.max(0,x+14),b.width-tw)+'px';tip.style.top=Math.max(0,e.clientY-b.top-40)+'px'});
+f2.addEventListener('pointerleave',()=>{tip.style.display='none';const xh=$('xh');if(xh)xh.setAttribute('visibility','hidden')});
+$('dtb').addEventListener('change',e=>{const t=e.target;if(!t.dataset.k)return;const v=+t.value;if(v>0){M.dims[+t.dataset.i][t.dataset.k]=v;drawM()}});
+$('mx').addEventListener('change',e=>{const t=e.target;if(t.dataset.r==null)return;const v=+t.value;if(v>=0&&v<=2){M.A[+t.dataset.r][+t.dataset.c]=v;drawM()}});
+$('sp2').addEventListener('input',e=>{M.s=+e.target.value;drawM()});
+$('mdom').addEventListener('click',e=>{const b=e.target.closest('button');if(b){M.d=+b.dataset.d;drawM()}});
+$('mpre').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;M.dims=DIM0.map(x=>({...x}));M.A=A0.map(r=>r.slice());M.s=1;MP[+b.dataset.i][1](M);mtable();drawM()});
+mtable();const roM=new ResizeObserver(drawM);roM.observe(ch2);
 }
 </script>
 </body>
