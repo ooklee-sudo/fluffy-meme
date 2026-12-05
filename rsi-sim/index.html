@@ -198,6 +198,36 @@ details{margin-top:14px}summary{cursor:pointer;min-height:44px;display:flex;alig
 </div>
 <p class="sm mut" style="margin-top:14px">γ = 0.5(연산량 비중), 초기 속도는 위 1차원 시뮬레이터와 같습니다(소프트웨어 2배당 약 11일). 상한(물리적 한계)은 넣지 않았으므로 정리 H1–H3만 순수하게 보여 줍니다. σ &lt; 1, φ &lt; 1일 때 "정체"는 성장이 멈춘다는 뜻이 아니라 다항식으로 느려진다는 뜻입니다. 초기 속도가 빠르면 그래도 몇 OOM은 오릅니다.</p>
 </div></section>
+
+<section class="band" id="calc" style="border-top:1px solid var(--line)"><div class="wrap">
+<h2 style="font-size:clamp(26px,3.4vw,38px)">하드웨어 요구량 계산기: 목표 연도까지 연산량이 얼마나 늘어야 하나</h2>
+<p>(A) 남은 격차 D OOM을 목표 연도까지 메우는 데 필요한 하드웨어 증가율, (C) 하드웨어 병목이 작동할 때(σ &lt; 1, φ &lt; 1) RSI가 Δ OOM을 τ년 안에 오르는 데 필요한 하드웨어 증가율을 계산합니다. 기준 시점은 2026년 말, 현재 최대 훈련 규모는 5×10²⁶ FLOP입니다.</p>
+<div class="ctl">
+  <div><label for="cy">목표 연도 <output id="cyv"></output></label><input id="cy" type="range" min="2027" max="2040" step="1"></div>
+  <div><label for="cd">(A) 인간 수준까지 남은 격차 D (OOM) <output id="cdv"></output></label><input id="cd" type="range" min="0.5" max="8" step="0.25"></div>
+  <div><label for="ca">알고리즘 효율 향상 (OOM/년) <output id="cav"></output></label><input id="ca" type="range" min="0" max="1" step="0.05"></div>
+  <div><label for="cr">(C) RSI로 올라야 할 격차 Δ (OOM) <output id="crv"></output></label><input id="cr" type="range" min="0.5" max="8" step="0.25"></div>
+  <div><label for="ct">(C) RSI 목표 기간 τ (년) <output id="ctv"></output></label><input id="ct" type="range" min="0.5" max="10" step="0.25"></div>
+  <div><label for="cp">(C) 아이디어 수확 φ <output id="cpv"></output></label><input id="cp" type="range" min="0" max="0.95" step="0.01"></div>
+  <div><label for="cl">(C) 병렬화 지수 λ <output id="clv"></output></label><input id="cl" type="range" min="0.2" max="1" step="0.01"></div>
+</div>
+<div class="row"><strong>하드웨어 시나리오</strong><div class="seg" id="csc"><button data-g="4.3" aria-pressed="true">투자 증가 유지 4.3×/년</button><button data-g="2">절반 둔화 2×/년</button><button data-g="1.41">칩 성능만 1.41×/년</button></div></div>
+<div class="read" style="margin-top:14px">
+  <div class="hot"><b id="cA">–</b><span id="cAl">(A) 필요한 하드웨어 증가</span></div>
+  <div><b id="cY">–</b><span>(A) 선택한 시나리오로 도달하는 해</span></div>
+  <div><b id="cP">–</b><span id="cPl">(A) 목표 연도 훈련 규모와 전력</span></div>
+  <div><b id="cC">–</b><span id="cCl">(C) RSI 지속에 필요한 하드웨어 증가</span></div>
+</div>
+<div class="hw">
+<div><h3>목표 연도별 필요한 하드웨어 증가율 (×/년, 로그 눈금)</h3><p class="sm mut" style="margin:0 0 6px">가로선 아래에 있으면 그 시나리오로 달성 가능합니다.</p>
+<div class="fig3" id="f5"><svg id="ch5"></svg><div class="tip" id="tip5"></div></div>
+<div class="legend"><span><i style="border-color:var(--acc)"></i>현재 D</span><span><i style="border-color:var(--g2)"></i>D = 2, 4, 6</span><span><i style="border-color:var(--ink);border-top-style:dashed"></i>선택한 시나리오</span></div></div>
+<div><h3>(C) RSI 목표 기간별 필요한 하드웨어 증가율</h3><p class="sm mut" style="margin:0 0 6px">g ≥ exp((1−φ)·Δ·ln10 / (λ·τ)). σ &gt; 1이면 이 조건은 필요 없습니다(정리 H2).</p>
+<div class="fig3"><svg id="ch6"></svg></div>
+<p class="sm" id="cCt" style="margin-top:8px"></p></div>
+</div>
+<p class="sm mut" style="margin-top:14px">전력 추정: 훈련 100일, 칩 효율은 H100(1.4×10¹² FLOP/J)에서 칩 성능과 같은 속도(연 1.41배)로 좋아진다고 가정했습니다. Epoch는 단일 캠퍼스 1–5 GW를 현실적인 범위로 봅니다. 이 계산은 정리 H1의 장기 상한에서 나온 필요조건이며, 하드웨어 고정 시 초기 가속(S<sub>max</sub>)은 반영하지 않았습니다.</p>
+</div></section>
 <section class="band"><div class="wrap">
 <h2>대입한 경험적 추정치</h2>
 <table class="stack"><thead><tr><th>출처</th><th>영역 / 방법</th><th>r 추정치</th><th>비고</th></tr></thead><tbody id="est"></tbody></table>
@@ -474,6 +504,59 @@ $('hl').addEventListener('input',e=>{H.lam=+e.target.value;hdeb()});
 $('hdom').addEventListener('click',e=>{const b=e.target.closest('button');if(b){H.d=+b.dataset.d;hall(true)}});
 $('hpre').addEventListener('click',e=>{const b=e.target.closest('button');if(b){HP[+b.dataset.i][1](H);hall(true)}});
 hsync();hphase();const roH3=new ResizeObserver(drawH3);roH3.observe(ch3);const roH4=new ResizeObserver(drawH4);roH4.observe(ch4);
+
+const C={y:2029,D:3,a:0.45,R:3,tau:2,phi:0.75,lam:0.6,g:4.3},NOW=2026,E0=5e26;
+const fx=v=>v>=100?v.toFixed(0)+'×':v>=10?v.toFixed(1)+'×':v.toFixed(2)+'×';
+const fW=w=>w>=1e9?(w/1e9).toFixed(w>=1e10?0:1)+' GW':(w/1e6).toFixed(0)+' MW';
+const reqA=(D,T)=>Math.pow(10,D/T-C.a);
+const reqC=tau=>Math.exp((1-C.phi)*C.R*Math.LN10/(C.lam*tau));
+function csync(){
+  $('cy').value=C.y;$('cyv').textContent=C.y+'년';$('cd').value=C.D;$('cdv').textContent=C.D+' OOM';$('ca').value=C.a;$('cav').textContent=C.a.toFixed(2);
+  $('cr').value=C.R;$('crv').textContent=C.R+' OOM';$('ct').value=C.tau;$('ctv').textContent=C.tau+'년';$('cp').value=C.phi;$('cl').value=C.lam;$('cpv').textContent=C.phi.toFixed(2);$('clv').textContent=C.lam.toFixed(2);
+  for(const b of document.querySelectorAll('#csc button'))b.setAttribute('aria-pressed',+b.dataset.g===C.g);
+  const T=C.y-NOW,r=reqA(C.D,T),ok=r<=C.g;
+  $('cA').textContent=C.D/T-C.a<=0?'불필요':fx(r)+'/년';$('cAl').textContent=C.D/T-C.a<=0?'(A) 알고리즘만으로 '+C.y+'년까지 도달':'(A) '+C.y+'년까지 필요 · 시나리오 '+fx(C.g)+'로 '+(ok?'가능':'부족');
+  const rate=Math.log10(C.g)+C.a;$('cY').textContent=rate>0?(NOW+C.D/rate).toFixed(1)+'년':'도달 못 함';
+  const hwO=Math.max(0,C.D-C.a*T),E=E0*Math.pow(10,hwO),eff=1.4e12*Math.pow(1.41,T),W=E/8.64e6/eff;
+  $('cP').textContent=fW(W);$('cPl').textContent='(A) '+C.y+'년 훈련 10^'+Math.log10(E).toFixed(1)+' FLOP에 필요한 전력 · '+(W>5e9?'단일 캠퍼스(1–5 GW) 초과':'단일 캠퍼스 범위 안');
+  const rc=reqC(C.tau);$('cC').textContent=fx(rc)+'/년';$('cCl').textContent='(C) Δ='+C.R+' OOM을 '+C.tau+'년에 · 시나리오 '+fx(C.g)+'로 '+(rc<=C.g?'가능':'부족');
+  const tauS=C.g>1?(1-C.phi)*C.R*Math.LN10/(C.lam*Math.log(C.g)):Infinity;
+  $('cCt').innerHTML=`선택한 시나리오(${fx(C.g)}/년)에서 RSI로 ${C.R} OOM을 오르는 최소 기간: <strong>${tauS===Infinity?'무한대':tauS.toFixed(1)+'년'}</strong>`;
+}
+const ch5=$('ch5'),ch6=$('ch6');
+function logAx(W,H,ml,mr,mt,mb,ymax){const Y=v=>mt+(1-Math.log10(Math.min(Math.max(v,1),ymax))/Math.log10(ymax))*(H-mt-mb);let s='';
+  for(const v of [1,2,5,10,30,100,1000])if(v<=ymax)s+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${ml-8}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="var(--mut)">${v}×</text>`;return{Y,s}}
+function drawC5(){
+  const W=ch5.clientWidth,H=ch5.clientHeight,ml=44,mr=12,mt=14,mb=30,ymax=100,X=y=>ml+(y-2027)/13*(W-ml-mr),A=logAx(W,H,ml,mr,mt,mb,ymax),Y=A.Y;let s=A.s;
+  s+=[2027,2030,2033,2036,2040].map(y=>`<text x="${X(y)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--mut)">${y}</text>`).join('');
+  const yrs=[];for(let y=2027;y<=2040;y+=0.1)yrs.push(y);
+  const ln=(D,st)=>`<polyline fill="none" ${st} points="${yrs.map(y=>X(y).toFixed(1)+','+Y(reqA(D,y-NOW)).toFixed(1)).join(' ')}"/>`;
+  s+=[2,4,6].map(D=>ln(D,'stroke="var(--g2)" stroke-width="1.5"')).join('');
+  s+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(C.g)}" y2="${Y(C.g)}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="6 4"/><text x="${W-mr-4}" y="${Y(C.g)-7}" text-anchor="end" font-size="12" font-weight="700" fill="var(--ink)" paint-order="stroke" stroke="var(--bg)" stroke-width="4">시나리오 ${fx(C.g)}/년</text>`;
+  s+=ln(C.D,'stroke="var(--acc)" stroke-width="3"');
+  s+=`<circle cx="${X(C.y)}" cy="${Y(reqA(C.D,C.y-NOW))}" r="6" fill="var(--acc)" stroke="var(--bg)" stroke-width="2"/>`;
+  s+=`<line id="xh5" x1="0" x2="0" y1="${mt}" y2="${H-mb}" stroke="var(--mut)" visibility="hidden"/>`;
+  ch5.innerHTML=s;ch5._g={X,ml,mr,W};
+}
+function drawC6(){
+  const W=ch6.clientWidth,H=ch6.clientHeight,ml=44,mr=12,mt=14,mb=30,ymax=1000,X=t=>ml+(t-0.5)/9.5*(W-ml-mr),A=logAx(W,H,ml,mr,mt,mb,ymax),Y=A.Y;let s=A.s;
+  s+=[1,2,4,6,8,10].map(t=>`<text x="${X(t)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--mut)">${t}년</text>`).join('');
+  const ts=[];for(let t=0.5;t<=10.001;t+=0.05)ts.push(t);
+  s+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(C.g)}" y2="${Y(C.g)}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="6 4"/><text x="${W-mr-4}" y="${Y(C.g)-7}" text-anchor="end" font-size="12" font-weight="700" fill="var(--ink)" paint-order="stroke" stroke="var(--bg)" stroke-width="4">시나리오 ${fx(C.g)}/년</text>`;
+  s+=`<polyline fill="none" stroke="var(--acc)" stroke-width="3" points="${ts.map(t=>X(t).toFixed(1)+','+Y(reqC(t)).toFixed(1)).join(' ')}"/>`;
+  s+=`<circle cx="${X(C.tau)}" cy="${Y(reqC(C.tau))}" r="6" fill="var(--acc)" stroke="var(--bg)" stroke-width="2"/>`;
+  ch6.innerHTML=s;
+}
+function call(){csync();drawC5();drawC6()}
+const f5=$('f5'),tip5=$('tip5');
+f5.addEventListener('pointermove',e=>{const b=f5.getBoundingClientRect(),k=ch5._g,x=e.clientX-b.left;if(!k||x<k.ml||x>k.W-k.mr){tip5.style.display='none';return}
+  const y=Math.round(2027+(x-k.ml)/(k.W-k.ml-k.mr)*13),xh=$('xh5');xh.setAttribute('x1',k.X(y));xh.setAttribute('x2',k.X(y));xh.setAttribute('visibility','visible');
+  tip5.innerHTML=`<strong>${y}년까지</strong><br>`+[C.D,2,4,6].filter((v,i,a)=>a.indexOf(v)===i).map(D=>{const q=D/(y-NOW)-C.a;return `D=${D}: ${q<=0?'알고리즘만으로 충분':fx(Math.pow(10,q))+'/년'}`}).join('<br>');
+  tip5.style.display='block';tip5.style.left=Math.min(Math.max(0,x+14),b.width-tip5.offsetWidth)+'px';tip5.style.top=Math.max(0,e.clientY-b.top-40)+'px'});
+f5.addEventListener('pointerleave',()=>{tip5.style.display='none';const xh=$('xh5');if(xh)xh.setAttribute('visibility','hidden')});
+[['cy','y'],['cd','D'],['ca','a'],['cr','R'],['ct','tau'],['cp','phi'],['cl','lam']].forEach(([id,k])=>$(id).addEventListener('input',e=>{C[k]=+e.target.value;call()}));
+$('csc').addEventListener('click',e=>{const b=e.target.closest('button');if(b){C.g=+b.dataset.g;call()}});
+csync();const roC5=new ResizeObserver(drawC5);roC5.observe(ch5);const roC6=new ResizeObserver(drawC6);roC6.observe(ch6);
 }
 </script>
 </body>
