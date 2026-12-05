@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Online Appendix</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="../print.css" />
+  <script
+  src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Online Appendix</h1>
+<p class="subtitle">Does AI Build Better AI? Compute, Capability
+Spillovers, and the Limits of Recursive Self-Improvement</p>
+</header>
+<p>This appendix contains the proofs (Appendix A), details of data
+construction (Appendix B), additional estimates (Appendix C), the
+simulation studies (Appendix D), and replication instructions (Appendix
+E). Equation numbers without a prefix refer to the main text.</p>
+<h1 id="appendix-a.-proofs">Appendix A. Proofs</h1>
+<p><strong>Lemma A1 (CES regimes).</strong> <em>Fix <span
+class="math inline">\(K&gt;0\)</span> and <span
+class="math inline">\(L_0&gt;0\)</span>, and drop the index <span
+class="math inline">\(i\)</span>. There are constants <span
+class="math inline">\(0&lt;m\le M&lt;\infty\)</span> such that, for all
+<span class="math inline">\(L\ge L_0\)</span>: (a) if <span
+class="math inline">\(\sigma&lt;1\)</span>, then <span
+class="math inline">\(m\le F(K,L)\le M\)</span>; (b) if <span
+class="math inline">\(\sigma=1\)</span>, then <span
+class="math inline">\(F(K,L)=K^\gamma L^{1-\gamma}\)</span>; (c) if
+<span class="math inline">\(\sigma&gt;1\)</span>, then <span
+class="math inline">\(mL\le F(K,L)\le ML\)</span>. Moreover, <span
+class="math inline">\(F(K,x_1K)=K\,F(1,x_1)\)</span>.</em></p>
+<p><em>Proof.</em> (a) With <span
+class="math inline">\(\rho&lt;0\)</span>, <span
+class="math inline">\(\gamma K^\rho+(1-\gamma)L^\rho&gt;\gamma
+K^\rho\)</span>, and raising both sides to the power <span
+class="math inline">\(1/\rho&lt;0\)</span> reverses the inequality, so
+<span class="math inline">\(F&lt;\gamma^{1/\rho}K=:M\)</span>.
+Monotonicity in <span class="math inline">\(L\)</span> gives <span
+class="math inline">\(F\ge F(K,L_0)=:m&gt;0\)</span>. (c) With <span
+class="math inline">\(\rho&gt;0\)</span>, <span
+class="math inline">\(F\ge(1-\gamma)^{1/\rho}L\)</span>. For <span
+class="math inline">\(L\ge L_0\)</span>, <span
+class="math inline">\(K^\rho\le(K/L_0)^\rho L^\rho\)</span>, so <span
+class="math inline">\(F\le(\gamma(K/L_0)^\rho+1-\gamma)^{1/\rho}L\)</span>.
+Part (b) and the homogeneity statement are immediate. <span
+class="math inline">\(\square\)</span></p>
+<p>Because every <span class="math inline">\(\dot x_i&gt;0\)</span>,
+<span class="math inline">\(x_1\)</span> is non-decreasing along
+solutions, so Lemma A1 applies with <span
+class="math inline">\(L_0=x_1(0)K\)</span>. Substituting into (1) yields
+(3) with <span class="math inline">\(\psi_i(t)\in[m_i,M_i]\)</span>.</p>
+<p><strong>Proof of Theorem 1.</strong> Choose units so that <span
+class="math inline">\(x(0)\ge\mathbf 1\)</span>. (i) Normalize the left
+Perron vector <span class="math inline">\(w&gt;0\)</span> so that <span
+class="math inline">\(\sum_iw_i=1\)</span> and <span
+class="math inline">\(w^\top\bar A=\rho w^\top\)</span>, and set <span
+class="math inline">\(v=w\cdot u\)</span>. By (3) and Jensen’s
+inequality for the convex exponential, <span class="math display">\[\dot
+v=\sum_iw_i\theta_i\psi_iK^{\lambda_i}e^{((\bar A-I)u)_i}\ \ge\
+c\,\exp\Big(\sum_iw_i((\bar A-I)u)_i\Big)=c\,e^{(\rho-1)v},\]</span>
+with <span
+class="math inline">\(c=\min_i\theta_im_iK^{\lambda_i}\)</span>.
+Comparison with <span class="math inline">\(\dot
+y=c\,e^{(\rho-1)y}\)</span>, <span
+class="math inline">\(y(0)=v(0)\)</span>, shows that <span
+class="math inline">\(v\)</span> diverges no later than <span
+class="math inline">\(t^*=e^{-(\rho-1)v(0)}/(c(\rho-1))\)</span>.</p>
+<ol start="2" type="i">
+<li>Let <span class="math inline">\(r&gt;0\)</span> be the right Perron
+vector, <span class="math inline">\(\bar Ar=\rho r\)</span>, and let
+<span class="math inline">\(\mu(t)=\max_iu_i(t)/r_i\ge0\)</span>. At an
+index <span class="math inline">\(i\)</span> attaining the maximum,
+<span class="math inline">\(u\le\mu r\)</span> and <span
+class="math inline">\(\bar A\ge0\)</span> give <span
+class="math inline">\(((\bar A-I)u)_i\le\mu\rho r_i-\mu r_i=-(1-\rho)\mu
+r_i\)</span>. Hence the upper Dini derivative satisfies <span
+class="math inline">\(D^+\mu\le Ce^{-k\mu}\)</span>, with <span
+class="math inline">\(C=\max_i\theta_iM_iK^{\lambda_i}/r_i\)</span> and
+<span class="math inline">\(k=(1-\rho)\min_ir_i&gt;0\)</span>.
+Integrating, <span class="math inline">\(e^{k\mu(t)}\le
+e^{k\mu(0)}+kCt\)</span>, so <span class="math inline">\(u_i\le
+r_i\mu=O(\ln t)\)</span> and <span
+class="math inline">\(x_i=O(t^{r_i/k})\)</span>. <span
+class="math inline">\(\square\)</span></li>
+</ol>
+<p>For irreducible systems without the labor channel, Davidson et
+al. (2026, Proposition 1) show that every component diverges at the same
+finite time and that the boundary case <span
+class="math inline">\(\rho=1\)</span> is bounded by double-exponential
+growth. Our proof of part (i) is shorter but delivers divergence of the
+weighted mean only.</p>
+<p><strong>Corollary A1 (the case <span
+class="math inline">\(d=1\)</span>).</strong> <em>For <span
+class="math inline">\(d=1\)</span>, <span class="math inline">\(\bar
+A=\phi+s\lambda\)</span>, so explosion requires <span
+class="math inline">\(\phi&gt;1\)</span> if <span
+class="math inline">\(\sigma&lt;1\)</span>, <span
+class="math inline">\(\phi+(1-\gamma)\lambda&gt;1\)</span> if <span
+class="math inline">\(\sigma=1\)</span>, and <span
+class="math inline">\(\phi+\lambda&gt;1\)</span> if <span
+class="math inline">\(\sigma&gt;1\)</span>. These are the conditions of
+Whitfill and Wu (2025).</em></p>
+<p><strong>Proof of Proposition 2.</strong> Let <span
+class="math inline">\(b=\lambda\circ s\ge0\)</span>. By the matrix
+determinant lemma, <span class="math inline">\(\det(I-A-\tau
+be_1^\top)=\det(I-A)(1-\tau\Gamma)\)</span>, and <span
+class="math inline">\(\det(I-A)&gt;0\)</span> because <span
+class="math inline">\(I-A\)</span> is a nonsingular M-matrix (Berman and
+Plemmons 1994). The map <span
+class="math inline">\(\tau\mapsto\rho(A+\tau be_1^\top)\)</span> is
+continuous and non-decreasing on <span
+class="math inline">\([0,1]\)</span> and starts below one. Because the
+spectral radius of a non-negative matrix is an eigenvalue, it can reach
+one only where the determinant vanishes, that is, at <span
+class="math inline">\(\tau=1/\Gamma\)</span>. If <span
+class="math inline">\(\Gamma&lt;1\)</span>, this point lies outside
+<span class="math inline">\([0,1]\)</span>, so <span
+class="math inline">\(\rho(\bar A)&lt;1\)</span>. If <span
+class="math inline">\(\Gamma&gt;1\)</span>, then <span
+class="math inline">\(\rho=1\)</span> at <span
+class="math inline">\(\tau=1/\Gamma&lt;1\)</span>, and strict
+monotonicity of the spectral radius for irreducible matrices gives <span
+class="math inline">\(\rho(\bar A)&gt;1\)</span>. <span
+class="math inline">\(\square\)</span></p>
+<p><strong>Remark A1 (relation to Davidson et al. 2026).</strong> With
+exogenous labor (<span class="math inline">\(b=0\)</span>), the
+normalized matrix of Davidson et al. (2026) is <span
+class="math inline">\(F=D^{-1}(A-\operatorname{diag}A)\)</span> with
+<span class="math inline">\(D=\operatorname{diag}(1-\phi_i)\)</span>.
+For <span class="math inline">\(\phi_i&lt;1\)</span>, the regular
+splitting <span
+class="math inline">\(I-A=D-(A-\operatorname{diag}A)\)</span> gives
+<span class="math inline">\(\rho(A)&lt;1\iff\rho(F)&lt;1\)</span> (Varga
+2000, regular-splitting theorem). The two criteria therefore
+coincide.</p>
+<p><strong>Proof of Theorem 3 (sketch).</strong> Along a balanced growth
+path the exponent in (3), <span class="math inline">\(((\bar
+A-I)u)_i+\lambda_i\kappa t\)</span>, must be constant. For <span
+class="math inline">\(u=u_0+gt\)</span> this holds exactly when <span
+class="math inline">\((\bar A-I)g+\lambda\kappa=0\)</span>, so <span
+class="math inline">\(g=(I-\bar A)^{-1}\lambda\kappa\)</span>, and <span
+class="math inline">\((I-\bar A)^{-1}=\sum_k\bar A^k\ge0\)</span> when
+<span class="math inline">\(\rho(\bar A)&lt;1\)</span>. For the power
+cap, <span class="math inline">\(\ln K(t)\le\ln
+P_{\max}+\ln\eta(t)\)</span>, so <span
+class="math inline">\(\limsup_tt^{-1}\ln K(t)\le g_\eta\)</span>.
+Monotonicity of (3) in <span class="math inline">\(\kappa\)</span> and
+the comparison principle carry the bound to <span
+class="math inline">\(u\)</span>. Convergence of every solution to the
+path follows as in Davidson et al. (2026, Proposition 1). For <span
+class="math inline">\(d=1\)</span> and <span
+class="math inline">\(\sigma&lt;1\)</span>, the growth rate reduces to
+the familiar <span
+class="math inline">\(\lambda\kappa/(1-\phi)\)</span>. <span
+class="math inline">\(\square\)</span></p>
+<p><strong>Proof of Theorem 4.</strong> Assume <span
+class="math inline">\(\mathcal F\)</span> is continuous and monotone
+(componentwise order-preserving), with <span
+class="math inline">\(\mathcal F(x_0)\ge x_0\)</span>, and require in
+the definition of a partial trap that <span class="math inline">\(c_J\ge
+x_{0,J}\)</span>.</p>
+<p><em>A trap implies never.</em> If <span
+class="math inline">\(x_{n,J}\le c_J\)</span>, then <span
+class="math inline">\(x_{n+1,J}=\mathcal
+F_J(x_{n,J},x_{n,-J})\le\mathcal F_J(c_J,x_{n,-J})\le c_J\)</span>. By
+induction, <span class="math inline">\(x_{n,i}\le c_i\le h_i\)</span>
+for all <span class="math inline">\(n\)</span>.</p>
+<p><em>Never implies a trap.</em> By monotonicity and <span
+class="math inline">\(\mathcal F(x_0)\ge x_0\)</span>, the sequence
+<span class="math inline">\(x_n\)</span> is non-decreasing and has a
+limit <span class="math inline">\(x_\infty\in(0,\infty]^d\)</span>. Let
+<span class="math inline">\(J\)</span> be the set of coordinates with a
+finite limit, and let <span
+class="math inline">\(c_J=x_{\infty,J}\)</span>. If <span
+class="math inline">\(x_n&gt;h\)</span> never holds, some coordinate
+satisfies <span class="math inline">\(x_{\infty,i}\le h_i\)</span> and
+belongs to <span class="math inline">\(J\)</span>. Fix any <span
+class="math inline">\(y_{-J}\)</span>. Since <span
+class="math inline">\(x_{n,-J}\to\infty\)</span>, eventually <span
+class="math inline">\(x_{n,-J}\ge y_{-J}\)</span>, and then <span
+class="math inline">\(\mathcal F_J(x_{n,J},y_{-J})\le\mathcal
+F_J(x_n)=x_{n+1,J}\le c_J\)</span>. Letting <span
+class="math inline">\(n\to\infty\)</span> and using continuity gives
+<span class="math inline">\(\mathcal F_J(c_J,y_{-J})\le
+c_J\)</span>.</p>
+<p><em>Finite time.</em> If no trap exists, every coordinate’s limit
+exceeds <span class="math inline">\(h_i\)</span>, so each crosses at a
+finite <span class="math inline">\(n_i\)</span>; take <span
+class="math inline">\(\max_in_i\)</span>. If, in addition, <span
+class="math inline">\(\mathcal F_i(x)-x_i\ge\delta&gt;0\)</span> for all
+<span class="math inline">\(i\)</span> and all <span
+class="math inline">\(x\in[x_0,h]\)</span>, applying the scalar argument
+coordinatewise to <span class="math inline">\(\min(x_n,h)\)</span> gives
+<span
+class="math inline">\(n\le\max_i\lceil(h_i-x_{0,i})/\delta\rceil\)</span>.
+On the balanced growth path of Theorem 3, the time to exceed <span
+class="math inline">\(h\)</span> in every dimension is asymptotically
+<span class="math inline">\(\max_i(h_i-u_i(0))/g_i\)</span>. <span
+class="math inline">\(\square\)</span></p>
+<p><strong>Proof of Proposition 5.</strong> Part (a) follows from taking
+logs of (3), with <span
+class="math inline">\(\varepsilon_i=\ln(\psi_i/\bar\psi_i)\)</span>
+bounded; under exponential compute growth, <span
+class="math inline">\(\lambda_i\ln K(t)=\lambda_i\ln K_0+\lambda_i\kappa
+t\)</span>. When <span class="math inline">\(\sigma_i&lt;1\)</span>, or
+once <span class="math inline">\(x_1\)</span> is large, <span
+class="math inline">\(\psi_i\)</span> is asymptotically constant. For
+(b), write <span
+class="math inline">\(\vartheta_j=(u_j-o_j)/\varsigma_j\)</span>. Then
+(4) holds in <span class="math inline">\(\vartheta\)</span> with slope
+matrix <span class="math inline">\((\bar A-I)S\)</span>, <span
+class="math inline">\(S=\operatorname{diag}(\varsigma)\)</span>, and
+offsets absorbed in the intercepts. A Metzler matrix <span
+class="math inline">\(B\)</span> is Hurwitz if and only if there exists
+<span class="math inline">\(v&gt;0\)</span> with <span
+class="math inline">\(Bv&lt;0\)</span> (Berman and Plemmons 1994). If
+<span class="math inline">\(Bv&lt;0\)</span>, then <span
+class="math inline">\((BS)(S^{-1}v)=Bv&lt;0\)</span> with <span
+class="math inline">\(S^{-1}v&gt;0\)</span>, so <span
+class="math inline">\(BS\)</span> is Hurwitz; the converse is symmetric.
+For a Metzler matrix with all diagonal entries above <span
+class="math inline">\(-1\)</span>, <span class="math inline">\(\bar
+A=I+B\ge0\)</span> and <span class="math inline">\(\rho(\bar
+A)=1+\alpha(B)\)</span>, where <span
+class="math inline">\(\alpha\)</span> denotes the spectral abscissa.
+<span class="math inline">\(\square\)</span></p>
+<h1 id="appendix-b.-data-construction">Appendix B. Data
+Construction</h1>
+<h2 id="b.1-benchmarks-and-dimensions">B.1 Benchmarks and
+Dimensions</h2>
+<p>The five dimensions and their benchmarks are: coding (13 benchmarks,
+e.g., SWE-bench Verified, Terminal-Bench, Cybench, METR time horizons);
+mathematics (9; GSM8K, MATH level 5, OTIS mock AIME, FrontierMath
+variants, ProofBench); knowledge and scientific reasoning (18; GPQA
+Diamond, MMLU, SimpleQA, BBH, and others); agentic task execution (10;
+OSWorld, The Agent Company, APEX-Agents, Remote Labor Index, GDPval);
+and visual-spatial reasoning (6; VPCT, GeoBench, CadEval, Furniture
+Assembly, ARC-AGI 1 and 2). Scores are normalized by the random baseline
+and ceiling recorded in Epoch’s metadata.</p>
+<p>The latent measurement model is fitted by alternating least squares,
+with a ridge penalty on <span class="math inline">\(\vartheta\)</span>
+and each dimension standardized over the models observed in it. Frontier
+series exist for all five dimensions from August 2024 to November 2026,
+which gives 28 monthly observations and 25 usable three-month
+differences per equation.</p>
+<h2 id="b.2-lab-compute">B.2 Lab Compute</h2>
+<p><em>Training runs.</em> For each lab we take the <span
+class="math inline">\(\log_{10}\)</span> training compute (FLOP) of
+every model in Epoch AI’s notable-models database published between
+January 2024 and November 2026. The numbers of records are OpenAI 5,
+Anthropic 2, Google DeepMind 34, Alibaba 53, DeepSeek 25, Meta 18, xAI
+4, Mistral AI 3, Moonshot 6, and Z.ai 9. The “running-maximum” compute
+series used in the main text is the largest run published by each month,
+carried backward to the start of the window for months before the first
+record.</p>
+<p><em>Capacity.</em> From the Frontier Data Centers hub we take each
+site’s dated series of operational capacity in H100-equivalents, treated
+as a step function, and its listed users. A site’s capacity in a month
+is split equally among its users and summed by lab. Users are recorded
+as of the retrieval date, so we hand-code two time-varying assignments
+from the sources cited in the data set. xAI is the sole user of Colossus
+1 and Colossus 2 until June 2026. From then on, Colossus 1 is assigned
+to Anthropic, and Colossus 2 is shared among xAI, Anthropic, and two
+smaller users. The June 2026 switch date for Colossus 1 is our
+assumption, aligned with the documented date for Colossus 2. The index
+has 35 months of coverage for OpenAI, Google DeepMind, and Meta, 28 for
+xAI, 18 for Anthropic, 15 for Alibaba, and 6 for Mistral AI, and none
+for DeepSeek, Moonshot, or Z.ai.</p>
+<p><em>Latent compute model.</em> Latent log compute follows <span
+class="math display">\[k_{l,t+1}=k_{l,t}+r_l+s_\nu\nu_{l,t},\qquad\text{cap}_{l,t}\sim
+N(k_{l,t},s_{\text{cap}}^2),\qquad\text{run}_j\sim
+N\big(k_{l(j),t(j)}+o_{\text{run}},\,s_{\text{run}}^2\big),\]</span>
+with priors <span class="math inline">\(r_l\sim N(\bar
+r,s_r^2)\)</span>, <span class="math inline">\(\bar r\sim
+N(0.04,0.04^2)\)</span>, <span
+class="math inline">\(s_r\sim\text{HalfNormal}(0.03)\)</span>, <span
+class="math inline">\(s_\nu\sim\text{HalfNormal}(0.05)\)</span>, <span
+class="math inline">\(k_{l,0}\sim N(0,1)\)</span> after centering, <span
+class="math inline">\(s_{\text{cap}}=0.05+\text{HalfNormal}(0.2)\)</span>,
+<span class="math inline">\(o_{\text{run}}\sim N(0,1)\)</span>, and
+<span
+class="math inline">\(s_{\text{run}}\sim\text{HalfNormal}(0.7)\)</span>.
+The floor on <span class="math inline">\(s_{\text{cap}}\)</span> is
+needed because the capacity index is a step function; without it the
+error scale collapses toward zero and the sampler produces divergent
+transitions (221 in an initial run, none with the floor).</p>
+<h1 id="appendix-c.-additional-estimates">Appendix C. Additional
+Estimates</h1>
+<h2 id="c.1-industry-frontier-ppml">C.1 Industry-Frontier PPML</h2>
+<p>All own coefficients are negative, ranging from <span
+class="math inline">\(-0.07\)</span> to <span
+class="math inline">\(-0.37\)</span>. Besides the coding-to-agentic
+coefficient, agentic growth loads on mathematics (0.16; 90% interval
+0.05–0.36) and visual-spatial capability (0.20; 0.11–0.48), and coding
+growth loads on mathematics, knowledge, and agentic levels. Estimated
+trends are 0.197, <span class="math inline">\(-0.053\)</span>, 0.098,
+0.197, and 0.082 per year for coding, mathematics, knowledge, agentic,
+and visual-spatial capability. Uncertainty is from a moving-block
+bootstrap with six-month blocks and 1,000 replications. Table C1 reports
+alternative specifications.</p>
+<p><strong>Table C1.</strong> Dominant eigenvalue of <span
+class="math inline">\(I+\hat B\)</span> under alternative frontier
+specifications</p>
+<table>
+<thead>
+<tr class="header">
+<th>Specification</th>
+<th style="text-align: right;"><span
+class="math inline">\(\rho\)</span></th>
+<th style="text-align: right;">90% interval</th>
+<th style="text-align: right;">Share <span
+class="math inline">\(&gt;1\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Baseline (Metzler, trend, <span class="math inline">\(h=3\)</span>,
+ridge 1)</td>
+<td style="text-align: right;">1.24</td>
+<td style="text-align: right;">0.99–1.30</td>
+<td style="text-align: right;">0.92</td>
+</tr>
+<tr class="even">
+<td>No trend</td>
+<td style="text-align: right;">1.30</td>
+<td style="text-align: right;">1.00–1.38</td>
+<td style="text-align: right;">0.94</td>
+</tr>
+<tr class="odd">
+<td>Unconstrained (no Metzler restriction)</td>
+<td style="text-align: right;">1.19</td>
+<td style="text-align: right;">0.92–1.24</td>
+<td style="text-align: right;">0.63</td>
+</tr>
+<tr class="even">
+<td>Adding log frontier training compute</td>
+<td style="text-align: right;">1.23</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(h=1\)</span>; ridge 0.3 / 1 / 3</td>
+<td style="text-align: right;">0.97 / 1.07 / 1.11</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(h=6\)</span>; ridge 0.3 / 1 / 3</td>
+<td style="text-align: right;">1.12 / 1.17 / 1.19</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+</tbody>
+</table>
+<h2 id="c.2-hierarchical-bayesian-models">C.2 Hierarchical Bayesian
+Models</h2>
+<p><em>Specification.</em> Each logit score is <span
+class="math inline">\(y_{mb}\sim
+N(a_b\vartheta_{m,d(b)}+c_b,\sigma^2_{d(b)})\)</span>. Benchmark
+parameters have informative priors centered on the first-stage estimates
+(log-scale standard deviation 0.25 for <span
+class="math inline">\(a_b\)</span> and standard deviation 0.5 for <span
+class="math inline">\(c_b\)</span>). Model gaps are <span
+class="math inline">\(\delta_{m,d}\sim\text{Exponential}\)</span> with
+dimension-specific means. Monthly innovations, the initial state, and
+the gap scale are non-centered. In the panel model, month effects follow
+a Gaussian random walk per dimension, and lab effects are partially
+pooled, <span class="math inline">\(\gamma_{l,i}\sim
+N(0,s_\gamma^2)\)</span>. We run four chains with 1,000 warm-up and
+1,000 retained draws each, a target acceptance rate of 0.9, and
+initialization at the prior median. The industry model uses 3,824
+observations on 847 models and the panel model 3,544 observations on 743
+models.</p>
+<p><strong>Table C2.</strong> Hierarchical Bayesian estimates under the
+neutral and diffuse priors</p>
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 15%" />
+<col style="width: 15%" />
+<col style="width: 15%" />
+<col style="width: 15%" />
+<col style="width: 15%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Model</th>
+<th>Prior</th>
+<th style="text-align: right;">Prior <span
+class="math inline">\(P(\rho&gt;1)\)</span></th>
+<th style="text-align: right;"><span
+class="math inline">\(\rho\)</span></th>
+<th style="text-align: right;"><span
+class="math inline">\(P(\rho&gt;1)\)</span></th>
+<th style="text-align: right;">c→a</th>
+<th style="text-align: right;"><span
+class="math inline">\(P(\text{c→a}&gt;0.05)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Industry</td>
+<td>Neutral</td>
+<td style="text-align: right;">0.48</td>
+<td style="text-align: right;">1.17 (0.88–1.47)</td>
+<td style="text-align: right;">0.83</td>
+<td style="text-align: right;">0.10 (0.01–0.38)</td>
+<td style="text-align: right;">0.71</td>
+</tr>
+<tr class="even">
+<td>Industry</td>
+<td>Diffuse</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">1.59 (1.29–1.93)</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">0.22 (0.03–0.58)</td>
+<td style="text-align: right;">0.90</td>
+</tr>
+<tr class="odd">
+<td>Lab panel</td>
+<td>Neutral</td>
+<td style="text-align: right;">0.48</td>
+<td style="text-align: right;">0.98 (0.75–1.20)</td>
+<td style="text-align: right;">0.45</td>
+<td style="text-align: right;">0.51 (0.10–0.97)</td>
+<td style="text-align: right;">0.98</td>
+</tr>
+<tr class="even">
+<td>Lab panel</td>
+<td>Diffuse</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">1.10 (0.90–1.29)</td>
+<td style="text-align: right;">0.80</td>
+<td style="text-align: right;">0.42 (0.09–0.81)</td>
+<td style="text-align: right;">0.98</td>
+</tr>
+<tr class="odd">
+<td>Lab panel, latent compute</td>
+<td>Neutral</td>
+<td style="text-align: right;">0.48</td>
+<td style="text-align: right;">0.90 (0.66–1.13)</td>
+<td style="text-align: right;">0.24</td>
+<td style="text-align: right;">0.50 (0.14–0.91)</td>
+<td style="text-align: right;">0.99</td>
+</tr>
+</tbody>
+</table>
+<p><em>Notes.</em> Posterior medians with 90% credible intervals. Under
+the diffuse prior, the prior median of <span
+class="math inline">\(\rho\)</span> is 2.09 and its prior 90% interval
+is 1.62–2.59.</p>
+<p><em>Diagnostics.</em> Industry models: <span
+class="math inline">\(\hat R\le1.04\)</span>, minimum effective sample
+size 266 for any entry of <span class="math inline">\(B\)</span>, and 10
+(neutral) and 37 (diffuse) divergent transitions out of 4,000. Lab panel
+(running-maximum compute): no divergences, <span
+class="math inline">\(\hat R\le1.01\)</span>, minimum effective sample
+size 562. Latent compute: no divergences, <span
+class="math inline">\(\hat R\le1.03\)</span>, minimum effective sample
+size 62.</p>
+<p><em>Lab panel coefficients.</em> With running-maximum compute, every
+off-diagonal coefficient lies between 0.19 and 0.51, with posterior
+probabilities of exceeding 0.05 between 0.87 and 0.98. Own coefficients
+are near <span class="math inline">\(-1.2\)</span>. The own-compute
+coefficients are close to zero, with 90% intervals within <span
+class="math inline">\(-0.20\)</span> to <span
+class="math inline">\(0.40\)</span>. With latent compute, their medians
+are 0.13, 0.02, 0.17, 0.12, and 0.31 for coding, mathematics, knowledge,
+agentic, and visual-spatial capability; only the visual-spatial interval
+excludes zero. The estimated latent-compute parameters are <span
+class="math inline">\(s_{\text{cap}}=0.054\)</span>, <span
+class="math inline">\(s_{\text{run}}=1.41\)</span>, and <span
+class="math inline">\(\bar r=0.032\)</span> <span
+class="math inline">\(\log_{10}\)</span> units per month.</p>
+<h2 id="c.3-two-way-fixed-effects-ppml">C.3 Two-Way Fixed-Effects
+PPML</h2>
+<p>Estimating the panel analogue of (4) by PPML with lab and month fixed
+effects uses 114 lab-month rows for the seven labs observed in all five
+dimensions long enough to form running-maximum frontiers. Own
+coefficients range from <span class="math inline">\(-1.0\)</span> to
+<span class="math inline">\(-2.4\)</span>, the dominant eigenvalue is
+<span class="math inline">\(-0.06\)</span> (block-bootstrap interval
+<span class="math inline">\(-0.39\)</span> to <span
+class="math inline">\(0.84\)</span>), and the coding-to-agentic
+coefficient is at the bound of zero (0–0.39).</p>
+<h1 id="appendix-d.-simulation-studies">Appendix D. Simulation
+Studies</h1>
+<h2 id="d.1-frontier-monte-carlo">D.1 Frontier Monte Carlo</h2>
+<p>We simulate the continuous-time system (3). Each month brings
+Poisson(12) model releases. Each release lags the true path by an
+exponential amount (mean 0.5), carries Gaussian noise (standard
+deviation 0.25), and is observed in each dimension with probability 0.5.
+We rebuild running-maximum frontiers and apply the estimator of Section
+5.1. In world S the truth is the no-trend point estimate (<span
+class="math inline">\(\rho=1.30\)</span>). In world M spillovers are the
+same, but the diagonal is shifted so that <span
+class="math inline">\(\rho=0.97\)</span>. In world N there are no
+spillovers, only own effects and a common exogenous acceleration
+standing in for compute growth.</p>
+<p>At 28 months the estimator reports <span
+class="math inline">\(\rho&gt;1\)</span> in 100% of S samples, 97% of N
+samples, and 23% of M samples. Under N, the eigenvalue false-positive
+rate falls to 13% at 60 months and zero at 120 months. The
+false-positive rate for the coding-to-agentic coefficient (exceeding
+0.05) under N is 68%, 39%, and 1% at 28, 60, and 120 months, and at 120
+months detection under M is 100%. Explosive paths under S reach the
+simulator’s numerical cap beyond 28 months and are not reported.</p>
+<figure>
+<img src="../figs/fig3_power.png"
+alt="Figure D1. Frontier Monte Carlo: share of samples in which the estimated eigenvalue exceeds one and in which the coding-to-agentic coefficient exceeds 0.05, by world and sample length." />
+<figcaption aria-hidden="true"><strong>Figure D1.</strong> Frontier
+Monte Carlo: share of samples in which the estimated eigenvalue exceeds
+one and in which the coding-to-agentic coefficient exceeds 0.05, by
+world and sample length.</figcaption>
+</figure>
+<h2 id="d.2-panel-monte-carlo">D.2 Panel Monte Carlo</h2>
+<p>The panel simulation has ten labs with lab-specific compute paths,
+the same release-and-measurement process, and a common accelerating
+trend under N (40 replications per cell). The two-way fixed-effects
+estimator reports <span class="math inline">\(\rho&gt;1\)</span> in only
+25% of S samples at 35 months, and its mean estimate under M is <span
+class="math inline">\(-0.02\)</span>. It never produces a false
+explosion under N, but it rarely detects a true one. For the
+coding-to-agentic coefficient, the two-way design reduces false
+positives relative to the pooled estimator: under N, from 0.60 to 0.40
+at 35 months and from 0.40 to 0.15 at 60 months. Detection under M is
+0.53 at 35 months and 0.95 at 120 months. At 120 months the common-trend
+paths of N reach the simulator’s numerical cap, so that cell is
+excluded.</p>
+<figure>
+<img src="../figs/fig5_panel_mc.png"
+alt="Figure D2. Panel Monte Carlo: pooled frontier estimator versus two-way fixed-effects lab-panel estimator." />
+<figcaption aria-hidden="true"><strong>Figure D2.</strong> Panel Monte
+Carlo: pooled frontier estimator versus two-way fixed-effects lab-panel
+estimator.</figcaption>
+</figure>
+<h2 id="d.3-bayesian-simulation-check">D.3 Bayesian Simulation
+Check</h2>
+<p>Before the full calibration study, we refit both Bayesian models to
+one synthetic benchmark-level data set per world. The synthetic data
+reproduce the real labs’ release counts and the real benchmarks’
+loadings, with logit noise of standard deviation 0.5. In cell “N, no
+compute” the panel model is given the real labs’ compute series, which
+are unrelated to the synthetic paths.</p>
+<p><strong>Table D1.</strong> Bayesian simulation check (neutral
+prior)</p>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 18%" />
+<col style="width: 18%" />
+<col style="width: 18%" />
+<col style="width: 18%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>World</th>
+<th>Model</th>
+<th style="text-align: right;"><span
+class="math inline">\(\rho\)</span></th>
+<th style="text-align: right;"><span
+class="math inline">\(P(\rho&gt;1)\)</span></th>
+<th style="text-align: right;">c→a</th>
+<th style="text-align: right;"><span
+class="math inline">\(P(\text{c→a}&gt;0.05)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>N</td>
+<td>Industry</td>
+<td style="text-align: right;">1.01 (0.84–1.20)</td>
+<td style="text-align: right;">0.52</td>
+<td style="text-align: right;">0.08 (0.01–0.27)</td>
+<td style="text-align: right;">0.64</td>
+</tr>
+<tr class="even">
+<td>N</td>
+<td>Lab panel</td>
+<td style="text-align: right;">1.09 (0.97–1.20)</td>
+<td style="text-align: right;">0.91</td>
+<td style="text-align: right;">0.12 (0.03–0.25)</td>
+<td style="text-align: right;">0.87</td>
+</tr>
+<tr class="odd">
+<td>N, no compute</td>
+<td>Lab panel</td>
+<td style="text-align: right;">1.15 (1.02–1.26)</td>
+<td style="text-align: right;">0.97</td>
+<td style="text-align: right;">0.15 (0.04–0.30)</td>
+<td style="text-align: right;">0.92</td>
+</tr>
+<tr class="even">
+<td>M</td>
+<td>Industry</td>
+<td style="text-align: right;">0.93 (0.74–1.15)</td>
+<td style="text-align: right;">0.29</td>
+<td style="text-align: right;">0.08 (0.01–0.34)</td>
+<td style="text-align: right;">0.65</td>
+</tr>
+<tr class="odd">
+<td>M</td>
+<td>Lab panel</td>
+<td style="text-align: right;">0.98 (0.88–1.07)</td>
+<td style="text-align: right;">0.33</td>
+<td style="text-align: right;">0.35 (0.15–0.58)</td>
+<td style="text-align: right;">1.00</td>
+</tr>
+<tr class="even">
+<td>S</td>
+<td>Industry</td>
+<td style="text-align: right;">1.79 (1.65–2.02)<span
+class="math inline">\(^\dagger\)</span></td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">0.13 (0.04–0.32)</td>
+<td style="text-align: right;">0.92</td>
+</tr>
+<tr class="odd">
+<td>S</td>
+<td>Lab panel</td>
+<td style="text-align: right;">1.90 (1.80–2.08)<span
+class="math inline">\(^\dagger\)</span></td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">0.54 (0.23–0.82)</td>
+<td style="text-align: right;">1.00</td>
+</tr>
+</tbody>
+</table>
+<p><em>Notes.</em> Truth: N has no spillovers (<span
+class="math inline">\(\rho=0.93\)</span>, c→a <span
+class="math inline">\(=0\)</span>); M is stable (<span
+class="math inline">\(\rho=0.97\)</span>, c→a <span
+class="math inline">\(=0.47\)</span>); S is explosive (<span
+class="math inline">\(\rho=1.30\)</span>, c→a <span
+class="math inline">\(=0.47\)</span>). <span
+class="math inline">\(^\dagger\)</span>Chains did not converge (<span
+class="math inline">\(\hat R\)</span> of 2.0 and 3.1), so only the
+direction of these entries is meaningful.</p>
+<p>The check motivated the calibration study and the compute work. The
+panel model recovers a real coupling under M, but it is not immune to
+false positives under N: lab-specific acceleration not captured by the
+compute term loads onto the non-negative couplings. Giving the model an
+unrelated compute series makes the bias worse.</p>
+<h2 id="d.4-calibration-study">D.4 Calibration Study</h2>
+<p>World N sets <span class="math inline">\(B\)</span> to the diagonal
+of the frontier estimate, with a common accelerating trend (rate
+parameter 0.06). Worlds M and S shift the diagonal of the frontier
+estimate so that <span class="math inline">\(\rho=0.97\)</span> and
+<span class="math inline">\(\rho=1.10\)</span>. All worlds have an
+own-compute effect of 0.3 per <span
+class="math inline">\(\log_{10}\)</span> unit and lab-specific compute
+growth. Synthetic capacity is observed where the real index is, with a
+lab-specific offset (standard deviation 0.3) and noise (standard
+deviation 0.1). Synthetic training runs are placed at the real records’
+lab-months with value <span
+class="math inline">\(k+0.5-\text{Exponential}(0.5)+N(0,0.3^2)\)</span>,
+so they sit near or below the compute frontier. The running-maximum
+series is built from the synthetic runs exactly as in the real data.
+Each data set is fitted with two chains of 500 warm-up and 500 retained
+draws. Fits with <span class="math inline">\(\hat R\ge1.1\)</span> for
+any entry of <span class="math inline">\(B\)</span> are excluded from
+Table 2. Across converged fits in world N, posterior medians of the
+coding-to-agentic coefficient range from 0.04 to 0.14.</p>
+<h1 id="appendix-e.-replication">Appendix E. Replication</h1>
+<p>All numbers, tables, and figures are produced by a single script that
+runs the following steps: downloading the Epoch AI data; fitting the
+measurement model; building frontier series and running PPML with the
+bootstrap; the frontier Monte Carlo; the lab panel and two-way
+fixed-effects PPML; the hierarchical Bayesian models (industry and
+panel, neutral and diffuse priors); the panel Monte Carlo and Bayesian
+simulation check; building the lab compute data and fitting the
+latent-compute model; the calibration study; and the figures. The
+software is Python 3 with NumPy, pandas, SciPy, and Matplotlib, plus JAX
+and NumPyro for the Bayesian models. The frequentist steps take about
+two minutes. Each Bayesian fit takes 3–10 minutes on four CPU cores, the
+Monte Carlo studies about two hours, and the calibration study about two
+hours on four cores. The replication package will be deposited upon
+acceptance.</p>
+</body>
+</html>

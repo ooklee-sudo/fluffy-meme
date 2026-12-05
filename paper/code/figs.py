@@ -9,7 +9,15 @@ from matplotlib.colors import LinearSegmentedColormap, TwoSlopeNorm
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA, FIGS = ROOT / "data", ROOT / "figs"
+import os
+DATA = ROOT / "data"
+FIGS = Path(os.environ.get("FIGDIR", ROOT / "figs"))
+FIGS.mkdir(parents=True, exist_ok=True)
+PLAIN = os.environ.get("FIG_PLAIN") == "1"   # journal version: no in-figure titles (captions carry them)
+
+
+def _t(s):
+    return "" if PLAIN else s
 DIMS = ["coding", "math", "knowledge", "agentic", "visual"]
 LABEL = {"coding": "Coding", "math": "Math", "knowledge": "Knowledge", "agentic": "Agentic", "visual": "Visual-spatial"}
 COL = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac"]
@@ -42,7 +50,7 @@ def fig_frontier():
     ax.grid(axis="y", color=GRID, lw=0.8); ax.set_axisbelow(True)
     ax.set_ylabel("Frontier latent capability (s.d. units)")
     ax.set_xlim(F.index[0], F.index[-1] + pd.Timedelta(days=120))
-    ax.set_title("Figure 1. Frontier capability by dimension, Aug 2024 – Nov 2026", loc="left", fontsize=10.5, color=INK)
+    ax.set_title(_t("Frontier capability by dimension, Aug 2024 – Nov 2026"), loc="left", fontsize=10.5, color=INK)
     fig.tight_layout(); fig.savefig(FIGS / "fig1_frontier.png", dpi=200); plt.close(fig)
 
 
@@ -56,14 +64,16 @@ def fig_B():
     for i in range(5):
         for j in range(5):
             sig = (lo[i, j] > 0) or (hi[i, j] < 0)
-            ax.text(j, i - 0.12, f"{B[i, j]:+.2f}", ha="center", va="center", fontsize=10, color=INK,
+            dark = abs(B[i, j]) / vmax > 0.6
+            ax.text(j, i - 0.12, f"{B[i, j]:+.2f}", ha="center", va="center", fontsize=10, color="white" if dark else INK,
                     fontweight="bold" if sig else "normal")
-            ax.text(j, i + 0.22, f"[{lo[i, j]:.2f}, {hi[i, j]:.2f}]", ha="center", va="center", fontsize=6.8, color=MUT)
+            ax.text(j, i + 0.22, f"[{lo[i, j]:.2f}, {hi[i, j]:.2f}]", ha="center", va="center", fontsize=6.8,
+                    color="white" if dark else MUT)
     ax.set_xticks(range(5), [LABEL[d] for d in DIMS], rotation=20)
     ax.set_yticks(range(5), [LABEL[d] for d in DIMS])
     ax.set_xlabel("level of dimension j (source)"); ax.set_ylabel("growth of dimension i (target)")
     for s in ax.spines.values(): s.set_visible(False)
-    ax.set_title("Figure 2. Estimated B = A − I (bold: 90% block-bootstrap\ninterval excludes 0; red = negative, blue = positive)",
+    ax.set_title(_t("Estimated B = A − I (bold: 90% block-bootstrap\ninterval excludes 0; red = negative, blue = positive)"),
                  loc="left", fontsize=10, color=INK)
     fig.tight_layout(); fig.savefig(FIGS / "fig2_B.png", dpi=200); plt.close(fig)
 
@@ -86,7 +96,7 @@ def fig_power():
         ax.axvline(28, color=MUT, lw=0.8, ls=":")
     axs[0].annotate("current data", (28, 0.62), xytext=(4, 0), textcoords="offset points", color=MUT, fontsize=8)
     fig.legend(*axs[0].get_legend_handles_labels(), frameon=False, fontsize=8.5, ncol=3, loc="lower center")
-    fig.suptitle("Figure 3. Monte Carlo identification study (100 replications per cell, estimator with trend)",
+    fig.suptitle(_t("Monte Carlo identification study (100 replications per cell, estimator with trend)"),
                  x=0.01, ha="left", fontsize=10.5, color=INK)
     fig.tight_layout(rect=(0, 0.08, 1, 1)); fig.savefig(FIGS / "fig3_power.png", dpi=200); plt.close(fig)
 
@@ -119,7 +129,7 @@ def fig_posterior():
     ax.set_xlabel("dominant eigenvalue of A"); ax.set_yticks([])
     ax.spines["left"].set_visible(False)
     ax.legend(frameon=False, fontsize=8.5, loc="upper right")
-    ax.set_title("Figure 4. Hierarchical Bayesian posterior of the explosion criterion (eigenvalue-neutral prior)",
+    ax.set_title(_t("Hierarchical Bayesian posterior of the explosion criterion (eigenvalue-neutral prior)"),
                  loc="left", fontsize=10.5, color=INK)
     fig.tight_layout(); fig.savefig(FIGS / "fig4_posterior.png", dpi=200); plt.close(fig)
 
@@ -147,7 +157,7 @@ def fig_panel_mc():
                 ax.set_xlabel("sample length (months)")
             ax.grid(axis="y", color=GRID, lw=0.8); ax.set_axisbelow(True); ax.axvline(35, color=MUT, lw=0.8, ls=":")
     fig.legend(*axs[0, 0].get_legend_handles_labels(), frameon=False, fontsize=8.5, ncol=3, loc="lower center")
-    fig.suptitle("Figure 5. Monte Carlo, 10 labs, 40 replications per cell: pooled vs lab-panel estimator",
+    fig.suptitle(_t("Monte Carlo, 10 labs, 40 replications per cell: pooled vs lab-panel estimator"),
                  x=0.01, ha="left", fontsize=10.5, color=INK)
     fig.tight_layout(rect=(0, 0.05, 1, 1)); fig.savefig(FIGS / "fig5_panel_mc.png", dpi=200); plt.close(fig)
 
@@ -178,7 +188,7 @@ def fig_compute():
         ax.xaxis.set_major_locator(mdates.MonthLocator(bymonth=[1, 7])); ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y-%m"))
         ax.tick_params(axis="x", labelsize=8); ax.grid(axis="y", color=GRID, lw=0.8); ax.set_axisbelow(True)
     fig.legend(*axs[1].get_legend_handles_labels(), frameon=False, fontsize=8, ncol=5, loc="lower center")
-    fig.suptitle("Figure 6. Lab compute: capacity index and latent compute from capacity plus training runs",
+    fig.suptitle(_t("Lab compute: capacity index and latent compute from capacity plus training runs"),
                  x=0.01, ha="left", fontsize=10.5, color=INK)
     fig.tight_layout(rect=(0, 0.1, 1, 1)); fig.savefig(FIGS / "fig6_compute.png", dpi=200); plt.close(fig)
 
@@ -204,7 +214,7 @@ def fig_calibration():
             tr = [C[C.dgp == d].true_ca.iloc[0] for d, _ in worlds]
             ax.scatter(x, tr, marker="D", s=28, color=COL[1], zorder=3)
     fig.legend(*axs[0].get_legend_handles_labels(), frameon=False, fontsize=8.5, ncol=2, loc="lower center")
-    fig.suptitle("Figure 7. Calibration of the Bayesian lab panel (N: 16, M: 10, S: 6 synthetic data sets; fits with R̂ < 1.1)",
+    fig.suptitle(_t("Calibration of the Bayesian lab panel (N: 16, M: 10, S: 6 synthetic data sets; fits with R̂ < 1.1)"),
                  x=0.01, ha="left", fontsize=10.5, color=INK)
     fig.tight_layout(rect=(0, 0.08, 1, 1)); fig.savefig(FIGS / "fig7_calibration.png", dpi=200); plt.close(fig)
 
