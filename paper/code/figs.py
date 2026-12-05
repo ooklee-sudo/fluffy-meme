@@ -151,8 +151,70 @@ def fig_panel_mc():
                  x=0.01, ha="left", fontsize=10.5, color=INK)
     fig.tight_layout(rect=(0, 0.05, 1, 1)); fig.savefig(FIGS / "fig5_panel_mc.png", dpi=200); plt.close(fig)
 
+LABCOL = {"OpenAI": "#257de0", "Anthropic": "#f47230", "Google DeepMind": "#00b894", "Meta AI": "#f2a600",
+          "xAI": "#1f2328", "Alibaba": "#ee7fac", "Mistral AI": "#8e6bd8", "DeepSeek": "#5aa9a1",
+          "Moonshot": "#b07a4f", "Z.ai (Zhipu AI)": "#9aa0a6"}
+
+
+def fig_compute():
+    import panel as P
+    cap = pd.read_csv(DATA / "lab_capacity.csv", index_col=0, parse_dates=True)
+    kl = np.load(DATA / "bayes_panel_latentk_klatent.npy")            # (3, L, T), centred units
+    runs = pd.read_csv(DATA / "lab_training_runs.csv")
+    g = cap.index
+    fig, axs = plt.subplots(1, 2, figsize=(9.6, 4.2))
+    for lab in P.LABS:
+        if cap[lab].notna().any():
+            axs[0].step(g, cap[lab], where="post", color=LABCOL[lab], lw=2, label=lab)
+    axs[0].set_ylabel("log10 H100-equivalents in use")
+    axs[0].set_title("Capacity index (frontier data centres)", loc="left", fontsize=9.5, color=INK)
+    for li, lab in enumerate(P.LABS):
+        axs[1].plot(g, kl[1, li], color=LABCOL[lab], lw=2, label=lab)
+        axs[1].fill_between(g, kl[0, li], kl[2, li], color=LABCOL[lab], alpha=0.10, lw=0)
+    axs[1].set_ylabel("latent compute (log10, centred)")
+    axs[1].set_title("Posterior latent compute (median, 90% band)", loc="left", fontsize=9.5, color=INK)
+    import matplotlib.dates as mdates
+    for ax in axs:
+        ax.xaxis.set_major_locator(mdates.MonthLocator(bymonth=[1, 7])); ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y-%m"))
+        ax.tick_params(axis="x", labelsize=8); ax.grid(axis="y", color=GRID, lw=0.8); ax.set_axisbelow(True)
+    fig.legend(*axs[1].get_legend_handles_labels(), frameon=False, fontsize=8, ncol=5, loc="lower center")
+    fig.suptitle("Figure 6. Lab compute: capacity index and latent compute from capacity plus training runs",
+                 x=0.01, ha="left", fontsize=10.5, color=INK)
+    fig.tight_layout(rect=(0, 0.1, 1, 1)); fig.savefig(FIGS / "fig6_compute.png", dpi=200); plt.close(fig)
+
+
+def fig_calibration():
+    C = pd.DataFrame(json.loads((DATA / "calibration.json").read_text()))
+    worlds = [("N", "N: no spillovers"), ("M", "M: stable spillovers"), ("S", "S: mildly explosive")]
+    metrics = [("share_P_rho_gt_1_above_0.9", "share of fits with P(ρ>1) > 0.9"),
+               ("share_P_ca_above_0.9", "share of fits with P(c→a > 0.05) > 0.9"),
+               ("ca_median_mean", "mean posterior median of c→a (◆ = truth)")]
+    fig, axs = plt.subplots(1, 3, figsize=(10, 3.8), sharey=True)
+    w = 0.38; x = np.arange(len(worlds))
+    for ax, (m, ttl) in zip(axs, metrics):
+        for j, (var, c, lab) in enumerate([("stale", MUT, "stale compute index"), ("latent", COL[0], "latent compute")]):
+            v = [C[(C.dgp == d) & (C.variant == var)][m].mean() for d, _ in worlds]
+            bars = ax.bar(x + (j - 0.5) * w, v, w, color=c, label=lab)
+            for b_, vv in zip(bars, v):
+                ax.text(b_.get_x() + b_.get_width() / 2, vv + 0.02, f"{vv:.2f}", ha="center", fontsize=7.5, color=INK)
+        ax.set_xticks(x, [d for d, _ in worlds]); ax.set_ylim(0, 1.12)
+        ax.set_title(ttl, loc="left", fontsize=9, color=INK)
+        ax.grid(axis="y", color=GRID, lw=0.8); ax.set_axisbelow(True)
+        if m == "ca_median_mean":
+            tr = [C[C.dgp == d].true_ca.iloc[0] for d, _ in worlds]
+            ax.scatter(x, tr, marker="D", s=28, color=COL[1], zorder=3)
+    fig.legend(*axs[0].get_legend_handles_labels(), frameon=False, fontsize=8.5, ncol=2, loc="lower center")
+    fig.suptitle("Figure 7. Calibration of the Bayesian lab panel (N: 16, M: 10, S: 6 synthetic data sets; fits with R̂ < 1.1)",
+                 x=0.01, ha="left", fontsize=10.5, color=INK)
+    fig.tight_layout(rect=(0, 0.08, 1, 1)); fig.savefig(FIGS / "fig7_calibration.png", dpi=200); plt.close(fig)
+
+
 if __name__ == "__main__":
     fig_frontier(); fig_B(); fig_power(); fig_posterior()
     if (DATA / "synthetic_panel.json").exists():
         fig_panel_mc()
+    if (DATA / "bayes_panel_latentk_klatent.npy").exists():
+        fig_compute()
+    if (DATA / "calibration.json").exists():
+        fig_calibration()
     print("figures written")

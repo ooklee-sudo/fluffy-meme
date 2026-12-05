@@ -131,12 +131,17 @@ one is 0.83 at the industry level (prior 0.48). Second, a ten-lab panel
 with month effects absorbs any common trend and identifies the own-model
 feedback loop from cross-lab differences. In this panel the posterior
 for the explosion criterion stays at the prior (0.45). A positive
-coding→agentic coupling remains (0.51; 0.10--0.97). On synthetic data
-the panel model recovers a true coupling of this kind, but it also shows
-that lab-specific acceleration the model cannot see biases couplings
-toward explosion. The estimates are a demonstration of the method and an
-account of what current data can and cannot identify, not evidence of an
-intelligence explosion.
+coding→agentic coupling remains (0.51; 0.10--0.97). We then improve lab
+compute data by combining a satellite-based data-centre capacity index
+with training-run records in a latent-compute model, and calibrate the
+panel model on 32 synthetic economies with the real data's gaps. The
+calibrated coupling test has a false-positive rate near zero and power
+near one, and the real data pass it (coding→agentic 0.50;
+\(P(>0.05)=0.99\)). The explosion criterion is biased upward in every
+simulated world, so the real-data value, \(P(\rho>1)=0.24\), weighs
+against an explosive own-model loop. The estimates are a demonstration
+of the method and an account of what current data can and cannot
+identify, not evidence of an intelligence explosion.
 
 \textbf{국문 초록.} 본 연구는 AI의 재귀적 자기개선을 서로의 성장률에
 영향을 주는 능력 \emph{벡터}의 동역학으로 모형화한다. 이 모형에서 각
@@ -169,11 +174,16 @@ intelligence explosion.
 둘째, 10개 연구소 패널에 월 고정효과를 넣어 모든 공통 추세를 흡수하고,
 연구소 간 차이로 자기 모델 피드백을 식별했다. 이 경우 폭발 판정의
 사후확률은 사전과 같은 0.45로 남는다. 코딩→에이전트 결합(0.51;
-0.10--0.97)은 여전히 양이다. 모의 자료 검증에서 패널 모형은 실제로
-존재하는 결합을 복원했다. 그러나 모형이 관측하지 못하는 연구소별 가속이
-있으면 결합 추정치가 폭발 방향으로 치우친다는 점도 확인했다. 따라서 이번
-추정은 방법론 시연이자 현재 자료로 무엇을 식별할 수 있고 없는지에 대한
-분석이며, 지능 폭발의 증거가 아니다.
+0.10--0.97)은 여전히 양이다. 이어서 위성 기반 데이터센터 용량 지표와
+학습 실행 기록을 결합한 잠재 컴퓨트 모형으로 연구소 컴퓨트 자료를
+개선했다. 또 실제 자료와 같은 결측 구조를 가진 가상 경제 32개로 패널
+모형을 보정했다. 보정된 결합 검정은 거짓 양성률이 거의 0이고 검정력은
+거의 1이며, 실제 자료는 이 검정을 통과한다(코딩→에이전트 0.50,
+\(P(>0.05)=0.99\)). 반면 폭발 판정은 모든 모의 세계에서 위쪽으로 치우쳐
+있다. 따라서 실제 자료의 \(P(\rho>1)=0.24\)는 자기 모델 피드백이
+폭발적이라는 가설에 불리한 증거다. 따라서 이번 추정은 방법론 시연이자
+현재 자료로 무엇을 식별할 수 있고 없는지에 대한 분석이며, 지능 폭발의
+증거가 아니다.
 
 \emph{Disclosure.} The analysis, code and first draft were produced with
 the assistance of an AI system (Claude). The author is responsible for
@@ -264,7 +274,9 @@ that uses every release and propagates measurement error (Section 9).
 Along the way we show that entry-wise diffuse priors on coupling
 matrices are strongly informative about their spectral radius. The
 second is a lab panel whose month effects absorb any common trend
-(Section 10).
+(Section 10). It comes with a latent-compute model that combines a
+data-centre capacity index with training-run records, and with a
+calibration study on synthetic economies.
 
 \hypertarget{related-literature}{%
 \section{2. Related literature}\label{related-literature}}
@@ -988,6 +1000,149 @@ false-positive magnitude in N (0.12). It is close to the values
 recovered in M and S, though its interval (0.10--0.97) overlaps N's
 (0.03--0.25).
 
+\hypertarget{better-compute-data-capacity-and-a-latent-compute-model}{%
+\subsection{10.5 Better compute data: capacity and a latent-compute
+model}\label{better-compute-data-capacity-and-a-latent-compute-model}}
+
+The simulation check pointed to lab compute as the weak link. Our first
+series is built from training-run records, and it is sparse and stale.
+Some labs have only two or three records in the window, and the running
+maximum stays flat for a year or more. We add an independent source:
+Epoch AI's Frontier Data Centers hub. It reconstructs the build-out of
+large AI data centres from satellite imagery, permits and disclosures.
+For each site it gives a dated series of operational capacity in
+H100-equivalents and lists the site's users. We assign each site's
+capacity in equal shares to its users and sum over sites. Users are
+recorded as of today, so two time-varying assignments are hand-coded.
+xAI is the sole user of Colossus 1 and 2 until June 2026. From then on
+Colossus 1 goes to Anthropic, and Colossus 2 is shared among xAI,
+Anthropic and two smaller users, as the sources in the data set
+indicate. The June 2026 switch date for Colossus 1 is our assumption.
+The resulting capacity index (Figure 6, left) covers six of the ten
+labs: OpenAI, Google DeepMind, Meta and xAI for most of the window,
+Anthropic from mid-2025, Alibaba and Mistral briefly. It covers none of
+DeepSeek, Moonshot or Z.ai. It is also incomplete for the labs it does
+cover. Sites that rent capacity without naming a user are left out.
+
+Neither source alone measures lab compute, so we treat compute as
+latent. The Bayesian panel gets a third layer:
+\[k_{l,t+1}=k_{l,t}+r_l+s_\nu\nu_{l,t},\qquad \text{cap}_{l,t}\sim N(k_{l,t},s_{\text{cap}}^2),\qquad \text{run}_{j}\sim N\big(k_{l(j),t(j)}+o_{\text{run}},\,s_{\text{run}}^2\big).\]
+Latent log compute \(k\) follows a random walk with a lab-specific drift
+\(r_l\), partially pooled. The capacity index measures it with small
+error, floored at 0.05 \(\log_{10}\) units. A floor is needed because
+the index is a step function and without one the error scale collapses
+and the sampler diverges. Training runs measure it with a common offset
+and large error. Labs or months without capacity data borrow strength
+from training runs and from the drift. The dynamics use
+\(\lambda_i k_{l,t}\) with the latent \(k\), so compute measurement
+error now propagates into \(B\).
+
+\textbf{Result.} The latent model gives a sensible measurement
+structure: \(s_{\text{cap}}=0.05\) (at the floor),
+\(s_{\text{run}}=1.41\), and a median drift of 0.032 \(\log_{10}\) per
+month (about 2.4× per year). Training-run records are a very noisy
+compute measure, which is why the running-maximum series misled. With
+better compute, the own-compute coefficients become more clearly
+positive: medians 0.13, 0.02, 0.17, 0.12 and 0.31 for the five
+dimensions, and the 90\% interval for visual-spatial capability excludes
+zero. The explosion criterion moves further below one: \(\rho=0.90\)
+(0.66--1.13) and \(P(\rho>1)=0.24\), against a prior 0.48. The
+coding→agentic coupling hardly changes: 0.50 (0.14--0.91),
+\(P(>0.05)=0.99\). Sampling has no divergences and \(\hat R\le1.03\),
+but the smallest effective sample size for an entry of \(B\) is only 62.
+The lab-specific drifts and the couplings trade off against each other.
+
+\begin{figure}
+\centering
+\includegraphics{figs/fig6_compute.png}
+\caption{Lab compute.}
+\end{figure}
+
+\hypertarget{calibration-study}{%
+\subsection{10.6 Calibration study}\label{calibration-study}}
+
+Table 3 used one synthetic data set per world. To calibrate the panel
+model properly, we repeat the exercise many times. We also give the
+synthetic compute data the same gaps as the real data. Each synthetic
+data set has ten labs with lab-specific compute growth and an
+own-compute effect \(\lambda=0.3\). It has the real labs' release counts
+and the real benchmarks' loadings. The capacity index is observed
+exactly where the real one is, with a lab-specific coverage offset (s.d.
+0.3) and noise (s.d. 0.1). Training-run records sit at the real records'
+lab-months, below the compute frontier by an exponential amount and with
+noise. We use three worlds: N has no spillovers (true \(\rho=0.93\)) and
+a common accelerating trend; M has stable spillovers (\(\rho=0.97\),
+coding→agentic 0.47); S has mildly explosive spillovers (\(\rho=1.10\)).
+We draw 16, 10 and 6 data sets for N, M and S. Each is fitted twice,
+once with the stale running-maximum compute series and once with the
+latent-compute model, using two chains of 500 warm-up and 500 retained
+draws. Fits whose largest \(\hat R\) for \(B\) exceeds 1.1 are excluded.
+That leaves 16 and 13 fits for N (stale and latent compute), 8 and 9 for
+M, and 2 and 3 for S. Explosive synthetic paths remain hard to sample,
+so the S results are indicative only. Table 4 and Figure 7 report the
+results.
+
+\textbf{Table 4.} Calibration of the Bayesian lab panel. Entries are
+means across converged fits. ``Share'' is the share of fits in which the
+posterior probability exceeds 0.9: \(P(\rho>1)\) for the explosion test,
+\(P(\text{c→a}>0.05)\) for the coupling test. c→a = coding→agentic.
+
+\begin{longtable}[]{@{}llrrrrr@{}}
+\toprule\noalign{}
+World & Compute & fits & \(P(\rho>1)\) & share & c→a (truth) & share \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+N (\(\rho=0.93\)) & stale & 16 & 0.91 & 0.50 & 0.07 (0) & 0.06 \\
+N & latent & 13 & 0.78 & 0.38 & 0.07 (0) & 0.00 \\
+M (\(\rho=0.97\)) & stale & 8 & 0.61 & 0.00 & 0.39 (0.47) & 1.00 \\
+M & latent & 9 & 0.44 & 0.00 & 0.39 (0.47) & 1.00 \\
+S (\(\rho=1.10\)) & stale & 2 & 1.00 & 1.00 & 0.44 (0.47) & 1.00 \\
+S & latent & 3 & 1.00 & 1.00 & 0.45 (0.47) & 1.00 \\
+\end{longtable}
+
+\begin{figure}
+\centering
+\includegraphics{figs/fig7_calibration.png}
+\caption{Calibration study.}
+\end{figure}
+
+The study separates what the panel model can and cannot do at current
+sample sizes.
+
+\emph{The coupling decision rule is well calibrated.} Under N the
+posterior median of coding→agentic is small (0.04--0.14 across fits) but
+never zero. With the latent-compute model, the rule ``declare a coupling
+if \(P(\text{c→a}>0.05)>0.9\)'' fires in 0 of 13 no-spillover data sets,
+against 1 of 16 with the stale index. It fires in every data set from M
+and S. The point estimates in M and S are shrunk somewhat toward zero
+(0.39--0.45 against 0.47). The real-data posterior,
+\(P(\text{c→a}>0.05)=0.99\) with median 0.50, therefore passes a rule
+whose false-positive rate is about zero and whose power is about one in
+our simulations.
+
+\emph{The explosion criterion is not.} Its posterior is biased upward in
+every world. Under N, where the truth is 0.93, the mean \(P(\rho>1)\) is
+0.91 with the stale index and 0.78 with latent compute. Better compute
+data help, but \(P(\rho>1)>0.9\) still occurs in 38\% of no-spillover
+data sets. Under M (\(\rho=0.97\)) the rule never fires, and the latent
+model brings the mean probability down to 0.44. Two implications follow.
+A high posterior probability of explosion from this model is not
+evidence of explosion. The real-data value of 0.24 is lower than the
+mean in both stable worlds we simulate, and since the calibrated bias
+points upward it is, if anything, an overstatement. The calibration
+therefore weighs against an explosive own-model loop in 2024--2026
+rather than for one. It is not a proof, because the simulation covers
+three worlds, not the space of plausible ones.
+
+\emph{Better compute data matter most for the explosion criterion.}
+Replacing the stale index with latent compute lowers the false-positive
+tendency for \(\rho\) under N, from a mean \(P(\rho>1)\) of 0.91 to
+0.78, and under M from 0.61 to 0.44. It also eliminates the residual
+false positives for the coupling. The largest remaining source of bias
+is lab-specific acceleration that neither compute measure captures.
+
 \hypertarget{discussion-and-limitations}{%
 \section{11. Discussion and
 limitations}\label{discussion-and-limitations}}
@@ -1023,12 +1178,15 @@ distribution of the criterion alongside the posterior.
 spillovers and common inputs: longer series (Section 8) and cross-lab
 variation (Section 10). The second is only as good as lab-level compute
 data. With compute mismeasured, a lab whose compute grows faster looks
-like a lab whose capabilities feed each other. Better lab compute
-series, or instruments for them such as announced cluster build-outs or
-chip deliveries, are the most valuable data improvement. A third
-strategy is natural experiments: one capability jumps for idiosyncratic
-reasons, such as a domain-specific dataset or tool release, and the
-others are tracked afterwards.
+like a lab whose capabilities feed each other. Section 10.5 combines a
+satellite-based capacity index with training-run records in a
+latent-compute model, which is a first step. The capacity index still
+misses rented capacity without named users and all three Chinese labs in
+our sample, and its user assignments are partly hand-coded.
+Chip-delivery records and announced cluster contracts could fill those
+gaps. A third strategy is natural experiments: one capability jumps for
+idiosyncratic reasons, such as a domain-specific dataset or tool
+release, and the others are tracked afterwards.
 
 \hypertarget{conclusion}{%
 \section{12. Conclusion}\label{conclusion}}
@@ -1046,16 +1204,16 @@ Our simulations show that this estimate cannot yet be told apart from
 common compute-driven acceleration. A hierarchical Bayesian model that
 propagates measurement uncertainty weakens the evidence. A lab panel
 that removes common month effects leaves the explosion criterion where
-the prior put it. What remains is a robust positive association between
-a lab's lead in one dimension and its subsequent growth in the others,
-with coding→agentic the largest. On synthetic data the panel model
-recovers such a coupling when it exists, and the real-data pattern
-resembles a stable coupled network more than a no-spillover world. The
-same check shows that lab-specific acceleration the model cannot see
-biases couplings upward, so the association is not yet causal evidence.
-Settling the question needs either several more years of data or much
-better lab-level compute series; the estimating equation and the code
-are ready for both.
+the prior put it. With a latent-compute model built on data-centre
+capacity, the calibrated evidence splits in two. A coding→agentic
+coupling passes a test whose simulated false-positive rate is near zero.
+The explosion criterion falls further (P = 0.24), and since its
+calibrated bias points upward, this weighs against an explosive
+own-model loop in 2024--2026. Both conclusions rest on three simulated
+worlds and on compute data that still miss rented capacity and Chinese
+labs. Settling the question needs several more years of data, better lab
+compute series, or both. The estimating equation and the code are ready
+for either.
 
 \hypertarget{references}{%
 \section{References}\label{references}}
@@ -1090,6 +1248,9 @@ are ready for both.
 \item
   Epoch AI (2026). Capabilities \& benchmarking (Benchmarking Hub data).
   https://epoch.ai/benchmarks.
+\item
+  Epoch AI (2026). Frontier Data Centers hub.
+  https://epoch.ai/data/data-centers.
 \item
   Erdil, E. and Besiroglu, T. (2023). Explosive growth from AI
   automation: A review of the arguments. arXiv:2309.11690.
@@ -1162,6 +1323,15 @@ All numbers and figures are produced by \texttt{code/run\_all.sh}:
 \item
   \texttt{synth\_panel.py} runs the panel Monte Carlo study, and
   \texttt{bayes\_check.py} runs the Bayesian simulation check.
+\item
+  \texttt{compute\_data.py} builds the lab capacity index and
+  training-run records;
+  \texttt{COMPUTE=latent\ python3\ bayes.py\ panel\ 1000} fits the
+  latent-compute model.
+\item
+  \texttt{run\_calib.sh} runs the calibration study through
+  \texttt{calib.py}. It is resumable, and takes about two hours on four
+  cores.
 \item
   \texttt{figs.py} draws the figures.
 \end{enumerate}

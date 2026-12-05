@@ -38,10 +38,21 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 DIMS = P.DIMS
 PRIOR = os.environ.get("PRIOR", "neutral")
+COMPUTE = os.environ.get("COMPUTE", "stale")
 D = len(DIMS)
 
 
-def build(version, scores=None, lat=None, k_override=None):
+def compute_obs():
+    """Real-data compute observations for the latent-compute model (capacity index and training runs)."""
+    cap = pd.read_csv(DATA / "lab_capacity.csv", index_col=0)[P.LABS].to_numpy().T      # (L, T) log10 H100e
+    runs = pd.read_csv(DATA / "lab_training_runs.csv")
+    return cap, runs[["l", "t", "log10_flop"]].to_numpy()
+
+
+def build(version, scores=None, lat=None, k_override=None, compute=None, cap=None, runs=None):
+    """Assemble index arrays for the model from scores_long.csv (or synthetic equivalents).
+    compute (panel only): "stale" = running max of training runs (Section 10), "latent" = latent compute
+    measured by the capacity index and by training runs (Section 10.5), "given" = k_override."""
     """Assemble index arrays for the model from scores_long.csv (or synthetic equivalents)."""
     g = P.grid(); T = len(g)
     scores = pd.read_csv(DATA / "scores_long.csv", parse_dates=["release"]) if scores is None else scores
@@ -72,13 +83,26 @@ def build(version, scores=None, lat=None, k_override=None):
         k = k - np.nanmean(k)
     else:
         k = np.zeros((1, T))
-    return dict(T=T, L=len(labs), labs=labs, y=s.y.to_numpy(), b=s.b.to_numpy(), d=s.d.to_numpy(),
+    compute = compute or COMPUTE
+    comp = dict(latent=0, cap_l=np.zeros(1, int), cap_t=np.zeros(1, int), cap_v=np.zeros(1),
+                run_l=np.zeros(1, int), run_t=np.zeros(1, int), run_v=np.zeros(1))
+    if version == "panel" and compute == "latent":
+        if cap is None:
+            cap, runs = compute_obs()
+        cap = np.asarray(cap, float)[:, :T]; runs = np.asarray(runs, float)
+        runs = runs[runs[:, 1] < T]
+        li, ti = np.where(np.isfinite(cap))
+        cv = cap[li, ti]; rv = runs[:, 2]
+        comp = dict(latent=1, cap_l=li, cap_t=ti, cap_v=cv - cv.mean(),
+                    run_l=runs[:, 0].astype(int), run_t=runs[:, 1].astype(int), run_v=rv - rv.mean())
+    return dict(**comp, T=T, L=len(labs), labs=labs, y=s.y.to_numpy(), b=s.b.to_numpy(), d=s.d.to_numpy(),
                 pair=s.k.to_numpy(), pair_l=md.l.to_numpy(), pair_t=md.t.to_numpy(), pair_d=md.d.to_numpy(),
                 a_hat=bp.a.to_numpy(), c_hat=bp.c.to_numpy(), b_dim=np.array([DIMS.index(x) for x in bp.dim]),
                 k=k, version=version, n_obs=len(s), n_models=int(s.model.nunique()))
 
 
-def model(T, L, y, b, d, pair, pair_l, pair_t, pair_d, a_hat, c_hat, b_dim, k, version, **_):
+def model(T, L, y, b, d, pair, pair_l, pair_t, pair_d, a_hat, c_hat, b_dim, k, version,
+          latent=0, cap_l=None, cap_t=None, cap_v=None, run_l=None, run_t=None, run_v=None, **_):
     NB = len(a_hat); NP = len(pair_l)
     # benchmark layer
     a = numpyro.sample("a", dist.LogNormal(jnp.log(a_hat), 0.25))
@@ -108,7 +132,27 @@ def model(T, L, y, b, d, pair, pair_l, pair_t, pair_d, a_hat, c_hat, b_dim, k, v
         tau_inc = numpyro.sample("tau_inc", dist.Normal(0, 1).expand([T - 2, D])) * s_tau
         tau = jnp.concatenate([jnp.zeros((1, D)), jnp.cumsum(tau_inc, 0)], 0)          # (T-1, D)
         lam = numpyro.sample("lambda", dist.Normal(0, 0.5).expand([D]))
-        lam_k = k[:, :-1, None] * lam                                                  # (L, T-1, D)
+        if latent:
+            # latent lab compute (log10 units): random walk with lab-specific drift, measured by the
+            # capacity index (small error) and by training runs (large error, own offset)
+            r_bar = numpyro.sample("r_bar", dist.Normal(0.04, 0.04))
+            s_r = numpyro.sample("s_r", dist.HalfNormal(0.03))
+            r_l = r_bar + s_r * numpyro.sample("r_raw", dist.Normal(0, 1).expand([L]))
+            s_nu = numpyro.sample("s_nu", dist.HalfNormal(0.05))
+            k0 = numpyro.sample("k0", dist.Normal(0, 1.0).expand([L]))
+            nu = numpyro.sample("nu", dist.Normal(0, 1).expand([L, T - 1]))
+            kk = jnp.concatenate([k0[:, None], k0[:, None] + jnp.cumsum(r_l[:, None] + s_nu * nu, 1)], 1)
+            numpyro.deterministic("k_latent", kk)
+            # floor of 0.05 log10 (~12%): the index is a step function and coverage is incomplete,
+            # and without a floor the error scale collapses towards zero and the sampler diverges
+            s_cap = numpyro.deterministic("s_cap", 0.05 + numpyro.sample("s_cap_raw", dist.HalfNormal(0.2)))
+            numpyro.sample("cap_obs", dist.Normal(kk[cap_l, cap_t], s_cap), obs=cap_v)
+            o_run = numpyro.sample("o_run", dist.Normal(0, 1.0))
+            s_run = numpyro.sample("s_run", dist.HalfNormal(0.7))
+            numpyro.sample("run_obs", dist.Normal(kk[run_l, run_t] + o_run, s_run), obs=run_v)
+            lam_k = (kk - kk.mean())[:, :-1, None] * lam
+        else:
+            lam_k = k[:, :-1, None] * lam                                                  # (L, T-1, D)
     else:
         gam = jnp.zeros((L, D))
         kap = numpyro.sample("kappa", dist.Normal(0, 0.5).expand([D]))
@@ -194,8 +238,13 @@ if __name__ == "__main__":
     mcmc = fit(data, warmup=warm, samples=warm)
     out, rho, B = summarise(mcmc, data)
     U = np.asarray(mcmc.get_samples()["U"])
-    np.savez_compressed(DATA / f"bayes_{version}{'' if PRIOR == 'neutral' else '_' + PRIOR}_draws.npz", rho=rho, B=B, U_median=np.median(U, 0),
+    tag = version + ("" if PRIOR == "neutral" else "_" + PRIOR) + ("_latentk" if (version == "panel" and COMPUTE == "latent") else "")
+    smp = mcmc.get_samples()
+    if "k_latent" in smp:
+        kl = np.asarray(smp["k_latent"])
+        out["compute_measurement"] = {v: float(np.median(np.asarray(smp[v]))) for v in ("s_cap", "s_run", "o_run", "r_bar", "s_nu")}
+        np.save(DATA / f"bayes_{tag}_klatent.npy", np.percentile(kl, [5, 50, 95], axis=0))
+    np.savez_compressed(DATA / f"bayes_{tag}_draws.npz", rho=rho, B=B, U_median=np.median(U, 0),
                         U_lo=np.percentile(U, 5, 0), U_hi=np.percentile(U, 95, 0))
-    tag = version + ("" if PRIOR == "neutral" else "_" + PRIOR)
     (DATA / f"bayes_{tag}.json").write_text(json.dumps(out, indent=1))
     print(json.dumps({k: v for k, v in out.items() if not k.startswith("P_off")}, indent=1))
