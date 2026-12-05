@@ -15,3 +15,5 @@ for f in manuscript online_appendix; do
 done
 python3 docx_format.py out/manuscript.docx out/online_appendix.docx
 node pdf.js
+# submission documents (editable Word files; not anonymized)
+for f in cover_letter data_provenance credit_statement; do pandoc submission/$f.md -o submission/$f.docx; done
