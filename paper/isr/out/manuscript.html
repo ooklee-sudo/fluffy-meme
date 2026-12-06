@@ -79,127 +79,101 @@ or later it runs short of people who know what to do with it, and each
 additional dollar of IT capital earns less than the one before.</p>
 <p>Frontier AI puts pressure on this lesson in an unusual way. AI
 developers spend most of their capital on compute, the chips and data
-centers on which models are trained and run. The main complement to that
-compute is research labor: the engineers and scientists who design
-training runs, write code, and evaluate the results. A growing share of
-this work is now done by AI systems. Models write much of the code in AI
-labs, run experiments, and analyze what they find, and their output goes
-into the next generation of models. In the language of IS research, the
-artifact has begun to produce its own complement. If it does so well
-enough, the usual bound on returns could disappear. More compute would
-yield better models, better models would supply more research labor, and
-more research labor would make compute more productive still. The AI
-industry calls this possibility <em>recursive self-improvement</em>. It
-is part of the rationale for the largest IT investment program in
-history, in which AI developers and their suppliers spend hundreds of
-billions of dollars a year on data centers, chips, and power, and it is
-a recurring theme in debates about how advanced AI should be
-governed.</p>
+centers on which models are trained and run, and the main complement to
+that compute is research labor. A growing share of this labor is now
+done by AI systems: models write much of the code in AI labs, run
+experiments, and analyze the results, and their output goes into the
+next generation of models. In the language of IS research, the artifact
+has begun to produce its own complement. If it does so well enough, the
+usual bound on returns could disappear: more compute would yield better
+models, better models would supply more research labor, and more
+research labor would make compute more productive still. The AI industry
+calls this possibility <em>recursive self-improvement</em>. It is part
+of the rationale for the largest IT investment program in history and a
+recurring theme in debates about how advanced AI should be governed.</p>
 <p>This paper asks a question that IS theory is well placed to answer:
 <em>How does the value of IT capital change when the IT artifact
 produces its own complement?</em></p>
-<p>A simple thought experiment shows why the classic answer may no
-longer hold. Imagine a firm that buys software able to train the
-employees who use it. Each purchase increases the number of skilled
-users, and each skilled user raises the value of the next purchase.
-Whether this process eventually levels off depends on two things. The
-first is how well trained users can stand in for the software: if every
-task still needs a fixed amount of software, extra users soon stop
-helping. The second is how far improvements in one skill carry over to
-others: if learning one task makes the employees better at the task that
-trains them, the process feeds on itself. Our theory makes both ideas
-precise for AI and shows how they combine.</p>
+<p>A thought experiment shows why the classic answer may no longer hold.
+Imagine a firm that buys software able to train the employees who use
+it. Each purchase adds skilled users, and each skilled user raises the
+value of the next purchase. Whether this process levels off depends on
+how well trained users can stand in for the software, and on whether
+learning one task makes employees better at the task that trains them.
+Our theory makes both ideas precise for AI and shows how they
+combine.</p>
 <p>We call AI an instance of <em>self-complementing IT</em>. The theory
 keeps the standard IS view in which compute is IT capital, research
 labor is its complement, and the ease of substituting one for the other
-governs returns. It adds two features that set AI apart from earlier IT.
-First, research labor is supplied by the artifact: its quantity equals
-the systems’ research ability multiplied by the compute on which they
-run. Second, AI capability is not a single quantity. Models have
-distinct capabilities, such as coding, mathematics, and agentic task
+governs returns. It adds two features. First, research labor is supplied
+by the artifact: its quantity equals the systems’ research ability
+multiplied by the compute on which they run. Second, AI capability has
+several dimensions, such as coding, mathematics, and agentic task
 execution, and progress in one can make progress in another easier. We
-call these links <em>capability complementarities</em>. The theory shows
-that whether returns to IT capital are bounded comes down to one number,
-which we call the <em>loop gain</em>. It measures how much an extra unit
-of AI-supplied research labor ultimately raises the AI’s own research
-ability, after its effects have worked their way through the links
-between capabilities. If the loop gain exceeds one, a fixed stock of
-compute produces ever faster improvement; if it is below one, the
-classic bound holds (Theorem 1, Proposition 2). The substitutability of
-compute and labor, which in classic IT value theory only scales returns
-up or down, plays a sharper role here. Capability by capability, it
-decides whether that capability can feed the loop at all, and a
-numerical example shows that <em>where</em> AI labor can substitute for
-compute matters more than how much it can on average. Two further
-results concern investment and timing. Once data centers are limited by
-the power available to them, returns to building more of them are tied
-to improvements in chip efficiency (Theorem 3). And AI surpasses human
+call these links <em>capability complementarities</em>. Whether returns
+to IT capital are bounded then comes down to one number, the <em>loop
+gain</em>: how much an extra unit of AI-supplied research labor
+ultimately raises the AI’s own research ability, after its effects have
+worked their way through the links between capabilities. If the loop
+gain exceeds one, a fixed stock of compute produces ever faster
+improvement; otherwise the classic bound holds (Theorem 1, Proposition
+2). The substitutability of compute and labor, which in classic IT value
+theory only scales returns, decides capability by capability whether
+that capability can feed the loop at all, so <em>where</em> AI labor can
+substitute for compute matters more than how much it can on average.
+Once data centers are limited by power, returns to building more of them
+are tied to chip efficiency (Theorem 3), and AI surpasses human
 performance in every capability only if no capability depends on a
-complement that the AI cannot produce for itself (Theorem 4).</p>
-<p>The theory points to the link between coding and agentic capability
-as the place to look for evidence, and it implies that this link should
-matter on both sides of the market. On the production side, coding is
-the channel through which the artifact supplies research labor, so a
-developer whose models are stronger in coding should later improve
-faster in agentic capability (H1). Whether such complementarities are
-strong enough to make returns to IT capital self-sustaining is an open
-question, which we state as a hypothesis to be tested rather than as an
-expectation (H2). On the use side, agentic applications require models
-to write and run code as they carry out tasks, so the value of deploying
-a model in such applications should depend on its coding and agentic
-capability jointly (H3).</p>
+complement the AI cannot produce for itself (Theorem 4).</p>
+<p>The theory points to the link between coding and agentic capability,
+on both sides of the market. In production, coding is the channel
+through which the artifact supplies research labor, so a developer whose
+models are stronger in coding should later improve faster in agentic
+capability (H1). Whether such complementarities make returns to IT
+capital self-sustaining is an open question, which we state as a
+hypothesis to be tested (H2). In use, agentic applications require
+models to write and run code, so the value of a model in such
+applications should depend on its coding and agentic capability jointly
+(H3).</p>
 <p>Study 1 tests H1 and H2 with 4,330 benchmark results for 943 models
-from the Epoch AI Benchmarking Hub. Benchmark scores have no natural
-units, so we first derive an estimating equation whose test for
-unbounded returns gives the same answer whatever units are used
-(Proposition 5). Estimates for the industry as a whole appear to support
-self-sustaining growth, but simulations show why they cannot be trusted:
-over a short period, capabilities that share a common, accelerating
-input such as compute look exactly like capabilities that feed each
-other. We therefore follow ten AI developers month by month in a
-hierarchical Bayesian panel. Month effects absorb everything the
-developers have in common, so the estimates rest on comparisons between
-developers in the same month. We measure each developer’s compute by
-combining satellite-based records of data-center capacity with records
-of individual training runs, and we test the whole procedure on 32
-synthetic economies that reproduce the gaps in the real data. A
-developer’s coding capability raises the later growth of its agentic
-capability (posterior median 0.50; posterior probability 0.99 that the
-effect exceeds 0.05). The decision rule behind this conclusion never
-fires in simulated economies without the effect and always fires when it
-is present. The criterion for unbounded returns, in contrast, is biased
-upward in every simulated world, and its posterior probability in the
-real data is only 0.24. The evidence supports H1 but not H2.</p>
+from the Epoch AI Benchmarking Hub. Because benchmark scores have no
+natural units, we derive an estimating equation whose test for unbounded
+returns does not depend on units (Proposition 5). Industry-level
+estimates appear to support self-sustaining growth, but simulations show
+that over a short period capabilities that share an accelerating input
+such as compute look exactly like capabilities that feed each other. We
+therefore follow ten AI developers month by month in a hierarchical
+Bayesian panel whose month effects absorb everything the developers have
+in common, measure each developer’s compute from satellite-based
+data-center records and training runs, and test the procedure on 32
+synthetic economies. A developer’s coding capability raises the later
+growth of its agentic capability (posterior median 0.50; posterior
+probability 0.99 that the effect exceeds 0.05), and the decision rule
+behind this conclusion never fires in simulated economies without the
+effect and always fires when it is present. The criterion for unbounded
+returns, in contrast, is biased upward in every simulated world, and its
+posterior probability in the real data is only 0.24. The evidence
+supports H1 but not H2.</p>
 <p>Study 2 tests H3 with usage data from OpenRouter, a large platform
-through which applications send requests to hundreds of AI models. We
-match 78 models to the capability estimates of Study 1 and relate their
-usage over a 30-day window to their capability profiles, controlling for
-price, open weights, time since listing, and developer. Coding
-capability is the strongest predictor of adoption. Holding agentic and
-general capability fixed, a one-standard-deviation increase in coding
-capability goes with about six times as many tokens served. In agentic
-use, measured by tool calls per request, coding and agentic capability
-are complements: coding capability matters more for models that are also
-strong in agentic capability. The share of a model’s usage that comes
-from agentic applications, however, follows agentic capability rather
-than coding capability.</p>
+through which applications send requests to hundreds of AI models.
+Across 78 models, and controlling for price, developer, and other
+attributes, coding capability is the strongest predictor of adoption: a
+one-standard-deviation increase goes with about six times as many tokens
+served. In agentic use, measured by tool calls per request, coding and
+agentic capability are complements.</p>
 <p>The paper makes three contributions. First, it extends the
-complementarity view of IT value to IT that produces its own complement.
-It shows that the elasticity of substitution between IT capital and
-labor, a construct central to IS research, determines whether returns to
-IT capital are bounded, and that the answer depends on the structure of
-a network of capabilities rather than on any single elasticity. Second,
-it offers methods for studying the dynamics of IT artifacts whose
-performance is measured on arbitrary scales and observed over short
-periods: a test that does not depend on units, a check on what priors
-imply for network-level quantities, and a Bayesian panel design whose
-decision rules are calibrated on synthetic data. Third, it provides, to
-our knowledge, the first estimates of capability complementarities in
-both the production and the use of AI, together with a careful account
-of what current data can and cannot establish. The results bear on how
-AI developers, their investors, and the firms that adopt AI should value
-investments in particular capabilities relative to compute, and on how
-policymakers should measure compute.</p>
+complementarity view of IT value to IT that produces its own complement,
+showing that the elasticity of substitution between IT capital and labor
+determines whether returns to IT capital are bounded and that the answer
+depends on a network of capabilities rather than on any single
+elasticity. Second, it offers methods for studying IT artifacts whose
+performance is measured on arbitrary scales over short periods: a
+unit-free test, a check on what priors imply for network-level
+quantities, and a panel design whose decision rules are calibrated on
+synthetic data. Third, it provides, to our knowledge, the first
+estimates of capability complementarities in both the production and the
+use of AI, with a careful account of what current data can and cannot
+establish.</p>
 <p>Section 2 reviews the relevant literature. Section 3 develops the
 theory and derives the hypotheses. Sections 4 and 5 report Studies 1 and
 2. Section 6 discusses implications and limitations, and Section 7
@@ -209,59 +183,39 @@ online appendix.</p>
 <h2 id="it-value-and-complementarity">2.1 IT Value and
 Complementarity</h2>
 <p>Early research on the productivity paradox found little return to IT
-spending; better firm-level data later showed that IT capital earns
-substantial returns (Brynjolfsson and Hitt 1996). Much of the subsequent
-work asked why some firms earn far more than others, and the answer has
-consistently been complements. Bresnahan et al. (2002) show that IT,
-workplace reorganization, and skilled labor are complements, and Tambe
-and Hitt (2012) trace returns to IT investment to IT labor. Melville et
-al. (2004) integrate these findings in a model in which IT resources
-create value only together with complementary organizational resources,
-and Bharadwaj (2000) describes IT capability as a bundle of
-infrastructure, human skills, and intangible assets. Aral et al. (2012)
-document three-way complementarities among IT, performance pay, and
-human resource analytics. Brynjolfsson et al. (2021) show that
-general-purpose technologies require large and poorly measured
-intangible investments, which produce a “J-curve” in measured
-productivity.</p>
-<p>The formal basis for this literature is the theory of
-complementarity, in which two activities are complements if doing more
-of one raises the return to the other (Milgrom and Roberts 1990). Two
-implications of this theory guide our analysis. On the production side,
-the elasticity of substitution between IT capital and its complement
-determines whether expanding capital alone runs into diminishing
-returns. If capital and labor are poor substitutes, adding capital
-without labor quickly stops paying; if they are good substitutes, the
-constraint is looser. On the use side, complementarity implies
-supermodularity: two attributes are worth more together than the sum of
-what each is worth alone, so the effect of one attribute on performance
-should rise with the level of the other. Both implications carry over to
-AI, with a twist that the classic theory did not anticipate: the
-complement can be produced by the output of the capital good itself.</p>
+spending, but better firm-level data later showed that IT capital earns
+substantial returns (Brynjolfsson and Hitt 1996), and the subsequent
+explanation for why some firms earn far more than others has
+consistently been complements. IT, workplace reorganization, and skilled
+labor are complements (Bresnahan et al. 2002); returns to IT investment
+trace to IT labor (Tambe and Hitt 2012); IT resources create value only
+together with complementary organizational resources (Melville et
+al. 2004, Bharadwaj 2000); and general-purpose technologies require
+large intangible investments (Aral et al. 2012, Brynjolfsson et
+al. 2021).</p>
+<p>The formal basis for this literature is the theory of complementarity
+(Milgrom and Roberts 1990), which has two implications for our analysis.
+In production, the elasticity of substitution between IT capital and its
+complement determines whether expanding capital alone runs into
+diminishing returns. In use, complementarity implies supermodularity:
+the effect of one attribute on performance rises with the level of the
+other. Both implications carry over to AI, with a twist the classic
+theory did not anticipate: the complement can be produced by the output
+of the capital good itself.</p>
 <h2 id="ai-as-self-complementing-it">2.2 AI as Self-Complementing
 IT</h2>
 <p>Berente et al. (2021) characterize AI by its autonomy, learning, and
-inscrutability. Most IS research on AI studies how it is used in
-organizations and with what consequences, and field evidence shows that
-generative AI raises worker productivity, especially in software
-development and customer service (Peng et al. 2023, Brynjolfsson et
-al. 2025). We focus on a consequence of AI’s autonomy that arises
-further upstream. When AI systems can carry out the research that
+inscrutability. Most IS research on AI studies its use in organizations,
+and field evidence shows that generative AI raises worker productivity,
+especially in software development and customer service (Peng et
+al. 2023, Brynjolfsson et al. 2025). We focus on a consequence of
+autonomy further upstream: when AI systems carry out the research that
 improves AI, the artifact supplies the complementary labor that IT value
-research has always treated as an outside, scarce input. We call such an
-artifact <em>self-complementing IT</em>.</p>
-<p>Self-complementing IT raises two questions that existing IS theory
-does not answer. The first concerns returns. In the classic setting, a
-firm without skilled staff earns low returns on IT and must hire or
-train people to raise them. With self-complementing IT, investing in IT
-capital can itself create the missing complement. Whether this leads to
-unbounded returns depends on how well the artifact’s output substitutes
-for the complement and on how its capabilities interact. The second
-question concerns the structure of capabilities. AI systems are much
-better at some tasks than at others, and progress in one area need not
-carry over to another. Which capabilities supply the complement, and
-which benefit from it, shapes both how the artifact improves and how it
-is used.</p>
+research has treated as an outside, scarce input. This raises two
+questions existing IS theory does not answer: whether investing in such
+IT capital can create its own complement fast enough to make returns
+unbounded, and which of the artifact’s unevenly developed capabilities
+supply the complement and which benefit from it.</p>
 <h2 id="economic-models-of-ai-driven-growth">2.3 Economic Models of
 AI-Driven Growth</h2>
 <p>Economists have long asked whether automating research could produce
@@ -279,33 +233,27 @@ Ma (2021) show that the spectral radius of an innovation network
 separates endogenous from semi-endogenous growth, and Davidson et
 al. (2026) extend this idea to finite-time explosion in networks with
 automated research.</p>
-<p>Our theory is closest to Davidson et al. (2026). Their spectral
-criterion and balanced growth path correspond to our Theorems 1 and 3 in
-the special case without self-supplied labor (Online Appendix A, Remark
-A1). We add an endogenous labor channel whose strength differs by
-capability, which nests the one-dimensional conditions of Whitfill and
-Wu (2025) and yields the loop gain. We also add a bound on returns under
-a power cap, a characterization of capabilities that remain trapped
-below human level, and measurement results that make the theory
-testable. The economics literature has mostly calibrated such models
-with assumed parameters. Our aim is to estimate the key quantities from
-data and to connect them to IT value theory.</p>
+<p>Our theory is closest to Davidson et al. (2026), whose spectral
+criterion and balanced growth path correspond to our Theorems 1 and 3
+without self-supplied labor (Online Appendix A, Remark A1). We add an
+endogenous labor channel whose strength differs by capability, which
+nests the conditions of Whitfill and Wu (2025) and yields the loop gain,
+together with a bound on returns under a power cap, a characterization
+of capabilities trapped below human level, and measurement results that
+make the theory testable. Where this literature calibrates with assumed
+parameters, we estimate the key quantities from data.</p>
 <h2 id="measuring-ai-capabilities">2.4 Measuring AI Capabilities</h2>
 <p>Research on the structure of AI capabilities is mostly
-cross-sectional. Principal component analyses (Ruan et al. 2024) and
-factor analyses (Burnell et al. 2023) of benchmark scores find a small
-number of underlying dimensions, Ho et al. (2025) build a single index
-across benchmarks, and METR (2025) compares how quickly capabilities
-grow in different domains. Scaling-law research relates capability to
-compute (Kaplan et al. 2020, Hoffmann et al. 2022), and Sevilla et
-al. (2022) document the growth of training compute. None of these
-studies estimates how the level of one capability affects the growth or
-the use of another, which is what a theory of capability
-complementarities needs. Two features of benchmark data shape our
-approach. Benchmarks saturate and are replaced by harder ones, so
-continuous capability series must be built by linking benchmarks through
-a latent-variable model. And benchmark scores have no common units, so
-any test must give the same answer whatever units are chosen.</p>
+cross-sectional. Principal component and factor analyses of benchmark
+scores find a few underlying dimensions (Ruan et al. 2024, Burnell et
+al. 2023), Ho et al. (2025) build a single index across benchmarks, METR
+(2025) compares growth rates across domains, and scaling-law research
+relates capability to compute (Kaplan et al. 2020, Hoffmann et al. 2022,
+Sevilla et al. 2022). None of these studies estimates how the level of
+one capability affects the growth or the use of another. Two features of
+benchmark data shape our approach: benchmarks saturate and are replaced,
+so continuous series must be built with a latent-variable model, and
+scores have no common units, so any test must be unit-free.</p>
 <h1 id="a-theory-of-self-complementing-it">3. A Theory of
 Self-Complementing IT</h1>
 <h2 id="setup">3.1 Setup</h2>
@@ -605,55 +553,46 @@ without a trap, the time it takes to surpass human performance in every
 dimension is set by the slowest capability, so fast progress in the most
 visible capabilities says little about when the rest will follow.</p>
 <h2 id="hypotheses">3.6 Hypotheses</h2>
-<p>The theory implies that capability complementarities, and in
-particular the link from coding to agentic capability, shape both the
-production and the use of AI. We state three hypotheses.</p>
-<p>On the production side, coding is the channel through which the
-artifact supplies its complement: AI systems contribute to AI research
-mainly by writing and running code. If coding capability makes other
-capabilities easier to improve (<span
+<p>The theory implies that capability complementarities, in particular
+the link from coding to agentic capability, shape both the production
+and the use of AI. In production, coding is the channel through which
+the artifact supplies its complement: AI systems contribute to AI
+research mainly by writing and running code. If coding capability makes
+other capabilities easier to improve (<span
 class="math inline">\(a_{i1}&gt;0\)</span> for <span
 class="math inline">\(i\neq1\)</span>), a developer whose models are
 stronger in coding should subsequently improve faster in other
-capabilities, holding its compute fixed. The link from coding to agentic
-capability is the most direct case, because agentic systems are built
-largely out of code: the scaffolding, tools, and evaluation environments
-in which agents are trained are all software.</p>
+capabilities. The link to agentic capability is the most direct case,
+because the scaffolding, tools, and environments in which agents are
+trained are all software.</p>
 <p><strong>H1 (production complementarity).</strong> <em>Within an AI
 developer, a higher level of coding capability increases the subsequent
 growth of agentic capability, controlling for compute and common
 shocks.</em></p>
-<p>Whether capability complementarities are strong enough to make
-returns to IT capital unbounded is the central claim of the argument for
-recursive self-improvement. We state it as a hypothesis to be tested,
-not as an expectation.</p>
+<p>Whether complementarities make returns to IT capital unbounded is the
+central claim of the argument for recursive self-improvement; we state
+it as a hypothesis to be tested, not as an expectation.</p>
 <p><strong>H2 (unbounded returns).</strong> <em>The network of
 capabilities is supercritical: <span class="math inline">\(\rho(\bar
 A)&gt;1\)</span>.</em></p>
-<p>On the use side, the value of deploying AI also depends on
-complementary capabilities. In agentic applications, models plan and
-carry out tasks with many steps using software tools, which requires
-them to write, call, and debug code as they go. Coding capability should
-therefore make a model more valuable for agentic use, and, following the
-supermodularity logic of Milgrom and Roberts (1990), more so the
-stronger its agentic capability.</p>
+<p>In use, agentic applications have models plan and carry out
+multi-step tasks with software tools, which requires writing, calling,
+and debugging code. Coding capability should therefore make a model more
+valuable for agentic use, and, by supermodularity, more so the stronger
+its agentic capability.</p>
 <p><strong>H3 (use complementarity).</strong> <em>(a) Holding other
 capabilities fixed, AI models with higher coding capability are adopted
 more widely. (b) Coding and agentic capability are complements in
 agentic use: the effect of coding capability on agentic use increases
 with agentic capability.</em></p>
-<p>H1 and H3 are connected. If coding capability both speeds up the
-production of agentic capability and raises the value of agentic
-deployments, investments in coding create value twice, once in the lab
-and once in the market. H2 asks whether the first of these channels is
-strong enough to make IT capital self-sustaining.</p>
+<p>If H1 and H3 both hold, investments in coding create value twice, in
+the lab and in the market; H2 asks whether the first channel is strong
+enough to make IT capital self-sustaining.</p>
 <h2 id="from-theory-to-data">3.7 From Theory to Data</h2>
-<p>Testing these hypotheses with benchmark data raises a problem.
-Benchmark scores have no natural units: a model’s score on a coding
-benchmark can be rescaled, shifted, or transformed without changing
-anything about the model. A test whose outcome depended on such choices
-would be meaningless. The following result shows how to estimate the
-theory and which of its conclusions survive arbitrary units.</p>
+<p>Benchmark scores have no natural units: a coding score can be
+rescaled or shifted without changing anything about the model. The
+following result shows how to estimate the theory and which conclusions
+survive arbitrary units.</p>
 <p><strong>Proposition 5.</strong> <em>(a) Taking logs of (3) gives</em>
 <span class="math display">\[\ln\dot u_i(t)=c_i+\big((\bar
 A-I)u(t)\big)_i+\lambda_i\ln K(t)+\varepsilon_i(t).\tag{4}\]</span>
@@ -667,21 +606,13 @@ class="math inline">\(BS\)</span> have spectral abscissae of the same
 sign, so the test <span class="math inline">\(\rho(\bar
 A)\gtrless1\)</span> is identified from scores in arbitrary
 units.</em></p>
-<p>Part (a) gives the estimating equation: the log growth rate of each
-capability is linear in the levels of all capabilities and in log
-compute. It also shows that compute must be part of the equation. If it
-is left out, acceleration driven by compute, which is common to all
-capabilities, will be wrongly attributed to complementarities between
-them. Part (b) shows that rescaling the capability scores changes the
-size of the estimated coefficients but not the answer to the question
-that matters for H2, provided that complementarities are non-negative.
-This turns a substantive assumption, that a higher level of one
-capability never makes another harder to improve, into the condition
-that makes the test of H2 meaningful on benchmark scales. The sign of
-the criterion is identified; magnitudes such as the time until human
-level is reached are not, because they depend on the unknown scales
-<span class="math inline">\(S\)</span>. We limit our claims
-accordingly.</p>
+<p>Part (a) gives the estimating equation and shows that compute must be
+in it; otherwise acceleration driven by compute, which is common to all
+capabilities, is wrongly attributed to complementarities. Part (b) shows
+that rescaling the scores changes the size of the coefficients but not
+the answer to H2, provided complementarities are non-negative. The sign
+of the criterion is identified; magnitudes such as the time until human
+level is reached are not, and we limit our claims accordingly.</p>
 <h1 id="study-1-capability-complementarities-in-ai-production">4. Study
 1: Capability Complementarities in AI Production</h1>
 <h2 id="data">4.1 Data</h2>
@@ -696,32 +627,26 @@ benchmark we keep the best reported setting, rescale the score so that
 it runs from the random-guessing baseline to the maximum, clip it to
 <span class="math inline">\([0.01,0.99]\)</span>, and take logits. This
 gives 4,330 results for 943 models.</p>
-<p>Benchmarks come and go: early ones saturate as models improve, and
-new, harder ones replace them. To build continuous series, we fit a
-latent-variable model in which each benchmark measures one capability,
-<span
+<p>Because benchmarks saturate and are replaced by harder ones, we build
+continuous series with a latent-variable model in which each benchmark
+measures one capability, <span
 class="math display">\[\operatorname{logit}p_{mb}=a_b\,\vartheta_{m,d(b)}+c_b+e_{mb},\]</span>
 where <span class="math inline">\(\vartheta_{m,d}\)</span> is model
 <span class="math inline">\(m\)</span>’s capability in dimension <span
 class="math inline">\(d\)</span>, and <span
 class="math inline">\(a_b\)</span> and <span
-class="math inline">\(c_b\)</span> describe how sensitive and how
-difficult benchmark <span class="math inline">\(b\)</span> is. Because
-many models are evaluated on both older and newer benchmarks, the model
-places all benchmarks of a dimension on a common scale. The resulting
-scores are standardized within each dimension and fit the data well
-(logit RMSE 0.36, <span class="math inline">\(R^2=0.965\)</span>). The
-model is the multidimensional analogue of the single index of Ho et
-al. (2025), with the assignment of benchmarks to dimensions fixed by
-content rather than estimated. The choice of five capabilities balances
-two concerns. Finer dimensions would match the theory more closely, but
-each would rest on fewer benchmarks over shorter periods. Coarser
-dimensions would hide the complementarities we want to study. The five
-capabilities correspond to distinctions that developers themselves draw
-in model documentation, and each is measured by at least six benchmarks
-that overlap in time. For each capability and month, the industry
-frontier is the highest score among all models released by then (Figure
-1).</p>
+class="math inline">\(c_b\)</span> are the benchmark’s sensitivity and
+difficulty. Models evaluated on both older and newer benchmarks place
+all benchmarks of a dimension on a common scale. The standardized scores
+fit the data well (logit RMSE 0.36, <span
+class="math inline">\(R^2=0.965\)</span>). The model is the
+multidimensional analogue of Ho et al. (2025), with dimensions fixed by
+content. Five capabilities balance closeness to the theory against the
+number of benchmarks per dimension; each corresponds to a distinction
+developers draw in model documentation and is measured by at least six
+overlapping benchmarks (alternative assignments in Online Appendix C.4).
+For each capability and month, the industry frontier is the highest
+score among all models released by then (Figure 1).</p>
 <figure>
 <img src="../figs/fig1_frontier.png"
 alt="Figure 1. Frontier capability by dimension, August 2024 to November 2026. Units are standard deviations of the cross-model distribution." />
@@ -731,22 +656,16 @@ standard deviations of the cross-model distribution.</figcaption>
 </figure>
 <p><em>Developers and compute.</em> We assign models to ten developers
 (OpenAI, Anthropic, Google DeepMind, Alibaba, DeepSeek, Meta, xAI,
-Mistral AI, Moonshot, and Z.ai). These account for 3,544 results on 743
+Mistral AI, Moonshot, and Z.ai), which account for 3,544 results on 743
 models released between January 2024 and November 2026. Developers
-rarely disclose how much compute they own or rent, and measuring it
-turned out to be central to the analysis. We combine two sources.
-Records of individual training runs from Epoch AI’s database of notable
-models (Epoch AI 2026c) are sparse: in our window there are 5 for
-OpenAI, 2 for Anthropic, and 4 for xAI. The Epoch AI Frontier Data
-Centers hub (Epoch AI 2026b) reconstructs the construction of large AI
-data centers from satellite imagery, permits, and public disclosures,
-giving each site’s capacity over time and the companies that use it. We
-divide each site’s capacity equally among its users and hand-code two
-assignments that change over time (Online Appendix B). The resulting
-index covers six developers but none of DeepSeek, Moonshot, or Z.ai
-(Figure 2). The satellite-based data illustrate a broader point for IS
-research: physical IT infrastructure leaves traces that can be measured
-from outside the firm.</p>
+rarely disclose their compute, so we combine two sources. Training-run
+records (Epoch AI 2026c) are sparse: 5 for OpenAI, 2 for Anthropic, and
+4 for xAI in our window. The Epoch AI Frontier Data Centers hub (Epoch
+AI 2026b) reconstructs large AI data centers from satellite imagery,
+permits, and disclosures, giving each site’s capacity over time and its
+users. We divide each site’s capacity equally among its users (Online
+Appendix B). The resulting index covers six developers but none of
+DeepSeek, Moonshot, or Z.ai (Figure 2).</p>
 <figure>
 <img src="../figs/fig6_compute.png"
 alt="Figure 2. Lab compute. Left: capacity index from frontier data-center timelines (\log_{10} H100-equivalents in use). Right: posterior median and 90% band of latent compute, combining the capacity index with training-run records." />
@@ -789,61 +708,52 @@ stock by a random, exponentially distributed gap, and each benchmark
 result is a noisy linear function of the model’s capability. The
 month-by-capability effects <span
 class="math inline">\(\tau_{t,i}\)</span> follow random walks shared by
-all developers. They absorb any path the developers have in common,
-including industry-wide compute growth, published algorithmic advances,
-benchmark saturation, and the spread of ideas across developers. The
-developer effects <span class="math inline">\(\gamma_{l,i}\)</span>
-absorb permanent differences between developers. As a result, the
-complementarity matrix <span class="math inline">\(B\)</span> is
-identified only from differences between developers in the same month.
-The question the model asks is this: if developer X is ahead of
-developer Y in coding this month, does X’s agentic capability
-subsequently grow faster, holding compute fixed? A common trend cannot
-produce such a pattern; a self-complementing loop can. The design
-measures the channel within each developer, which is the one that H1 and
-H2 concern, and it does not estimate spillovers between developers. A
-version with a single industry-wide producer and a linear trend serves
-as a benchmark.</p>
+all developers and absorb any common path, including industry-wide
+compute growth, published algorithmic advances, benchmark saturation,
+and the spread of ideas across developers; the developer effects <span
+class="math inline">\(\gamma_{l,i}\)</span> absorb permanent
+differences. <span class="math inline">\(B\)</span> is therefore
+identified only from differences between developers in the same month:
+if developer X is ahead of developer Y in coding this month, does X’s
+agentic capability subsequently grow faster, holding compute fixed? A
+common trend cannot produce such a pattern; a self-complementing loop
+can. The design measures the channel within each developer, which is the
+one H1 and H2 concern, and does not estimate spillovers between
+developers.</p>
 <p>We treat each developer’s compute <span
 class="math inline">\(k_{l,t}\)</span> as a latent variable as well:
 <span
 class="math display">\[\begin{aligned}&amp;k_{l,t+1}=k_{l,t}+r_l+s_\nu\nu_{l,t},\\&amp;\text{cap}_{l,t}\sim
 N(k_{l,t},s_{\text{cap}}^2),\qquad\text{run}_j\sim
 N\big(k_{l(j),t(j)}+o_{\text{run}},\,s_{\text{run}}^2\big).\end{aligned}\]</span>
-Log compute follows a random walk whose drift <span
-class="math inline">\(r_l\)</span> differs by developer but is partially
-pooled across developers. The capacity index measures it with small
-error, which we floor at 0.05 <span
+Log compute follows a random walk with a partially pooled,
+developer-specific drift <span class="math inline">\(r_l\)</span>. The
+capacity index measures it with small error (floored at 0.05 <span
 class="math inline">\(\log_{10}\)</span> units because the index moves
-in steps, and training-run records measure it with a common offset and
+in steps), and training-run records measure it with a common offset and
 larger error. Both error scales are estimated, so the data decide how
-much to trust each source. Developers and months without capacity data
-borrow strength from training runs and from the drift, and uncertainty
-about compute carries through to the estimates of <span
-class="math inline">\(B\)</span>. We compare this specification with a
-conventional one that measures compute by the largest training run
-recorded to date. We sample from the posterior with the No-U-Turn
+much to trust each source, and uncertainty about compute carries through
+to the estimates of <span class="math inline">\(B\)</span>. We compare
+this specification with a conventional one that measures compute by the
+largest training run recorded to date. We sample with the No-U-Turn
 sampler (Hoffman and Gelman 2014) in NumPyro (Phan et al. 2019) and
 check convergence with the rank-normalized <span
 class="math inline">\(\hat R\)</span> (Vehtari et al. 2021).</p>
-<p><em>Priors.</em> The choice of prior turns out to matter more than
-one might expect. A natural “weakly informative” prior, with <span
+<p><em>Priors.</em> A natural “weakly informative” prior, with <span
 class="math inline">\(B_{ii}\sim N(0,0.5^2)\)</span> and half-normal
 off-diagonal entries with scale 0.3, implies a prior probability of
-0.9999 that <span class="math inline">\(\rho&gt;1\)</span>. The reason
-is that the largest eigenvalue of a matrix with non-negative
-off-diagonal entries rises with every one of those entries, and twenty
-small couplings add up. A researcher who examined only the prior for
-each coefficient would not notice that the prior had already answered H2
-(cf. Gelman et al. 2017). We therefore use an
-<em>eigenvalue-neutral</em> hierarchical prior: <span
-class="math inline">\(B_{ii}=m+0.15z_i\)</span> with <span
+0.9999 that <span class="math inline">\(\rho&gt;1\)</span>, because the
+largest eigenvalue of a matrix with non-negative off-diagonal entries
+rises with every one of them and twenty small couplings add up. Such a
+prior would have answered H2 before the data were seen (cf. Gelman et
+al. 2017). We therefore use an <em>eigenvalue-neutral</em> hierarchical
+prior: <span class="math inline">\(B_{ii}=m+0.15z_i\)</span> with <span
 class="math inline">\(m\sim N(-0.33,0.3^2)\)</span>, and <span
 class="math inline">\(B_{ij}=s_{\text{off}}|z_{ij}|\)</span> with <span
 class="math inline">\(s_{\text{off}}\sim\text{HalfNormal}(0.1)\)</span>.
-It implies <span class="math inline">\(P(\rho&gt;1)=0.48\)</span>, close
-to even odds, and a prior probability of 0.41 that the coefficient from
-coding to agentic capability exceeds 0.05. Throughout, <span
+It implies <span class="math inline">\(P(\rho&gt;1)=0.48\)</span> and a
+prior probability of 0.41 that the coefficient from coding to agentic
+capability exceeds 0.05. Throughout, <span
 class="math inline">\(\rho\)</span> denotes the largest real eigenvalue
 of <span class="math inline">\(I+B\)</span>, which plays the role of
 <span class="math inline">\(\rho(\bar A)\)</span> in the discrete-time
@@ -874,33 +784,21 @@ shows diminishing returns. The largest complementarity runs from coding
 to agentic capability (0.44; 90% interval 0.02–0.53), and the dominant
 eigenvalue of <span class="math inline">\(I+\hat B\)</span> is 1.24
 (0.99–1.30), above one in 92% of bootstrap replications (Figure 3;
-specification checks in Online Appendix C). Agentic growth also loads on
-mathematics (0.16) and visual-spatial capability (0.20), and coding
-growth loads on the levels of mathematics, knowledge, and agentic
-capability. The eigenvalue barely changes when frontier training compute
-is added as a regressor (1.23), but it is sensitive to the
-non-negativity constraint (1.19 without it, with 63% of replications
-above one) and to the forecast horizon (0.97 to 1.19).</p>
+specification checks in Online Appendix C).</p>
 <p>Taken at face value, these estimates support both H1 and H2.
-Simulations show that they should not be taken at face value. With 28
-months of data, a world without any complementarities but with a common
-accelerating trend yields an eigenvalue above one in 97% of samples and
-a coding-to-agentic coefficient above 0.05 in 68% (Online Appendix D).
-These rates depend on how strongly the common input accelerates, which
-the frontier data cannot tell us. Measured from the month effects of the
-developer panel below, the shared component of capability growth
-accelerates by 0.025 per month, less than half the value assumed in that
-world. At the measured value, a world with stable complementarities
-(<span class="math inline">\(\rho=0.97\)</span>) still yields an
-eigenvalue above one in 82% of samples, and a world without
-complementarities yields a coding-to-agentic coefficient above 0.05 in
-half of them (Online Appendix D.1). The frontier estimates are what one
-would expect from a supercritical network, but they are equally what one
-would expect from independent capabilities that share an accelerating
-input. The problem eases as the sample grows: at 60 months the
-false-positive rate for the eigenvalue falls to 13%, and at 120 months
-to zero. Waiting a decade is one remedy. The developer panel is
-another.</p>
+Simulations show that they should not be taken at face value. The shared
+component of capability growth, measured from the month effects of the
+developer panel below, accelerates by 0.025 per month. At that rate, a
+world with stable complementarities (<span
+class="math inline">\(\rho=0.97\)</span>) yields an eigenvalue above one
+in 82% of 28-month samples, and a world without complementarities yields
+a coding-to-agentic coefficient above 0.05 in half of them; with
+stronger acceleration the rates approach one (Online Appendix D). The
+frontier estimates are what one would expect from a supercritical
+network, but equally what one would expect from independent capabilities
+that share an accelerating input. The problem eases only slowly as the
+sample grows (13% false positives at 60 months). The developer panel
+addresses it directly.</p>
 <figure>
 <img src="../figs/fig2_B.png"
 alt="Figure 3. Industry-frontier estimate of B=\bar A-I (rows: growth of capability i; columns: level of capability j). Bold entries have 90% block-bootstrap intervals that exclude zero." />
@@ -914,60 +812,46 @@ intervals that exclude zero.</figcaption>
 <p><em>Bayesian estimates.</em> Table 2 collects the estimates.
 Estimating measurement and dynamics jointly at the industry level
 already weakens the evidence: <span
-class="math inline">\(P(\rho&gt;1)\)</span> rises from a prior of 0.48
-to 0.83, and the coding-to-agentic coefficient shrinks to 0.10. The
-developer panel changes the picture (Figure 4). Once common month
-effects are removed, the posterior for H2 barely moves from the prior
-(<span class="math inline">\(P(\rho&gt;1)=0.45\)</span>), which tells us
-that the industry-level evidence for unbounded returns came from the
-path the developers shared. The coding-to-agentic complementarity, in
-contrast, becomes larger and more precise (0.51; <span
-class="math inline">\(P(&gt;0.05)=0.98\)</span>). More generally, every
-off-diagonal coefficient lies between 0.19 and 0.51, while own
-coefficients are near <span class="math inline">\(-1.2\)</span>.
-Developers that are ahead in one capability tend to grow faster in
-others, but strong mean reversion within each capability keeps the
+class="math inline">\(P(\rho&gt;1)\)</span> moves from a prior of 0.48
+to 0.83, and the coding-to-agentic coefficient shrinks to 0.10. Once the
+developer panel removes common month effects (Figure 4), the posterior
+for H2 barely moves from the prior (<span
+class="math inline">\(P(\rho&gt;1)=0.45\)</span>), while the
+coding-to-agentic complementarity becomes larger and more precise (0.51;
+<span class="math inline">\(P(&gt;0.05)=0.98\)</span>). Off-diagonal
+coefficients lie between 0.19 and 0.51 and own coefficients near <span
+class="math inline">\(-1.2\)</span>: developers ahead in one capability
+tend to grow faster in others, but strong mean reversion keeps the
 network near or below the threshold. Sampling is clean (no divergent
-transitions, <span class="math inline">\(\hat R\le1.01\)</span>).</p>
-<p>The conventional frequentist alternative, PPML with developer and
-month fixed effects, points in the same direction for H2 (<span
-class="math inline">\(\hat\rho=-0.06\)</span>) but is uninformative.
-Fixed-effects estimators with lagged levels are biased downward in short
-panels (Nickell 1981), and in simulation this estimator detects a true
-explosion in only a quarter of samples.</p>
+transitions, <span class="math inline">\(\hat R\le1.01\)</span>). PPML
+with developer and month fixed effects also gives <span
+class="math inline">\(\hat\rho&lt;1\)</span> but is uninformative: it is
+biased downward in short panels (Nickell 1981) and in simulation detects
+a true explosion in only a quarter of samples.</p>
 <p>Treating compute as latent weakens the evidence for H2 further (<span
-class="math inline">\(P(\rho&gt;1)=0.24\)</span>), while leaving the H1
+class="math inline">\(P(\rho&gt;1)=0.24\)</span>) and leaves the H1
 coefficient unchanged (0.50; 0.14–0.91; <span
-class="math inline">\(P(&gt;0.05)=0.99\)</span>). The latent-compute
-model also reveals how poor the conventional compute measure is. The
-estimated error scale is 0.05 <span
-class="math inline">\(\log_{10}\)</span> units for the capacity index
-and 1.41 for training-run records, which means training-run records are
-off by more than an order of magnitude as a measure of a developer’s
-compute. With better compute data, the effect of a developer’s own
-compute on its capability growth becomes clearly positive, with medians
-between 0.02 and 0.31 across capabilities. Compute grows by about 0.032
-<span class="math inline">\(\log_{10}\)</span> units per month, or
-roughly 2.4-fold per year. The latent-compute fit has no divergent
-transitions and <span class="math inline">\(\hat R\le1.03\)</span>,
-although the smallest effective sample size for an entry of <span
-class="math inline">\(B\)</span> is only 62, which reflects a trade-off
-between developer-specific compute drifts and the complementarities.</p>
+class="math inline">\(P(&gt;0.05)=0.99\)</span>). It also shows how poor
+the conventional compute measure is: the estimated error scale is 0.05
+<span class="math inline">\(\log_{10}\)</span> units for the capacity
+index but 1.41 for training-run records, which are thus off by more than
+an order of magnitude. With better compute data, a developer’s own
+compute clearly raises its capability growth (medians 0.02 to 0.31
+across capabilities), and compute grows roughly 2.4-fold per year. The
+fit has no divergent transitions and <span class="math inline">\(\hat
+R\le1.03\)</span>, although the smallest effective sample size for an
+entry of <span class="math inline">\(B\)</span> is 62.</p>
 <p>The pattern across specifications is instructive. As the design
-removes more of the acceleration that developers share, first through
-month effects and then through better compute measurement, the evidence
-for H2 weakens step by step: <span
-class="math inline">\(P(\rho&gt;1)\)</span> falls from 0.92 (frontier)
-to 0.83 (industry Bayesian), 0.45 (developer panel), and 0.24 (latent
-compute). The evidence for H1 strengthens once common shocks are removed
-and stays stable after that. This is the pattern one would expect if the
+removes more of the shared acceleration, the evidence for H2 weakens
+step by step, from <span
+class="math inline">\(P(\rho&gt;1)=0.92\)</span> (frontier) to 0.83,
+0.45, and 0.24, while the evidence for H1 strengthens once common shocks
+are removed and then stays stable. This is what one would expect if the
 complementarity is real and the apparent unbounded returns reflect
-shared inputs. The diffuse prior shows the danger the eigenvalue-neutral
-prior avoids. Under the diffuse prior, the industry posterior median for
-<span class="math inline">\(\rho\)</span> is 1.59, which looks like
-strong evidence for H2. But the prior median was 2.09, so the data
-actually pulled the estimate down; the prior had decided the answer
-before the data were seen.</p>
+shared inputs. The diffuse prior illustrates the danger the neutral
+prior avoids: its industry posterior median for <span
+class="math inline">\(\rho\)</span> is 1.59, which looks like strong
+evidence for H2, but its prior median was 2.09.</p>
 <div class="tblock"><p><strong>Table 2.</strong> Study 1: Estimates of the H2 criterion and
 the H1 coefficient</p>
 <table>
@@ -1071,23 +955,20 @@ month effects and own compute.</figcaption>
 <p><em>Calibration.</em> Table 3 and Figure 5 report the calibration
 study, excluding fits whose largest <span class="math inline">\(\hat
 R\)</span> for <span class="math inline">\(B\)</span> exceeds 1.1. The
-H1 rule performs well. In the world without complementarities, it fires
-in none of 13 data sets with latent compute and in one of 16 with the
-conventional measure, and it fires in every data set from worlds M and
-S. The real-data posterior thus passes a rule whose simulated
-false-positive rate is about zero and whose power is about one.</p>
+H1 rule fires in none of 13 world-N data sets with latent compute (one
+of 16 with the conventional measure) and in every data set from worlds M
+and S, so the real-data posterior passes a rule with a simulated
+false-positive rate near zero and power near one.</p>
 <p>The H2 rule does not perform well. Its posterior is biased upward in
-every world. In world N, where the true value is 0.93, <span
+every world: in world N, where the true value is 0.93, <span
 class="math inline">\(P(\rho&gt;1)\)</span> averages 0.78 even with
-latent compute and exceeds 0.9 in 38% of data sets. A high posterior
-probability of unbounded returns from this design is therefore not
-evidence for H2. The real-data value of 0.24 lies below the average in
-both stable worlds, and since the bias runs upward, the true probability
-is, if anything, lower. The source of the bias is one-sided. Any
-acceleration that a developer’s capabilities share and that measured
-compute does not capture has nowhere to go in the model except the
-non-negative complementarities, and those can only push <span
-class="math inline">\(\rho\)</span> up.</p>
+latent compute. A high posterior probability of unbounded returns from
+this design is therefore not evidence for H2, and since the bias runs
+upward, the real-data value of 0.24 if anything overstates the true
+probability. The bias arises because any shared acceleration that
+measured compute misses can only load on the non-negative
+complementarities, which push <span class="math inline">\(\rho\)</span>
+up.</p>
 <div class="tblock"><p><strong>Table 3.</strong> Study 1: Calibration of the Bayesian
 developer panel</p>
 <table>
@@ -1191,26 +1072,20 @@ marked.</figcaption>
 </figure>
 <p><em>Alternative explanations.</em> The H1 finding is an association
 within developers, conditional on common month effects, permanent
-differences between developers, and measured compute. Common shocks
-cannot produce it, because the month effects absorb them. The
-calibration shows that growth in a developer’s own compute does not
-produce it either, once compute is measured well. Other inputs that vary
-over time within a developer could still contribute. The most plausible
-is human talent: a developer whose coding models succeed commercially
-may use the revenue to hire researchers who then improve its agentic
-models. Reported headcount at several leading developers grew
-several-fold over our sample period (Epoch AI 2026d), and in a field
-where small teams can change a product’s trajectory, even modest hiring
-could matter. Publicly available headcount data are too sparse to
-control for this channel, so we cannot rule it out. Two points limit its
-reach, however. Hiring that follows coding success is itself one way in
-which coding leadership turns into agentic progress, so it would change
-the mechanism but not the managerial reading that coding leadership
-predicts subsequent agentic progress. And talent that is hired across
-the industry at the same time is absorbed by the month effects. Finally,
-mechanical overlap between coding and agentic benchmarks would produce
-correlated levels, which the measurement model absorbs, rather than the
-dynamic pattern we estimate, in which today’s coding level predicts
+developer differences, and measured compute. Common shocks cannot
+produce it, and the calibration shows that a developer’s own compute
+growth does not either, once compute is measured well. Other inputs that
+vary within a developer could still contribute, above all human talent:
+a developer whose coding models succeed may hire researchers who then
+improve its agentic models. Reported headcount at several leading
+developers grew several-fold over the sample period (Epoch AI 2026d),
+and public headcount data are too sparse to control for this channel.
+Two points limit its reach. Hiring that follows coding success is itself
+one way coding leadership turns into agentic progress, which changes the
+mechanism but not the managerial reading, and industry-wide hiring is
+absorbed by the month effects. Mechanical overlap between coding and
+agentic benchmarks would produce correlated levels, which the
+measurement model absorbs, rather than today’s coding level predicting
 future agentic growth.</p>
 <p>In sum, Study 1 supports H1 and does not support H2. The
 self-produced complement works through a real capability
@@ -1221,47 +1096,31 @@ Capability Complementarities in AI Use</h1>
 <h2 id="setting-and-data">5.1 Setting and Data</h2>
 <p>Study 2 moves from the developers that produce AI to the applications
 that deploy it. We use public usage statistics from OpenRouter
-(OpenRouter 2026), a platform through which applications send requests
-to several hundred AI models from many developers through a single
-interface. The applications include coding agents that run in a terminal
-or a development environment, personal and cloud agents that carry out
-tasks on behalf of users, chat front ends, and role-play and game sites.
-Because an application can switch from one model to another with little
-effort, platform usage reveals which models the builders of AI
-applications choose, and for what purposes.</p>
-<p>The setting suits the study of capability complementarities in use
-for three reasons. First, the decision makers are firms and individual
-developers building AI products, the adopters IS research cares about.
-Second, prices and capabilities are observed for the same models, so the
-value of capability can be separated from cost. Third, the platform
-records tool calls, the actions through which agentic applications have
-a model operate software. Tool calls provide a direct behavioral measure
-of agentic use that does not depend on how applications describe
-themselves. For each listed model, OpenRouter reports daily requests,
-tokens, and tool calls, as well as the five applications that use the
-model most, with each application’s category.</p>
-<p>We collected these statistics for all 361 listed models for the 30
-days from November 5 to December 5, 2026. Of the 316 paid models with
-usage, 140 match a base model in our capability data; together they
-account for 79% of tokens on the platform. Unmatched models are mostly
-small open-weight models and specialized variants that are not evaluated
-on the benchmarks used in Study 1. The estimation sample consists of the
-78 models from 13 developers for which we have coding, agentic, and
-knowledge capability estimates. These models served 22.5 billion
-requests in the window and account for 71% of platform tokens.
-Capability scores are those of the base model’s best reasoning setting
-in Study 1, standardized within the sample. Online Appendix F describes
-the matching in detail.</p>
-<p>We measure three outcomes. <em>Adoption</em> is the log of tokens
-served. <em>Agentic use intensity</em> is <span
-class="math inline">\(\ln(1+\text{tool calls per request})\)</span>; the
-sample mean is 0.27 tool calls per request (standard deviation 0.20).
-<em>Agentic application share</em> is the share of tokens among a
-model’s top five applications that come from agentic applications,
-namely command-line, personal, and cloud agents, IDE extensions, and
-programming tools; its mean is 0.62. The first outcome captures how much
-a model is chosen, the second how intensively it acts once chosen, and
-the third what kinds of applications choose it.</p>
+(OpenRouter 2026), a platform through which applications, including
+coding agents, personal and cloud agents, chat front ends, and role-play
+sites, send requests to several hundred models through a single
+interface. Because applications can switch models with little effort,
+usage reveals which models builders of AI products choose, and for what.
+Prices and capabilities are observed for the same models, and the
+platform records tool calls, a direct behavioral measure of agentic use.
+For each model, OpenRouter reports daily requests, tokens, and tool
+calls, and its five largest applications with their categories.</p>
+<p>We collected these statistics for all 361 listed models for November
+5 to December 5, 2026. Of the 316 paid models with usage, 140 match a
+base model in our capability data (79% of platform tokens); unmatched
+models are mostly small open-weight models and specialized variants. The
+estimation sample is the 78 models from 13 developers with coding,
+agentic, and knowledge estimates, which served 22.5 billion requests and
+71% of platform tokens. Capability scores are those of the base model’s
+best reasoning setting, standardized within the sample (Online Appendix
+F).</p>
+<p>We measure three outcomes: <em>adoption</em>, the log of tokens
+served; <em>agentic use intensity</em>, <span
+class="math inline">\(\ln(1+\text{tool calls per request})\)</span>
+(mean 0.27 tool calls per request); and <em>agentic application
+share</em>, the share of tokens among a model’s top five applications
+that come from agentic applications such as command-line and cloud
+agents, IDE extensions, and programming tools (mean 0.62).</p>
 <h2 id="specification">5.2 Specification</h2>
 <p>We estimate cross-sectional regressions of the form <span
 class="math display">\[\begin{aligned}y_m={}&amp;\beta_c\,\text{coding}_m+\beta_a\,\text{agentic}_m+\beta_k\,\text{knowledge}_m\\&amp;+\beta_{ca}\,\text{coding}_m\times\text{agentic}_m+X_m&#39;\delta+\alpha_{l(m)}+e_m,\end{aligned}\tag{6}\]</span>
@@ -1445,72 +1304,49 @@ deviation below and above the mean in agentic capability, from column
 </figure>
 <p>In agentic use, coding and agentic capability are complements. Both
 raise tool calls per request (column 3), and their interaction is
-positive (0.036, standard error 0.015; column 4). Figure 6(b) shows what
-this means in practice. For a model one standard deviation below the
-mean in agentic capability, moving from average to one standard
-deviation above average in coding capability raises predicted tool calls
-per request only modestly. For a model one standard deviation above the
-mean in agentic capability, the same move raises tool calls considerably
-more. This is the supermodularity that H3b predicts. The share of a
-model’s usage that comes from agentic applications, in contrast, follows
-agentic capability (0.19 per standard deviation) and not coding
-capability, and the interaction is not significant (columns 5 and 6).
-Applications thus appear to choose models for agentic products on the
-basis of agentic capability, while coding capability determines how
-intensively the chosen models act.</p>
-<p>The coefficient on knowledge capability is informative as well.
-Holding coding and agentic capability fixed, models with stronger
-general knowledge are not used more, and they make somewhat fewer tool
-calls per request. Coding capability is therefore not simply a stand-in
-for overall quality. What the market rewards is the specific capability
-through which models act on software, and that capability is worth most
-in combination with agentic capability. This mirrors the production side
-of Study 1, where coding capability raises the growth of agentic
-capability, and it supports the theory’s premise that coding plays a
-special role in AI’s network of capabilities.</p>
-<p><em>Robustness.</em> The adoption result is robust. The coding
-coefficient is 1.83 (0.51) when we require at least two benchmark
-results per capability, and 1.31 (0.37) among models listed in the last
-12 months. The interaction in agentic use is positive in both subsamples
-(0.034 and 0.018) but not statistically significant in either (standard
-errors 0.021 and 0.015). We therefore regard H3a as supported and H3b as
-supported in the full sample but fragile. Study 2 is cross-sectional.
-Unobserved model attributes that are correlated with coding capability
-within a developer, such as reliability with tool-use formats or
-marketing aimed at software developers, could contribute to the
-estimates. The results describe how the market values capability
-profiles; they do not identify the causal effect of raising a given
-model’s coding capability.</p>
-<p><em>Linking the two studies.</em> The two studies measure capability
-complementarities at different points in AI’s value chain, with
-different data and different designs, and their findings fit together.
-Coding capability raises the growth of agentic capability within
-developers (H1), raises adoption (H3a), and is complementary with
-agentic capability in use (H3b). A developer that invests in coding
-capability therefore gains twice: its future models improve faster in
-agentic capability, and its current models are worth more to the
-applications that deploy them, especially once their agentic capability
-is strong. The two gains reinforce each other, because stronger agentic
-capability raises the value of coding capability in use. This is the
-sense in which the self-produced complement is economically valuable,
-even though, as Study 1 shows, it has not yet made returns to IT capital
-unbounded.</p>
+positive (0.036, standard error 0.015; column 4). As Figure 6(b) shows,
+raising coding capability by one standard deviation increases predicted
+tool calls only modestly for a model weak in agentic capability, but
+considerably more for a model strong in it. This is the supermodularity
+that H3b predicts. The share of usage from agentic applications, in
+contrast, follows agentic capability (0.19 per standard deviation)
+rather than coding capability (columns 5 and 6): applications appear to
+choose models for agentic products on agentic capability, while coding
+capability determines how intensively the chosen models act.</p>
+<p>Holding coding and agentic capability fixed, models with stronger
+general knowledge are not used more, so coding capability is not simply
+a stand-in for overall quality. What the market rewards is the
+capability through which models act on software, which mirrors the
+production side of Study 1.</p>
+<p><em>Robustness.</em> The coding coefficient is 1.83 (0.51) when we
+require at least two benchmark results per capability, and 1.31 (0.37)
+among models listed in the last 12 months. The interaction in agentic
+use is positive in both subsamples (0.034 and 0.018) but not significant
+(standard errors 0.021 and 0.015), so we regard H3a as supported and H3b
+as supported in the full sample but fragile. Because Study 2 is
+cross-sectional, unobserved attributes correlated with coding
+capability, such as reliability with tool-use formats or marketing aimed
+at software developers, could contribute; the results describe how the
+market values capability profiles, not the causal effect of raising a
+given model’s coding capability.</p>
+<p><em>Linking the two studies.</em> With different data and designs,
+the two studies fit together. Coding capability raises the growth of
+agentic capability within developers (H1), raises adoption (H3a), and is
+complementary with agentic capability in use (H3b). A developer that
+invests in coding capability thus gains twice: its future models improve
+faster in agentic capability, and its current models are worth more to
+applications, especially once their agentic capability is strong.</p>
 <h1 id="discussion">6. Discussion</h1>
 <h2 id="implications-for-research">6.1 Implications for Research</h2>
 <p>Our central theoretical claim is that the complementarity view of IT
 value changes character when IT produces its own complement.
 Complementarity between IT capital and labor no longer simply scales
-returns up or down. Capability by capability, it decides whether the
-artifact’s output can relax its own constraint, and the network of
-capabilities decides whether the loop closes. The loop gain <span
+returns; capability by capability, it decides whether the artifact’s
+output can relax its own constraint, and the network of capabilities
+decides whether the loop closes. The loop gain <span
 class="math inline">\(\Gamma\)</span> gives this claim a measurable
-form, and the numerical illustration shows that the location of
-substitutability can matter more than its average level. The two studies
-add that capability complementarities operate on both sides of the
-market. The same link from coding to agentic capability that accelerates
-development within a developer also raises the value of models in use,
-so investments in the capability that supplies the complement create
-value twice.</p>
+form, and the two studies show that capability complementarities operate
+on both sides of the market.</p>
 <p>We see four directions for IS research. First, self-complementing IT
 is not limited to frontier AI. Enterprise systems in which AI tools
 generate the code, data, or models that improve those same tools have
@@ -1531,42 +1367,32 @@ quantity. Researchers should check the implied prior directly.</p>
 <h2 id="implications-for-practice-and-policy">6.2 Implications for
 Practice and Policy</h2>
 <p>For AI developers and their investors, coding capability is not only
-a product but also an input. It speeds up a developer’s progress in
-agentic capability (Study 1), and it is the strongest capability
-predictor of adoption on an open platform (Study 2). Its value is
-understated if it is judged only by the revenue from coding products.
-Developers deciding how to allocate research effort across capabilities,
-and investors comparing developers, should weigh coding capability by
-its effects on other capabilities and on the value of deployments, not
-only by its direct use. Study 2 also shows that agentic applications
-select models on agentic capability, while coding capability raises how
-intensively those models act. Developers that lead in coding but lag in
-agentic capability may therefore capture less of the agentic market than
-their coding scores suggest. At the same time, calibrated evidence does
-not support investment theses that assume capability growth has become
-independent of compute. Returns to IT capital were bounded over
-2024–2026, and the effects of a developer’s own compute are positive. As
-data centers run into power constraints, Theorem 3 implies that the
-return to further physical expansion falls toward the return on chip
-efficiency, and the capability multiplier becomes the main lever a
-developer controls.</p>
-<p>For firms that adopt AI, Study 2 suggests that coding and agentic
-capability should be evaluated together when choosing models for agentic
-applications, because their value in such applications is complementary.
-A model that excels on one but not the other may deliver less than its
-headline scores imply. Theorem 4 cautions against extrapolating from the
-fastest-improving capabilities to the slowest: progress on tasks that
-depend on physical experimentation or proprietary data is governed by
-those tasks’ own bottlenecks.</p>
+a product but also an input. It speeds up progress in agentic capability
+(Study 1) and is the strongest capability predictor of adoption (Study
+2), so its value is understated if it is judged only by the revenue from
+coding products. Because agentic applications select models on agentic
+capability, developers that lead in coding but lag in agentic capability
+may capture less of the agentic market than their coding scores suggest.
+At the same time, calibrated evidence does not support investment theses
+that assume capability growth has become independent of compute: returns
+to IT capital were bounded over 2024–2026, and a developer’s own compute
+matters. As data centers run into power constraints, Theorem 3 implies
+that the return to further physical expansion falls toward the return on
+chip efficiency.</p>
+<p>For firms that adopt AI, coding and agentic capability should be
+evaluated together when choosing models for agentic applications,
+because their value is complementary. Theorem 4 cautions against
+extrapolating from the fastest-improving capabilities to the slowest:
+progress on tasks that depend on physical experimentation or proprietary
+data is governed by their own bottlenecks.</p>
 <p>For policymakers, developer-level compute is both decisive for
 inference and poorly measured. Training-run records, the most commonly
 cited source, are off by more than an order of magnitude as a measure of
 a developer’s compute, whereas satellite-based capacity data are far
 more informative. Compute reporting regimes would benefit from
-capacity-based measures and from disclosure of which developers use
-which facilities. Monitoring the network of capabilities itself, by
-re-estimating the H1 coefficient and the H2 criterion as data
-accumulate, is an inexpensive complement to monitoring compute.</p>
+capacity-based measures, and re-estimating the H1 coefficient and the H2
+criterion as data accumulate is an inexpensive complement to monitoring
+compute.</p>
 <h2 id="limitations">6.3 Limitations</h2>
 <p>Several limitations qualify these findings. Capability units are
 standard deviations of the cross-model distribution, so only the sign of
@@ -1590,17 +1416,15 @@ capability to another, would require different tools.</p>
 <h1 id="conclusion">7. Conclusion</h1>
 <p>IS research has long held that the value of IT capital depends on
 scarce complements. Frontier AI tests this view in an extreme case,
-because the artifact can produce its own complement. We showed that in
-this case returns to IT capital are unbounded if and only if a loop gain
-exceeds one, that the complementarity between compute and labor decides,
-capability by capability, whether the artifact can feed this loop, and
-that power constraints tie the returns to infrastructure to chip
-efficiency. Empirically, the self-produced complement is real and
-valuable. Coding capability speeds up the growth of agentic capability
-within AI developers and raises the value of models in use, where coding
-and agentic capability are complements. But calibrated evidence does not
-show that the loop has yet made returns to IT capital self-sustaining.
-As more data accumulate and compute measurement improves, the theory and
+because the artifact can produce its own complement. Returns to IT
+capital are then unbounded if and only if a loop gain exceeds one, the
+complementarity between compute and labor decides capability by
+capability whether the artifact can feed this loop, and power
+constraints tie returns to infrastructure to chip efficiency.
+Empirically, the self-produced complement is real and valuable: coding
+capability speeds up agentic progress within developers and raises the
+value of models in use. But calibrated evidence does not show that the
+loop has yet made returns to IT capital self-sustaining. The theory and
 methods developed here can be used to track whether, and when, that
 changes.</p>
 <p><strong>Use of generative AI.</strong> In accordance with the INFORMS

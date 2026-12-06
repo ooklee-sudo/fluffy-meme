@@ -1,4 +1,4 @@
-"""Format a pandoc DOCX for submission: 12pt Times New Roman, double spacing, 1-inch margins,
+"""Format a pandoc DOCX for submission: 11pt Times New Roman, double spacing, 1-inch margins,
 centered page numbers, and three-rule tables (top, below header, bottom)."""
 import sys
 from docx import Document
@@ -18,7 +18,7 @@ def page_number(section):
         else:
             el = OxmlElement("w:instrText"); el.set(qn("xml:space"), "preserve"); el.text = text
         run._r.append(el)
-    run.font.name = "Times New Roman"; run.font.size = Pt(12)
+    run.font.name = "Times New Roman"; run.font.size = Pt(11)
 
 
 def border(cell, side, sz=8):
@@ -41,7 +41,7 @@ for path in sys.argv[1:]:
             st.paragraph_format.line_spacing = 2.0
             st.font.name = "Times New Roman"
             if st.name not in ("Title", "Heading 1", "Heading 2"):
-                st.font.size = Pt(12)
+                st.font.size = Pt(11)
         except AttributeError:
             pass
     for t in d.tables:
