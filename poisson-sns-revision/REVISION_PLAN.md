@@ -15,6 +15,22 @@ There are 21 concerns: R1 (8), R2 (7, plus a references note) and R3 (6). They f
 
 Reviewer 2 is the decisive reviewer ("Not technically sound"). Their five points (R2.1–R2.5) set the outcome. The most dangerous is **R2.5** (Table II's variance-to-mean ratio of 79.8 does not match 350.5 in the submitted archive, and the archive is incomplete), because it reads as a reproducibility problem. Fix it at the root: **one codebase, all four studies regenerated from it, and the full archive submitted.**
 
+## 1b. Findings from the Study 4 archive (checked 10 Dec)
+
+* The archive is **Study 4 only**. `poisson_sns.py` describes itself as an implementation "from the manuscript specification"; it has no seeding, Hawkes fitting or LLM-table code.
+* Rerunning it (30 s on 4 CPUs) reproduces `study1_real_validation.json` **exactly**, including VMR 350.5.
+* **The source of R2.5.** `analyze.py` computes the VMR on `posts % 24`, i.e. 72 h folded into 24 hour-of-day bins. On the same IPP runs:
+  * 72 consecutive hourly bins give 124.9;
+  * removing each run's mean daily profile gives **8.1** (HPP 0.7, polling 0.4).
+
+  So the reported "clustering" was mostly the daily cycle. Redefine burstiness as the VMR of residuals after removing the daily profile, and report the raw value alongside it.
+* **Confirmed from the code:**
+  * Emotions are drawn i.i.d. at each oracle call (R2.6).
+  * HPP and polling never receive stimuli (R2.2). Their posting volume is ~15 k vs ~34 k for IPP, the 2.27× ratio the reviewer cites.
+  * Relevance enters twice, once in the rating and once as r in Eq. (2).
+  * IPP volume varies widely between seeds (42 k–59 k events per 72 h): a sign of near-criticality.
+* **Surrogate coefficients** (now in the R1.3 response): b0 = −2.87, leisure 1.6 × {0.2, 0.5, 0.6, 1.0}, feed 0.9 × min(n, 3)/3, relevance 1.4, notification 1.1, emotion 0.8 × {0.9, 0.6, 0.8, 0}.
+
 ## 2. Experiments to run (one codebase, fixed seeds)
 
 | ID | What | Answers | Design |
@@ -62,7 +78,7 @@ Two analytic points worth putting in the paper and the response:
   * Acknowledgment says "The authors reviewed…" for a single author.
   * Running header is split ("…Pre-Testing Social / Media Seeding Strategies").
   * "VOLUME XX, 2017" on page 1.
-  * Sec. III-E says ~14,830 events per 24 h for IPP; Table VI says ~34 k per 72 h (≈11.3 k per 24 h). Reconcile or explain (first day vs average? likes included?).
+  * ~~Sec. III-E 14,830 vs Table VI 34 k~~: resolved by the code. 14,830 counts all events including likes; Table VI counts posting events only. Say so in both places.
 * **References [7]–[9]:** my quick search found no peer-reviewed versions of S3 (arXiv 2307.14984) or Törnberg et al. (arXiv 2310.05984). Zhang et al. (arXiv 2411.01143) may have a 2025 proceedings version. Check Google Scholar or DBLP before resubmitting.
 
 ## 6. Resubmission package (checklist)
