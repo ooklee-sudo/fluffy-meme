@@ -423,6 +423,7 @@ def main():
         for r in p.runs:
             if '2023, arXiv:2307.14984' in r.text:
                 r.text = r.text.replace('2023, arXiv:2307.14984', '2025, arXiv:2307.14984v3')
+    doc.core_properties.title = 'Event-Driven Agent Simulation with an LLM Intensity Oracle for Pre-Testing Social Media Seeding Strategies'
     doc.save(outp)
     print('saved', outp, 'tables', tcount[0])
 
