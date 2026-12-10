@@ -149,8 +149,9 @@ W_0=\ln(1+I_0)-\pi s_{A,0},\qquad W_1=\ln(1+I_1).
 \end{equation}
 Without a label, consumers choose as if AI tracks were as good as human ones, and they bear the loss $\pi$ on the share of consumption that turns out to be AI. With a label, choices are informed and no correction is needed. Combining \eqref{eq:welfare} with Lemma~\ref{lem:eq}(ii) gives the identity
 \begin{equation}\label{eq:identity}
-W_0-W_1=\underbrace{\pi\,(1-s_{A,0})}_{\text{cost of the label}}-\underbrace{\gamma\ln\frac{N_0}{N_1}}_{\text{congestion relief}} .
+W_0-W_1=\pi\,(1-s_{A,0})-\gamma\ln\frac{N_0}{N_1} .
 \end{equation}
+The first term is the cost of the label, and the second is the congestion relief it provides.
 
 \begin{proposition}[Disclosure Paradox]\label{prop:paradox}
 Without congestion ($\gamma=0$), a label lowers consumer welfare by $\pi(1-s_{A,0})>0$ and reduces total streams, even though every consumer dislikes AI content.
@@ -237,7 +238,7 @@ The Online Appendix examines six departures from the baseline model. We summariz
 
 \emph{Upload fees} (OA.3). A per-upload fee of $F(\e^{\pi}-1)$ replicates the label's effect on human revenue and relieves congestion, but unlike a label, it does not let consumers avoid AI content they dislike.
 
-\emph{Nested logit} (OA.4). When AI tracks are closer substitutes for one another than for human tracks, with nesting parameter $\lambda\in(0,1]$, the threshold of Proposition~\ref{prop:threshold} applies to the effective congestion elasticity $\gamma+(1-\lambda)$, the platform--consumer wedge remains exactly $\pi s_{A,0}$, and the human revenue gain lies between one and $\e^{\pi}$. Within-nest similarity thus acts like additional congestion: when AI tracks are close substitutes for one another, an extra AI track adds little variety, so deterring entry costs consumers less.
+\emph{Nested logit} (OA.4). When AI tracks are closer substitutes for one another than for human tracks, with nesting parameter $0<\lambda\le1$, the threshold of Proposition~\ref{prop:threshold} applies to the effective congestion elasticity $\gamma+(1-\lambda)$, the platform--consumer wedge remains exactly $\pi s_{A,0}$, and the human revenue gain lies between one and $\e^{\pi}$. Within-nest similarity thus acts like additional congestion: when AI tracks are close substitutes for one another, an extra AI track adds little variety, so deterring entry costs consumers less.
 
 \emph{A microfounded recommender} (OA.5). When the congestion term is replaced by a recommender that shows each consumer a slate of $k$ tracks and is informed with probability $q$, labels help consumers in the cheap-AI limit if and only if precision $q$ lies below a threshold $q^*$. An engagement-driven platform again declines to label. Recommendation precision plays the role of one minus the congestion elasticity.
 

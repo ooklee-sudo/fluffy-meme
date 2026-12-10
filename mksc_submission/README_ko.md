@@ -1,9 +1,13 @@
 # Marketing Science 투고본: 변경 사항과 할 일
 
 ## 파일
+- `word/Manuscript_MKSC.docx`: 본문 Word 파일. 수식은 Word 수식 개체, 참고문헌은 INFORMS 스타일, Letter 용지, 여백 1인치, 12pt, 줄 간격 2줄(약 29쪽).
+- `word/Online_Appendix_MKSC.docx`: 온라인 부록 Word 파일.
+- `word/Cover_Letter_MKSC.docx`: 커버레터. **빨간 글씨**로 된 자리(편집장 이름, 저자 정보, AI 사용 진술, 선택 문단)를 채우거나 지우세요.
+- `tools/word_build/`: LaTeX에서 Word 파일을 다시 만드는 스크립트(`make.sh`).
 - `main.tex`, `refs.bib`: 본문(블라인드 심사용). pdfLaTeX와 BibTeX로 컴파일합니다(Overleaf 권장). INFORMS 템플릿(`informs4.cls`, `[mksc,blindrev]`)으로 옮길 때는 본문을 복사하고 `\bibliographystyle{informs2014}`로 바꾸면 됩니다.
 - `online_appendix.tex`: 온라인 부록(OA.1–OA.6). 40쪽 제한에 포함되지 않습니다.
-- `preview/*.pdf`: 내용 확인용 HTML 렌더링입니다. 수식 번호 참조가 `[eq:...]`로 보이는 등 레이아웃이 실제와 다르니, 제출용 PDF는 LaTeX로 다시 만드세요.
+- `preview/*.pdf`: Word 파일을 LibreOffice로 PDF로 바꾼 미리보기입니다.
 - `code/`: 원고의 모든 수치를 재현하는 스크립트(`numpy`, `scipy`, `mpmath` 필요).
 
 ## 구조 변경 (ISR 원고 → MKSC)
