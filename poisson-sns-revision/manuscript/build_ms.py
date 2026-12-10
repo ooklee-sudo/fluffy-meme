@@ -417,6 +417,12 @@ def main():
 
     # references [7]-[9] unchanged here; author bio kept
     outp = os.path.join(HERE, 'Poisson-SNS_manuscript_revised.docx')
+    # reference updates checked at resubmission (Dec 2026): no peer-reviewed version of [7]-[9] found;
+    # [7] cites its latest arXiv revision (v3, June 2025)
+    for p in doc.paragraphs:
+        for r in p.runs:
+            if '2023, arXiv:2307.14984' in r.text:
+                r.text = r.text.replace('2023, arXiv:2307.14984', '2025, arXiv:2307.14984v3')
     doc.save(outp)
     print('saved', outp, 'tables', tcount[0])
 

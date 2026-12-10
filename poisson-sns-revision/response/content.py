@@ -144,7 +144,7 @@ R.append((2, 7,
 R.append((2, 8,
  "(Additional question 4) The cited 2023–2024 arXiv preprints ([7]–[9]) should be updated to their peer-reviewed publication details where applicable.",
  "We checked each preprint for a peer-reviewed version.",
- "[[Reference [9] now cites its published version (venue, year, pages). / As of resubmission, [7] and [8] remain available only as preprints, and we cite their latest arXiv versions.]] We also checked all references for IEEE style and citation order."))
+ "We searched arXiv, Crossref, DBLP and the ACM Digital Library for a peer-reviewed version of each. As of resubmission (December 2026), none has appeared. [7] (Gao et al.) was revised on arXiv in June 2025 and is listed on SSRN as under review; we now cite the latest arXiv version (arXiv:2307.14984v3, 2025). [8] (Törnberg et al.) is still the October 2023 preprint and is cited as such. [9] (Zhang et al.) is formatted for WWW 2025, but we could not find it in the conference proceedings or in Crossref, so we cite the arXiv version rather than a venue we cannot confirm. A related paper by the same group, on the SAGraph dataset, appeared at SIGIR 2025, but it reports a dataset rather than the simulation method we cite, so we did not substitute it. We also checked all references for IEEE style and citation order."))
 
 R.append((3, 1,
  "What is the full form of SNS?",
