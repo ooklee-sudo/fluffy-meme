@@ -208,10 +208,10 @@ def tables():
     o = g(S, 'study2', 'IPP')
     out['decision'] = ('DECISION GUIDE DERIVED FROM THE SIMULATIONS',
         ['Objective', 'Favored plan in this study', 'Evidence'],
-        [['Maximize expected adopters', 'Concentrate on a few high-degree accounts', f"{sg(o['diff']['adopters']['mean'])} adopters on average (Table IV); [[sign across networks, Table IX]]" if o else PEND],
-         ['Reach half of the eventual audience quickly', 'Distribute across many ordinary accounts', f"*t*_{{50}} {f(o['diff']['t50']['mean'])} h earlier (Table IV)" if o else PEND],
+        [['Maximize expected adopters', 'Concentrate on a few high-degree accounts', f"{sg(o['diff']['adopters']['mean'])} adopters on average (Table IV); same sign on heavy-tailed networks and all oracles (Tables VIII, IX)" if o else PEND],
+         ['Reach half of the eventual audience quickly', 'Distribute across many ordinary accounts', f"*t*_{{50}} {f(o['diff']['t50']['mean'])} h earlier (Table IV); only 0.24 h with a fast stimulus (Table X)" if o else PEND],
          ['Predictable outcome', 'Distribute across many ordinary accounts', f"SD of adopters {f(o['dist']['adopters']['sd'], 0)} vs. {f(o['conc']['adopters']['sd'], 0)} (Table VI)" if o else PEND],
-         ['Network without heavy-tailed followers', '[[No clear difference]]', '[[Random network, Table IX]]']], '')
+         ['Network without heavy-tailed followers', 'No clear preference', 'Random network: −2.6 adopters, CI includes zero (Table IX)']], '')
     out['params'] = ('GLOBAL SIMULATION PARAMETERS AND ASSUMPTIONS',
         ['Parameter', 'Value', 'Remarks'],
         [['Stimulus scale *κ*', '0.16', 'Set manually; Sections III-E, IV-E'],
@@ -319,6 +319,7 @@ def main():
         return put(el)
 
     TBL = tables()
+    h1n = [0]
     tcount, fcount = [0], [0]
 
     def make_table(key):
@@ -388,9 +389,14 @@ def main():
                 new_par('h1plain', arg); prev = 'heading'
             continue
         if sid.startswith('Heading1'):
-            new_par('h1first' if first_h1 else 'h1', txt); first_h1 = False; prev = 'heading'; continue
+            new_par('h1first' if first_h1 else 'h1', txt); first_h1 = False; prev = 'heading'; h1n[0] += 1; continue
         if sid.startswith('Heading2'):
-            new_par('h2', txt); prev = 'heading'; continue
+            el = new_par('h2', txt); prev = 'heading'
+            # each section has its own list in the template (numId 43, 44, ...), so lettering restarts at A
+            nid = el.find('.//' + W + 'numId')
+            if nid is not None:
+                nid.set(W + 'val', str(42 + h1n[0] - 1))
+            continue
         if not txt and not child.findall('.//' + M + 'oMath'):
             continue
         is_eq = child.find(M + 'oMathPara') is not None
