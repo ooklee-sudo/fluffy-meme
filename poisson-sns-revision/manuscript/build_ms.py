@@ -76,7 +76,7 @@ def tables():
          ['Relevance *ρ*', '0.25, 0.50, 0.75 (low, medium, high); 0.50 for feedback', '*b*_{R} = 1.4'],
          ['Notification *N*', '1 if the stimulus is a notification, else 0', '*b*_{N} = 1.1'],
          ['Emotion *s*(*e*)', '0.9 excited, 0.6 angry, 0.8 happy, 0 indifferent', '*b*_{E} = 0.8']],
-        'Note. I = 5σ(·), Eq. (3). b0 was set so that a 24-h, 800-agent run produced about 14,830 events (likes included). The coarse version used in Study 3 evaluates (3) at 3, 9, 15 and 21 h, at the coarse feed volume and relevance level, and with ρ = 0.25 when no relevant item is present.')
+        'Note. I = 5σ(·), Eq. (3). b0 was set so that a 24-h, 800-agent run produced about 14,830 events (likes included). The simplified version used in Study 3 evaluates (3) at 3, 9, 15 and 21 h, at the feed-volume and relevance category of the state, and with ρ = 0.25 when no relevant item is present.')
     # ---- Study 1
     order = [('IPP (proposed)', 'IPP (proposed)'), ('HPP', 'HPP'), ('Polling', 'Polling'), ('HPP (rate-matched)', 'HPP, rate-matched'),
              ('Polling (rate-matched)', 'Polling, rate-matched'), ('IPP, circadian only (no stimuli)', 'IPP, no stimuli'),
@@ -129,14 +129,14 @@ def tables():
         ov = LLM['descriptive']['overall']
         rows.append(['All states', '1600', f"{f(ov['llm_mean'])} ({f(ov['llm_sd'])})", f(ov['surrogate_mean'])])
         out['llmdesc'] = ('LLM RATINGS BY STATE VARIABLE (PRIMARY TABLE)', ['Variable: level', 'States', 'LLM mean (SD)', 'Surrogate mean'], rows,
-                          'Note. Primary table: Claude Sonnet 5.5, first of five runs. Relevance levels are averaged over states with at least one relevant item. The surrogate column is the coarse surrogate on the same states.')
+                          'Note. Primary table: Claude Sonnet 5.5, first of five runs. Relevance levels are averaged over states with at least one relevant item. The surrogate column is the simplified surrogate on the same states.')
     # ---- oracle comparison
     rows = []
     allo = []
     if g(S, 'study2', 'IPP'):
-        allo.append(('Surrogate, continuous', S['study2']['IPP']))
+        allo.append(('Surrogate, full states', S['study2']['IPP']))
     for k, o in (S.get('oracle') or {}).items():
-        allo.append(('Surrogate, coarse', o))
+        allo.append(('Surrogate, simplified states', o))
     lab_map = {'claude-sonnet-5.5_r%d' % i: f'Sonnet 5.5, run {i + 1}' for i in range(5)}
     lab_map.update({'gemini-3.5-flash_r0': 'Gemini 3.5 Flash', 'gpt-5.6-terra_r0': 'GPT-5.6 Terra'})
     for k, o in sorted((S.get('oracle_llm') or {}).items()):
@@ -291,6 +291,10 @@ def main():
         proto_run = copy.deepcopy(p.runs[-1]._r)
         for r in p.runs[len(keep):]:
             r._r.getparent().remove(r._r)
+        # drop equation objects left from the original text (e.g. p<.001, r=0.84 in the old abstract)
+        for m in p._p.findall('.//' + M + 'oMath') + p._p.findall('.//' + M + 'oMathPara'):
+            if m.getparent() is not None:
+                m.getparent().remove(m)
         nr = copy.deepcopy(proto_run); p._p.append(nr)
         docx.text.run.Run(nr, p).text = (' ' if lead else '') + text
         highlight_brackets(p)

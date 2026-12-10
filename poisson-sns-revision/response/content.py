@@ -26,7 +26,7 @@ R.append((1, 2,
  "Explain the limitations of using a static lookup table instead of allowing LLM agents to evaluate dynamic and full context information during simulation.",
  "The choice of a lookup table was driven by cost and reproducibility, and the first version did not say what it gives up. "
  "A single 48-hour seeding run requires on the order of 10^4 to 10^5 oracle evaluations, and the revised study uses several thousand runs, so querying a model live would have multiplied the cost by several orders of magnitude. A fixed table also makes runs exactly repeatable, which is what allows replications to be paired across strategies and schedulers. "
- "The price is that the oracle never sees the situation in full. It does not read the text of the content an agent was shown, it has no memory of the agent's past interactions or relationships, and it sees the agent's state only through 1,600 coarse cells. In particular, it cannot respond to how a campaign message is worded, which is a question many campaign planners would want a simulator to answer.",
+ "The price is that the oracle never sees the situation in full. It does not read the text of the content an agent was shown, it has no memory of the agent's past interactions or relationships, and it sees the agent's state only through 1,600 simplified states. In particular, it cannot respond to how a campaign message is worded, which is a question many campaign planners would want a simulator to answer.",
  "We added a paragraph to Section III-D explaining why the table was used, and we list these omissions explicitly in the limitations (Section V-C). "
  "The persistent-emotion experiment described under Reviewer 2, Concern 6 addresses one of them directly. A live oracle that reads message text and agent history is listed as the main direction for future work."))
 
@@ -37,7 +37,7 @@ R.append((1, 3,
  "I = 5·σ(b0 + bL·L(t) + bV·min(n, 3)/3 + bR·ρ + bN·N + bE·s(e)), "
  "where σ is the logistic function, L(t) a leisure-time weight, n the number of relevant items that reached the agent's feed in the past hour, ρ the relevance of the item that triggered the evaluation, N an indicator for a notification, and s(e) a score for the current emotion. "
  "A new table (Table II) lists every term and its value: b0 = −2.87; bL = 1.6, with L(t) = 0.2, 0.5, 0.6 and 1.0 for night, morning, afternoon and evening; bV = 0.9; bR = 1.4; bN = 1.1; bE = 0.8, with s(e) = 0.9, 0.6, 0.8 and 0 for excited, angry, happy and indifferent. "
- "The table also notes that relevance enters twice, once through the rating and once as the factor r in Eq. (2), and explains how b0 was calibrated (a 24-hour, 800-agent run producing about 14,830 events, likes included). The coarse version used in Study 3 is defined in the same place. "
+ "The table also notes that relevance enters twice, once through the rating and once as the factor r in Eq. (2), and explains how b0 was calibrated (a 24-hour, 800-agent run producing about 14,830 events, likes included). The simplified version used in Study 3 is defined in the same place. "
  "All studies now use these values, the code reads them from a single module cited in Appendix A, and we checked that the paper, the appendix and the code agree."))
 
 R.append((1, 4,
@@ -139,7 +139,7 @@ R.append((2, 6,
 R.append((2, 7,
  "Correct the Fig. 2 caption mismatch ('three 72-hour runs' vs. five replications in Section IV-A/Table II).",
  "Thank you for spotting this.",
- "Fig. 2 was regenerated from all five replications of the consolidated Study 1, and the caption now reads 'mean of five 72-hour runs', consistent with Section IV-A and Table III."))
+ "Fig. 2 was regenerated from all five replications of the consolidated Study 1, and the caption now reads 'mean of five 72-h runs', consistent with Section IV-A and Table III."))
 
 R.append((2, 8,
  "(Additional question 4) The cited 2023–2024 arXiv preprints ([7]–[9]) should be updated to their peer-reviewed publication details where applicable.",
@@ -164,7 +164,7 @@ R.append((3, 3,
 R.append((3, 4,
  "On page 9, column 2, 'Their timestamps were converted to US Eastern time, which is an assumption about where most of their users are.κS max p view', incomplete statement.",
  "The trailing symbols were a leftover equation object from editing, and the sentence itself was unclear. A similar fragment appeared before the r* values later in the same section.",
- "Both fragments have been deleted, and the sentence now reads: 'Their timestamps were converted to US Eastern time, on the assumption that most of their users are in North America.' The new paragraph on clock conventions (Reviewer 1, Concern 6) explains what this assumption implies."))
+ "Both fragments have been deleted, and the sentence now reads: 'We converted the Stack Exchange timestamps to US Eastern time, assuming that most users of these sites are in North America, which is only roughly true.' The new paragraph on clock conventions (Reviewer 1, Concern 6) explains what this assumption implies."))
 
 R.append((3, 5,
  "Tabulate the statistics for Figure 3 in a tabular form.",
