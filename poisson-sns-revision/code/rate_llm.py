@@ -46,7 +46,7 @@ def call(model, prompt, tries=6):
                            max_tokens=32000)).encode()
     for k in range(tries):
         try:
-            req = urllib.request.Request(API, data=body, headers={'Authorization': 'Bearer dummy',
+            req = urllib.request.Request(API, data=body, headers={'Authorization': 'Bearer ' + os.environ.get('OPENROUTER_API_KEY', 'dummy'),
                                                                   'Content-Type': 'application/json'})
             with urllib.request.urlopen(req, timeout=300) as r:
                 d = json.load(r)

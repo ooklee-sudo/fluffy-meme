@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Reproduces every result of the revised manuscript from one codebase.
-# Steps 1 and 3 need network access; step 3 also needs an OpenRouter key in the Authorization header (see rate_llm.py).
+# Steps 1 and 3 need network access; step 3 needs an OpenRouter key in OPENROUTER_API_KEY only if the rating tables in results/llm are deleted.
 set -e
 export DATA_DIR=${DATA_DIR:-$PWD/data}
 # 1. public data (Study 4)
