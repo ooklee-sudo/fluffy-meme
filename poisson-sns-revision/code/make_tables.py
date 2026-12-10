@@ -204,7 +204,7 @@ def fig_grid(S):
     smaxes = sorted({float(k.split(',')[0].split('=')[1]) for k in g}); kappas = sorted({float(k.split(',')[1].split('=')[1]) for k in g})
     ev = np.array([[g[f'S_max = {s}, kappa = {k}']['events_mean'] / 1000 for k in kappas] for s in smaxes])
     da = np.array([[g[f'S_max = {s}, kappa = {k}']['diff_adopters'] for k in kappas] for s in smaxes])
-    fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.6))
+    fig, axes = plt.subplots(2, 1, figsize=(3.5, 4.6))
     for ax, M, title, cmap, fmtc in ((axes[0], ev, 'Events per run (thousands)', 'Blues', '{:.0f}'),
                                      (axes[1], da, 'Adopters: concentrated − distributed', 'Blues', '{:+.0f}')):
         im = ax.imshow(M, cmap=cmap, aspect='auto', origin='lower')
