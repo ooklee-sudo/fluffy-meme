@@ -427,6 +427,37 @@ def main():
         for r in p.runs:
             if '2023, arXiv:2307.14984' in r.text:
                 r.text = r.text.replace('2023, arXiv:2307.14984', '2025, arXiv:2307.14984v3')
+    # give every math run the font size of its paragraph, so formulas are not drawn larger than the text
+    from lxml import etree
+    AFTER_SZ = {W + t for t in ('highlight', 'u', 'effect', 'bdr', 'shd', 'fitText', 'vertAlign', 'rtl', 'cs', 'em', 'lang', 'eastAsianLayout', 'specVanish', 'oMath')}
+    def style_pt(st):
+        while st is not None and st.font.size is None:
+            st = st.base_style
+        return st.font.size.pt if st is not None else 10.0
+    def size_math(par, pt):
+        for mr in par._p.iter(M + 'r'):
+            rpr = mr.find(W + 'rPr')
+            if rpr is None:
+                rpr = etree.SubElement(mr, W + 'rPr'); mr.remove(rpr)
+                mt = mr.find(M + 't'); (mt.addprevious(rpr) if mt is not None else mr.append(rpr))
+            for tag in ('sz', 'szCs'):
+                e = rpr.find(W + tag)
+                if e is None:
+                    e = etree.Element(W + tag)
+                    later = [c for c in rpr if c.tag in AFTER_SZ]
+                    (later[0].addprevious(e) if later else rpr.append(e))
+                    if tag == 'szCs' and rpr.find(W + 'sz') is not None:
+                        rpr.find(W + 'sz').addnext(e)
+                e.set(W + 'val', str(int(round(pt * 2))))
+    for par in doc.paragraphs:
+        if par._p.find('.//' + M + 'oMath') is not None:
+            size_math(par, style_pt(par.style))
+    for t in doc.tables:
+        for row in t.rows:
+            for c in row.cells:
+                for par in c.paragraphs:
+                    if par._p.find('.//' + M + 'oMath') is not None:
+                        size_math(par, 7.0)
     doc.core_properties.title = 'Event-Driven Agent Simulation with an LLM Intensity Oracle for Pre-Testing Social Media Seeding Strategies'
     doc.save(outp)
     print('saved', outp, 'tables', tcount[0])
