@@ -18,7 +18,7 @@ GREEK = {"α": r"\alpha", "β": r"\beta", "γ": r"\gamma", "δ": r"\delta", "ε"
 def to_mathtext(s):
     for k, v in GREEK.items():
         s = s.replace(k, v + " " if v.startswith("\\") else v)
-    s = s.replace(r"\frac", r"\dfrac")
+    s = s.replace(r"\frac", r"\dfrac").replace(r" \\ ", r" \quad ")
     s = re.sub(r"\\int_\{([^}]*)\}\^\{([^}]*)\}", r"\\int_{\1}^{\2}\\,", s)
     return s
 

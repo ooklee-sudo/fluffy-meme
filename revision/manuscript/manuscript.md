@@ -140,7 +140,7 @@ The provider earns a direct return $ψμ$ from the general market, bears a devel
 
 **Proposition 3 (Cadence and over-release).** (a) The provider's intensity $μ_{V}$ solves $ψ − cμ + θn(b − ∂E[m]/∂μ) = 0$. Movement of $\hat{v}$ has no first-order effect on $E[m]$, because the two options have equal burden at $\hat{v}$. When $v ∼ U[0, \bar{v}]$ with some retraining and $κ(ρ + μ) ≤ 1$,
 
-$$ E[m] = \frac{μC_{N}}{ρ}\left(1 − \frac{κ(ρ + μ)}{2}\right), \quad κ = \frac{C_{N}}{(1 − R)\bar{v}}, | 3
+$$ E[m] = \frac{μC_{N}}{ρ}\left(1 − \frac{κ(ρ + μ)}{2}\right), \\ κ = \frac{C_{N}}{(1 − R)\bar{v}}, | 3
 
 and $μ_{V} = (ψ + θX)/(c − θY)$, with $X = n[b − (C_{N}/ρ)(1 − κρ/2)]$ and $Y = nC_{N}κ/ρ$, provided $c > θY$. (b) If the planner's objective is concave, $μ_{V} > μ_{P}$ if and only if $E[s_{μ}(μ_{V}, v)] < 0$, that is, if and only if the average customer is harmed at the margin. Under the uniform specification, this condition is equivalent to $cX + ψY < 0$. Because $κ$ rises with $R$, better transfer shrinks the region of over-release.
 
@@ -254,7 +254,7 @@ The maximizer cannot lie in $v ≥ v^{*}_{C}$, where both copy and immediate ret
 
 **Proof of Proposition 3.** (a) The provider's first-order condition is $ψ − cμ + θn(b − ∂E[m]/∂μ) = 0$. At $\hat{v}$ the two options have equal burden, so the Leibniz term from moving $\hat{v}$ vanishes. Under the uniform law with $κ(ρ + μ) ≤ 1$,
 
-$$ E[m] = \int_{0}^{\hat{v}} \frac{(1 − R)vμ}{ρ(ρ + μ)} \frac{dv}{\bar{v}} + \int_{\hat{v}}^{\bar{v}} \frac{μC_{N}}{ρ} \frac{dv}{\bar{v}} = \frac{μC_{N}}{ρ}\left(1 − \frac{κ(ρ + μ)}{2}\right). | A2
+$$ E[m] = \int_{0}^{\hat{v}} \frac{(1 − R)vμ}{ρ(ρ + μ)} \frac{dv}{\bar{v}} \\ + \int_{\hat{v}}^{\bar{v}} \frac{μC_{N}}{ρ} \frac{dv}{\bar{v}} \\ = \frac{μC_{N}}{ρ}\left(1 − \frac{κ(ρ + μ)}{2}\right). | A2
 
 Then $∂E[m]/∂μ = (C_{N}/ρ)(1 − κρ/2) − μC_{N}κ/ρ$, which produces $X$, $Y$, and the closed form. Concavity requires $c > θY$. (b) Substituting the provider's first-order condition into the planner's derivative gives $\mathcal{W}'(μ_{V}) = (1 − θ)nE[s_{μ}(μ_{V})]$, which is negative if and only if $μ_{P} < μ_{V}$ when $\mathcal{W}$ is concave. For the uniform case, write $μ(θ) = (ψ + θX)/(c − θY)$. Then $dμ/dθ$ has the sign of $cX + ψY$, which does not depend on $θ$. Thus $μ(θ) > μ(1)$ for $θ < 1$ if and only if $cX + ψY < 0$. ∎
 
