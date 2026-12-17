@@ -82,3 +82,31 @@ python run_pairs.py
 - Recovery is `R = (L_none − L_method) / (L_none − L_retrain)`, where L is test MSE (toy) or held-out response NLL (LLM), and `none` is the target model without an adapter.
 - `act_llama.py` reports `C_A/C_N` from compute time only. The paper argues C_N should also include data acquisition and revalidation labor. Add those before drawing conclusions.
 - In `act_llama.py`, calibration inputs are task prompts without answers (Appendix A.4). α is chosen per module from 13 values in [1e-3, 1e3] on an 80/20 split, using a Gram-only validation error. Decoder layers are corrected sequentially from the input side.
+
+## 노트북 NVIDIA GPU(8GB)로 돌리기 — Windows cmd
+
+seed 10개 × 6쌍(Qwen2.5-1.5B 포함)을 돌리고, seed 간 paired test(R_A − R_C), GSM8K 정답률, C_N 노동비 민감도 분석까지 자동으로 이어서 계산합니다. 1.5B 쌍에는 gradient checkpointing과 유휴 모델 CPU 오프로드가 자동으로 켜집니다.
+
+```bat
+git clone -b claude/kind-goldberg-8swjv8 https://github.com/ooklee-sudo/fluffy-meme.git
+cd fluffy-meme
+python -m venv .venv
+.venv\Scripts\activate
+pip install torch --index-url https://download.pytorch.org/whl/cu124
+pip install -r requirements.txt
+python -c "import torch; print(torch.cuda.is_available(), torch.cuda.get_device_name(0))"
+```
+
+마지막 줄이 `True`와 GPU 이름을 출력해야 합니다. 그다음:
+
+```bat
+python run_pairs.py --only "+70k" --seeds 1
+python run_pairs.py --only pythia
+python run_pairs.py --skip pythia -- --gen-eval 200
+```
+
+- 첫 줄은 시험 실행(쌍 하나, seed 하나)입니다.
+- Pythia-160M은 GSM8K를 거의 풀지 못해 정답률이 0에 가까우므로 NLL만 잽니다. 정답률(`--gen-eval 200`)은 SmolLM2·Qwen2.5 쌍에서만 잽니다.
+- 끊겨도 같은 명령을 다시 실행하면 끝난 seed는 건너뜁니다.
+- 결과: `results/pairs/*_seed*.json`(seed별), `results/pairs_summary.json`(평균·표준편차·paired t-test·Wilcoxon·정답률), `results/sensitivity_cn_pairs.json`(C_N 민감도), `results/real_options_pairs.json`(정책·Γ).
+- `pairs_summary.json`과 `sensitivity_cn_pairs.json`만 보내 주시면 원고 표를 갱신할 수 있습니다.

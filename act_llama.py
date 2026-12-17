@@ -49,7 +49,7 @@ def load_examples(args, tok):
 
     from datasets import load_dataset
     ds = load_dataset(args.dataset, args.dataset_config)
-    tr, te = ds["train"].shuffle(seed=0), ds[args.eval_split].shuffle(seed=0)
+    tr, te = ds["train"].shuffle(seed=args.seed), ds[args.eval_split].shuffle(seed=0)  # eval set fixed across seeds
 
     def enc(row, with_resp=True):
         p = tok(args.prompt_template.format(**row), add_special_tokens=True)["input_ids"]
@@ -214,15 +214,19 @@ def eval_nll(pm, data, args, device, pad_id):
 
 @torch.no_grad()
 def eval_gen(pm, data, tok, args, device):
-    """Exact match of the last number in the generation vs. the reference (GSM8K style)."""
+    """Exact match of the last number in the generation vs. the reference (GSM8K style); batched, left-padded."""
     num = lambda s: (re.findall(r"-?\d[\d,]*\.?\d*", s.split("####")[-1]) or [None])[-1]
-    hit = 0
-    for p, r in data[: args.gen_eval]:
-        ids = torch.tensor([p], device=device)
-        out = pm.generate(input_ids=ids, attention_mask=torch.ones_like(ids), max_new_tokens=args.gen_max_new,
-                          do_sample=False, pad_token_id=tok.pad_token_id)
-        hit += num(tok.decode(out[0, len(p):], skip_special_tokens=True)) == num(tok.decode(r, skip_special_tokens=True))
-    return hit / min(args.gen_eval, len(data))
+    rows, hit, pad = data[: args.gen_eval], 0, tok.pad_token_id
+    for i in range(0, len(rows), args.gen_bs):
+        chunk = rows[i:i + args.gen_bs]
+        n = max(len(p) for p, _ in chunk)
+        ids = torch.tensor([[pad] * (n - len(p)) + p for p, _ in chunk], device=device)
+        att = torch.tensor([[0] * (n - len(p)) + [1] * len(p) for p, _ in chunk], device=device)
+        out = pm.generate(input_ids=ids, attention_mask=att, max_new_tokens=args.gen_max_new, use_cache=True,
+                          do_sample=False, pad_token_id=pad)
+        for (p, r), o in zip(chunk, out):
+            hit += num(tok.decode(o[n:], skip_special_tokens=True)) == num(tok.decode(r, skip_special_tokens=True))
+    return hit / len(rows)
 
 
 def sync(device):
@@ -337,6 +341,7 @@ def main():
     ap.add_argument("--lr", type=float, default=2e-4)
     ap.add_argument("--gen-eval", type=int, default=0, help="also score generation EM on this many eval rows")
     ap.add_argument("--gen-max-new", type=int, default=256)
+    ap.add_argument("--gen-bs", type=int, default=16, help="batch size for generation in --gen-eval")
     ap.add_argument("--gpu-price", type=float, default=2.0, help="$ per compute hour, for the cost report")
     ap.add_argument("--out", default="results/act_llama.json")
     ap.add_argument("--tiny", action="store_true", help="CPU smoke test with random tiny models")
@@ -344,6 +349,11 @@ def main():
     ap.add_argument("--tiny-vocab", type=int, default=64)
     ap.add_argument("--tiny-drift", type=float, default=0.3)
     ap.add_argument("--tiny-pretrain", type=int, default=200)
+    ap.add_argument("--seed", type=int, default=0, help="resamples the training/calibration subset, training order "
+                    "and adapter initialization; the evaluation set is the same for every seed")
+    ap.add_argument("--grad-ckpt", action="store_true", help="gradient checkpointing (saves VRAM for 1B+ models)")
+    ap.add_argument("--offload-idle", action="store_true",
+                    help="keep the model that is not in use on the CPU (fits two 1.5B models in 8 GB VRAM)")
     pre, _ = ap.parse_known_args()
     if pre.preset == "cpu":  # explicit flags on the command line still win
         ap.set_defaults(n_train=500, n_eval=200, n_cal=128, max_len=256, steps=300, bs=4, lr=5e-4)
@@ -381,17 +391,33 @@ def main():
     train, evals, calib = load_examples(args, tok)
     print(f"device={device} train={len(train)} eval={len(evals)} calib={len(calib)}")
 
+    if args.grad_ckpt:
+        for m in (src, tgt):
+            m.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+            m.enable_input_require_grads()
+            m.config.use_cache = False
+    torch.manual_seed(args.seed)
     src_pm, tgt_pm = add_lora(src, args), add_lora(tgt, args)
+
+    def place(active):  # --offload-idle: only the model in use sits on the GPU
+        if not args.offload_idle:
+            return
+        for pm, on in ((src_pm, active in ("src", "both")), (tgt_pm, active in ("tgt", "both"))):
+            pm.to(device if on else "cpu")
+        if device.type == "cuda":
+            torch.cuda.empty_cache()
     init = get_lora_state(tgt_pm)
-    res = {"pair": args.pair_name, "args": vars(args)}
+    res = {"pair": args.pair_name, "seed": args.seed, "args": vars(args)}
 
     print("[1] train source adapter")
-    res["time_train_source_s"] = train_lora(src_pm, train, args, device, pad_id, seed=0)
+    place("src")
+    res["time_train_source_s"] = train_lora(src_pm, train, args, device, pad_id, seed=1000 * args.seed)
     src_state = get_lora_state(src_pm)
 
     print("[2] retrain on target (upper bound, C_N)")
+    place("tgt")
     set_lora_state(tgt_pm, init)
-    res["time_retrain_s"] = train_lora(tgt_pm, train, args, device, pad_id, seed=1)
+    res["time_retrain_s"] = train_lora(tgt_pm, train, args, device, pad_id, seed=1000 * args.seed + 1)
     retr_state = get_lora_state(tgt_pm)
 
     def evaluate(tag):
@@ -408,6 +434,7 @@ def main():
     set_lora_state(tgt_pm, src_state); res["copy"] = evaluate("copy")
 
     print("[4] ACT")
+    place("both")
     sync(device); t0 = time.time()
     res["act_info"] = act_transfer(src_pm, tgt_pm, calib, args, device, pad_id)
     sync(device); res["time_act_s"] = time.time() - t0
@@ -420,8 +447,10 @@ def main():
     R_C, R_A = recovery("nll", False)
     res["recovery"] = [{"drift": args.pair_name, "metric": "nll", "R_C": R_C, "R_A": R_A}]
     if "em" in res["none"]:
-        R_Ce, R_Ae = recovery("em", True)
-        res["recovery_em"] = {"R_C": R_Ce, "R_A": R_Ae}
+        # EM recovery is undefined when retraining does not beat the bare model (e.g. 160M models on GSM8K)
+        if res["retrain"]["em"] != res["none"]["em"]:
+            R_Ce, R_Ae = recovery("em", True)
+            res["recovery_em"] = {"R_C": R_Ce, "R_A": R_Ae}
     res["C_A_over_C_N"] = res["time_act_s"] / res["time_retrain_s"]
     res["cost_usd"] = {k: res[f"time_{k}_s"] / 3600 * args.gpu_price for k in ("retrain", "act")}
     print(f"\nR_C={R_C:.4f}  R_A={R_A:.4f}  (NLL-based)   "
