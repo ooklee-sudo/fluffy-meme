@@ -11,7 +11,7 @@ Code for the three experiments in the paper.
 ## Setup
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
 ## Run
@@ -51,7 +51,7 @@ git clone -b claude/run-code-gwkt8k https://github.com/ooklee-sudo/fluffy-meme.g
 cd fluffy-meme
 python -m venv .venv
 # Windows: .venv\Scripts\activate    Mac/Linux: source .venv/bin/activate
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
 **2. 먼저 작은 쌍 하나로 확인** (수십 분 내외)
@@ -92,8 +92,8 @@ git clone -b claude/kind-goldberg-8swjv8 https://github.com/ooklee-sudo/fluffy-m
 cd fluffy-meme
 python -m venv .venv
 .venv\Scripts\activate
-pip install torch --index-url https://download.pytorch.org/whl/cu124
-pip install -r requirements.txt
+python -m pip install torch --index-url https://download.pytorch.org/whl/cu128
+python -m pip install -r requirements.txt
 python -c "import torch; print(torch.cuda.is_available(), torch.cuda.get_device_name(0))"
 ```
 

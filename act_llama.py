@@ -24,6 +24,10 @@ import random
 import re
 import time
 
+# transformers 5.x fetches optimized kernels from the Hub by default; they are not needed here and need the
+# `kernels` package, whose native DLL some managed Windows machines block
+os.environ.setdefault("USE_HUB_KERNELS", "0")
+
 import torch
 import torch.nn.functional as F
 from peft import LoraConfig, get_peft_model
