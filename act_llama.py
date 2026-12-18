@@ -275,7 +275,7 @@ def act_transfer(src_pm, tgt_pm, calib, args, device, pad_id):
         gdt = torch.float64
     acc = torch.device("cpu") if args.act_device == "cpu-solve" else gdev
     sdt = {"fp32": torch.float32, "fp64": torch.float64}.get(args.solve_dtype, gdt)  # ridge solves
-    tm = {"capture_gram_s": 0.0, "solve_s": 0.0}
+    tm = {"capture_gram_s": 0.0, "solve_s": 0.0, "fallback_fp64": 0, "fallback_lu": 0}
     layers = sorted({layer_index(n) for n in names})
     n_fit = int(0.8 * len(calib))
     fit, val = calib[:n_fit], calib[n_fit:]
@@ -308,13 +308,22 @@ def act_transfer(src_pm, tgt_pm, calib, args, device, pad_id):
             BtB = B.T @ B
             g = G[n]
             d = A_s.shape[1]
-            eye = torch.eye(d, dtype=sdt, device=acc)
 
-            def solve(Gtt, Gst, alpha):
-                lam = alpha * torch.trace(Gtt) / d
-                rhs = A_s @ (Gst + lam * eye)
-                L = torch.linalg.cholesky(Gtt + lam * eye)  # symmetric positive definite
-                return torch.cholesky_solve(rhs.T, L).T
+            def solve(Gtt, Gst, alpha, exact=False):
+                """Ridge solve by Cholesky. The alpha search runs in sdt; a solve that is not numerically
+                positive definite in float32, and the final solve, run in float64."""
+                for dt in ((torch.float64,) if exact or sdt == torch.float64 else (sdt, torch.float64)):
+                    M, S, As = Gtt.to(dt), Gst.to(dt), A_s.to(dt)
+                    I = torch.eye(d, dtype=dt, device=acc)
+                    lam = alpha * torch.trace(M) / d
+                    L, bad = torch.linalg.cholesky_ex(M + lam * I)
+                    if bad.item() == 0:
+                        return torch.cholesky_solve((As @ (S + lam * I)).T, L).T.to(sdt)
+                    tm["fallback_fp64"] += 1
+                if not torch.isfinite(M).all():
+                    raise FloatingPointError(f"non-finite Gram matrix in {n}: activations overflowed")
+                tm["fallback_lu"] += 1  # float32 rounding of the Gram made it indefinite: general LU solve
+                return torch.linalg.solve(M + lam * I, (As @ (S + lam * I)).T).T.to(sdt)
 
             def val_err(A):  # ||B A X_t - B A_s X_s||^2 on validation tokens, Gram-only
                 Gts = g["st_v"].T
@@ -322,13 +331,14 @@ def act_transfer(src_pm, tgt_pm, calib, args, device, pad_id):
                         + torch.trace(BtB @ A_s @ g["ss_v"] @ A_s.T)).item()
             errs = [val_err(solve(g["tt_f"], g["st_f"], a)) for a in ALPHAS]
             best = ALPHAS[min(range(len(ALPHAS)), key=errs.__getitem__)]
-            A_new = solve(g["tt_f"] + g["tt_v"], g["st_f"] + g["st_v"], best)
+            A_new = solve(g["tt_f"] + g["tt_v"], g["st_f"] + g["st_v"], best, exact=True)
             w = m.lora_A["default"].weight
             w.copy_(A_new.to(device=w.device, dtype=w.dtype))
             info[n] = {"alpha": best, "drift": math.sqrt(g["dn"] / max(g["sn"], 1e-12))}
         sync(device); tm["solve_s"] += time.time() - t_s
         print(f"  ACT layer {l}: alphas " + ", ".join(f"{info[n]['alpha']:.0e}" for n in lnames))
-    print(f"  ACT time: capture+Gram {tm['capture_gram_s']:.1f}s, ridge solves {tm['solve_s']:.1f}s")
+    print(f"  ACT time: capture+Gram {tm['capture_gram_s']:.1f}s, ridge solves {tm['solve_s']:.1f}s "
+          f"(float64 redo {tm['fallback_fp64']}, LU fallback {tm['fallback_lu']})")
     info["_timing"] = tm
     return info
 
