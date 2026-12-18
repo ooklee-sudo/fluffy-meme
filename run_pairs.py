@@ -70,7 +70,8 @@ def main():
             cmd += ["--preset", "cpu"]  # paper protocol sizes (n_train 500, 300 steps, ...) on any device
             cmd += ["--source-revision", srev] if srev else []
             cmd += ["--target-revision", trev] if trev else []
-            cmd += ["--grad-ckpt", "--offload-idle", "--bs", "2"] if name in BIG else []
+            # fp32 matches the paper's CPU protocol; 1B+ pairs need bf16 to fit an 8 GB GPU
+            cmd += ["--grad-ckpt", "--offload-idle", "--bs", "2", "--dtype", "bf16"] if name in BIG else ["--dtype", "fp32"]
             cmd += extra
             print(f"\n===== {name} | seed {seed} =====\n" + " ".join(cmd), flush=True)
             t0 = time.time()

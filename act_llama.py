@@ -355,6 +355,8 @@ def main():
     ap.add_argument("--tiny-pretrain", type=int, default=200)
     ap.add_argument("--seed", type=int, default=0, help="resamples the training/calibration subset, training order "
                     "and adapter initialization; the evaluation set is the same for every seed")
+    ap.add_argument("--dtype", choices=["auto", "fp32", "bf16", "fp16"], default="auto",
+                    help="model weight dtype; fp32 matches the paper's CPU protocol")
     ap.add_argument("--grad-ckpt", action="store_true", help="gradient checkpointing (saves VRAM for 1B+ models)")
     ap.add_argument("--offload-idle", action="store_true",
                     help="keep the model that is not in use on the CPU (fits two 1.5B models in 8 GB VRAM)")
@@ -371,8 +373,11 @@ def main():
         device = torch.device("mps")
     else:
         device = torch.device("cpu")
-    dtype = torch.bfloat16 if device.type == "cuda" and torch.cuda.is_bf16_supported() else \
-        torch.float16 if device.type == "cuda" else torch.float32
+    if args.dtype == "auto":
+        dtype = torch.bfloat16 if device.type == "cuda" and torch.cuda.is_bf16_supported() else \
+            torch.float16 if device.type == "cuda" else torch.float32
+    else:
+        dtype = {"fp32": torch.float32, "bf16": torch.bfloat16, "fp16": torch.float16}[args.dtype]
     if args.tiny:
         args.n_train, args.n_eval, args.n_cal = min(args.n_train, 512), min(args.n_eval, 128), min(args.n_cal, 128)
         args.steps, args.bs, args.lr, args.rank = min(args.steps, 300), 32, 3e-3, 4

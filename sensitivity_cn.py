@@ -43,6 +43,9 @@ def main():
     rows = []
     print(f"{'pair':<16} {'s':>5} {'m':>5} {'CA/CN':>7} {'Gamma':>7} {'ACT region (v in units of C_N)':>32}")
     for name, (rc, ra, ratio) in inputs.items():
+        if not (rc < 1 and ra < 1):  # retraining did not beat copy/transfer: recovery is not interpretable
+            print(f"{name:<16} skipped: R_C={rc:.3f}, R_A={ra:.3f} (retraining did not beat the stale adapter)")
+            continue
         p0 = Params(C_A=0.0)
         G = gamma(ra, rc, p0) if ra > rc else 0.0
         for s in a.share:

@@ -49,6 +49,9 @@ def summarize(rows):
             if p["em_recovery_reliable"]:
                 p["R_C_em"] = (p["em_copy_mean"] - p["em_none_mean"]) / gap
                 p["R_A_em"] = (p["em_act_mean"] - p["em_none_mean"]) / gap
+        p["retrain_beats_copy_all_seeds"] = all(r["retrain"]["nll"] < r["copy"]["nll"] for r in rs)
+        if not p["retrain_beats_copy_all_seeds"]:
+            print(f"WARNING {name}: retraining did not beat copying on every seed (R > 1); check training")
         pairs[name] = p
         recov.append({"drift": name, "metric": "nll", "R_C": p["R_C_mean"], "R_A": p["R_A_mean"]})
     hdr = f"{'pair':<20} {'n':>3} {'R_C':>14} {'R_A':>14} {'R_A-R_C':>9} {'wins':>5} {'p(t)':>7} {'p(W)':>7} {'C_A/C_N':>8}"
