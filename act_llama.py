@@ -270,9 +270,10 @@ def act_transfer(src_pm, tgt_pm, calib, args, device, pad_id):
     # 1/64 of float32 on consumer cards; float64 on CPU). The ridge solves always run in float64 on the CPU.
     gdev = device if device.type == "cuda" else torch.device("cpu")  # MPS has no float64
     gdt = torch.float32 if gdev.type == "cuda" else torch.float64
-    if args.act_device == "gpu64":  # previous behaviour: everything in float64 on the GPU
+    if args.act_device == "gpu64":  # everything, Gram included, in float64 on the GPU
         gdt = torch.float64
-    acc = torch.device("cpu") if args.act_device != "gpu64" else gdev
+    acc = torch.device("cpu") if args.act_device == "cpu-solve" else gdev  # ridge solves: float64
+    tm = {"capture_gram_s": 0.0, "solve_s": 0.0}
     layers = sorted({layer_index(n) for n in names})
     n_fit = int(0.8 * len(calib))
     fit, val = calib[:n_fit], calib[n_fit:]
@@ -281,6 +282,7 @@ def act_transfer(src_pm, tgt_pm, calib, args, device, pad_id):
         lnames = [n for n in names if layer_index(n) == l]
         stop = lnames[-1]  # last LoRA module of the layer in forward order
         G = {n: {k: 0.0 for k in ("tt_f", "st_f", "tt_v", "st_v", "ss_v", "dn", "sn")} for n in lnames}
+        sync(device); t_c = time.time()
         for split, data in (("f", fit), ("v", val)):
             for b in batches(data, args.bs):
                 ids, att, _ = collate(b, pad_id, device)
@@ -294,6 +296,7 @@ def act_transfer(src_pm, tgt_pm, calib, args, device, pad_id):
                         G[n]["ss_v"] = G[n]["ss_v"] + s.T @ s
                     G[n]["dn"] += (t - s).pow(2).sum().item()
                     G[n]["sn"] += s.pow(2).sum().item()
+        sync(device); t_s = time.time(); tm["capture_gram_s"] += t_s - t_c
         for n in lnames:
             for k in ("tt_f", "st_f", "tt_v", "st_v", "ss_v"):
                 G[n][k] = G[n][k].to(acc, torch.float64)
@@ -320,7 +323,10 @@ def act_transfer(src_pm, tgt_pm, calib, args, device, pad_id):
             w = m.lora_A["default"].weight
             w.copy_(A_new.to(device=w.device, dtype=w.dtype))
             info[n] = {"alpha": best, "drift": math.sqrt(g["dn"] / max(g["sn"], 1e-12))}
+        sync(device); tm["solve_s"] += time.time() - t_s
         print(f"  ACT layer {l}: alphas " + ", ".join(f"{info[n]['alpha']:.0e}" for n in lnames))
+    print(f"  ACT time: capture+Gram {tm['capture_gram_s']:.1f}s, ridge solves {tm['solve_s']:.1f}s")
+    info["_timing"] = tm
     return info
 
 
@@ -365,8 +371,9 @@ def main():
                     "and adapter initialization; the evaluation set is the same for every seed")
     ap.add_argument("--dtype", choices=["auto", "fp32", "bf16", "fp16"], default="auto",
                     help="model weight dtype; fp32 matches the paper's CPU protocol")
-    ap.add_argument("--act-device", choices=["auto", "gpu64"], default="auto",
-                    help="auto: Gram on the GPU in float32, ridge solves on the CPU in float64")
+    ap.add_argument("--act-device", choices=["auto", "cpu-solve", "gpu64"], default="auto",
+                    help="auto: Gram in float32 and ridge solves in float64, both on the GPU; "
+                         "cpu-solve: solves on the CPU; gpu64: Gram in float64 too")
     ap.add_argument("--grad-ckpt", action="store_true", help="gradient checkpointing (saves VRAM for 1B+ models)")
     ap.add_argument("--offload-idle", action="store_true",
                     help="keep the model that is not in use on the CPU (fits two 1.5B models in 8 GB VRAM)")
