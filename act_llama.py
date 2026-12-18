@@ -266,13 +266,15 @@ def act_transfer(src_pm, tgt_pm, calib, args, device, pad_id):
     """Sequential ACT (eq. A.2) on every LoRA module; returns per-module chosen alpha and drift."""
     src_mods, tgt_mods = lora_modules(src_pm), lora_modules(tgt_pm)
     names = forward_order(tgt_pm, tgt_mods, device)
-    # Gram matrices are accumulated on the model device (float32 on GPUs, whose float64 throughput is
-    # 1/64 of float32 on consumer cards; float64 on CPU). The ridge solves always run in float64 on the CPU.
+    # Consumer GPUs run float64 at 1/64 of float32, so on a GPU the Gram matrices and the Cholesky ridge
+    # solves run in float32 (on Pythia +70k this chose the same alpha in every module and the same ACT NLL to
+    # four decimals as float64). On the CPU everything stays float64, as in the paper's protocol.
     gdev = device if device.type == "cuda" else torch.device("cpu")  # MPS has no float64
     gdt = torch.float32 if gdev.type == "cuda" else torch.float64
     if args.act_device == "gpu64":  # everything, Gram included, in float64 on the GPU
         gdt = torch.float64
-    acc = torch.device("cpu") if args.act_device == "cpu-solve" else gdev  # ridge solves: float64
+    acc = torch.device("cpu") if args.act_device == "cpu-solve" else gdev
+    sdt = {"fp32": torch.float32, "fp64": torch.float64}.get(args.solve_dtype, gdt)  # ridge solves
     tm = {"capture_gram_s": 0.0, "solve_s": 0.0}
     layers = sorted({layer_index(n) for n in names})
     n_fit = int(0.8 * len(calib))
@@ -299,19 +301,20 @@ def act_transfer(src_pm, tgt_pm, calib, args, device, pad_id):
         sync(device); t_s = time.time(); tm["capture_gram_s"] += t_s - t_c
         for n in lnames:
             for k in ("tt_f", "st_f", "tt_v", "st_v", "ss_v"):
-                G[n][k] = G[n][k].to(acc, torch.float64)
+                G[n][k] = G[n][k].to(acc, sdt)
             m = tgt_mods[n]
-            A_s = src_mods[n].lora_A["default"].weight.to(acc).double()  # r x d_in
-            B = m.lora_B["default"].weight.to(acc).double()              # d_out x r
+            A_s = src_mods[n].lora_A["default"].weight.to(acc, sdt)  # r x d_in
+            B = m.lora_B["default"].weight.to(acc, sdt)              # d_out x r
             BtB = B.T @ B
             g = G[n]
             d = A_s.shape[1]
-            eye = torch.eye(d, dtype=torch.float64, device=acc)
+            eye = torch.eye(d, dtype=sdt, device=acc)
 
             def solve(Gtt, Gst, alpha):
                 lam = alpha * torch.trace(Gtt) / d
                 rhs = A_s @ (Gst + lam * eye)
-                return torch.linalg.solve(Gtt + lam * eye, rhs.T).T
+                L = torch.linalg.cholesky(Gtt + lam * eye)  # symmetric positive definite
+                return torch.cholesky_solve(rhs.T, L).T
 
             def val_err(A):  # ||B A X_t - B A_s X_s||^2 on validation tokens, Gram-only
                 Gts = g["st_v"].T
@@ -372,8 +375,10 @@ def main():
     ap.add_argument("--dtype", choices=["auto", "fp32", "bf16", "fp16"], default="auto",
                     help="model weight dtype; fp32 matches the paper's CPU protocol")
     ap.add_argument("--act-device", choices=["auto", "cpu-solve", "gpu64"], default="auto",
-                    help="auto: Gram in float32 and ridge solves in float64, both on the GPU; "
-                         "cpu-solve: solves on the CPU; gpu64: Gram in float64 too")
+                    help="auto: Gram and solves on the model device; cpu-solve: solves on the CPU; "
+                         "gpu64: Gram in float64 on the GPU")
+    ap.add_argument("--solve-dtype", choices=["auto", "fp64", "fp32"], default="auto",
+                    help="precision of the ridge solves; auto: fp32 on a GPU, fp64 on the CPU")
     ap.add_argument("--grad-ckpt", action="store_true", help="gradient checkpointing (saves VRAM for 1B+ models)")
     ap.add_argument("--offload-idle", action="store_true",
                     help="keep the model that is not in use on the CPU (fits two 1.5B models in 8 GB VRAM)")
