@@ -2,12 +2,11 @@
 title: "Shared Signals, Shared Stealth: A Game-Theoretic Model of Coordinated Attacks and Two-Tier AI Screening on LLM Platforms"
 ---
 
-[Author names]^1^, [Author names]^2^
+Ook Lee
 
-^1^ [Affiliation, full postal address, country]  
-^2^ [Affiliation, full postal address, country]
+Department of Information Systems, Hanyang University, 222 Wangsimni-ro, Seongdong-gu, Seoul 04763, Republic of Korea
 
-Corresponding author: [Name, e-mail]
+Corresponding author: Ook Lee (ooklee@hanyang.ac.kr)
 
 Submitted to the *Annals of Operations Research* special issue "Collaborative Intelligence in Operations Research: Models, Methods, and Applications"
 
@@ -404,9 +403,9 @@ On LLM platforms, first-tier signals aggregate traffic that the platform cannot 
 
 **Funding.** [To be completed by the authors, e.g., "No funding was received for conducting this study."]
 
-**Competing interests.** [The authors have no competing interests to declare that are relevant to the content of this article.]
+**Competing interests.** [The author has no competing interests to declare that are relevant to the content of this article.]
 
-**Author contributions.** [To be completed by the authors.]
+**Author contributions.** Ook Lee is the sole author and carried out all aspects of the work.
 
 **Data availability.** The study uses publicly available data: WildChat-1M (Zhao et al., 2024) and JailbreakHub (Shen et al., 2024).
 
