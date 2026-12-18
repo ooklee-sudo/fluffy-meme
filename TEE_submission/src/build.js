@@ -259,7 +259,7 @@ const decl=(withAuthor)=>{
   sec('Funding','No funding was obtained for this work.');
   sec('Disclosure statement', withAuthor?'The author reports there are no competing interests to declare.':'The authors report there are no competing interests to declare.');
   sec('Declaration of generative AI use','Generative AI (Claude, Anthropic) was used for language editing, manuscript formatting, and assistance in writing and debugging the experiment code and robustness analyses. The author designed the study, derived and checked the propositions and proofs, verified all code and results, and takes full responsibility for the content.');
-  sec('Data availability statement','The code, configuration files, and per-seed measurement results that support the findings of this study are openly available at [repository DOI, e.g., Zenodo or Figshare]. The deposit contains the exact code versions that produced the reported results and the output file of every model pair and seed. The models and the GSM8K data are publicly available from the Hugging Face Hub; the Hub metadata used in Appendix D are public.');
+  sec('Data availability statement','The code, configuration files, and per-seed measurement results that support the findings of this study are available from the corresponding author upon reasonable request. The models and the GSM8K data are publicly available from the Hugging Face Hub; the Hub metadata used in Appendix D are public.');
   sec('Ethics statement','This study used only publicly available models and data and involved no human participants, animals, or non-public data; ethics approval was therefore not required.');
   return out;
 };
