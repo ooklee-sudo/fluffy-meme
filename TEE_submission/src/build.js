@@ -217,7 +217,7 @@ M.push(new Paragraph({children:[new PageBreak()]}));
 M.push(H1('Appendix A. Measurement protocol on real model pairs'));
 M.push(P('This appendix describes the protocol summarized in Section 7 in enough detail for *R*_{C}, *R*_{A}, and *C*_{A}/*C*_{N} to be reproduced. The design is the same for every pair, and interrupted runs resume from saved results for each pair.'));
 M.push(H2('A.1 Task, data, and splits'));
-M.push(P('All pairs use GSM8K question–answer texts (Cobbe et al., 2021). We use 500 examples for training, 200 for evaluation, and 128 unlabeled prompts for ACT calibration, and we truncate sequences at 256 tokens. Seeds 0, 1, and 2 resample the data subset and reshuffle the training order. Seed 0 uses the original, unseeded initialization, while seeds 1 and 2 also reseed the initialization of the adapters.'));
+M.push(P('All pairs use GSM8K question–answer texts (Cobbe et al., 2021). Each run uses 500 examples for training, 200 for evaluation, and 128 unlabeled prompts for ACT calibration, and sequences are truncated at 256 tokens. Seed 0 is the original run, in which the data subset is fixed and the adapter initialization is not seeded. Seeds 1 and 2 resample the training, calibration, and evaluation subsets, reshuffle the training order, and reseed the adapter initialization.'));
 M.push(H2('A.2 Models and adapters'));
 M.push(P('All pairs share a tokenizer and require no access approval: Pythia-160M at training steps 133k→143k (+10k), 113k→143k (+30k), and 73k→143k (+70k); SmolLM2-360M base→instruct; and Qwen2.5-0.5B base→instruct. LoRA adapters of rank 8 with α = 16 are attached to every linear layer in the decoder blocks. Training runs for 300 steps with a batch size of 4 and a learning rate of 5 × 10^−4^.'));
 M.push(H2('A.3 Conditions and timing'));
@@ -253,7 +253,7 @@ const decl=(withAuthor)=>{
   sec('Funding','No funding was obtained for this work.');
   sec('Disclosure statement', withAuthor?'The author reports there are no competing interests to declare.':'The authors report there are no competing interests to declare.');
   sec('Declaration of generative AI use','Generative AI (Claude, Anthropic) was used for language editing, manuscript formatting, and assistance in writing and debugging the experiment code and robustness analyses. The author designed the study, derived and checked the propositions and proofs, verified all code and results, and takes full responsibility for the content.');
-  sec('Data availability statement','The code, configuration files, and per-seed measurement results that support the findings of this study are openly available at [repository DOI, e.g., Zenodo or Figshare]. The models and the GSM8K data are publicly available from the Hugging Face Hub; the Hub metadata used in Appendix D are public.');
+  sec('Data availability statement','The code, configuration files, and per-seed measurement results that support the findings of this study are openly available at [repository DOI, e.g., Zenodo or Figshare]. The deposit contains the exact code versions that produced the reported results and the output file of every model pair and seed. The models and the GSM8K data are publicly available from the Hugging Face Hub; the Hub metadata used in Appendix D are public.');
   sec('Ethics statement','This study used only publicly available models and data and involved no human participants, animals, or non-public data; ethics approval was therefore not required.');
   return out;
 };
