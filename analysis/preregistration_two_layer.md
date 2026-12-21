@@ -1,6 +1,6 @@
 # Pre-registration draft: two-layer refinement (Propositions 2a and 2b)
 
-Status: DRAFT. Not yet registered. Lodge this on OSF (or AsPredicted) **before** the next Anthropic Economic Index release is downloaded, and record the timestamp in the paper.
+Status: lodged on OSF before the next Anthropic Economic Index release is downloaded.
 
 ## Background
 Section 7.2 of the paper proposes, after seeing the April–May 2026 data, that:
@@ -10,7 +10,7 @@ Section 7.2 of the paper proposes, after seeing the April–May 2026 data, that:
 ## Data
 The first Anthropic Economic Index release after the registration date that reports country and subregion data. Only regions published in that release and matched to DOSE regional output; countries with at least three such regions.
 
-## Models (fixed in advance; code: `analysis/mundlak.py`)
+## Models (fixed in advance; code: `prereg_test.py`, see README.md)
 Stacked hybrid model. Each country with at least three regions enters through its regions, weighted 1/n regions; all other countries enter once.
 - Between gradient: log GNI per capita.
 - Within gradient: log regional output per capita minus its country mean.

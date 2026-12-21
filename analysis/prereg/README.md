@@ -1,4 +1,4 @@
-# Confirmatory test of Propositions 2a and 2b (OSF registration osf.io/sf2na)
+# Confirmatory test of Propositions 2a and 2b (OSF preregistration)
 
 `prereg_test.py` is the single, standalone script that will be applied, without modification, to the first Anthropic Economic Index release published after the registration date. It computes outcomes and controls, matches regions to DOSE, fits the registered stacked hybrid model, tests H1–H4 and applies the decision rules.
 
