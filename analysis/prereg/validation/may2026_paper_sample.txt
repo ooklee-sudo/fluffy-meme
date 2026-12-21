@@ -1,0 +1,16 @@
+Release file: val/may.csv
+Months in release: 2026-05
+DOSE regions matched to ISO 3166-2: 1037
+Country sample restricted (validation only): yes
+
+PRIMARY TEST (single month)
+  Coursework share between -6.07 (p 0.000) | within -1.97 (se 1.15, p 0.088) | difference -4.10 (p 0.0320) | 93 countries, 375 regions in 34
+  Personal share   between +4.04 (p 0.000) | within -0.32 (se 1.02, p 0.755) | difference +4.36 (p 0.0008) | 93 countries, 375 regions in 34
+  Directive share  between -0.58 (p 0.324) | within -1.58 (se 0.44, p 0.000) | difference +1.00 (p 0.1542) | 93 countries, 375 regions in 34
+
+  H1: estimate -4.097, p 0.0320, Holm p 0.0320 -> SUPPORTED   [b_B - b_W < 0, two-sided p < 0.05 (coursework share)]
+  H2: estimate +4.360, p 0.0008, Holm p 0.0017 -> SUPPORTED   [b_B - b_W > 0, two-sided p < 0.05 (personal share)]
+  H3: estimate -1.576, p 0.0002, Holm p 0.0005 -> SUPPORTED   [b_W < 0, one-sided p < 0.05 (directive share)]
+  H4: estimate -0.579, p 0.3238 -> CONSISTENT   [b_B not significantly negative, two-sided p >= 0.05 (secondary)]
+  P2a (H1 and H2): SUPPORTED
+  P2b (H3):        SUPPORTED
