@@ -1,0 +1,80 @@
+Coverage (countries, Nov 2025 wave): {'students': 91, 'youth1524': 92, 'epi': 81, 'hlo': 91, 'aipi': 91, 'gov': 92, 'pdi': 59}
+
+====================================================================================================
+M1. EARLY-ADOPTER DEMOGRAPHICS. Y ~ log GNI + Claude penetration + z(AI user share) + region FE + demographics (per SD); HC1
+outcome           wave        N      youth 0-14     youth 15-24        students | lgni before -> after, share explained by demography
+Directive share   2025-11    91   +0.70 (0.511)   -0.35 (0.696)   -0.48 (0.205) | -1.01 (0.055) -> -0.87 (0.111), 14%
+Directive share   2026-02    91   +0.45 (0.630)   -0.17 (0.839)   -1.15 (0.007) | -0.55 (0.403) -> -0.32 (0.579), 42%
+Directive share   2026-04    92   +2.62 (0.021)   -1.49 (0.110)   -0.56 (0.116) | +0.26 (0.615) -> +0.40 (0.364), -52%
+Directive share   2026-05    98   +3.15 (0.008)   -2.04 (0.025)   -0.82 (0.016) | -0.07 (0.915) -> +0.06 (0.906), 190%
+Coursework share  2025-11    91   +2.05 (0.456)   +1.94 (0.460)   -0.84 (0.412) | -3.64 (0.007) -> -2.29 (0.106), 37%
+Coursework share  2026-02    91   +0.53 (0.837)   +4.60 (0.075)   -1.36 (0.144) | -3.81 (0.003) -> -1.84 (0.156), 52%
+Coursework share  2026-04    92   +4.31 (0.052)   +0.55 (0.802)   -0.13 (0.894) | -3.45 (0.019) -> -2.38 (0.148), 31%
+Coursework share  2026-05    98   +5.89 (0.016)   -0.51 (0.834)   +0.74 (0.455) | -4.57 (0.004) -> -3.37 (0.054), 26%
+Personal share    2025-11    91   +2.60 (0.056)   -1.75 (0.214)   -0.53 (0.459) | +5.02 (0.000) -> +5.15 (0.000), -3%
+Personal share    2026-02    91   +3.68 (0.006)   -4.03 (0.007)   +0.50 (0.492) | +5.23 (0.000) -> +4.62 (0.000), 12%
+Personal share    2026-04    92   +0.50 (0.631)   -1.10 (0.342)   -0.57 (0.316) | +3.45 (0.001) -> +3.25 (0.003), 6%
+Personal share    2026-05    98   +0.58 (0.590)   -0.67 (0.580)   -1.35 (0.038) | +4.15 (0.000) -> +4.08 (0.000), 2%
+
+====================================================================================================
+M2. WITHIN-TASK DELEGATION GAP (behaviour term, request categories) regressed on demographics; all categories and excluding Education & Learning
+  all    2026-04 N=72: lgni -0.72 (0.056) -> -0.36 (0.328); youth0-14 +0.68 (0.408) youth15-24 +0.23 (0.713) students -0.74 (0.005) | coursework share +0.51 (0.059), lgni then -0.51 (0.186)
+  all    2026-05 N=81: lgni -0.53 (0.388) -> -0.38 (0.407); youth0-14 +3.47 (0.010) youth15-24 -2.21 (0.027) students -0.87 (0.016) | coursework share +0.67 (0.031), lgni then -0.16 (0.774)
+  noedu  2026-04 N=72: lgni -0.59 (0.109) -> -0.26 (0.425); youth0-14 +0.65 (0.275) youth15-24 +0.18 (0.720) students -0.71 (0.001) | coursework share +0.38 (0.092), lgni then -0.44 (0.224)
+  noedu  2026-05 N=81: lgni -0.29 (0.568) -> -0.12 (0.755); youth0-14 +2.64 (0.005) youth15-24 -1.52 (0.027) students -0.84 (0.008) | coursework share +0.45 (0.073), lgni then -0.05 (0.921)
+
+====================================================================================================
+M3. IMPRINTING: does the Nov 2025 coursework share (student-centred early user base) predict delegation in 2026, holding current coursework share fixed?
+  2026-04 N=104: current coursework/SD +0.09 (0.859); Nov-2025 coursework/SD +0.83 (0.043); lgni +0.71 (0.171)
+        + Nov-2025 directive share: Nov coursework +0.24 (0.569) | within-task (non-education) delegation N=133: Nov coursework +0.50 (0.199), current +0.04 (0.894)
+  2026-05 N=104: current coursework/SD -0.15 (0.694); Nov-2025 coursework/SD +1.16 (0.004); lgni +0.42 (0.462)
+        + Nov-2025 directive share: Nov coursework +0.22 (0.545) | within-task (non-education) delegation N=141: Nov coursework +0.65 (0.088), current -0.02 (0.945)
+
+====================================================================================================
+M4. MODERATION: does the youth (0-14) effect on delegation, and the income gradient, depend on English proficiency, digital readiness, learning outcomes or student share?
+  2025-11 English proficiency (EF EPI)     N= 81: youth +0.89 (0.205); moderator -1.04 (0.013); youth x mod +0.47 (0.275) | lgni x mod -0.62 (0.025)
+  2025-11 Digital/AI readiness (IMF AIPI)  N= 91: youth +0.60 (0.365); moderator -1.18 (0.153); youth x mod +0.17 (0.649) | lgni x mod -0.41 (0.316)
+  2025-11 Learning outcomes (HLO)          N= 91: youth +0.40 (0.527); moderator -1.21 (0.056); youth x mod -0.25 (0.447) | lgni x mod -0.15 (0.665)
+  2025-11 Tertiary students                N= 91: youth +0.43 (0.539); moderator -0.49 (0.261); youth x mod +0.02 (0.959) | lgni x mod -0.40 (0.328)
+  2026-02 English proficiency (EF EPI)     N= 81: youth +0.79 (0.177); moderator -1.17 (0.009); youth x mod +0.50 (0.081) | lgni x mod -0.60 (0.022)
+  2026-02 Digital/AI readiness (IMF AIPI)  N= 91: youth +0.58 (0.321); moderator -0.83 (0.359); youth x mod +0.08 (0.796) | lgni x mod -0.02 (0.947)
+  2026-02 Learning outcomes (HLO)          N= 91: youth +0.34 (0.536); moderator -0.90 (0.070); youth x mod -0.36 (0.238) | lgni x mod +0.18 (0.546)
+  2026-02 Tertiary students                N= 91: youth +0.07 (0.917); moderator -1.28 (0.004); youth x mod -0.39 (0.295) | lgni x mod +0.08 (0.823)
+  2026-04 English proficiency (EF EPI)     N= 82: youth +2.14 (0.000); moderator -1.01 (0.006); youth x mod +0.79 (0.002) | lgni x mod -0.62 (0.005)
+  2026-04 Digital/AI readiness (IMF AIPI)  N= 92: youth +1.54 (0.021); moderator -0.53 (0.483); youth x mod +0.20 (0.472) | lgni x mod -0.35 (0.239)
+  2026-04 Learning outcomes (HLO)          N= 92: youth +1.74 (0.004); moderator +0.37 (0.415); youth x mod +0.50 (0.095) | lgni x mod -0.53 (0.064)
+  2026-04 Tertiary students                N= 92: youth +1.66 (0.012); moderator -0.50 (0.214); youth x mod +0.34 (0.345) | lgni x mod -0.57 (0.075)
+  2026-05 English proficiency (EF EPI)     N= 83: youth +2.26 (0.006); moderator -0.79 (0.058); youth x mod +0.69 (0.063) | lgni x mod -0.64 (0.035)
+  2026-05 Digital/AI readiness (IMF AIPI)  N= 98: youth +1.51 (0.050); moderator -1.54 (0.054); youth x mod +0.06 (0.864) | lgni x mod -0.11 (0.729)
+  2026-05 Learning outcomes (HLO)          N= 98: youth +1.75 (0.021); moderator -0.09 (0.859); youth x mod +0.25 (0.450) | lgni x mod -0.35 (0.260)
+  2026-05 Tertiary students                N= 98: youth +1.75 (0.023); moderator -0.77 (0.055); youth x mod +0.40 (0.264) | lgni x mod -0.51 (0.069)
+
+====================================================================================================
+M5. GELBACH BY BLOCK: share of the income gradient explained by demography, skills & language, digital readiness, institutions, culture
+  [A] Directive share  2025-11 N= 79: lgni -1.15 (0.031) -> -0.21 (0.826); shares Demography +6%, Skills & language +32%, Digital readiness -19%, Institutions +64% | youth +1.09, youth1524 -0.83, students -0.32, hlo -1.22, epi -0.71, aipi +0.49, gov -1.21
+  [A] Directive share  2026-02 N= 79: lgni -0.52 (0.447) -> -0.19 (0.786); shares Demography +37%, Skills & language +60%, Digital readiness +29%, Institutions -61% | youth -0.15, youth1524 +0.27, students -1.12*, hlo -1.21*, epi -0.83, aipi -0.36, gov +0.55
+  [A] Directive share  2026-04 N= 80: lgni -0.07 (0.895) -> +0.56 (0.337); shares Demography +339%, Skills & language -55%, Digital readiness -151%, Institutions +765% | youth +2.12, youth1524 -1.00, students -0.45, hlo +0.07, epi -0.46, aipi +0.29, gov -1.01
+  [A] Directive share  2026-05 N= 81: lgni -0.38 (0.568) -> +0.38 (0.565); shares Demography +35%, Skills & language +14%, Digital readiness -15%, Institutions +166% | youth +3.25*, youth1524 -2.23*, students -0.63, hlo -0.21, epi -0.15, aipi +0.14, gov -1.17
+  [A] Coursework share 2025-11 N= 79: lgni -4.07 (0.003) -> -0.59 (0.753); shares Demography +36%, Skills & language +18%, Digital readiness +44%, Institutions -13% | youth +1.18, youth1524 +2.94, students +0.34, hlo -2.31, epi -1.87, aipi -3.96, gov +0.84
+  [A] Coursework share 2026-02 N= 79: lgni -4.00 (0.003) -> -1.20 (0.573); shares Demography +53%, Skills & language +8%, Digital readiness +14%, Institutions -5% | youth +0.02, youth1524 +5.28, students -0.55, hlo -1.33, epi -2.44, aipi -1.32, gov +0.33
+  [A] Coursework share 2026-04 N= 80: lgni -3.84 (0.007) -> -1.99 (0.300); shares Demography +31%, Skills & language +7%, Digital readiness +29%, Institutions -19% | youth +3.67, youth1524 +0.72, students +0.77, hlo -1.11, epi -0.06, aipi -3.07, gov +1.40
+  [A] Coursework share 2026-05 N= 81: lgni -5.26 (0.001) -> -2.60 (0.239); shares Demography +31%, Skills & language +3%, Digital readiness +34%, Institutions -17% | youth +3.57, youth1524 +2.03, students +0.63, hlo -0.61, epi +0.49, aipi -4.55, gov +1.67
+  [A] Personal share   2025-11 N= 79: lgni +5.25 (0.000) -> +6.34 (0.001); shares Demography -6%, Skills & language +7%, Digital readiness -16%, Institutions -5% | youth +2.21, youth1524 -1.16, students -0.64, hlo +1.15, epi +0.92, aipi -1.83, gov -0.47
+  [A] Personal share   2026-02 N= 79: lgni +5.52 (0.000) -> +6.26 (0.003); shares Demography +7%, Skills & language +3%, Digital readiness -29%, Institutions +5% | youth +3.36*, youth1524 -3.47, students +0.69, hlo +0.69, epi +1.27, aipi -3.85, gov +0.50
+  [A] Personal share   2026-04 N= 80: lgni +3.94 (0.000) -> +4.38 (0.002); shares Demography +4%, Skills & language +1%, Digital readiness -8%, Institutions -7% | youth +0.60, youth1524 -0.94, students -0.80, hlo +0.17, epi +0.36, aipi -0.91, gov -0.53
+  [A] Personal share   2026-05 N= 81: lgni +4.45 (0.000) -> +4.43 (0.003); shares Demography +4%, Skills & language -1%, Digital readiness +7%, Institutions -10% | youth +1.14, youth1524 -1.46, students -1.03, hlo -0.23, epi -0.47, aipi +0.78, gov -0.80
+  [B] Directive share  2025-11 N= 50: lgni -2.55 (0.002) -> -1.91 (0.132); shares Demography -0%, Skills & language +40%, Digital readiness -16%, Institutions -1%, Culture (Hofstede) +2% | youth +3.72, youth1524 -2.29, students +0.54, hlo -2.52*, epi -2.32*, aipi +0.63, gov +0.03, pdi +0.07, idv +0.03, uai +0.20
+  [B] Directive share  2026-02 N= 50: lgni -1.45 (0.061) -> -0.55 (0.446); shares Demography -7%, Skills & language +18%, Digital readiness +21%, Institutions -0%, Culture (Hofstede) +31% | youth +0.73, youth1524 +1.16, students -0.20, hlo -0.76, epi -2.36*, aipi -0.50, gov +0.00, pdi -0.05, idv -0.78, uai +0.03
+  [B] Directive share  2026-04 N= 50: lgni -0.80 (0.188) -> -1.44 (0.038); shares Demography -25%, Skills & language -38%, Digital readiness -60%, Institutions +52%, Culture (Hofstede) -9% | youth +1.71, youth1524 +0.13, students -0.26, hlo +0.58, epi -1.35*, aipi +0.81, gov -0.73, pdi -0.00, idv +0.02, uai -0.23
+  [B] Directive share  2026-05 N= 50: lgni -1.12 (0.099) -> -1.50 (0.084); shares Demography -26%, Skills & language -11%, Digital readiness -45%, Institutions +42%, Culture (Hofstede) +6% | youth +3.90*, youth1524 -1.38, students +0.04, hlo +0.27, epi -1.58*, aipi +0.84, gov -0.80, pdi -0.13, idv -0.37, uai -0.19
+  [B] Coursework share 2025-11 N= 50: lgni -6.23 (0.064) -> -2.49 (0.458); shares Demography +6%, Skills & language +16%, Digital readiness +72%, Institutions -43%, Culture (Hofstede) +9% | youth +6.78, youth1524 +5.78, students +1.46, hlo -1.42, epi -4.32, aipi -6.83, gov +3.62, pdi -0.51, idv -1.89, uai -1.30
+  [B] Coursework share 2026-02 N= 50: lgni -0.12 (0.951) -> +0.92 (0.760); shares Demography -230%, Skills & language +69%, Digital readiness +316%, Institutions -984%, Culture (Hofstede) +1726% | youth -5.96, youth1524 +13.37*, students +0.53, hlo -0.02, epi -5.06*, aipi -0.62, gov +1.56, pdi +0.60, idv -3.13, uai -0.92
+  [B] Coursework share 2026-04 N= 50: lgni -2.03 (0.411) -> -1.00 (0.724); shares Demography -40%, Skills & language -8%, Digital readiness +178%, Institutions -101%, Culture (Hofstede) +21% | youth +5.74, youth1524 +3.89, students +1.77, hlo -0.03, epi -2.22, aipi -6.10, gov +3.58, pdi -0.65, idv -2.42, uai -1.77
+  [B] Coursework share 2026-05 N= 50: lgni -3.73 (0.158) -> -1.35 (0.686); shares Demography -18%, Skills & language -20%, Digital readiness +151%, Institutions -56%, Culture (Hofstede) +7% | youth +7.41, youth1524 +5.83, students +1.83, hlo +2.06, epi -2.86, aipi -9.27*, gov +3.54, pdi -0.37, idv -1.78, uai -2.05
+  [B] Personal share   2025-11 N= 50: lgni +7.22 (0.000) -> +6.07 (0.000); shares Demography +0%, Skills & language +4%, Digital readiness +9%, Institutions -4%, Culture (Hofstede) +6% | youth -0.89, youth1524 -3.46, students -1.11, hlo +0.28, epi +1.68, aipi +0.98, gov -0.34, pdi +0.45, idv +1.41, uai +0.81
+  [B] Personal share   2026-02 N= 50: lgni +5.38 (0.000) -> +2.85 (0.118); shares Demography -5%, Skills & language -2%, Digital readiness +9%, Institutions +19%, Culture (Hofstede) +26% | youth +2.95, youth1524 -7.20*, students -0.87, hlo -0.56, epi +3.60*, aipi +0.84, gov +1.38, pdi -0.68, idv +2.13*, uai +1.06
+  [B] Personal share   2026-04 N= 50: lgni +4.33 (0.002) -> +2.40 (0.175); shares Demography -4%, Skills & language -15%, Digital readiness +48%, Institutions +1%, Culture (Hofstede) +16% | youth -0.71, youth1524 -2.52, students -1.49, hlo -1.75, epi +0.91, aipi +3.49, gov +0.05, pdi +0.10, idv +2.33*, uai +2.12*
+  [B] Personal share   2026-05 N= 50: lgni +5.37 (0.001) -> +2.42 (0.233); shares Demography -2%, Skills & language -11%, Digital readiness +52%, Institutions +7%, Culture (Hofstede) +10% | youth -1.52, youth1524 -2.68, students -1.52, hlo -1.74, epi +1.25, aipi +4.60*, gov +0.63, pdi +0.50, idv +2.37, uai +1.95*
+
+====================================================================================================
+M6. WITHIN vs ACROSS: do places with a more student-centred user base (higher coursework share) delegate more? Across countries vs. across regions of a country (Apr/May 2026)
