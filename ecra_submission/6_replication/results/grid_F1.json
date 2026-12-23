@@ -1,0 +1,184 @@
+{
+  "mu_grid": [
+    0.0,
+    40.0,
+    8001
+  ],
+  "R": [
+    0.1,
+    0.3,
+    0.5,
+    0.7,
+    0.8
+  ],
+  "distributions": [
+    {
+      "distribution": "Uniform [0,40]",
+      "points": {
+        "total": 2700,
+        "valid": 1463,
+        "excluded": {
+          "owner_corner_zero": 792,
+          "owner_nonconcave": 60,
+          "planner_corner_zero": 282,
+          "planner_nonconcave": 103
+        },
+        "over_release": 489,
+        "over_release_share": 0.3342447026657553,
+        "ties": 6,
+        "criterion_agrees": 1463
+      },
+      "intervals": {
+        "total": 2160,
+        "valid": 1157,
+        "positive": 1157,
+        "zero": 0,
+        "negative": 0,
+        "excluded_one_endpoint_invalid": 57,
+        "excluded_both_endpoints_invalid": 946,
+        "zero_with_degenerate_support": 0,
+        "min_positive_slope": 0.002846369158202994
+      }
+    },
+    {
+      "distribution": "Exponential",
+      "points": {
+        "total": 2700,
+        "valid": 1300,
+        "excluded": {
+          "owner_corner_zero": 667,
+          "owner_nonconcave": 260,
+          "planner_nonconcave": 282,
+          "planner_corner_zero": 191
+        },
+        "over_release": 387,
+        "over_release_share": 0.2976923076923077,
+        "ties": 0,
+        "criterion_agrees": 1300
+      },
+      "intervals": {
+        "total": 2160,
+        "valid": 1000,
+        "positive": 1000,
+        "zero": 0,
+        "negative": 0,
+        "excluded_one_endpoint_invalid": 151,
+        "excluded_both_endpoints_invalid": 1009,
+        "zero_with_degenerate_support": 0,
+        "min_positive_slope": 0.005702844145649284
+      }
+    },
+    {
+      "distribution": "Gamma, shape 3",
+      "points": {
+        "total": 2700,
+        "valid": 1221,
+        "excluded": {
+          "owner_corner_zero": 827,
+          "owner_nonconcave": 144,
+          "planner_corner_zero": 337,
+          "planner_nonconcave": 171
+        },
+        "over_release": 336,
+        "over_release_share": 0.2751842751842752,
+        "ties": 0,
+        "criterion_agrees": 1221
+      },
+      "intervals": {
+        "total": 2160,
+        "valid": 960,
+        "positive": 960,
+        "zero": 0,
+        "negative": 0,
+        "excluded_one_endpoint_invalid": 39,
+        "excluded_both_endpoints_invalid": 1161,
+        "zero_with_degenerate_support": 0,
+        "min_positive_slope": 2.3657334533855327e-05
+      }
+    },
+    {
+      "distribution": "Lognormal, s = 0.5",
+      "points": {
+        "total": 2700,
+        "valid": 1095,
+        "excluded": {
+          "owner_corner_zero": 755,
+          "owner_nonconcave": 269,
+          "planner_nonconcave": 299,
+          "planner_corner_zero": 282
+        },
+        "over_release": 321,
+        "over_release_share": 0.29315068493150687,
+        "ties": 7,
+        "criterion_agrees": 1095
+      },
+      "intervals": {
+        "total": 2160,
+        "valid": 837,
+        "positive": 800,
+        "zero": 37,
+        "negative": 0,
+        "excluded_one_endpoint_invalid": 123,
+        "excluded_both_endpoints_invalid": 1200,
+        "zero_with_degenerate_support": 37,
+        "min_positive_slope": 1.0253650639668876e-06
+      }
+    },
+    {
+      "distribution": "Lognormal, s = 1.0",
+      "points": {
+        "total": 2700,
+        "valid": 1098,
+        "excluded": {
+          "owner_corner_zero": 744,
+          "owner_nonconcave": 280,
+          "planner_nonconcave": 321,
+          "planner_corner_zero": 257
+        },
+        "over_release": 252,
+        "over_release_share": 0.22950819672131148,
+        "ties": 0,
+        "criterion_agrees": 1098
+      },
+      "intervals": {
+        "total": 2160,
+        "valid": 837,
+        "positive": 837,
+        "zero": 0,
+        "negative": 0,
+        "excluded_one_endpoint_invalid": 126,
+        "excluded_both_endpoints_invalid": 1197,
+        "zero_with_degenerate_support": 0,
+        "min_positive_slope": 0.00026868560318457635
+      }
+    },
+    {
+      "distribution": "Pareto, tail index 2.5",
+      "points": {
+        "total": 2700,
+        "valid": 456,
+        "excluded": {
+          "owner_nonconcave": 1354,
+          "owner_corner_zero": 296,
+          "planner_nonconcave": 543,
+          "planner_corner_zero": 51
+        },
+        "over_release": 141,
+        "over_release_share": 0.3092105263157895,
+        "ties": 27,
+        "criterion_agrees": 456
+      },
+      "intervals": {
+        "total": 2160,
+        "valid": 321,
+        "positive": 5,
+        "zero": 316,
+        "negative": 0,
+        "excluded_one_endpoint_invalid": 135,
+        "excluded_both_endpoints_invalid": 1704,
+        "zero_with_degenerate_support": 316,
+        "min_positive_slope": 1.9709017740659567
+      }
+    }
+  ]
+}
