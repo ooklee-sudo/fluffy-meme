@@ -1,16 +1,16 @@
-"""Numerical analysis for "A Real Options Model of LLM Adapter Maintenance" (Section 6).
+"""Customer model of Section 4: threshold, expected cost and cost bound.
 
-Implements Propositions 1-4:
-  - beta: root > 1 of Q(beta) = 0.5 sigma^2 beta (beta - 1) + g beta - (rho + mu)      (eq. 2)
-  - k(R) = (1 - R) / (rho + mu - g)                                                   (eq. 1)
-  - v*(R) = beta / (beta - 1) * C_N / k(R)                                             (eq. 3)
+Implements:
+  - beta: root > 1 of Q(beta) = 0.5 sigma^2 beta (beta - 1) + g beta - (rho + mu)      (eq. 1)
+  - k(R) = (1 - R) / (rho + mu - g)
+  - v*(R) = beta / (beta - 1) * C_N / k(R)                                             (eq. 2)
   - F(v) = (k v* - C_N) (v / v*)^beta for v < v*
-  - W_j(v) = C_j + k_j v - F_j(v) for v < v*_j, else C_j + C_N                          (Prop. 4)
-  - Gamma(R_A, R_C) = sup_v [min{W_C(v), C_N} - (k_A v - F_A(v))]                      (eq. 6)
+  - W_j(v) = C_j + k_j v - F_j(v) for v < v*_j, else C_j + C_N                          (Section 4)
+  - Gamma(R_A, R_C) = sup_v [min{W_C(v), C_N} - (k_A v - F_A(v))]                      (eq. A.1)
 
 Usage:
-  python real_options.py                      # paper tables (Sections 6.2, 6.3)
-  python real_options.py --mc                 # + Monte Carlo check of Proposition 1
+  python real_options.py                      # paper tables (example tables)
+  python real_options.py --mc                 # + Monte Carlo check of the option value
   python real_options.py --recovery results/act_llama.json   # use measured R_C, R_A, C_A
 """
 import argparse
@@ -126,7 +126,7 @@ def mc_check(R: float, p: Params, v0: float, n: int = 200_000, dt: float = 1 / 3
 
 
 def table_62(recov, p: Params):
-    print("\n== Section 6.2: expected cost by policy ==")
+    print("\n== expected cost by policy ==")
     print(f"beta = {beta(p):.2f}, beta/(beta-1) = {beta(p) / (beta(p) - 1):.2f}")
     w = max(6, *(len(n) for n in recov))
     hdr = f"{'drift':>{w}} {'R_C':>6} {'R_A':>6} {'v*_C':>8} {'v*_A':>8} {'copy opt':>12} {'ACT opt':>20} {'retrain opt':>12} {'Gamma':>6}"
@@ -145,7 +145,7 @@ def table_62(recov, p: Params):
 
 
 def table_63(R_C, R_A, p: Params, label="0.8"):
-    print(f"\n== Section 6.3: effect of upgrade frequency (drift {label}) ==")
+    print(f"\n== effect of upgrade frequency (drift {label}) ==")
     print(f"{'mu':>5} {'months':>7} {'v*_C':>8} {'v*_A':>8}")
     for mu in (0.5, 1, 2, 4):
         q = replace(p, mu=mu)
@@ -182,13 +182,13 @@ def main():
     for f in ("rho", "mu", "g", "sigma", "C_N", "C_A"):
         ap.add_argument(f"--{f}", type=float, default=getattr(Params, f))
     ap.add_argument("--recovery", help="JSON from act_toy.py / act_llama.py with R_C, R_A (and optional C_A_over_C_N)")
-    ap.add_argument("--mc", action="store_true", help="Monte Carlo check of Proposition 1")
+    ap.add_argument("--mc", action="store_true", help="Monte Carlo check of the option value")
     ap.add_argument("--plot", default="results/policy_costs.png")
     ap.add_argument("--out", default="results/real_options.json")
     a = ap.parse_args()
     p = Params(a.rho, a.mu, a.g, a.sigma, a.C_N, a.C_A)
 
-    recov = {"0.8": (0.489319, 0.691576), "0.3": (0.955040, 0.974928)}  # Section 5.2 toy values (act_toy.py)
+    recov = {"0.8": (0.489319, 0.691576), "0.3": (0.955040, 0.974928)}  # example values
     if a.recovery:
         d = json.load(open(a.recovery))
         clip = lambda R: min(R, 0.999)  # measured R can reach or exceed 1 (noise); the model needs R < 1
@@ -205,7 +205,7 @@ def main():
     table_63(R_C, R_A, p, label)
 
     if a.mc:
-        print("\n== Monte Carlo check of Proposition 1 (copy, drift 0.8) ==")
+        print("\n== Monte Carlo check of the option value (copy, drift 0.8) ==")
         for v0 in (0.5, 2.0, 4.0):
             m, se = mc_check(R_C, p, v0)
             print(f"v0={v0}: MC={m:.4f} +- {se:.4f}   closed form W={float(W(v0, R_C, 0.0, p)):.4f}")

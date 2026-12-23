@@ -1,4 +1,4 @@
-"""Repeat the Section 3.3 / Appendix B model-pair experiment over several seeds.
+"""Repeat the Section 3.3 / Appendix C model-pair experiment over several seeds.
 
 Each seed resamples the training and calibration rows and the training order (eval rows are fixed),
 so the spread of (R_C, R_A, C_A/C_N) across seeds is the sampling noise of the measurement.

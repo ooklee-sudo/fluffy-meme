@@ -2,7 +2,7 @@
 
   python analysis_all.py        # writes results/all_tasks_summary.json and prints the markdown table
 
-Cost reference: the CPU compute-only ratio C_A/C_N of the pair (Table C.1) for the 160M-0.5B pairs; 0.36 (the
+Cost reference: the CPU compute-only ratio C_A/C_N of the pair (single CPU runs) for the 160M-0.5B pairs; 0.36 (the
 Pythia-160M +70k value) for the 1.4B-3B pairs, whose CPU cost was not measured. The same ratio is used for every task.
 """
 import json

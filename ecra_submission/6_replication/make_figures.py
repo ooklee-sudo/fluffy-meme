@@ -1,4 +1,4 @@
-"""Regenerate Figures 2, 3 and 4 of the revised manuscript (model-based figures).
+"""Regenerate Figures 2 to 5 (model-based figures).
 
 Fig. 2: change in firm surplus when R rises from 0.5 to 0.7 (monopoly best response).
 Fig. 3: equilibrium intensity vs R, monopoly and symmetric duopoly (H = 10).

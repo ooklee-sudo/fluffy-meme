@@ -1,7 +1,7 @@
-"""Run the Section 7.1 model-pair experiment on several open (non-gated) model pairs, then feed the
+"""Run the Section 3.3 model-pair experiment on several open (non-gated) model pairs, then feed the
 measured recovery rates and costs into the economic model.
 
-Every pair shares a tokenizer (Appendix A.1, scenario S1):
+Every pair shares a tokenizer:
   - Pythia-160M checkpoints: step N -> step 143000 (upgrades of increasing size = a drift series)
   - SmolLM2-360M  Base -> Instruct
   - Qwen2.5-0.5B  Base -> Instruct

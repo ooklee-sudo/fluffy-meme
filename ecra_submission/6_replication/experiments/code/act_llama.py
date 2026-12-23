@@ -1,10 +1,10 @@
-"""Model-pair experiment for Section 7.1: recovery rates and costs of copy vs. ACT on real LLMs.
+"""Model-pair experiment for Section 3.3 and Appendix C: recovery rates and costs of copy vs. ACT on real LLMs.
 
 Pipeline (one source -> target pair sharing a tokenizer, e.g. Llama 3.2 1B Base -> Instruct):
   1. Train a LoRA adapter on the source model            (source adapter)
   2. Retrain the same adapter on the target model        (upper bound, timed -> C_N)
   3. Naive copy: load the source adapter into the target (R_C)
-  4. ACT (Appendix A): closed-form correction of A per module from unlabeled calibration
+  4. ACT (the calibration method): closed-form correction of A per module from unlabeled calibration
      prompts, alpha chosen per layer on an 80/20 split, layers corrected sequentially
      from the input side (timed -> C_A)                  (R_A)
   5. Recovery R = (L_none - L_method) / (L_none - L_retrain) on held-out response NLL
@@ -379,7 +379,7 @@ def main():
         tok_t = AutoTokenizer.from_pretrained(args.target, revision=args.target_revision)
         vs, vt = tok.get_vocab(), tok_t.get_vocab()
         if any(vt.get(k) != i for k, i in vs.items()):
-            raise SystemExit("source and target tokenizers differ: ACT needs a shared tokenizer (Appendix A.1)")
+            raise SystemExit("source and target tokenizers differ: ACT needs a shared tokenizer")
         tok.pad_token = tok.pad_token or tok.eos_token
         pad_id = tok.pad_token_id
         src = load_model(args.source, args.source_revision, device, dtype)

@@ -1,6 +1,6 @@
 """Section 7.7 check: open weights, where a firm may ignore a release (burden min{m, b mu}).
 
-Baseline of Table 5 (uniform U[0,40], rho=0.10, C_N=1, psi=6, c=2, theta=0.5), b in {4,7,10}.
+Baseline of Table 4 (uniform U[0,40], rho=0.10, C_N=1, psi=6, c=2, theta=0.5), b in {4,7,10}.
 Prints owner (theta=0.5) and planner (theta=1) intensities by R.
 """
 import numpy as np

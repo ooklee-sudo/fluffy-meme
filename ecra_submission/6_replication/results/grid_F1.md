@@ -1,4 +1,4 @@
-# Table F.1 (rebuilt): every cell accounted for
+# Tables D.1 and D.2: every point and interval accounted for
 
 Intensity grid: mu in [0, 40.0] with 8001 points. R grid: [0.1, 0.3, 0.5, 0.7, 0.8].
 

@@ -1,6 +1,6 @@
-"""Monopoly owner on the Appendix F parameter grid, with every cell accounted for.
+"""Monopoly provider on the Appendix D parameter grid, with every cell accounted for.
 
-Reconstruction of the Section 5 / Section 7.6 / Appendix F analysis from the formulas in the
+Section 5, Section 7.6 and Appendix D analysis, computed from the formulas in the
 manuscript (static limit sigma = g = 0):
 
   v_hat(mu)   = C_N (rho + mu) / (1 - R)                  retrain iff v >= v_hat
@@ -11,7 +11,7 @@ manuscript (static limit sigma = g = 0):
 
 Two units of analysis, reported separately so that the counts add up:
 
-  * points    (rho, b, psi, c, theta, R): 3*5*4*3*3*5 = 2,700 per distribution (the paper's 'cells').
+  * points    (rho, b, psi, c, theta, R): 3*5*4*3*3*5 = 2,700 per distribution.
                 Used for the over-release criterion of Proposition 3(b).
   * intervals (rho, b, psi, c, theta, [R_k, R_k+1]): 3*5*4*3*3*4 = 2,160 per distribution.
                 Used for the slope d mu_V / dR of Proposition 4(a). An interval is valid
@@ -20,8 +20,8 @@ Two units of analysis, reported separately so that the counts add up:
 A point is valid iff owner and planner objectives are concave on the whole intensity grid and
 both maximizers are interior. Every point and interval is classified; nothing is dropped.
 
-Usage:  python revision/grid_monopoly.py            # writes revision/results/
-        python revision/grid_monopoly.py --check    # only reproduce Table 5
+Usage:  python grid_monopoly.py            # writes results/
+        python grid_monopoly.py --check    # only reproduce Table 4
 """
 import argparse
 import itertools
@@ -35,10 +35,10 @@ from scipy.optimize import minimize_scalar
 
 C_N = 1.0
 N_FIRMS = 1.0
-MU_MAX = 40.0                      # upper end of the intensity grid (closest match to the paper's valid counts)
+MU_MAX = 40.0                      # upper end of the intensity grid
 MU_GRID = np.linspace(0.0, MU_MAX, 8001)
 CONCAVITY_TOL = 1e-9               # allowed positive second difference (rounding)
-ZERO_SLOPE = 1e-6                  # |d mu / dR| below this counts as zero (Appendix F)
+ZERO_SLOPE = 1e-6                  # |d mu / dR| below this counts as zero (Appendix D)
 TIE_TOL = 1e-6                     # |mu_V - mu_P| below this is an exact tie
 
 GRID = dict(rho=[0.05, 0.10, 0.20], b=[2, 4, 7, 10, 14], psi=[0, 3, 6, 9],
@@ -219,7 +219,7 @@ def run(R_values, out_dir):
 
 
 def write_markdown(rep, path):
-    L = ["# Table F.1 (rebuilt): every cell accounted for", "",
+    L = ["# Tables D.1 and D.2: every point and interval accounted for", "",
          f"Intensity grid: mu in [0, {rep['mu_grid'][1]}] with {rep['mu_grid'][2]} points. "
          f"R grid: {rep['R']}.", "",
          "## Panel A. Points (Proposition 3(b))", "",
@@ -246,7 +246,7 @@ def write_markdown(rep, path):
 
 
 def check_table5():
-    """Table 5 of the manuscript: rho=0.10, C_N=1, U[0,40], b=7, psi=6, c=2, theta=0.5."""
+    """Table 4 of the manuscript: rho=0.10, C_N=1, U[0,40], b=7, psi=6, c=2, theta=0.5."""
     d = make_dists()[0]
     paper = {0.3: (2.48, 1.84), 0.5: (2.58, 2.02), 0.7: (2.86, 2.61), 0.8: (3.30, 4.08)}
     ok = True
@@ -268,6 +268,6 @@ if __name__ == "__main__":
     ap.add_argument("--out", default=os.path.join(os.path.dirname(__file__), "results"))
     a = ap.parse_args()
     if not check_table5():
-        raise SystemExit("Table 5 not reproduced")
+        raise SystemExit("Table 4 not reproduced")
     if not a.check:
         run(GRID["R"], a.out)

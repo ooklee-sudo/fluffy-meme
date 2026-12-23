@@ -1,4 +1,4 @@
-"""Table 4: firm policy regions at family-specific mu (R_copy = 0.57, R_transfer = 0.78, C_A = 0.05 C_N).
+"""Table 3: firm policy regions at family-specific mu (R_copy = 0.57, R_transfer = 0.78, C_A = 0.05 C_N).
 
   python code/policy_regions.py
 """
