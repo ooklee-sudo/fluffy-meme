@@ -16,6 +16,8 @@ Python 3 with numpy, scipy and matplotlib.
 | `experiments/code/analysis_all.py` | Table C.1 with the bound (run as `python code/analysis_all.py` inside `experiments/`) |
 | `experiments/run_model_experiments.sh` | Repeats the model-pair experiments (GPU and internet needed; `requirements.txt` lists the packages) |
 
+The folder `csv/` holds the same data as spreadsheets: per-seed results, Table C.1, release dates, Tables D.1 and D.2, and Table F.1.
+
 Notes
 
 - `experiments/results/` holds one JSON file per pair, task, and seed (111 files). One seed is dropped by the rule in Appendix C.
