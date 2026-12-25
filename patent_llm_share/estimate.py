@@ -110,12 +110,13 @@ class Data:
         self.s_names, self.s_cols = names, len(cols)
         self.ds, self.ms = (pd.Categorical(x.stratum, names).codes.astype(int) for x in (d, m))
 
-        # Floors: pre-ChatGPT documents of the same type family, location and CPC section.
+        # Floors: pre-ChatGPT documents of the same application type, location and CPC section.
         d["family"] = np.where(d.type.isin(C.ORIGINAL), "original", d.type)
-        d["floor"] = fallback(d, ["family"] + cols, d.base.to_numpy(), C.MIN_FLOOR, 1)
-        m["floor"] = "original|" + full
-        m.loc[~m.floor.isin(set(d.floor)), "floor"] = "original|" + m["loc"]
-        m.loc[~m.floor.isin(set(d.floor)), "floor"] = "original"
+        d["floor"] = fallback(d, ["family", "type"] + cols, d.base.to_numpy(), C.MIN_FLOOR, 1)
+        have = set(d.floor[d.base])                 # rewrites of originals take their source's floor
+        key = ("original|" + m.type + "|" + full).tolist()
+        m["floor"] = [next(k for k in (x, x.rsplit("|", 1)[0], "|".join(x.split("|")[:2]), "original") if k in have or k == "original")
+                      for x in key]
         self.fl_names = sorted(set(d.floor) | set(m.floor))
         self.df_, self.mf = (pd.Categorical(x.floor, self.fl_names).codes.astype(int) for x in (d, m))
 
