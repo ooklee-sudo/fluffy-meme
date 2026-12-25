@@ -51,9 +51,13 @@ GENERATORS = {
     "openai/gpt-4.1-mini": {"era": "2025"},               # leaves OpenRouter 2027-01-14
     "openai/gpt-4.1": {"era": "2025"},
     "deepseek/deepseek-chat-v3-0324": {"era": "2025"},
-    "meta-llama/llama-4-maverick": {"era": "2026"},
+    "meta-llama/llama-4-maverick": {"era": "2025"},
     "qwen/qwen3.8-flash": {"era": "2026", "extra": {"reasoning": {"enabled": False}}},
     "deepseek/deepseek-v4.1-flash-1017": {"era": "2026", "extra": {"reasoning": {"enabled": False}}},
     "google/gemini-3.8-flash": {"era": "2026", "extra": {"reasoning": {"effort": "low"}}},
 }
+# The main machine model uses only generators that existed when the studied texts were written.
+# Later ones enter as robustness checks: some write so much like patent attorneys that including
+# them lowers the average response of the detector and so raises the estimated share.
+MAIN_ERAS = ("2023", "2024", "2025")
 HELPER = "openai/gpt-4o-mini-2024-07-18"   # writes the summaries and the invention disclosures

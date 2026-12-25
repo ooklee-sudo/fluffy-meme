@@ -23,7 +23,13 @@ _D = None
 
 def load(apps, manifest):
     r = pd.DataFrame([x for x in generate.read(manifest) if not x["mode"].startswith("prep_") and x.get("finish") != "error"])
+    r["era"] = [C.GENERATORS.get(m, {}).get("era", e) for m, e in zip(r.model, r.era)]
     return pd.read_pickle(apps), r.drop_duplicates(["source", "model", "mode"], keep="last")
+
+
+def main_eras(rew):
+    """Eras of the main machine model; all of them if none matches (synthetic data)."""
+    return [e for e in sorted(rew.era.unique()) if e in C.MAIN_ERAS] or None
 
 
 def quantities(S, full=True):
@@ -110,6 +116,7 @@ def specs(D):
     s = {"vocabulary 300 (mostly function words)": dict(vocab=300), "vocabulary 150": dict(vocab=150),
          "second random passage": dict(passage="b"), "strata by location only": dict(cpc_strata=False),
          "topic words kept": dict(topic_ratio=None)}
+    s["generators of all eras"] = dict(eras=eras)
     s |= {f"generators of {e} only": dict(eras=[e]) for e in eras}
     s |= {f"without baseline week {w}": dict(drop_week=w) for w in weeks}
     return s
@@ -128,7 +135,7 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     apps, rew = load(a.apps, a.manifest)
 
-    D = E.Data(apps, rew)
+    D = E.Data(apps, rew, eras=main_eras(rew))
     S, r = bootstrap(D, a.reps, a.jobs)
     for t, g in r.groupby("table", sort=False):
         g.drop(columns="table").to_csv(out / f"{t}.csv", index=False)
@@ -143,12 +150,12 @@ def main():
 
     rows, det = [], []
     for name, kw in specs(D).items():
-        D2 = E.Data(apps, rew, **kw)
+        D2 = E.Data(apps, rew, **{"eras": main_eras(rew), **kw})
         S2, r2 = bootstrap(D2, a.robust_reps, a.jobs, full=False)
         t = E.sup_test(S2)
         rows.append(r2.assign(specification=name))
         rows.append(pd.DataFrame([dict(specification=name, table="break", row="p, slope increase above margin", column="p", estimate=t["p"])]))
-        if "eras" in kw:                    # does a detector built on one era see the others?
+        if "eras" in kw and len(kw["eras"]) == 1:                    # does a detector built on one era see the others?
             det += [dict(trained_on=kw["eras"][0], generator=g, response=S2.detection(g)) for g in D2.gen_names]
         print("done:", name, flush=True)
     if rows:
