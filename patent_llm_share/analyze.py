@@ -30,7 +30,8 @@ def quantities(S, full=True):
     """All point estimates for one set of weights, as {(table, row, column): value}."""
     D, d, o = S.D, S.D.d, {}
     post_main = (d.main & d.post).to_numpy()
-    periods = sorted(d.period[d.main].unique())
+    n = d.period[d.main].value_counts()                  # a few originals have decades-old dates
+    periods = sorted(n.index[n >= 200])
     last = periods[-1]
     late = (d.main & (d.period == last)).to_numpy()
     o["main", "all post-release", "share"] = S.mean(post_main)

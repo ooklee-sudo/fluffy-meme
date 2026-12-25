@@ -16,7 +16,9 @@ python generate.py run --max-usd 100
 python analyze.py --reps 500        # tables in data/results/
 ```
 
-Try a few passages per cell first (`--per-cell 5`): some models stop far short of the requested length.
+Try a few passages per cell first (`--per-cell 5`): some models stop far short of the
+requested length, and reasoning models can use up the token budget before they write anything
+(limit this with `extra` in `config.GENERATORS`).
 `generate.py run` spends nothing unless `--max-usd` is given. It can be stopped and restarted.
 Models no longer hosted (the 2023 ones) are read from any OpenAI-compatible server at
 `LOCAL` in `config.py`; use `--models` to run a subset. All analysis choices are in `config.py`.

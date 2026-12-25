@@ -40,6 +40,7 @@ POLISH_MODES = ("polish_light", "polish_medium", "polish_heavy")
 # points to any OpenAI-compatible server (e.g. vLLM) for models no longer hosted.
 OPENROUTER = "https://openrouter.ai/api/v1"
 LOCAL = "http://localhost:8000/v1"
+# `extra` limits reasoning in models that otherwise spend the whole token budget on it.
 GENERATORS = {
     "mistralai/Mistral-7B-Instruct-v0.1": {"era": "2023", "base_url": LOCAL},
     "meta-llama/Llama-2-13b-chat-hf": {"era": "2023", "base_url": LOCAL},
@@ -51,9 +52,9 @@ GENERATORS = {
     "openai/gpt-4.1": {"era": "2025"},
     "deepseek/deepseek-chat-v3-0324": {"era": "2025"},
     "meta-llama/llama-4-maverick": {"era": "2026"},
-    "qwen/qwen3.8-flash": {"era": "2026"},
-    "deepseek/deepseek-v4.1-flash-1017": {"era": "2026"},
-    "google/gemini-3.8-flash": {"era": "2026"},
+    "qwen/qwen3.8-flash": {"era": "2026", "extra": {"reasoning": {"enabled": False}}},
+    "deepseek/deepseek-v4.1-flash-1017": {"era": "2026", "extra": {"reasoning": {"enabled": False}}},
+    "google/gemini-3.8-flash": {"era": "2026", "extra": {"reasoning": {"effort": "low"}}},
     "openai/gpt-6.1-sol": {"era": "2026"},
     "anthropic/claude-opus-5.5": {"era": "2026"},
 }

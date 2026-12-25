@@ -89,7 +89,8 @@ def call(model, prompt):
     base = C.GENERATORS.get(model, {}).get("base_url", C.OPENROUTER)
     # On a machine without a key-injecting proxy, set OPENROUTER_API_KEY.
     head = {"Authorization": "Bearer " + os.environ.get("OPENROUTER_API_KEY", "none")} if base == C.OPENROUTER else {}
-    body = {"model": model, "messages": [{"role": "user", "content": prompt}], **SETTINGS}
+    body = {"model": model, "messages": [{"role": "user", "content": prompt}], **SETTINGS,
+            **C.GENERATORS.get(model, {}).get("extra", {})}
     for k in range(6):
         try:
             r = requests.post(base + "/chat/completions", json=body, headers=head, timeout=300)
@@ -166,7 +167,7 @@ def run(a):
         usd = u.get("cost") or u.get("prompt_tokens", 0) * p[0] + u.get("completion_tokens", 0) * p[1]
         row = dict(source=s["source"], model=m, mode=mode, era=C.GENERATORS.get(m, {}).get("era"), **r,
                    prompt=prompt, prompt_sha=hashlib.sha256(PROMPTS[name].encode()).hexdigest()[:12],
-                   settings=SETTINGS, usd=usd, overlap8=overlap(s["passage"], r["output"]),
+                   settings={**SETTINGS, **C.GENERATORS.get(m, {}).get("extra", {})}, usd=usd, overlap8=overlap(s["passage"], r["output"]),
                    time=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"))
         with lock:
             spent[0] += usd
