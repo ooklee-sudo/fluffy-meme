@@ -10,7 +10,7 @@ CHATGPT = "2022-11-30"
 # Text. Every scored passage, human or machine, is cut to exactly TOKENS words,
 # because the probability that a word occurs at all depends on passage length.
 SOURCE_WORDS = 1100
-TOKENS = 800
+TOKENS = 600           # some models stop well short of the requested length
 MIN_CHARS = 3000
 
 # Model

@@ -24,6 +24,11 @@ import requests
 import config as C
 import text as T
 
+# Human passages start at a random point of the description, so drafted ones must not all be openings.
+# Otherwise the detector learns "The present invention relates to", not how LLMs write.
+_MIDDLE = ("The part comes from the middle of the description: start directly with technical content, without a title, "
+           "headings, introduction, field or background statement, and end without a concluding summary. "
+           "Write continuous prose of at least 1500 words. Return only the text.")
 PROMPTS = {
     "summary": "Summarize the following passage of a patent specification in about 120 words. "
                "Name the components and how they work together. Return only the summary.\n\n{passage}",
@@ -33,16 +38,18 @@ PROMPTS = {
         "Title; Problem; Components (with reference numerals if given); How it works; Variants; Advantages. "
         "Write fragments, not full sentences, 250 to 350 words. Use plain engineering language, no patent phrasing, "
         "and do not copy any run of more than five words from the passage.\n\n{passage}",
-    "expansion": "Write a passage of about 1100 words for the detailed description of a U.S. patent application, "
-                 "based on this summary. Return only the passage.\n\n{summary}",
-    "drafting": "You are a patent attorney. Draft about 1100 words of the detailed description of a U.S. patent "
-                "application from the invention disclosure below. Return only the specification text.\n\n{disclosure}",
+    "expansion": "Write part of the detailed description of a U.S. patent application, based on this summary. "
+                 + _MIDDLE + "\n\n{summary}",
+    "drafting": "You are a patent attorney. From the invention disclosure below, draft part of the detailed "
+                "description of a U.S. patent application. " + _MIDDLE + "\n\n{disclosure}",
     "polish_light": "Correct grammar, spelling and punctuation in this patent specification passage. Change nothing "
                     "else. Return only the corrected passage.\n\n{passage}",
-    "polish_medium": "Improve the clarity and readability of this patent specification passage while keeping its "
-                     "content, order and length. Return only the improved passage.\n\n{passage}",
-    "polish_heavy": "Rewrite this patent specification passage in polished, professional patent language. Keep all "
-                    "technical content and about the same length. Return only the rewritten passage.\n\n{passage}",
+    "polish_medium": "Edit this patent specification passage sentence by sentence for clarity and readability. Keep "
+                     "every sentence's content, the order and the full length; do not summarize or omit anything. "
+                     "Return only the edited passage.\n\n{passage}",
+    "polish_heavy": "Rewrite every sentence of this patent specification passage in polished, professional patent "
+                    "language. Keep all technical content and at least the original length; do not summarize or omit "
+                    "anything. Return only the rewritten passage.\n\n{passage}",
 }
 MODES = C.DRAFT_MODES + C.POLISH_MODES
 SETTINGS = {"temperature": 0.7, "max_tokens": 6000}     # room for models that reason before answering
