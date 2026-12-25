@@ -43,7 +43,7 @@ LOCAL = "http://localhost:8000/v1"
 # `extra` limits reasoning in models that otherwise spend the whole token budget on it.
 GENERATORS = {
     "mistralai/Mistral-7B-Instruct-v0.1": {"era": "2023", "base_url": LOCAL},
-    "meta-llama/Llama-2-13b-chat-hf": {"era": "2023", "base_url": LOCAL},
+    "meta-llama/Llama-2-7b-chat-hf": {"era": "2023", "base_url": LOCAL},
     "openai/gpt-4o-2024-05-13": {"era": "2024"},          # leaves OpenRouter 2027-01-13
     "openai/gpt-4o-mini-2024-07-18": {"era": "2024"},
     "meta-llama/llama-3.1-70b-instruct": {"era": "2024"},
