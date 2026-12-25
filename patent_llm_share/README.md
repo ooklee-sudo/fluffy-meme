@@ -21,8 +21,10 @@ Try a few passages per cell first (`--per-cell 5`): some models stop far short o
 requested length, and reasoning models can use up the token budget before they write anything
 (limit this with `extra` in `config.GENERATORS`).
 `generate.py run` spends nothing unless `--max-usd` is given. It can be stopped and restarted.
-Models no longer hosted (the 2023 ones) are read from any OpenAI-compatible server at
-`LOCAL` in `config.py`; use `--models` to run a subset. All analysis choices are in `config.py`.
+The two 2023 models are no longer hosted. `local_2023/` writes their prompts, runs them with Ollama on a
+Windows PC with an 8 GB GPU (`run.cmd`; it can be stopped and restarted) and merges the drafts into the
+manifest. Any OpenAI-compatible server at `LOCAL` in `config.py` works too. Use `generate.py --models` to
+run a subset. All analysis choices are in `config.py`.
 
 ## Design
 
