@@ -55,7 +55,5 @@ GENERATORS = {
     "qwen/qwen3.8-flash": {"era": "2026", "extra": {"reasoning": {"enabled": False}}},
     "deepseek/deepseek-v4.1-flash-1017": {"era": "2026", "extra": {"reasoning": {"enabled": False}}},
     "google/gemini-3.8-flash": {"era": "2026", "extra": {"reasoning": {"effort": "low"}}},
-    "openai/gpt-6.1-sol": {"era": "2026"},
-    "anthropic/claude-opus-5.5": {"era": "2026"},
 }
 HELPER = "openai/gpt-4o-mini-2024-07-18"   # writes the summaries and the invention disclosures
