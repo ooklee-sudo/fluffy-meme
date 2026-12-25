@@ -22,7 +22,7 @@ _D = None
 
 
 def load(apps, manifest):
-    r = pd.DataFrame([x for x in generate.read(manifest) if not x["mode"].startswith("prep_")])
+    r = pd.DataFrame([x for x in generate.read(manifest) if not x["mode"].startswith("prep_") and x.get("finish") != "error"])
     return pd.read_pickle(apps), r.drop_duplicates(["source", "model", "mode"], keep="last")
 
 

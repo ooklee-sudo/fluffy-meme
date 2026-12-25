@@ -93,7 +93,7 @@ def call(model, prompt):
     for k in range(6):
         try:
             r = requests.post(base + "/chat/completions", json=body, headers=head, timeout=300)
-        except (requests.ConnectionError, requests.Timeout):
+        except (requests.ConnectionError, requests.Timeout, requests.exceptions.ChunkedEncodingError):
             time.sleep(2 ** k)
             continue
         if r.status_code == 429 or r.status_code >= 500:
@@ -105,6 +105,9 @@ def call(model, prompt):
             time.sleep(2 ** k)
             continue
         c = j["choices"][0]
+        if c.get("finish_reason") == "error":
+            time.sleep(2 ** k)
+            continue
         return dict(output=c["message"].get("content") or "", finish=c.get("finish_reason"),
                     served=j.get("model"), provider=j.get("provider"), usage=j.get("usage") or {})
     raise RuntimeError(f"{model}: no answer after 6 attempts")
@@ -122,7 +125,7 @@ def run(a):
     unknown = [m for m in models if m not in C.GENERATORS]
     if unknown:
         raise SystemExit(f"not in config.GENERATORS: {unknown}")
-    done = {(r["source"], r["model"], r["mode"]): r for r in read(a.manifest)}
+    done = {(r["source"], r["model"], r["mode"]): r for r in read(a.manifest) if r["finish"] != "error"}
     price = prices()
     missing = [m for m in models + [C.HELPER] if m not in price and "base_url" not in C.GENERATORS.get(m, {})]
     if missing:
