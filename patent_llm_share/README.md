@@ -14,6 +14,7 @@ python generate.py select
 python generate.py run --dry-run    # calls and cost, nothing is sent
 python generate.py run --max-usd 100
 python analyze.py --reps 500        # tables in data/results/
+python supplement.py               # partly human drafts, held-out generators, location within types
 ```
 
 Try a few passages per cell first (`--per-cell 5`): some models stop far short of the
@@ -34,6 +35,7 @@ Models no longer hosted (the 2023 ones) are read from any OpenAI-compatible serv
 | How were disclosures made? | `generate.py: PROMPTS` | One fixed model turns the source passage into terse notes; the manifest stores every prompt and output, and the 8-gram overlap with the source |
 | Is there a break, and when? | `estimate.py: sup_test, kink_date` | Test at an unknown date for a slope increase above `MIN_SLOPE`, with wild cluster bootstrap, clustered by applicant; least-squares date with interval |
 | Are group differences confounded? | `estimate.py: adjusted` | Location, size, CPC section and application type, one at a time and jointly |
+| Are revised drafts seen? | `supplement.py: splice` | Response when 25, 50 or 75% of a draft's sentences are replaced by human ones |
 | Is it robust? | `analyze.py: specs` | Vocabulary size, topic words kept, another passage, coarser strata, each era, each baseline week removed |
 
 Intervals come from a bootstrap that redraws applicants and source passages and refits every
