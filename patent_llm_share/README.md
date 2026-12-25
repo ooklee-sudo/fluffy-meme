@@ -26,6 +26,8 @@ Windows PC with an 8 GB GPU (`run.cmd`; it can be stopped and restarted) and mer
 manifest. Any OpenAI-compatible server at `LOCAL` in `config.py` works too. Use `generate.py --models` to
 run a subset. All analysis choices are in `config.py`.
 
+The generated texts, source passages and result tables of the paper are in `release/`.
+
 ## Design
 
 | Question | Where | How |
