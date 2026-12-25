@@ -107,7 +107,7 @@ def specs(D):
     """Robustness checks, all on the current sample."""
     weeks = sorted(D.d["pub"][D.d.base].unique())
     eras = sorted(D.m.era.unique())
-    s = {"vocabulary 300 (mostly function words)": dict(vocab=300), "vocabulary 1500": dict(vocab=1500),
+    s = {"vocabulary 300 (mostly function words)": dict(vocab=300), "vocabulary 150": dict(vocab=150),
          "second random passage": dict(passage="b"), "strata by location only": dict(cpc_strata=False),
          "topic words kept": dict(topic_ratio=None)}
     s |= {f"generators of {e} only": dict(eras=[e]) for e in eras}
