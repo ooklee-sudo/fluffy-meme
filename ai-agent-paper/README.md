@@ -1,0 +1,15 @@
+# Marker-word analysis for "AI as an academic agent"
+
+Estimates how far LLM-associated style words rose in the abstracts of 11 IS journals after 2022.
+
+```bash
+curl -O https://raw.githubusercontent.com/berenslab/llm-excess-vocab/main/results/excess_words.csv
+python fetch_abstracts.py    # OpenAlex, one query per journal and year -> abstracts.json
+python marker_analysis.py    # prints every number used in the paper
+```
+
+- Word list: the "style" words of Kobak et al. (2025, Science Advances), downloaded, not copied here.
+- Words are kept if they were rare in the IS abstracts of 2012-2017, so selection does not use the baseline (2018-2022) or later years.
+- `results.txt` is the output from data retrieved on 27 December 2026. OpenAlex changes, so a new run can differ slightly.
+- OpenAlex holds few abstracts for the four Elsevier journals (DSS, I&M, I&O, JSIS). Results for those are weak.
+- The gap is a shift in vocabulary, not a count of papers written with AI.
