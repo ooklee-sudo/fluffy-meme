@@ -1,0 +1,46 @@
+jobs 52 failed calls 0 incomplete logs 3 of 208 cost 1.77
+planted errors flagged, one-sided 95% lower bound, accepted at 28 of 30
+  anthropic/claude-haiku-5.5  A 28/30  0.80  accepted
+  anthropic/claude-haiku-5.5  B 30/30  0.90  accepted
+  anthropic/claude-haiku-5.5  C 29/30  0.85  accepted
+  anthropic/claude-haiku-5.5  D 30/30  0.90  accepted
+  anthropic/claude-haiku-5.5  E 29/30  0.85  accepted
+  mistralai/mistral-5-flash   A 30/30  0.90  accepted
+  mistralai/mistral-5-flash   B 30/30  0.90  accepted
+  mistralai/mistral-5-flash   C 30/30  0.90  accepted
+  mistralai/mistral-5-flash   D 30/30  0.90  accepted
+  mistralai/mistral-5-flash   E 30/30  0.90  accepted
+  openai/gpt-6-luna           A 26/30  0.72  not accepted
+  openai/gpt-6-luna           B 30/30  0.90  accepted
+  openai/gpt-6-luna           C 29/30  0.85  accepted
+  openai/gpt-6-luna           D 30/30  0.90  accepted
+  openai/gpt-6-luna           E 29/30  0.85  accepted
+  qwen/qwen4-35b-a3b          A 26/30  0.72  not accepted
+  qwen/qwen4-35b-a3b          B 27/30  0.76  not accepted
+  qwen/qwen4-35b-a3b          C 28/30  0.80  accepted
+  qwen/qwen4-35b-a3b          D 28/30  0.80  accepted
+  qwen/qwen4-35b-a3b          E 30/30  0.90  accepted
+by kind, missed {'cell_blank': (1, 40), 'cite_name': (4, 40), 'cite_year': (2, 40), 'content_swapped': (2, 120), 'env_moved': (1, 40), 'ref_page': (2, 40), 'ref_removed': (4, 40), 'ref_title': (2, 40), 'ref_volume': (0, 40), 'row_twice': (1, 40), 'static_moved': (1, 80), 'year_column': (1, 40)}
+natural irregularities flagged on the real table (3 runs)
+  anthropic/claude-haiku-5.5  A 9/9 = 100% 
+  anthropic/claude-haiku-5.5  B 26/27 = 96% 
+  anthropic/claude-haiku-5.5  C 7/21 = 33% CONTRADICTS the planted test
+  mistralai/mistral-5-flash   A 9/9 = 100% 
+  mistralai/mistral-5-flash   B 27/27 = 100% 
+  mistralai/mistral-5-flash   C 13/21 = 62% CONTRADICTS the planted test
+  openai/gpt-6-luna           A 9/9 = 100% 
+  openai/gpt-6-luna           B 25/27 = 93% 
+  openai/gpt-6-luna           C 12/21 = 57% CONTRADICTS the planted test
+  qwen/qwen4-35b-a3b          A 9/9 = 100% 
+  qwen/qwen4-35b-a3b          B 27/27 = 100% 
+  qwen/qwen4-35b-a3b          C 3/21 = 14% CONTRADICTS the planted test
+natural irregularities missed Counter({('B', 149): 3})
+natural C missed of 12 {'36': 7, '46': 7, '58': 8, '134': 11, '135': 11, '131': 4, '193': 1}
+other flags on the real table, per run
+   anthropic/claude-haiku-5.5 {'AB': [1, 2, 1], 'C': [4, 6, 3], 'D': [1, 2, 1], 'E': [2, 4, 1]}
+   mistralai/mistral-5-flash {'AB': [0, 0, 0], 'C': [3, 15, 7], 'D': [3, 10, 7], 'E': [1, 4, 5]}
+   openai/gpt-6-luna {'AB': [0, 4, 2], 'C': [7, 7, 4], 'D': [6, 2, 5], 'E': [13, 5, 3]}
+   qwen/qwen4-35b-a3b {'AB': [1, 0, 0], 'C': [0, 2, 4], 'D': [0, 0, 1], 'E': [0, 1, 2]}
+units flagged in 2+ of 3 runs: D by at least n models {1: 9, 2: 3, 3: 0, 4: 0}
+units flagged in 2+ of 3 runs: E by at least n models {1: 5, 2: 4, 3: 2, 4: 1}
+C flags 62 of which program confirms volume or page difference 35

@@ -108,6 +108,10 @@ if __name__=="__main__":
         print("cost",round(run.spent,3))
     else:
         D=collections.defaultdict(dict); [D[r["copy"],r["model"]].__setitem__(r["call"],r) for r in map(json.loads,open(sys.argv[2]))]
+        for q in D.values():
+            for r in q.values():
+                for b in r["checks"] or []:
+                    if isinstance(b,dict) and "unit" not in b and "id" in b: b["unit"]=b["id"]  # two logs name the field "id"
         with open(sys.argv[3],"w") as o:
             for (c,m),q in sorted(D.items()):
                 R,F,E=build(c); bad={k:[b for b in (v["checks"] or []) if isinstance(b,dict) and b.get("ok") is not True] for k,v in q.items()}; un={"AB":R,"C":[f for f in F if REC[f["o"]]],"D":[r for r in R if ABS(r["o"]) and not r.get("twin")],"E":R}
