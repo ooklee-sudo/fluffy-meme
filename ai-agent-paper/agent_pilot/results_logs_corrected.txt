@@ -1,0 +1,8 @@
+excluded 6
+round 1 18 errors, 8 not flagged 44%
+round 2 11 errors, 2 not flagged 18%
+both 29 errors, 10 not flagged 34%
+15 packets, 95% interval [20. 50.]
+by model {'anthropic/claude-haiku-5.5': (3, 9), 'mistralai/mistral-5-flash': (1, 2), 'openai/gpt-6-luna': (6, 15), 'qwen/qwen4-35b-a3b': (0, 3)}
+missed Counter({(1, 'E07'): 8, (2, 'E07'): 1, (2, 'E09'): 1}) in 10 runs
+flagged Counter({'fixed': 18, 'left': 1}) missed Counter({'left': 9, 'fixed': 1})
