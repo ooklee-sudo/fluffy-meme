@@ -44,3 +44,15 @@ lists Counter({'imagined': 12, 'sampled': 12, 'natural': 10, 'cal': 1})
 The form "1 in place of an article number" makes up almost half of all irregularities, so every result is also given without it (exploratory).
 
 Calibration (one list, four models, cost 0.01 USD): all planted errors flagged, one false alarm. Because the cost is low, every list is checked three times by each model, and the three runs are pooled. Intervals resample lists.
+
+## Follow-up, planned after the main results were seen
+
+The main material held only references with both a volume and a first page. This left out the form that agents passed in the application (Section 6.6 of the paper): no volume, and the pages of the advance version or an article ID. `collect_novol.py` draws references with a first page but no volume from the same four journals (240 most recent papers each). Those whose first page also differs from the record form the natural set (19 works, all used).
+
+- *Planted:* 60 clean references with the volume removed and the first page set to 1 (6 lists of 60 with 10 each).
+- *Natural:* the 19 works in 2 lists of 60.
+- Same prompt, models and three runs per list. Expected cost 0.2 USD, within the cap of 3 USD in total.
+- F1. The planted rate for this form is within 10 points of its natural rate, for every model.
+- F2. The rate from imagined errors in the main run (volume or page shifted) is more than 10 points above the natural rate of this form, for at least two of four models.
+
+If F2 fails, agents also flag this form here, and the failure in the application needs another explanation.
