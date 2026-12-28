@@ -13,3 +13,5 @@ python marker_analysis.py    # prints every number used in the paper
 - `results.txt` is the output from data retrieved on 27 December 2026. OpenAlex changes, so a new run can differ slightly.
 - OpenAlex holds few abstracts for the four Elsevier journals (DSS, I&M, I&O, JSIS). Results for those are weak.
 - The gap is a shift in vocabulary, not a count of papers written with AI.
+
+The study uses no human participants. The sheets in `pilot/` were made for an earlier plan with human raters and are not used.
