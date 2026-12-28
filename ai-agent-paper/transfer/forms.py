@@ -32,7 +32,7 @@ def forms(r,t):
     v,tv=A(re.split(r"[(:,]",r["volume"])[0]),A(re.split(r"[(:,]",t["volume"])[0])
     if v.lstrip("0")!=tv.lstrip("0") and roman(r["volume"])!=tv and v!=(roman(t["volume"]) or "-"):
         o.append("volume_typo" if typo(v,tv) else "volume_year_or_number" if len(v)==4 or len(tv)==4 else "volume_other")
-    p,tp=A(r["first-page"]),A(t["first_page"]); an=A(t["article_number"] or "")
+    p,tp=A(re.split(r"[-–]",r["first-page"])[0]),A(t["first_page"]); an=A(t["article_number"] or "")
     if p.lstrip("0e")!=tp.lstrip("0e") and p!=an and re.sub(r"\D","",p)!=re.sub(r"\D","",tp):
         o.append("page_one_for_article_number" if p=="1" and len(tp)>=4 else "page_typo" if typo(p,tp) else "page_one" if p=="1" else "article_number_or_id" if len(tp)>=6 or len(p)>=6 else "page_other")
     if sim<.5: return ["other_work"] if o else ["title_changed"]
