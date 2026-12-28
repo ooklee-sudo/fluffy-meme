@@ -24,13 +24,15 @@ Generative AI was used substantially in this research, including the design and 
 
 ## Suggested Editors and Reviewers
 
-Senior Editors: [two names]
+Senior Editors: Jeffrey Parsons (Memorial University of Newfoundland) and Atreyi Kankanhalli (National University of Singapore)
 
-Associate Editors: [two names]
+Associate Editors: Jingjing Li (University of Virginia) and Alexander Benlian (TU Darmstadt)
 
-Reviewers: [five names, at least two of them members of the Editorial Review Board]
+Reviewers from the Editorial Review Board: Aaron Baird (Colorado State University), Sarah Lebovitz (University of Virginia), Kevin Bauer (Goethe University Frankfurt), and Chen Liang (University of Connecticut)
 
-None of these persons has a conflict of interest with the author. [Confirm.]
+Additional reviewer: Andreas Fügener (University of Cologne)
+
+None of these persons has a conflict of interest with the author. [Confirm for each of the nine names before submission.]
 
 Sincerely,
 
