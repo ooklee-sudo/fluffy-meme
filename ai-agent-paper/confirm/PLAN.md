@@ -47,4 +47,4 @@ One main run. All hypotheses are reported whatever the result.
 
 ## Changes after calibration
 
-None yet.
+None. The calibration (8 calls, 0.03 USD) returned readable and complete logs for all four models. In these two packets the verifiers already found most errors under the base rule, including the three rule types, so H4 may meet a ceiling. The plan stays as it is.
