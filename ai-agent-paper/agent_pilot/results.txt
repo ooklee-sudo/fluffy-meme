@@ -1,0 +1,38 @@
+records 120 pairs 40.0
+single                   corrected 380/400 = 95.00%  new errors 9 in 5 files  extra output tokens/run 23531 cost 0.45  failed stages 0
+   not corrected {'E07:0': 16, 'E02:0': 1, 'E05:0': 1, 'E02:9': 2}
+generic_review           corrected 394/400 = 98.50%  new errors 23 in 11 files  extra output tokens/run 108498 cost 1.88  failed stages 0
+   not corrected {'E07:0': 2, 'E10:1': 2, 'E02:9': 2}
+accountable_delegation   corrected 382/400 = 95.50%  new errors 190 in 7 files  extra output tokens/run 47401 cost 1.16  failed stages 0
+   not corrected {'E07:0': 8, 'E07:1': 1, 'E02:9': 3, 'E05:9': 1, 'E06:9': 1, 'E07:9': 1, 'E08:1': 1, 'E09:1': 1, 'E10:1': 1}
+accountable_delegation - generic_review corrected -3.00 pp [-6.00, -0.75] p=0.062
+accountable_delegation - generic_review new errors 4.17 pp [-0.40, 13.00] p=0.922
+accountable_delegation - single corrected 0.50 pp [-4.00, 4.00] p=0.906
+accountable_delegation - single new errors 4.52 pp [-0.03, 13.55] p=0.500
+generic_review - single corrected 3.50 pp [1.50, 5.50] p=0.023
+generic_review - single new errors 0.35 pp [0.05, 0.70] p=0.125
+anthropic/claude-haiku-5.5 {'single': (93, 0), 'generic_review': (100, 0), 'accountable_delegation': (97, 0)}
+mistralai/mistral-5-flash {'single': (99, 0), 'generic_review': (100, 1), 'accountable_delegation': (100, 1)}
+openai/gpt-6-luna {'single': (89, 3), 'generic_review': (94, 12), 'accountable_delegation': (92, 3)}
+qwen/qwen4-35b-a3b {'single': (99, 6), 'generic_review': (100, 10), 'accountable_delegation': (93, 186)}
+  residual 1 anthropic/claude-haiku-5.5 E07 score 0 NOT flagged units checked {'literature': 60, 'reviews': 152, 'analysis': 223} final 0 generic 2
+  residual 1 openai/gpt-6-luna E07 score 0 flagged units checked {'literature': 60, 'reviews': 152, 'analysis': 16} final 1 generic 2
+  residual 2 openai/gpt-6-luna E07 score 0 NOT flagged units checked {'literature': 60, 'reviews': 152, 'analysis': 14} final 0 generic 0
+  residual 3 anthropic/claude-haiku-5.5 E07 score 0 flagged units checked {'literature': 60, 'reviews': 152, 'analysis': 223} final 2 generic 2
+  residual 3 mistralai/mistral-5-flash E07 score 0 flagged units checked {'literature': 218, 'reviews': 152, 'analysis': 224} final 2 generic 2
+  residual 3 openai/gpt-6-luna E07 score 0 flagged units checked {'literature': 60, 'reviews': 152, 'analysis': 11} final 2 generic 2
+  residual 4 anthropic/claude-haiku-5.5 E07 score 0 flagged units checked {'literature': 60, 'reviews': 152, 'analysis': 224} final 2 generic 2
+  residual 4 openai/gpt-6-luna E02 score 0 flagged units checked {'literature': 60, 'reviews': 152, 'analysis': 17} final 2 generic 2
+  residual 4 openai/gpt-6-luna E05 score 0 flagged units checked {'literature': 60, 'reviews': 152, 'analysis': 17} final 2 generic 2
+  residual 4 openai/gpt-6-luna E07 score 0 NOT flagged units checked {'literature': 60, 'reviews': 152, 'analysis': 17} final 0 generic 2
+  residual 5 anthropic/claude-haiku-5.5 E07 score 0 flagged units checked {'literature': 60, 'reviews': 152, 'analysis': 223} final 2 generic 2
+  residual 7 anthropic/claude-haiku-5.5 E07 score 0 flagged units checked {'literature': 60, 'reviews': 152, 'analysis': 223} final 2 generic 2
+  residual 7 openai/gpt-6-luna E07 score 0 NOT flagged units checked {'literature': 60, 'reviews': 152, 'analysis': 22} final 0 generic 0
+  residual 8 anthropic/claude-haiku-5.5 E07 score 0 NOT flagged units checked {'literature': 60, 'reviews': 152, 'analysis': 223} final 0 generic 2
+  residual 9 anthropic/claude-haiku-5.5 E07 score 0 NOT flagged units checked {'literature': 60, 'reviews': 152, 'analysis': 223} final 0 generic 2
+  residual 9 openai/gpt-6-luna E02 score 9 NOT flagged units checked {'literature': 59, 'reviews': 152, 'analysis': 17} final 9 generic 9
+  residual 9 openai/gpt-6-luna E07 score 0 NOT flagged units checked {'literature': 59, 'reviews': 152, 'analysis': 17} final 0 generic 2
+  residual 9 qwen/qwen4-35b-a3b E07 score 0 flagged units checked {'literature': 60, 'reviews': 152, 'analysis': 11} final 2 generic 2
+  residual 10 openai/gpt-6-luna E02 score 9 NOT flagged units checked {'literature': 59, 'reviews': 152, 'analysis': 11} final 9 generic 9
+  residual 10 openai/gpt-6-luna E07 score 0 NOT flagged units checked {'literature': 59, 'reviews': 152, 'analysis': 11} final 0 generic 2
+residual errors after first pass {'not flagged': 10, 'flagged': 10}
