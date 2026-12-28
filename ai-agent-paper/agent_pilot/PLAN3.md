@@ -20,6 +20,6 @@ Committed after one calibration packet (seed 905, 4 runs) and before the main ru
 
 **Analysis.** 95% percentile intervals from 10,000 resamples of packets. Shares by error type and by model are descriptive. False alarms are reported.
 
-**What calibration showed.** 4 of 80 errors missed (5%), 1 of 40 relational and 3 of 40 within one unit. H1 may therefore fail, and H2 may go in the opposite direction. The difficulty, the 5% threshold and the hypotheses were left unchanged. One scoring rule was changed: a flag now counts in whichever of the three logs it stands.
+**What calibration showed.** 4 of 80 errors missed (5%), 1 of 40 relational and 3 of 40 within one unit; 3 of 80 under the changed scoring rule named below. H1 may therefore fail, and H2 may go in the opposite direction. The difficulty, the 5% threshold and the hypotheses were left unchanged. One scoring rule was changed: a flag now counts in whichever of the three logs it stands.
 
 **Reporting.** One main run. Results are reported whatever their direction, and the central claim of the paper is narrowed if H1 fails.
