@@ -39,3 +39,5 @@ python analyze3.py scores.jsonl          # published scores: main_results_round3
 ```
 
 A few false alarms are correct reports of missing papers under a shortened title; the errors concerned were flagged elsewhere in the same logs or are counted as missed.
+
+`decision_analysis.py` and `results_decision.txt`: exploratory analysis of rules for accepting a check, done after the confirmatory run.
