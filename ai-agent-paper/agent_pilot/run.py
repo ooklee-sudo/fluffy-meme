@@ -14,9 +14,8 @@ def call(model,prompt):
             r=json.load(urllib.request.urlopen(rq,timeout=900)); u=r.get("usage",{})
             with lock: spent+=u.get("cost") or 0
             log.append({k:u.get(k) for k in("prompt_tokens","completion_tokens","cost")})
-            x=r["choices"][0]["message"]["content"] or ""; m=re.search(r"\{.*\}",x,re.S)
-            return json.loads(m[0]),log
-        except (json.JSONDecodeError,TypeError,KeyError) as e: log.append({"parse_failure":str(e)[:80]})
+            x=r["choices"][0]["message"]["content"] or ""; return json.JSONDecoder(strict=False).raw_decode(x[x.index("{"):])[0],log
+        except (ValueError,TypeError,KeyError) as e: log.append({"parse_failure":str(e)[:80]})
         except Exception as e: log.append({"error":str(e)[:120]}); time.sleep(5*(t+1))
     return None,log
 dj=lambda x:json.dumps(x,ensure_ascii=False,indent=0)
