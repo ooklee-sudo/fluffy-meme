@@ -94,7 +94,7 @@ for p in full(): n+=mark(p,PAT+r"|model version to be added|^To be completed and
 print("highlighted",n)
 page(d.sections[0].footer.paragraphs[0]); d.save(OUT+"manuscript_anonymized.docx")
 # online appendix
-a=docx.Document("base_appendix.docx"); setup(a); tables(a,ACAP,"A",{4:[1750,2150,3076,2050],6:[2326,950,950,950,950,950,1000,950]})
+a=docx.Document("base_appendix.docx"); setup(a); tables(a,ACAP,"A",{4:[2100,3000,3926],6:[2326,950,950,950,950,950,1000,950]})
 for p in a.paragraphs:
     if p.style.name=="Normal" and p.text and p.paragraph_format.line_spacing!=1: p.paragraph_format.space_after=Pt(6); p.paragraph_format.line_spacing=1.5
     if p.text.strip()=="Results.": p.paragraph_format.keep_with_next=True
