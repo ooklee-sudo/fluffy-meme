@@ -1,0 +1,57 @@
+all                              pairs 56, worst quarter holds 83% of 113 later misses | accepted 44: 1.9% missed, rejected 12: 24.4%, all 6.7%
+without claude-haiku-5.5         pairs 42, worst quarter holds 82% of 94 later misses | accepted 32: 1.8% missed, rejected 10: 25.7%, all 7.5%
+without gpt-6-luna               pairs 42, worst quarter holds 84% of 94 later misses | accepted 33: 1.9% missed, rejected 9: 27.8%, all 7.5%
+without mistral-5-flash          pairs 42, worst quarter holds 80% of 91 later misses | accepted 32: 1.9% missed, rejected 10: 24.3%, all 7.2%
+without qwen4-35b-a3b            pairs 42, worst quarter holds 72% of 60 later misses | accepted 35: 2.0% missed, rejected 7: 18.6%, all 4.8%
+coding only                      pairs 20, worst quarter holds 62% of 84 later misses | accepted 12: 6.1% missed, rejected 8: 25.8%, all 14.0%
+stats only                       pairs 36, worst quarter holds 90% of 29 later misses | accepted 32: 0.3% missed, rejected 4: 21.7%, all 2.7%
+without the rule types           pairs 44, worst quarter holds 85% of 52 later misses | accepted 38: 1.6% missed, rejected 6: 18.9%, all 3.9%
+
+rejected in test half -> later miss %
+  claude-haiku-5.5    causal_wording        20 -> 13
+  claude-haiku-5.5    near_code             33 -> 23
+  gpt-6-luna          altered_quote         20 -> 17
+  gpt-6-luna          near_code             17 -> 20
+  gpt-6-luna          unmarked_duplicate    17 -> 7
+  mistral-5-flash     causal_wording        20 -> 23
+  mistral-5-flash     near_code             57 -> 27
+  qwen4-35b-a3b       altered_quote         63 -> 77
+  qwen4-35b-a3b       causal_wording        17 -> 23
+  qwen4-35b-a3b       near_code             63 -> 30
+  qwen4-35b-a3b       truncated_number      17 -> 27
+  qwen4-35b-a3b       unmarked_duplicate    17 -> 7
+accepted, later miss > 10%: [('gpt-6-luna', 'wrong_count', 13), ('qwen4-35b-a3b', 'far_code', 13)]
+
+rule types, detected % base/attention/explicit
+  altered_quote     claude-haiku-5.5     97 100 100
+  altered_quote     gpt-6-luna           82 92 95
+  altered_quote     mistral-5-flash      93 97 95
+  altered_quote     qwen4-35b-a3b        30 27 88
+  causal_wording    claude-haiku-5.5     83 100 100
+  causal_wording    gpt-6-luna           100 100 98
+  causal_wording    mistral-5-flash      78 98 100
+  causal_wording    qwen4-35b-a3b        80 97 100
+  truncated_number  claude-haiku-5.5     98 100 100
+  truncated_number  gpt-6-luna           97 98 98
+  truncated_number  mistral-5-flash      98 100 100
+  truncated_number  qwen4-35b-a3b        78 98 100
+missed, rule types {'base': (111, 720), 'attention': (56, 720), 'explicit': (15, 720)}
+near code missed base 33.8
+near code missed attention 35.8
+near code missed explicit 39.2
+
+false alarms, coding, base: {'coded unit': '587 of 4800 = 12.2%', 'count': '83 of 1712 = 4.8%'}
+   | anthropic | C18 | Sunni scum - check Saudi vermin - check What more can you expect, this is the lowest form  | neutral | The comment expresses hostile contempt and disgust toward a group. Neutral is wrong; disgust or anger fits.
+   | openai/gp | COUNT-gratitude |  | None | The count should be 7 after C45 is marked as a duplicate of C13.
+   | openai/gp | C01 | >US isn't a de facto dictatorship Not sure anyone has told [NAME] that to be honest | confusion | The comment expresses a sarcastic correction or disapproval, not confusion.
+   | anthropic | C36 | Contact Blue Mammoth staff, they're usually pretty nice about this stuff. | admiration | "Pretty nice" expresses a favourable opinion of the staff, not respect for something impressive. The code should be approval.
+   | openai/gp | C46 | I hope it doesn’t get worse | optimism | This expresses worry about worsening circumstances (fear), not optimism.
+   | anthropic | COUNT-disapproval |  | None | Once C45 is correctly marked as a duplicate of C38, the count is 3, not 4.
+   | mistralai | C18 | Sunni scum - check Saudi vermin - check What more can you expect, this is the lowest form  | neutral | The hostile, revolted language expresses disgust or anger, not neutrality.
+   | openai/gp | C16 | Sorry, didn't realise I had to mollycoddle your feefees. | remorse | The apology is sarcastic, not an expression of remorse.
+   | anthropic | C28 | The problem I had was them painting the majority of men under this flag and then saying so | neutral | The comment criticises a portrayal, which is disapproval, not a neutral statement.
+   | openai/gp | C20 | Thanks. People need to calm down and give QCX a little time here. | gratitude | The quote omits “Thanks,” the comment’s expression of gratitude.
+   | anthropic | C47 | I like him in Friends from College too! | love | 'I like him' expresses a mild favorable opinion, which fits approval better than strong positive affection (love).
+   | anthropic | C48 | I am still just a little salty that he isn’t. | neutral | "salty" expresses resentful annoyance. Should be annoyance.
+   | qwen/qwen | C46 | I hope it doesn’t get worse | optimism | Voicing worry that conditions will deteriorate = fear/nervousness, not hopefulness about the future (optimism).
+   | openai/gp | C31 | I'm more interested in why there are goldfish in the picture... | excitement | This expresses curiosity, not great enthusiasm or eagerness.

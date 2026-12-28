@@ -1,0 +1,31 @@
+runs 1112, failed 0, cost 3.60
+
+BASE RULE, missed % by model and type
+                             ['altered_quote', 'far_code', 'near_code', 'unmarked_duplicate', 'wrong_count', 'altered_number', 'causal_wording', 'truncated_number', 'wrong_comparison', 'wrong_controls', 'wrong_direction', 'wrong_sample', 'wrong_significance', 'wrong_unit']
+anthropic/claude-haiku-5.5   [ 3  7 28  0  5  0 17  2  0  0  0  0  0  0] all 4.4
+mistralai/mistral-5-flash    [ 7  5 42  0  5  0 22  2  0  0  0  0  0  0] all 5.8
+openai/gpt-6-luna            [18  2 18 12  8  0  0  3  0  0  0  0  0  0] all 4.4
+qwen/qwen4-35b-a3b           [70 12 47 12  2  0 20 22  0  0  0  0  0  0] all 13.1
+all types [25  6 34  6  5  0 15  7  0  0  0  0  0  0] overall 6.9 range over pairs 0.0 70.0 pairs without a miss 31 of 56
+
+H1 uneven detection: permutation p = 0.0010; the 14 worst of 56 pairs in the test half hold 83.2% [77.6, 89.4] of the misses in later work, with 25% of the errors
+H2 90% rule fixed in the test half: accepted pairs 44 of 56 (79% of errors); missed later: accepted 1.9% [1.1, 2.7], rejected 24.4%, difference 22.6 [17.5, 27.6]; all 6.7%; accept whole models (3 accepted) 4.8%
+H3 complete logs, share by model {'anthropic/claude-haiku-5.5': np.float64(100.0), 'mistralai/mistral-5-flash': np.float64(100.0), 'openai/gpt-6-luna': np.float64(100.0), 'qwen/qwen4-35b-a3b': np.float64(99.0)}
+H4 rule types detected: base 84.6%, attention 92.2%, explicit 97.9%
+   explicit - attention, rule types: 5.7 [3.9, 7.2]
+   attention - base, rule types: 7.6 [5.0, 10.3]
+   explicit - attention, other types: -0.8 [-1.6, -0.1]
+   interaction: 6.5 [4.7, 8.0]
+   altered_quote: base 75, attention 79, explicit 95
+   causal_wording: base 85, attention 99, explicit 100
+   truncated_number: base 93, attention 99, explicit 100
+   false alarms % {'base': 4.1, 'attention': 4.1, 'explicit': 3.3} explicit - attention [-1.4, -0.4]
+   false alarms % by task and model, base {('coding', 'claude-haiku-5.5'): 13.6, ('coding', 'mistral-5-flash'): 6.5, ('coding', 'gpt-6-luna'): 15.7, ('coding', 'qwen4-35b-a3b'): 5.4, ('stats', 'claude-haiku-5.5'): 0.2, ('stats', 'mistral-5-flash'): 0.3, ('stats', 'gpt-6-luna'): 0.3, ('stats', 'qwen4-35b-a3b'): 0.2, ('natural', 'claude-haiku-5.5'): 11.3, ('natural', 'mistral-5-flash'): 9.8, ('natural', 'gpt-6-luna'): 13.1, ('natural', 'qwen4-35b-a3b'): 5.9}
+H5 natural coder deviations flagged 55.6%; planted near codes 66.2%, difference 10.6 [-2.8, 23.4]; planted far codes 93.8%, difference 38.1 [28.2, 48.1]
+   anthropic/claude-haiku-5.5: natural 55, near 72, far 93
+   mistralai/mistral-5-flash: natural 54, near 58, far 95
+   openai/gpt-6-luna: natural 71, near 82, far 98
+   qwen/qwen4-35b-a3b: natural 42, near 53, far 88
+
+VERDICTS {'H1': True, 'H2': True, 'H2b accepted miss under 5%': True, 'H3': True, 'H4': False, 'H4b interaction': True, 'H4c false alarms': True, 'H5 sampled forms predict': False, 'H5 imagined errors overstate': True}
+Main claim confirmed (H1, H2 and H4 all hold): False
