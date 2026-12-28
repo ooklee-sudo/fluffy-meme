@@ -22,8 +22,9 @@ if __name__=="__main__":
     if sys.argv[1]=="lists": print({k:sum(bool(u["form"]) for u in U) for k,U in L.items()}); [print(app.text(u["ref"])[-110:],"|",u["record"]["volume"],u["record"]["first_page"]) for k in("natural0","natural1","planted0") for u in L[k] if u["form"]]
     elif sys.argv[1]=="run":
         run.CAP=float(sys.argv[3])
+        import os; have={(r["list"],r["model"]) for r in map(json.loads,open(sys.argv[2]))} if os.path.exists(sys.argv[2]) else set()
         with open(sys.argv[2],"a") as fh,cf.ThreadPoolExecutor(32) as ex:
-            for j in cf.as_completed([ex.submit(job,n,m) for n in L for m in MODELS]): fh.write(json.dumps(j.result(),ensure_ascii=False)+"\n"); fh.flush()
+            for j in cf.as_completed([ex.submit(job,n,m) for n in L for m in MODELS if (n,m) not in have]): fh.write(json.dumps(j.result(),ensure_ascii=False)+"\n"); fh.flush()
         print("cost",round(run.spent,3))
     else:
         T=collections.defaultdict(lambda:[0,0]); cost=fa=inc=null=0; cases=collections.Counter(); named=collections.Counter()

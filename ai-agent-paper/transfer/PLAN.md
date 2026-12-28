@@ -56,3 +56,13 @@ The main material held only references with both a volume and a first page. This
 - F2. The rate from imagined errors in the main run (volume or page shifted) is more than 10 points above the natural rate of this form, for at least two of four models.
 
 If F2 fails, agents also flag this form here, and the failure in the application needs another explanation.
+
+## Rule test, planned after the follow-up
+
+In the follow-up, 4 of the 19 natural cases turned out to be a volume and a page run together ("10422" for volume 10, page 422). The agents read them correctly, so they are no fair test; results are given with and without them. For the other 15 the natural rate is about 94%, so the form alone does not explain why agents passed such cases in the application. The logs that passed a case mostly name the difference and call it acceptable. We therefore test whether the wording of the rule is the reason.
+
+- *Old rule:* unchanged prompt. *Explicit rule:* one added sentence: "A reference that leaves out the volume, or that gives other pages or another article number than the record, is a problem, also when it cites the advance version."
+- *Application:* the reference check on the three unchanged copies of the published table, seven natural irregularities, four models, three new runs with each rule (504 judgments).
+- *Follow-up lists:* the same 8 lists, four models, one run with the explicit rule, compared with the three runs under the old rule.
+- R1. The explicit rule raises the flagged share of the seven irregularities (difference above 0, interval over the seven references).
+- False alarms are reported for both rules. Expected cost 0.4 USD.

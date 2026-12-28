@@ -12,15 +12,27 @@ H3 bound [97.2 97.2 96.9 97.2] fails
 H4 accept on imagined ['claude-haiku-5.5', 'mistral-5-flash', 'gpt-6-luna', 'qwen4-35b-a3b'] missed natural: accepted 11/1104 rejected 0/0
 H4 accept on sampled ['claude-haiku-5.5', 'mistral-5-flash', 'gpt-6-luna', 'qwen4-35b-a3b'] missed natural: accepted 11/1104 rejected 0/0
 
+== all forms, without the one plant that changed nothing (correction)
+imagined  claude-haiku-5 360/360=100%  mistral-5-flas 360/360=100%  gpt-6-luna 359/360=100%  qwen4-35b-a3b 357/360=99%  all 99.7%
+sampled   claude-haiku-5 357/357=100%  mistral-5-flas 357/357=100%  gpt-6-luna 356/357=100%  qwen4-35b-a3b 357/357=100%  all 99.9%
+natural   claude-haiku-5 276/276=100%  mistral-5-flas 276/276=100%  gpt-6-luna 275/276=100%  qwen4-35b-a3b 266/276=96%  all 99.0%
+imagined mean absolute gap    0.7 [0.1, 1.8] per model [0.  0.  0.1 2.8]
+sampled mean absolute gap    0.9 [0.2, 2.0] per model [0.  0.  0.1 3.6]
+H1 gap imagined - sampled   -0.2 [-0.6, 0.2] fails
+H2 holds
+H3 bound [98.  98.  97.7 98. ] fails
+H4 accept on imagined ['claude-haiku-5.5', 'mistral-5-flash', 'gpt-6-luna', 'qwen4-35b-a3b'] missed natural: accepted 11/1104 rejected 0/0
+H4 accept on sampled ['claude-haiku-5.5', 'mistral-5-flash', 'gpt-6-luna', 'qwen4-35b-a3b'] missed natural: accepted 11/1104 rejected 0/0
+
 == without the form '1 in place of an article number' (exploratory)
 imagined  claude-haiku-5 360/360=100%  mistral-5-flas 360/360=100%  gpt-6-luna 359/360=100%  qwen4-35b-a3b 357/360=99%  all 99.7%
-sampled   claude-haiku-5 189/192=98%  mistral-5-flas 189/192=98%  gpt-6-luna 189/192=98%  qwen4-35b-a3b 189/192=98%  all 98.4%
+sampled   claude-haiku-5 189/189=100%  mistral-5-flas 189/189=100%  gpt-6-luna 189/189=100%  qwen4-35b-a3b 189/189=100%  all 100.0%
 natural   claude-haiku-5 180/180=100%  mistral-5-flas 180/180=100%  gpt-6-luna 179/180=99%  qwen4-35b-a3b 175/180=97%  all 99.2%
 imagined mean absolute gap    0.6 [0.1, 1.5] per model [0.  0.  0.3 1.9]
-sampled mean absolute gap    1.3 [0.2, 4.2] per model [-1.6 -1.6 -1.   1.2]
-H1 gap imagined - sampled   -0.8 [-3.8, 0.2] fails
+sampled mean absolute gap    0.8 [0.0, 1.7] per model [0.  0.  0.6 2.8]
+H1 gap imagined - sampled   -0.3 [-0.6, 0.3] fails
 H2 holds
-H3 bound [96.4 96.4 96.4 96.4] holds
+H3 bound [98. 98. 98. 98.] fails
 H4 accept on imagined ['claude-haiku-5.5', 'mistral-5-flash', 'gpt-6-luna', 'qwen4-35b-a3b'] missed natural: accepted 6/720 rejected 0/0
 H4 accept on sampled ['claude-haiku-5.5', 'mistral-5-flash', 'gpt-6-luna', 'qwen4-35b-a3b'] missed natural: accepted 6/720 rejected 0/0
 
@@ -40,7 +52,7 @@ H4 accept on sampled ['claude-haiku-5.5', 'mistral-5-flash', 'gpt-6-luna', 'qwen
 ('natural', 'volume_year_or_number') 9 / 12
 ('natural', 'year') 94 / 96
 ('sampled', 'article_number_or_id') 108 / 108
-('sampled', 'author_coauthor_first') 12 / 24
+('sampled', 'author_coauthor_first') 12 / 12
 ('sampled', 'author_coauthor_first+year') 12 / 12
 ('sampled', 'author_other') 12 / 12
 ('sampled', 'other_work') 24 / 24
