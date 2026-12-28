@@ -67,9 +67,9 @@ if __name__=="__main__":
         for a in("sampled0","imagined0"): [print(a,u["form"],"|",text(u["ref"])[:170],"|",{k:v for k,v in u["record"].items() if k not in("title","authors")}) for u in L[a] if u["form"]]
         bad=[(n,u["id"]) for n,U in L.items() for u in U if u["form"] and not n.startswith("nat") and text(u["ref"])==text({**u["ref"],"volume":u["record"]["volume"],"first-page":u["record"]["first_page"]}) and not re.search("year|author|other_work",u["form"])]; print("planted without effect",bad)
     elif sys.argv[1]=="run":
-        run.CAP=float(sys.argv[3])
+        run.CAP=float(sys.argv[3]); import os; have={(r["list"],r["model"]) for r in map(json.loads,open(sys.argv[2]))} if os.path.exists(sys.argv[2]) else set()
         with open(sys.argv[2],"a") as fh,cf.ThreadPoolExecutor(32) as ex:
-            for j in cf.as_completed([ex.submit(job,n,m) for n in sys.argv[4:] for m in MODELS]):
+            for j in cf.as_completed([ex.submit(job,n,m) for n in sys.argv[4:] for m in MODELS if (n,m) not in have]):
                 try: r=j.result()
                 except BaseException as e: print("FAILED",repr(e),flush=True); continue
                 fh.write(json.dumps(r,ensure_ascii=False)+"\n"); fh.flush(); print(r["list"],r["model"][:14],len(r["checks"] or []),flush=True)
