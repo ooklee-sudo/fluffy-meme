@@ -15,3 +15,7 @@ python marker_analysis.py    # prints every number used in the paper
 - The gap is a shift in vocabulary, not a count of papers written with AI.
 
 The study uses no human participants. The sheets in `pilot/` were made for an earlier plan with human raters and are not used.
+
+Elsevier supplement (Section 4.2, Online Appendix E): `elsevier_supplement.py fetch`, then `elsevier_supplement.py analyze` -> `results_elsevier.txt`.
+Misses by model and error type (Section 6.1, Table 6; exploratory): `agent_pilot/variation.py main_results_round3.jsonl` -> `results_variation.txt`.
+`submission/` holds the anonymized manuscript and the online appendix.
