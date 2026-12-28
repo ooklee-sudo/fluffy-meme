@@ -25,7 +25,7 @@ def truth(t):
     return {"title":re.sub(r"\s+"," ",re.sub(r"<[^>]+>","",t["title"][0])).strip(),"first_author":t["author"][0]["family"],"years":sorted(ys),"volume":t["volume"],"first_page":re.split(r"[-–]",t.get("page") or t["article-number"])[0].strip(),"article_number":t.get("article-number"),"authors":[a.get("family","") for a in t["author"]],"given":t["author"][0].get("given","")}
 def forms(r,t):
     o=[]; ti=W(r["article-title"]); tt=W(t["title"]); sim=len(ti&tt)/max(1,min(len(ti),len(tt)))
-    au,ta=fam(re.sub(r",.*","",r["author"])),fam(t["first_author"]); same=bool(au) and (au in ta or ta in au or au in fam(t["given"]) or bool(W(r["author"])&W(t["first_author"]+" "+t["given"])))
+    au,ta=fam(re.sub(r",.*","",r["author"])),fam(t["first_author"]); same=au in("jr","sr","ii","iii") or bool(au) and (au in ta or ta in au or au in fam(t["given"]) or bool(W(r["author"])&W(t["first_author"]+" "+t["given"])))
     if not same and ed(au,ta)>2: o.append( "author_coauthor_first" if any(fam(x) and (fam(x) in au or au in fam(x)) for x in t["authors"][1:]) else "author_other")
     y=int((re.findall(r"\d{4}",r["year"]) or [0])[0])
     if y and all(abs(y-z)>2 for z in t["years"]): o.append("year")

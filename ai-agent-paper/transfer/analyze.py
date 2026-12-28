@@ -6,7 +6,7 @@ print("runs",len(R),"failed",sum(r["failed"] for r in R),"incomplete",sum(not r[
 def dat(skip):
     D={}
     for a in AR:
-        L=sorted({r["list"] for r in R if arm(r)==a}); D[a]=np.array([[[sum(e["flagged"] for e in r["errors"] if e["form"] not in skip),sum(e["form"] not in skip for e in r["errors"])] for m in M for r in R if r["list"]==l and r["model"]==m] for l in L],float)
+        L=sorted({r["list"] for r in R if arm(r)==a}); D[a]=np.array([[[sum(e["flagged"] for r in R if r["list"]==l and r["model"]==m for e in r["errors"] if e["form"] not in skip),sum(e["form"] not in skip for r in R if r["list"]==l and r["model"]==m for e in r["errors"])] for m in M] for l in L],float)
     return D
 def rep(name,skip):
     D=dat(skip); print("\n==",name); rate={}; bo={}
