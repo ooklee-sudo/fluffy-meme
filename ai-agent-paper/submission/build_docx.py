@@ -44,8 +44,8 @@ for p in d.paragraphs:
     if p.text.startswith("The retrieval and analysis code"):
         for r in p.runs[1:]: r._r.getparent().remove(r._r)
         p.runs[0].text="The retrieval and analysis code, the plans committed before each run and the numerical output are available to reviewers at [anonymized link to be added]."
-CAP=["Levels of AI use in research","AI policies relevant to IS journals (* read in extracts only)","Acting on the result of a planted-error test","Fields of the delegation record","Hypotheses and results of the main experiment","Share of planted errors missed, by error type and model","Three rules for accepting a check (exploratory)","Planted errors and natural irregularities in the published coding table","Planted and natural errors in references from four IS journals","Effect of an explicit rule on seven natural irregularities","Mechanisms of delegation applied to verification"]
-ACAP=["First pilot round: results by arm","Second pilot round: results by arm","Detectable errors that the pilot checks flagged and missed","Delegation record for the manuscript","Marker words with and without the Elsevier supplement"]
+CAP=["Levels of AI use in research","AI policies relevant to IS journals (* read in extracts only)","Acting on the result of a planted-error test","Fields of the delegation record","Hypotheses and results of the main experiment","Share of planted errors missed, by error type and model","Three rules for accepting a check (exploratory)","Planted errors and natural irregularities in the published coding table","Planted and natural errors in references from four IS journals","Effect of an explicit rule on seven natural irregularities","Hypotheses and results of the confirmatory study","Mechanisms of delegation applied to verification"]
+ACAP=["First pilot round: results by arm","Second pilot round: results by arm","Detectable errors that the pilot checks flagged and missed","Delegation record for the manuscript","Marker words with and without the Elsevier supplement","Confirmatory study: share of planted errors missed, by error type, model and rule"]
 W=9026
 def tables(d,caps,pre,widths):
     assert len(d.tables)==len(caps)
@@ -70,7 +70,7 @@ def tables(d,caps,pre,widths):
                         if i==0: r.font.color.rgb=RGBColor(0,0,0)
         n=t._tbl.getnext()
         if n is not None and n.tag==qn("w:p"): docx.text.paragraph.Paragraph(n,d).paragraph_format.space_before=Pt(12)
-tables(d,CAP,"",{2:[1500,1500,2626,1650,1750],6:[2626,1250,1300,1250,1300,1300]})
+tables(d,CAP,"",{2:[1500,1500,2626,1650,1750],6:[2626,1250,1300,1250,1300,1300],11:[3900,3626,1500]})
 FIG=["Share of abstracts in 11 IS journals with at least one marker word, 2012 to 2026 (OpenAlex, 5,198 abstracts; word list from Kobak et al., 2025)","The Accountable Delegation method"]
 pics=[p for p in d.paragraphs if p._p.findall(".//"+qn("w:drawing"))]; assert len(pics)==2
 for k,(p,c) in enumerate(zip(pics,FIG),1):
@@ -94,7 +94,7 @@ for p in full(): n+=mark(p,PAT+r"|model version to be added|^To be completed and
 print("highlighted",n)
 page(d.sections[0].footer.paragraphs[0]); d.save(OUT+"manuscript_anonymized.docx")
 # online appendix
-a=docx.Document("base_appendix.docx"); setup(a); tables(a,ACAP,"A",{4:[1750,2150,3076,2050]})
+a=docx.Document("base_appendix.docx"); setup(a); tables(a,ACAP,"A",{4:[1750,2150,3076,2050],6:[2326,950,950,950,950,950,1000,950]})
 for p in a.paragraphs:
     if p.style.name=="Normal" and p.text and p.paragraph_format.line_spacing!=1: p.paragraph_format.space_after=Pt(6); p.paragraph_format.line_spacing=1.5
     if p.text.strip()=="Results.": p.paragraph_format.keep_with_next=True
