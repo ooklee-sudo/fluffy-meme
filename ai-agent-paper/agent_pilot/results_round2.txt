@@ -1,0 +1,35 @@
+records 112
+single           all 265/280 = 94.6%  set-level 79/84  unit-level 186/196  new errors 6 in 3 files  output tokens 26377  cost 0.35  failed stages 0
+    not corrected {'E07': 4, 'E09': 4, 'E02': 3, 'E06': 1, 'E08': 1, 'E03': 1, 'E04': 1} largest damage 4
+generic_review   all 275/280 = 98.2%  set-level 84/84  unit-level 191/196  new errors 4 in 2 files  output tokens 146658  cost 1.74  failed stages 0
+    not corrected {'E02': 3, 'E03': 1, 'E04': 1} largest damage 2
+original_method  all 272/280 = 97.1%  set-level 82/84  unit-level 190/196  new errors 8 in 4 files  output tokens 53870  cost 0.85  failed stages 0
+    not corrected {'E07': 2, 'E09': 2, 'E02': 2, 'E03': 1, 'E04': 1} largest damage 4
+revised_method   all 272/280 = 97.1%  set-level 80/84  unit-level 192/196  new errors 8 in 4 files  output tokens 60551  cost 0.94  failed stages 0
+    not corrected {'E08': 1, 'E09': 3, 'E02': 2, 'E03': 1, 'E04': 1} largest damage 4
+revised_method - generic_review
+    all errors, pp -1.07 [-2.14, -0.36] p=0.250
+    set-level, pp -4.76 [-9.52, -1.19] p=0.250
+    unit-level, pp 0.51 [0.00, 1.53] p=1.000
+    new errors per file 0.14 [-0.07, 0.39] p=0.500
+revised_method - original_method
+    all errors, pp 0.00 [-1.43, 1.43] p=1.000
+    set-level, pp -2.38 [-4.76, 0.00] p=0.500
+    unit-level, pp 1.02 [0.00, 2.04] p=0.500
+    new errors per file 0.00 [-0.11, 0.11] p=1.000
+revised_method - single
+    all errors, pp 2.50 [0.00, 5.00] p=0.203
+    set-level, pp 1.19 [-5.95, 7.14] p=1.000
+    unit-level, pp 3.06 [1.53, 4.59] p=0.062
+    new errors per file 0.07 [-0.07, 0.25] p=0.750
+generic_review - single
+    all errors, pp 3.57 [1.79, 5.36] p=0.062
+    set-level, pp 5.95 [2.38, 10.71] p=0.125
+    unit-level, pp 2.55 [1.02, 4.59] p=0.125
+    new errors per file -0.07 [-0.36, 0.18] p=0.750
+anthropic/claude-haiku-5.5 {'single': (67, 0), 'generic_review': (69, 0), 'original_method': (69, 0), 'revised_method': (68, 1)}
+mistralai/mistral-5-flash {'single': (69, 1), 'generic_review': (70, 0), 'original_method': (69, 2), 'revised_method': (69, 1)}
+openai/gpt-6-luna {'single': (64, 1), 'generic_review': (69, 0), 'original_method': (68, 0), 'revised_method': (68, 0)}
+qwen/qwen4-35b-a3b {'single': (65, 4), 'generic_review': (67, 4), 'original_method': (66, 6), 'revised_method': (67, 6)}
+errors left by the first pass {('E07', 'flagged', 'fixed'): 3, ('E09', 'flagged', 'fixed'): 3, ('E02', 'flagged', 'fixed'): 1, ('E06', 'flagged', 'fixed'): 1, ('E07', 'not flagged', 'fixed'): 1, ('E08', 'flagged', 'fixed'): 1, ('E02', 'not flagged', 'left'): 2, ('E03', 'not flagged', 'left'): 1, ('E04', 'not flagged', 'left'): 1, ('E09', 'not flagged', 'left'): 1}
+edits 25 rejected 4
