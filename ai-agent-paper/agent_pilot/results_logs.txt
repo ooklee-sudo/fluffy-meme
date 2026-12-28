@@ -1,0 +1,30 @@
+both rounds: 35 errors, 16 not flagged (46%)
+round 1: 20 errors, 10 not flagged (50%)
+round 2: 15 errors, 6 not flagged (40%)
+packets with a remaining error 15 95% interval, packets resampled [29. 61.]
+anthropic/claude-haiku-5.5: 10 errors, 4 not flagged (40%)
+mistralai/mistral-5-flash: 2 errors, 1 not flagged (50%)
+openai/gpt-6-luna: 17 errors, 8 not flagged (47%)
+qwen/qwen4-35b-a3b: 6 errors, 3 not flagged (50%)
+types Counter({(1, 'E07', 'missed'): 8, (1, 'E07', 'flagged'): 8, (2, 'E07', 'flagged'): 3, (2, 'E09', 'flagged'): 3, (1, 'E02', 'missed'): 2, (2, 'E02', 'missed'): 2, (1, 'E02', 'flagged'): 1, (1, 'E05', 'flagged'): 1, (2, 'E02', 'flagged'): 1, (2, 'E06', 'flagged'): 1, (2, 'E07', 'missed'): 1, (2, 'E08', 'flagged'): 1, (2, 'E03', 'missed'): 1, (2, 'E04', 'missed'): 1, (2, 'E09', 'missed'): 1})
+missed, with log covering that part:
+   (1, 2, 'openai/gpt-6-luna', 'E07') reviews log lists 152 file holds 152 left
+   (1, 7, 'openai/gpt-6-luna', 'E07') reviews log lists 152 file holds 152 left
+   (1, 4, 'openai/gpt-6-luna', 'E07') reviews log lists 152 file holds 152 left
+   (1, 8, 'anthropic/claude-haiku-5.5', 'E07') reviews log lists 152 file holds 152 left
+   (1, 1, 'anthropic/claude-haiku-5.5', 'E07') reviews log lists 152 file holds 152 left
+   (1, 9, 'openai/gpt-6-luna', 'E02') literature log lists 59 file holds 59 left
+   (1, 9, 'openai/gpt-6-luna', 'E07') reviews log lists 152 file holds 152 left
+   (1, 10, 'openai/gpt-6-luna', 'E02') literature log lists 59 file holds 59 left
+   (1, 10, 'openai/gpt-6-luna', 'E07') reviews log lists 152 file holds 152 left
+   (1, 9, 'anthropic/claude-haiku-5.5', 'E07') reviews log lists 152 file holds 152 left
+   (2, 1, 'openai/gpt-6-luna', 'E07') reviews log lists 152 file holds 152 fixed anyway
+   (2, 5, 'qwen/qwen4-35b-a3b', 'E02') literature log lists 57 file holds 57 left
+   (2, 5, 'qwen/qwen4-35b-a3b', 'E03') literature log lists 57 file holds 57 left
+   (2, 5, 'qwen/qwen4-35b-a3b', 'E04') literature log lists 57 file holds 57 left
+   (2, 6, 'mistralai/mistral-5-flash', 'E09') analysis log lists 38 file holds 6 left
+   (2, 6, 'anthropic/claude-haiku-5.5', 'E02') literature log lists 59 file holds 59 left
+missed units whose log lists at least as many checks as the correct file has units 9
+flagged Counter({'fixed': 18, 'left': 1}) missed Counter({'left': 15, 'fixed': 1})
+round 1 flags in total 19
+runs 68 runs with at least one missed error 12

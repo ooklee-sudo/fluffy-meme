@@ -21,3 +21,7 @@ Harder packets, a fourth arm, and the revised method (`materials2.py`, `run2.py`
 python run2.py out.jsonl 3.54 1 2 3 4 5 6 7        # second argument is the spending cap in USD
 python analyze2.py main_results_round2.jsonl
 ```
+
+## Can the logs be trusted?
+
+`log_analysis.py` pools the errors left by the first pass in both rounds and asks how many the verifier flagged (`results_logs.txt`). The flagging outcome was in both plans; pooling it and making it the paper's main question was decided after the results were known.
