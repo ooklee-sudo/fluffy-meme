@@ -36,20 +36,21 @@ def mark(p,pat):
             e=copy.deepcopy(r._r); prev.addnext(e); prev=e; q=docx.text.run.Run(e,p); q.text=x
             if k%2: q.font.highlight_color=HL.YELLOW; n+=1
     return n
-d=docx.Document("base.docx")  # Word export of the living document; setup(d); body=d.element.body
+d=docx.Document("base.docx")  # Word export of the living document
+setup(d); body=d.element.body
 full=lambda: [docx.text.paragraph.Paragraph(p,d) for p in body.iter(qn("w:p"))]
 # anonymised data statement
 for p in d.paragraphs:
     if p.text.startswith("The retrieval and analysis code"):
         for r in p.runs[1:]: r._r.getparent().remove(r._r)
         p.runs[0].text="The retrieval and analysis code, the plans committed before each run and the numerical output are available to reviewers at [anonymized link to be added]."
-CAP=["Levels of AI use in research","AI policies relevant to IS journals","Fields of the delegation record","Delegation record for this manuscript","First pilot round: results by arm","Second pilot round: results by arm","Detectable errors that the pilot checks flagged and missed","Hypotheses and results of the confirmatory experiment","Detection by verifier in the confirmatory experiment","Planted errors and natural irregularities in the published coding table"]
+CAP=["Levels of AI use in research","AI policies relevant to IS journals","Acting on the result of a planted-error test","Fields of the delegation record","Delegation record for this manuscript","First pilot round: results by arm","Second pilot round: results by arm","Detectable errors that the pilot checks flagged and missed","Hypotheses and results of the confirmatory experiment","Detection by verifier in the confirmatory experiment","Three rules for accepting a check (exploratory)","Planted errors and natural irregularities in the published coding table","Planted and natural errors in references from four IS journals","Effect of an explicit rule on seven natural irregularities"]
 assert len(d.tables)==len(CAP)
 W=9026
 for k,(t,c) in enumerate(zip(d.tables,CAP),1):
     p=OE("w:p"); t._tbl.addprevious(p); p=docx.text.paragraph.Paragraph(p,d); p.add_run(f"Table {k}. ").bold=True; p.add_run(c); p.paragraph_format.keep_with_next=True; p.paragraph_format.line_spacing=1; p.paragraph_format.space_before=Pt(12); p.paragraph_format.space_after=Pt(4)
     g=t._tbl.tblGrid.findall(qn("w:gridCol")); w=[int(x.get(qn("w:w"))) for x in g]; w=[round(x*W/sum(w)) for x in w]
-    if k==4: w=[1750,2150,3076,2050]
+    if k==5: w=[1750,2150,3076,2050]
     for x,v in zip(g,w): x.set(qn("w:w"),str(v))
     z=t._tbl.tblPr.find(qn("w:tblW")); z.set(qn("w:w"),str(sum(w))); z.set(qn("w:type"),"dxa")
     b=OE("w:tblBorders")
