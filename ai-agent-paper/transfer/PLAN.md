@@ -28,3 +28,17 @@ If H1 or H2 fails, the paper reports that sampling the forms does not solve the 
 **Limits known in advance.** One task type (reference checking). It tests the transfer from planted to natural errors, not other research tasks. Models may have seen the papers.
 
 **Conduct.** One calibration list, plan fixed and committed, then one run. Expected cost 1 to 2 USD, cap 3 USD. No journal, paper or author is named with an irregularity.
+
+## Fixed before the main run
+
+Comparison by `forms.py`, lists by `app.py`, analysis by `analyze.py`. The harmless variants were defined while reading differences from both halves, before any agent saw a list; no form was chosen by agent results.
+
+```
+papers 475 comparable 12049 irregular 256 discovery 148 held out 93 clean 3638 3515
+discovery forms [('page_one_for_article_number', 69), ('page_typo', 17), ('page_other', 15), ('page_one', 12), ('article_number_or_id', 11), ('year', 7), ('volume_typo', 5), ('other_work', 3), ('author_coauthor_first', 2), ('volume_other', 2), ('volume_other+page_other', 2), ('author_other', 1), ('author_coauthor_first+year', 1), ('volume_typo+page_other', 1)]
+held-out forms [('page_one_for_article_number', 32), ('page_other', 13), ('page_typo', 12), ('page_one', 8), ('year', 8), ('volume_typo', 5), ('other_work', 4), ('volume_other', 4), ('volume_other+article_number_or_id', 2), ('volume_other+page_typo', 1), ('volume_year_or_number', 1), ('author_other+year+volume_other+page_other', 1), ('author_other', 1), ('author_coauthor_first', 1)]
+unseen share u = 3/148 = 0.020
+lists Counter({'imagined': 12, 'sampled': 12, 'natural': 10, 'cal': 1})
+```
+
+The form "1 in place of an article number" makes up almost half of all irregularities, so every result is also given without it (exploratory).

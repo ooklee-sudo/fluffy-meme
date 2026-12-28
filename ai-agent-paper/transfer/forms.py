@@ -30,7 +30,7 @@ def forms(r,t):
     y=int((re.findall(r"\d{4}",r["year"]) or [0])[0])
     if y and all(abs(y-z)>2 for z in t["years"]): o.append("year")
     v,tv=A(re.split(r"[(:,]",r["volume"])[0]),A(re.split(r"[(:,]",t["volume"])[0])
-    if v.lstrip("0")!=tv.lstrip("0") and roman(r["volume"])!=tv and v!=(roman(t["volume"]) or "-"):
+    if v.lstrip("0")!=tv.lstrip("0") and roman(r["volume"])!=tv and v!=(roman(t["volume"]) or "-") and re.sub(r"\D","",v)!=(re.sub(r"\D","",tv) or "-"):
         o.append("volume_typo" if typo(v,tv) else "volume_year_or_number" if len(v)==4 or len(tv)==4 else "volume_other")
     p,tp=A(re.split(r"[-–]",r["first-page"])[0]),A(t["first_page"]); an=A(t["article_number"] or "")
     if p.lstrip("0e")!=tp.lstrip("0e") and p!=an and re.sub(r"\D","",p)!=re.sub(r"\D","",tp):
