@@ -62,32 +62,13 @@ The price of the telephone call itself also matters, because an agent that is fr
 
 Two features of the case shape our argument. The first is timing. AI-placed calls were being recorded in late October, whereas the government program began in mid-December. The program therefore cannot have caused the initial rise, although it could enlarge the problem. For this reason we study free provision in general, whoever supplies it. The second is that heavy use of public channels predates AI agents. Administrative appeals over information disclosure that were filed against the police by individuals who each filed ten or more in a year climbed from 140 in the period up to 2021 to 4,767 in 2023 before falling to 525 in 2024, and no link to AI has been reported (Law Times 2026). Public channels are themselves free to use, and agents amplify a weakness that already existed.
 
-## 2.2. How Other Countries Differ
+## 2.2. Comparison with Other Countries
 
-Korea is not the only country where people can use AI at no charge, but its arrangement is unusual. Table 2 compares it with five others. We chose them because public information was available, so the table is not a systematic sample.
+Other governments have also offered AI at no charge, but with conditions that Korea does not impose: Malta and Singapore provide subscriptions for a fixed period to people who complete a course, and Estonia provides a learning application to students (AI Leap 2026, Expatax 2026, Mothership 2026). Two other comparisons are more informative for our argument.
 
-**Table 2. Free AI in Six Countries**
+The first shows that a national program is not necessary for the problem to arise. We could identify none in the United Kingdom, yet public bodies there report rising demand. A review of 54 British services, itself conducted largely with AI tools, linked rising demand to AI in 15 of them, mainly through written complaints, appeals, and claims that chatbots have made cheap to produce (Loosemore 2026). The same review found good evidence of valid unmet need in 38 of the services, so the additional demand should not be dismissed as waste. What the two countries share is not a government subsidy. It is a public channel that is free to enter, combined with a technology that removes the effort of entering it.
 
-| Country | What is free | Condition or limit | Agent calls | Reported strain on public offices |
-|:------|:----------|:----------|:----------|:------------|
-| Korea | Government-backed agents for the whole population; Pickle | No usage limit on general and public services in the government program; daily limit for Pickle | Yes, free | Repeated AI calls to call centers and officials |
-| Japan | Pickle | Daily usage limit | Yes, free | None found |
-| Malta | ChatGPT Plus or Microsoft 365 with Copilot for one year | Completion of an AI literacy course | Not part of the offer | None found |
-| Singapore | One premium AI subscription for six months | Citizens aged 18 and above who complete an approved course | Not part of the offer | None found |
-| Estonia | Learning application for upper secondary students | Education only; the application guides and does not supply answers | No | None found |
-| United Kingdom | No national program identified; free tiers of commercial chatbots | Provider limits | Rare so far | Longer and more numerous written complaints, appeals, and claims |
-
-::: {custom-style="Note"}
-*Sources.* Al Jazeera (2026), Edu-Focus (2026), Women's News (2026), PuriMagic (2026), Expatax (2026), Resultsense (2026), Mothership (2026), AI Leap (2026), Loosemore (2026). "None found" means that our search returned no report. It does not mean that no strain exists.
-:::
-
-Three patterns stand out. First, governments elsewhere attach conditions that Korea does not. Malta and Singapore require a course and set an end date, and Estonia confines its application to learning. These conditions limit who receives the subsidy and for how long. They do not price an additional contact, so our model does not predict that they would prevent repetition if the subsidized tools could place calls.
-
-Second, a national program is not necessary for the problem to arise. The United Kingdom has none that we could identify, yet councils, tribunals, and ombudsmen report rising demand. A review of 54 British services, itself conducted largely with AI tools, linked rising demand to AI in 15 of them (Loosemore 2026). The strain there comes mainly from written submissions, which chatbots have made cheap to produce. Bringing a claim to an employment tribunal, for example, costs nothing, and claims rose 39% in 2025–26, although the author also points to insufficient resources and other causes. What the two countries share is not a government subsidy. It is a public channel that is free to enter, combined with a technology that removes the effort of entering it.
-
-Third, the British evidence warns against treating the additional demand as waste. In 38 of the 54 services, the review found good evidence of valid needs that had gone unmet, and 67% of disability benefit cases decided at a hearing went in the claimant's favor (Loosemore 2026). Some of the persistence that agents make possible corrects official mistakes.
-
-These comparisons are descriptive. The countries differ in language, telephone habits, press attention, and the date on which agents arrived, so differences in reported strain cannot be attributed to price. One contrast is more promising. Pickle has been free in Korea and Japan, whereas paid plans in the United States were reported to start at $20 a month (PuriMagic 2026). The same product at different prices offers a starting point for the tests proposed in Section 6.
+The second comparison holds the product constant. Pickle has been free in Korea and Japan, whereas paid plans in the United States were reported to start at $20 a month (PuriMagic 2026). These countries differ in many other respects, so differences in outcomes cannot be attributed to price alone, but the contrast offers a starting point for the tests proposed in Section 6.
 
 # 3. Related Literature
 
@@ -173,9 +154,9 @@ The proposition should not be read as a case against AI agents. It says that wel
 
 ## 4.4. Numerical Illustration
 
-We set $q=0.40$, $\delta=0.70$, $c=0.05$, and $k_H=0.10$. These values were chosen to illustrate the mechanism and are not estimates. Table 3 shows what happens as the cost of an attempt falls.
+We set $q=0.40$, $\delta=0.70$, $c=0.05$, and $k_H=0.10$. These values were chosen to illustrate the mechanism and are not estimates. Table 2 shows what happens as the cost of an attempt falls.
 
-**Table 3. Outcomes per Request as the User's Cost Falls**
+**Table 2. Outcomes per Request as the User's Cost Falls**
 
 | Cost per attempt | Share contacting | Expected attempts | Share resolved | Net user benefit | Office cost | Welfare |
 |:--------------|------:|------:|------:|------:|------:|------:|
@@ -196,7 +177,7 @@ The first tenfold reduction, from 0.10 to 0.01, is good for society. More people
 **Figure 1. Welfare as the Cost of an Attempt Approaches Zero**
 
 ::: {custom-style="Note"}
-*Note.* Same parameters as Table 3. The cap and the charge are analyzed in Section 5.
+*Note.* Same parameters as Table 2. The cap and the charge are analyzed in Section 5.
 :::
 
 Figure 1 shows the full pattern. Without a remedy, welfare peaks when the cost of an attempt is about 0.011 and falls below the level under direct calling at about 0.00014. Where this threshold lies depends heavily on the office's handling cost. When $c=0.10$, the threshold is about 0.011, so even a modest reduction in the user's cost can do harm. When $c=0.02$, welfare remains above the direct-calling level at every cost we examined, down to one millionth. In offices where calls are quick to handle, a nearly free agent may be a clear improvement.
@@ -243,9 +224,9 @@ EQNUM6
 *Under any finite cap, welfare is bounded below, so the unlimited losses described in Proposition 2 cannot occur.*
 :::
 
-A cap is a blunt instrument because it treats urgent and trivial requests alike. Even so, it performs well. Table 4 compares the remedies when attempts are almost free. The best cap allows four attempts and achieves 94% of the welfare obtained under the per-attempt charge. The formula also offers practical guidance: the cap should be tighter where calls are costly to handle and looser where persistence is often rewarded.
+A cap is a blunt instrument because it treats urgent and trivial requests alike. Even so, it performs well. Table 3 compares the remedies when attempts are almost free. The best cap allows four attempts and achieves 94% of the welfare obtained under the per-attempt charge. The formula also offers practical guidance: the cap should be tighter where calls are costly to handle and looser where persistence is often rewarded.
 
-**Table 4. Remedies When Attempts Are Almost Free ($k_A=0.0001$)**
+**Table 3. Remedies When Attempts Are Almost Free ($k_A=0.0001$)**
 
 | Policy | Expected attempts | Share resolved | Office cost | Welfare |
 |:-----------------------------|------:|------:|------:|------:|
@@ -305,7 +286,7 @@ Figure 2 illustrates the result. The share of citizens who rely on self-help ris
 **Figure 2. Effort and Welfare as Functions of the Price per Attempt**
 
 ::: {custom-style="Note"}
-*Note.* $q=0.40$, $\delta=0.70$, $c=0.05$, $k_H=0.10$, $k_A=0.0001$; $b$ and $e$ are independent and uniformly distributed on $[0,1]$. Welfare includes the option of self-help and is therefore not comparable with Tables 3 and 4.
+*Note.* $q=0.40$, $\delta=0.70$, $c=0.05$, $k_H=0.10$, $k_A=0.0001$; $b$ and $e$ are independent and uniformly distributed on $[0,1]$. Welfare includes the option of self-help and is therefore not comparable with Tables 2 and 3.
 :::
 
 More effort is thus not the same as a better outcome. Beyond $t=c$, a higher price still induces effort, but that effort costs citizens more than the official time it saves. Some people give up on requests worth pursuing. The aim of the price is to make users take account of the burden they place on others, not to make them work as hard as possible.
@@ -318,7 +299,7 @@ Proposition 8 has a practical advantage. The optimal price depends on the office
 
 Agents at the center handled 7.9 calls per hour between January and September 2026 (Seoul Shinmun 2026a), or about 7.6 minutes of staff time per call, including after-call work and time between calls. The foundation spent KRW 21.3 billion on wages, severance, and performance pay in 2025 (Seoul Shinmun 2026b) and had 406 staff in post (120 Dasan Call Foundation 2025). This implies about KRW 52.5 million per employee per year, or KRW 349 per minute at the standard 209 paid hours per month. For calls answered by public officials and not by call center agents, we use the 2026 average monthly income of all public officials, KRW 5.95 million (Government Employees Pension Service 2026), or KRW 474 per minute.
 
-**Table 5. Approximate Handling Cost of a Call in Korea (KRW)**
+**Table 4. Approximate Handling Cost of a Call in Korea (KRW)**
 
 | | Call center agent | Average public official |
 |:--------------------------|------:|------:|
@@ -331,15 +312,15 @@ Agents at the center handled 7.9 calls per hour between January and September 20
 *Note.* Authors' calculations from the sources cited in the text, using 209 paid hours per month. The first column averages over all foundation staff, not only agents. We assume that a call to a public official takes as long as a call to the center. Officials' income excludes the employer's pension contributions and overhead.
 :::
 
-Table 5 suggests a price of roughly KRW 2,600 to 3,600 for a call of typical length. These figures cover staff time only. As a check, the foundation's entire 2024 budget divided by the 5.35 million contacts it handled outside its chatbot was about KRW 6,000 per contact. This average includes fixed costs that an additional call does not create, so we regard it as an upper reference point. Because the calls that concern officials are the long ones, a price per minute, of about KRW 350 to 470, would track the burden more closely than a uniform price per call.
+Table 4 suggests a price of roughly KRW 2,600 to 3,600 for a call of typical length. These figures cover staff time only. As a check, the foundation's entire 2024 budget divided by the 5.35 million contacts it handled outside its chatbot was about KRW 6,000 per contact. This average includes fixed costs that an additional call does not create, so we regard it as an upper reference point. Because the calls that concern officials are the long ones, a price per minute, of about KRW 350 to 470, would track the burden more closely than a uniform price per call.
 
 The same data place the problem in proportion. If the 616 AI calls recorded at the center were of typical length, they used about 78 hours of staff time, worth some KRW 1.6 million. If every one lasted 30 minutes, the total was 308 hours and KRW 6.4 million. They also made up only about 0.15% of the calls the center would normally handle over a comparable period. The recorded burden at this center was therefore small. The case for pricing rests on how contact may grow as free agents spread, and on offices that were not counted, and not on the cost observed so far.
 
 ## 5.8. Which Zero Price Matters?
 
-Free airtime was common in Korea before AI agents arrived, because many mobile plans include unlimited voice calling. It therefore cannot explain the recent surge alone. Is the free agent the cause, then, or the combination of the two? We use the model to separate them. Without an agent, a citizen bears the time cost $k_H=0.10$. With one, the cost falls to $k_A=0.0001$. If airtime is charged, each call costs more. At a reported Korean rate of KRW 1.98 per second (SBS News 2018), a call of 7.6 minutes costs about KRW 900, or 34% of the handling cost in Table 5. We therefore set airtime at 0.017, the same share of the handling cost, and treat it as a payment to the carrier. Airtime may be free to the user because of an unlimited plan or, as with the Korean agents described in Section 2.1, because the provider absorbs it.
+Free airtime was common in Korea before AI agents arrived, because many mobile plans include unlimited voice calling. It therefore cannot explain the recent surge alone. Is the free agent the cause, then, or the combination of the two? We use the model to separate them. Without an agent, a citizen bears the time cost $k_H=0.10$. With one, the cost falls to $k_A=0.0001$. If airtime is charged, each call costs more. At a reported Korean rate of KRW 1.98 per second (SBS News 2018), a call of 7.6 minutes costs about KRW 900, or 34% of the handling cost in Table 4. We therefore set airtime at 0.017, the same share of the handling cost, and treat it as a payment to the carrier. Airtime may be free to the user because of an unlimited plan or, as with the Korean agents described in Section 2.1, because the provider absorbs it.
 
-**Table 6. Free Agents and Free Airtime**
+**Table 5. Free Agents and Free Airtime**
 
 | | Expected calls per request | Agency cost | Welfare |
 |:--------------------------|------:|------:|------:|
@@ -349,7 +330,7 @@ Free airtime was common in Korea before AI agents arrived, because many mobile p
 | Free agent, airtime free | 6.29 | .315 | .077 |
 
 ::: {custom-style="Note"}
-*Note.* Same parameters as Table 3. Airtime is 0.017 per call when charged and zero when free.
+*Note.* Same parameters as Table 2. Airtime is 0.017 per call when charged and zero when free.
 :::
 
 Free airtime alone adds only 0.16 calls per request, because people still have to spend their own time. A free agent alone adds 1.72. Together they add 5.01, far more than the sum of the two. The agent is thus the larger factor, and free airtime turns a tolerable increase into a harmful one. In the model, then, no surge occurs without AI agents. The result also points to a practical lever. Providers now absorb the airtime of agent calls, and passing it on to users would restore part of the missing price without any new charge by the government.
@@ -358,9 +339,9 @@ Two qualifications follow. First, what matters is that another call by the agent
 
 # 6. Empirical Implications
 
-The model yields predictions that could be tested as the Korean case unfolds. Table 7 lists seven predictions, together with events that offer useful variation. We have not conducted these tests.
+The model yields predictions that could be tested as the Korean case unfolds. Table 6 lists seven predictions, together with events that offer useful variation. We have not conducted these tests.
 
-**Table 7. Testable Predictions and Research Designs**
+**Table 6. Testable Predictions and Research Designs**
 
 | Prediction | Source of variation | Data needed |
 |:-----------------------------|:-----------------------------|:---------------------|
@@ -390,13 +371,9 @@ The third is to show that lower interaction costs can have opposite effects at d
 
 ## 7.2. A Lesson from Public Assistance
 
-The debate over free AI in Korea recalls a much older one about public assistance in the United States. A long-standing criticism holds that assistance can weaken the incentive to work: when support is available without effort, and is withdrawn as earnings rise, effort becomes less rewarding. Murray (1984) argued that well-intended programs failed because their designers overlooked responses of this kind, and a large literature has since examined these incentive effects (Moffitt 1992).
+The debate over free AI recalls an older one about public assistance in the United States, where critics argued that support available without effort weakens the incentive to work (Murray 1984, Moffitt 1992). Free AI raises a similar concern. It removes both the money that a service would normally require and the effort that a task would normally demand, and Proposition 7 shows that people then do less to solve problems themselves. The parallel has limits. Our result concerns the effort people make to resolve a request, not their willingness to hold a job, and whether American public assistance failed remains contested. Hendren and Sprung-Keyser (2020), for example, find especially high returns to investments in low-income children. The lesson we draw is about design: free provision goes wrong when a program fails to anticipate how people will respond.
 
-Free AI invites the same concern in a different form. A free assistant removes two costs at once, the money that a service would normally require and the effort that a task would normally demand. Proposition 7 shows what follows. People make less effort to solve problems themselves, and they let the agent call again and again because doing so costs them nothing. The effect may be described as a disincentive to self-help. If Korea continues to expand free assistants without any limit on repeated contact, our model suggests that, where calls are costly to handle, the policy is likely to fail by its own standard. A program meant to improve access to public services would make those services harder to reach.
-
-The parallel has limits that should be stated plainly. First, our result concerns the effort people make to resolve a request, not their willingness to hold a job. Whether free AI also reduces work effort more broadly is an open question that this paper does not address. Second, whether American public assistance failed remains contested, and the record varies widely across programs. In a study of 133 policy changes, Hendren and Sprung-Keyser (2020) find that direct investments in the health and education of low-income children delivered especially high returns, and that many paid for themselves. The lesson we draw is therefore about design: free provision goes wrong when a program fails to anticipate how people will respond. Third, free AI adds a problem of its own. When a person relies on an agent instead of making an effort, the cost of that choice falls directly on a third party, the official who must answer the call.
-
-We can state the prediction in a form that evidence could reject. By failure we mean that public offices serve citizens worse with free agents than without them. If free agents spread while repeated contact stays free, three signs should appear together: calls should rise much faster than resolved requests, human callers should find it harder to reach an official, and fewer people should look for answers on their own before calling. If calls and resolved requests rise together, or if human callers wait no longer than before, the prediction is wrong for Korea. Failure is also avoidable. In our model, the same free assistant produces the lowest welfare of the policies in Table 4 when attempts are unlimited, and close to the highest when attempts are capped at four. The outcome depends on the design of the program and not on the decision to offer AI for free.
+If Korea continues to expand free assistants without any limit on repeated contact, our model suggests that, where calls are costly to handle, the policy is likely to fail by its own standard, because public offices would become harder to reach. Evidence could reject this prediction. If it is right, calls should rise much faster than resolved requests, human callers should find it harder to reach an official, and fewer people should look for answers before calling. If calls and resolved requests rise together, or if human callers wait no longer than before, it is wrong for Korea. Failure is also avoidable. In our model, the same free assistant produces the lowest welfare of the policies in Table 3 when attempts are unlimited, and close to the highest when attempts are capped at four.
 
 ## 7.3. Implications for Practice and Policy
 
@@ -444,8 +421,6 @@ The integral tends to infinity as $k\to0$, so $W(k)\to-\infty$. Since $W(k_H)$ i
 120 Dasan Call Foundation (2025) Report on major operations, 332nd extraordinary session, Seoul Metropolitan Council (September), https://mas.smc.seoul.kr/attach/record/SEOUL/appendix/a11/A0069643.pdf. [In Korean.]
 
 AI Leap (2026) Factsheet: AI Leap (April 1), https://e-estonia.com/wp-content/uploads/factsheet_ai_leap_1_04_26.pdf.
-
-Al Jazeera (2026) What is 'AI for All', South Korea's free alternative to ChatGPT? (December 17), https://www.aljazeera.com/news/2026/12/17/what-is-ai-for-all-south-koreas-free-alternative-to-chatgpt.
 
 Alatas V, Banerjee A, Hanna R, Olken BA, Purnamasari R, Wai-Poi M (2016) Self-targeting: Evidence from a field experiment in Indonesia. *J. Political Econom.* 124(2):371–427.
 
@@ -510,8 +485,6 @@ Pigou AC (1920) *The Economics of Welfare* (Macmillan, London).
 PuriMagic (2026) Pickle, the AI secretary that also makes phone calls, reaches about 400,000 monthly users in Korea in 40 days (November 30), https://purimagic.substack.com/p/aipickle4040. [In Japanese.]
 
 Rao JM, Reiley DH (2012) The economics of spam. *J. Econom. Perspect.* 26(3):87–110.
-
-Resultsense (2026) OpenAI Malta deal gives residents free ChatGPT Plus for a year (May 18), https://www.resultsense.com/news/2026-05-18-openai-malta-national-chatgpt-plus-deal/.
 
 Rochet JC, Tirole J (2003) Platform competition in two-sided markets. *J. Eur. Econom. Assoc.* 1(4):990–1029.
 

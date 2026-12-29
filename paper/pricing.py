@@ -1,4 +1,4 @@
-"""Section 5.6: self-help effort and welfare as functions of the price (Table 5, Figure 2)."""
+"""Section 5.6: self-help effort and welfare as functions of the price (Figure 2)."""
 import numpy as np
 from model import B
 b=B[::20]; q,d,c,kH,kA=.4,.7,.05,.10,1e-4

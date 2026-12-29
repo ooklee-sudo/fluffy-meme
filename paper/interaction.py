@@ -1,4 +1,4 @@
-"""Section 5.8: free agents and free airtime, separately and together (Table 6)."""
+"""Section 5.8: free agents and free airtime, separately and together (Table 5)."""
 from model import run
 c=.05; won=1.98*60/7.9*60          # KRW 1.98 per second x average handling time
 a=round(won/2650*c,3)              # airtime price in model units, as a share of handling cost

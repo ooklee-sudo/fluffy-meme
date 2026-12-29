@@ -1,4 +1,4 @@
-"""Numerical illustration for the paper: reproduces Tables 3-4 and Figure 1."""
+"""Numerical illustration for the paper: reproduces Tables 2-3 and Figure 1."""
 import numpy as np
 B=(np.arange(200000)+.5)/200000
 def run(k,c,q=.4,d=.7,cap=None,t=0,b=B):
