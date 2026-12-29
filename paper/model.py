@@ -11,7 +11,11 @@ def run(k,c,q=.4,d=.7,cap=None,t=0,b=B):
         C+=S*a; R+=S*qn*a; S=np.where(a,S*(1-qn),S); n+=1
     u=np.mean(R*b-k*C); g=c*C.mean()
     return share,C.mean(),R.mean(),u,g,u-g
+def self_help_share(k,c,t=0,cap=None):
+    """Share choosing self-help when effort cost e ~ U[0,1] (Section 5.5)."""
+    r=run(k,c,t=t,cap=cap); return .5-(r[3]-t*r[1])
 if __name__=="__main__":
+    print("self-help: direct %.3f free %.3f charge %.3f"%(self_help_share(.1,.05),self_help_share(1e-4,.05),self_help_share(1e-4,.05,t=.05)))
     q,d,c,kH=.4,.7,.05,.10
     f=lambda n,r:print(f"{n:28s}"+" ".join(f"{x:7.3f}" for x in r))
     f("direct",run(kH,c))
