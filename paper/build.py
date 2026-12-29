@@ -61,7 +61,7 @@ def bd(pr,sides):
         if s in sides:
             e=O("w:"+s);[e.set(qn("w:"+k),v) for k,v in(("val","single"),("sz","8"),("space","0"),("color","000000"))];b.append(e)
     pr.append(b)
-W=[(1.1,2.2,3.2),(1.3,.85,.85,.85,.9,.85,.9),(2.5,1.0,1.0,1.0,1.0),(3.1,1.7,1.7),(2.5,2.4,1.6)]
+W=[(1.1,2.2,3.2),(.8,1.55,1.6,.95,1.6),(1.3,.85,.85,.85,.9,.85,.9),(2.5,1.0,1.0,1.0,1.0),(3.1,1.7,1.7),(2.6,1.5,1.2,1.2),(2.5,2.4,1.6)]
 for t,w in zip(TB,W):
     n=len(t.rows); t.autofit=False
     tw=t._tbl.tblPr.find(qn("w:tblW")); tw.set(qn("w:type"),"dxa"); tw.set(qn("w:w"),str(int(sum(w)*1440)))
