@@ -398,7 +398,17 @@ The parallel has limits that should be stated plainly. First, our result concern
 
 We can state the prediction in a form that evidence could reject. By failure we mean that public offices serve citizens worse with free agents than without them. If free agents spread while repeated contact stays free, three signs should appear together: calls should rise much faster than resolved requests, human callers should find it harder to reach an official, and fewer people should look for answers on their own before calling. If calls and resolved requests rise together, or if human callers wait no longer than before, the prediction is wrong for Korea. Failure is also avoidable. In our model, the same free assistant produces the lowest welfare of the policies in Table 4 when attempts are unlimited, and close to the highest when attempts are capped at four. The outcome depends on the design of the program and not on the decision to offer AI for free.
 
-## 7.3. Implications for Practice and Policy
+## 7.3. Voice Before Powerful Offices
+
+So far we have treated the cost of calling as time. For some offices it may also be psychological. A person who owes tax, or fears having made a mistake, may hesitate to call the tax office and give a name. An agent that speaks for that person removes the hesitation as well as the wait. In our model this is a higher $k_H$, and it changes the assessment of free agents. If hesitation raises $k_H$ from 0.10 to 0.20, only half of citizens call directly instead of three-quarters, and the share of requests resolved falls from 46% to 25%. Welfare without agents drops to .023, well below the .077 obtained when agents are free and unlimited. For citizens who are afraid to call, even an unrestricted agent is better than none, and an agent capped at four attempts is much better still (.231).
+
+This possibility connects our analysis to critical social theory, which has a long history in information systems research (Ngwenyama and Lee 1997). Habermas (1984, 1987) distinguished communicative action, in which people seek mutual understanding by giving reasons that others may question, from strategic action, which aims only at a result. He also warned that administrative power can displace communication in everyday life. An agent that helps an intimidated citizen ask a question, understand the answer, or contest a decision may serve the emancipatory purpose in his work, because it lowers a barrier to being heard.
+
+The same theory explains why repetition does not serve that purpose. An agent that asks one question for 30 minutes is not offering reasons or responding to them. It is applying pressure, which is strategic action in Habermas's sense. The official on the line, often a call center worker with little authority, is not the source of the power being resisted. An agent also cannot answer for the sincerity of what it says. Access to a first hearing and freedom to repeat without limit are therefore different goods, and only the first has a claim to be called emancipatory. This supports a cap over a ban. Refusing all AI calls, as tax offices have been instructed to do (Sejung Ilbo 2026), restores the barrier for those who find it hardest to call.
+
+We offer this argument as a proposition for study. We found no survey of whether Korean taxpayers are afraid to call tax offices, and the reported rise in AI calls to those offices could equally reflect lines that are hard to reach. Evidence from the United States gives reason for caution. In a field experiment with the Internal Revenue Service, Bhargava and Manoli (2015) found that receiving an additional mailing, simpler information, and clearer statements of benefits raised claims of a tax credit, whereas attempts to reduce the perceived costs of stigma, application, and audits did not. Confusion, more than fear, may be what keeps many people from acting.
+
+## 7.4. Implications for Practice and Policy
 
 For platforms, the results favor building restraint into the agent. Limits on repeated calls about the same request, waiting periods before redialing, and clear identification of the caller as an AI would all address the source of the problem. Such measures should cost platforms little and could prevent the broader bans now under discussion.
 
@@ -408,7 +418,7 @@ For governments, the analysis suggests an order of action. The first step is to 
 
 Governments that fund free assistants have an additional responsibility. A program's budget records what it costs to supply the service, but not what it costs the offices that receive the calls. We recommend estimating this second cost before such a program is launched. We found no public record showing whether this was done in Korea, and we draw no conclusion about what officials considered.
 
-## 7.4. Limitations
+## 7.5. Limitations
 
 Several limitations deserve mention. The model assumes that all requests are legitimate, and Section 5.5 assumes that self-help always succeeds. Deliberate harassment would strengthen the case for limits, but it might require penalties as well as prices. We treat the handling cost as constant, although a crowded office may face rising costs and longer waits, which would make the externality larger. We do not model competition among platforms, or a provider's decision about whether to pass a charge on to users. Real services may also impose usage limits, as Pickle does, so the user's cost of another attempt is not always zero. Finally, except for the cost estimates in Section 5.7 and the airtime rate in Section 5.8, the numerical results illustrate a mechanism. They do not measure the welfare effect of AI assistants in Korea, and the claim that free provision is a root cause of the reported surge remains a hypothesis until it is tested.
 
@@ -451,6 +461,8 @@ Alatas V, Banerjee A, Hanna R, Olken BA, Purnamasari R, Wai-Poi M (2016) Self-ta
 
 Baird A, Maruping LM (2021) The next generation of research on IS use: A theoretical framework of delegation to and from agentic IS artifacts. *MIS Quart.* 45(1):315–341.
 
+Bhargava S, Manoli D (2015) Psychological frictions and the incomplete take-up of social benefits: Evidence from an IRS field experiment. *Amer. Econom. Rev.* 105(11):3489–3529.
+
 Deshpande M, Li Y (2019) Who is screened out? Application costs and the targeting of disability programs. *Amer. Econom. J. Econom. Policy* 11(4):213–248.
 
 Edu-Focus (2026) Pickle, $200 a month in the U.S. but free in Korea: When will it start charging? (November 30), https://www.edu-focus.com/news/570365. [In Korean.]
@@ -460,6 +472,10 @@ Expatax (2026) Malta offers eligible residents a free year of ChatGPT Plus or Mi
 Galdin A, Silbert J (2025) Making talk cheap: Generative AI and labor market signaling. Working paper, arXiv:2511.08785.
 
 Government Employees Pension Service (2026) Average standard monthly income of all public officials, 2026 (April 30), https://www.geps.or.kr/notiCommunication_notice_center/41683. [In Korean.]
+
+Habermas J (1984) *The Theory of Communicative Action, Volume 1: Reason and the Rationalization of Society*. McCarthy T, trans. (Beacon Press, Boston).
+
+Habermas J (1987) *The Theory of Communicative Action, Volume 2: Lifeworld and System*. McCarthy T, trans. (Beacon Press, Boston).
 
 Hardin G (1968) The tragedy of the commons. *Science* 162(3859):1243–1248.
 
@@ -498,6 +514,8 @@ Moynihan D, Herd P, Harvey H (2015) Administrative burden: Learning, psychologic
 Murray C (1984) *Losing Ground: American Social Policy, 1950–1980* (Basic Books, New York).
 
 Naor P (1969) The regulation of queue size by levying tolls. *Econometrica* 37(1):15–24.
+
+Ngwenyama OK, Lee AS (1997) Communication richness in electronic mail: Critical social theory and the contextuality of meaning. *MIS Quart.* 21(2):145–167.
 
 Nichols AL, Zeckhauser RJ (1982) Targeting transfers through restrictions on recipients. *Amer. Econom. Rev.* 72(2):372–377.
 
