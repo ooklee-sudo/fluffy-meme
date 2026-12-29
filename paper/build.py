@@ -90,6 +90,6 @@ for t in d.tables:
 z=d.settings.element.find(qn("w:zoom"))
 if z is not None: d.settings.element.remove(z)
 cp=d.core_properties;cp.author="";cp.last_modified_by="";cp.title="When Free Agents Call the Government"
-for x in d.inline_shapes:
-    x._inline.docPr.set("descr","Line chart: without a remedy, welfare rises then falls below direct calling as cost per attempt approaches zero; a per-attempt charge and a cap of four stay high.")
+ALT=["Line chart: without a remedy, welfare rises then falls below direct calling as cost per attempt approaches zero; a per-attempt charge and a cap of four stay high.","Two line charts: self-help rises with the price per attempt; welfare peaks where the price equals the handling cost and then falls."]
+for x,a in zip(d.inline_shapes,ALT): x._inline.docPr.set("descr",a)
 d.save(OUT)

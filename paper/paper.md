@@ -11,7 +11,7 @@ Abstract
 :::
 
 ::: {custom-style="AbstractText"}
-AI assistants can now place telephone calls for their users. In South Korea, where such assistants are offered free of charge, public officials report calls that repeat the same question for 20 to 30 minutes and resume minutes after being cut off. We ask who pays when an AI agent is free to its user. We model a citizen who contacts a public office repeatedly until a request is resolved or further attempts are no longer worth the cost. When citizens place their own calls, the time they spend limits how long they persist. A free agent removes that limit while the office continues to bear the cost of every call. We show that cheaper contact is not harmful in itself. In our numerical analysis, welfare first rises as the user's cost falls, because people with legitimate needs gain access, and then declines as that cost approaches zero, because additional calls resolve almost nothing. The source of harm is therefore the zero price of one more attempt, not the absence of a subscription fee. A flat fee reduces the number of users but leaves each remaining user's persistence unchanged. A charge per attempt equal to the office's handling cost restores the efficient outcome, a simple cap on attempts recovers most of the gain, and the charge is always at least as good as a ban. Free contact also discourages users from solving problems on their own, much as critics have argued that public assistance can discourage work. We contribute to research on agentic information systems by showing that delegation shifts costs to counterparties who never chose to interact with an agent, and we offer testable predictions and guidance for platforms and governments.
+AI assistants can now place telephone calls for their users. In South Korea, where such assistants are offered free of charge, public officials report calls that repeat the same question for 20 to 30 minutes and resume minutes after being cut off. We ask who pays when an AI agent is free to its user. We model a citizen who contacts a public office repeatedly until a request is resolved or further attempts are no longer worth the cost. When citizens place their own calls, the time they spend limits how long they persist. A free agent removes that limit while the office continues to bear the cost of every call. We show that cheaper contact is not harmful in itself. In our numerical analysis, welfare first rises as the user's cost falls, because people with legitimate needs gain access, and then declines as that cost approaches zero, because additional calls resolve almost nothing. The source of harm is therefore the zero price of one more attempt, not the absence of a subscription fee. A flat fee reduces the number of users but leaves each remaining user's persistence unchanged. A charge per attempt equal to the office's handling cost restores the efficient outcome, a simple cap on attempts recovers most of the gain, and the charge is always at least as good as a ban. Free contact also discourages users from solving problems on their own. Raising the price increases such effort, but welfare peaks when the price equals the handling cost. We contribute to research on agentic information systems by showing that delegation shifts costs to counterparties who never chose to interact with an agent, and we offer testable predictions and guidance for platforms and governments.
 :::
 
 ::: {custom-style="AbstractText"}
@@ -253,6 +253,32 @@ Free contact therefore creates a second distortion. It not only prolongs calling
 
 This behavior may look like laziness, but the model requires no such assumption. People economize on effort when a substitute is free, and they would do so whatever their character. The remedy is accordingly to change the price they face and not to blame them for responding to it.
 
+## 5.6. How High Should the Price Be?
+
+If a price of zero discourages effort, one might conclude that a higher price is always better. The model allows us to examine this directly. Let $t$ be the price per attempt. Citizens may now choose among four options: solving the problem themselves, using the agent, calling in person, or doing nothing. Substituting the price into the cutoff from Section 5.5 gives the relationship between price and effort,
+
+$$\hat{e}(b,t)=b-\max\{U(b,k_A+t),\,U(b,k_H)\} .$$
+
+EQNUM7
+
+::: {custom-style="Proposition"}
+**Proposition 8 (Optimal price).** *Suppose $c<k_H-k_A$. As the price per attempt rises, the effort that citizens are willing to make never falls. Social welfare, however, never falls as $t$ rises toward $c$ and never rises beyond that point. The optimal price is $t=c$.*
+:::
+
+Figure 2 illustrates the result. The share of citizens who rely on self-help rises with the price, from 11% when attempts are free to 25% at $t=c$ and 34% at $t=0.10$. Welfare follows a different path. It more than doubles, from 0.121 to 0.284, as the price rises from zero to the office's handling cost, and then declines. Once the price exceeds the cost saving that the agent offers, $k_H-k_A$, citizens return to calling in person, and welfare drops to 0.187.
+
+![](figure2.png){width=6.3in}
+
+**Figure 2. Effort and Welfare as Functions of the Price per Attempt**
+
+::: {custom-style="Note"}
+*Note.* $q=0.40$, $\delta=0.70$, $c=0.05$, $k_H=0.10$, $k_A=0.0001$; $b$ and $e$ are independent and uniformly distributed on $[0,1]$. Welfare includes the option of self-help and is therefore not comparable with Tables 2 and 3.
+:::
+
+More effort is thus not the same as a better outcome. Beyond $t=c$, a higher price still induces effort, but that effort costs citizens more than the official time it saves. Some people give up on requests worth pursuing. The aim of the price is to make users take account of the burden they place on others, not to make them work as hard as possible.
+
+The *form* of the price also matters. The best flat fee in this example yields welfare of 0.206, only 72% of the level achieved by the best per-attempt price, even though it reduces the share of citizens using the agent to 34%. An expensive subscription excludes many people and still leaves the remaining users with no reason to stop. A high price is therefore not a substitute for a price on the right action.
+
 # 6. Empirical Implications
 
 The model yields predictions that could be tested as the Korean case unfolds. Table 4 lists five predictions, together with events that offer useful variation. We have not conducted these tests.
@@ -291,6 +317,8 @@ The parallel has limits that should be stated plainly. First, our result concern
 
 For platforms, the results favor building restraint into the agent. Limits on repeated calls about the same request, waiting periods before redialing, and clear identification of the caller as an AI would all address the source of the problem. Such measures should cost platforms little and could prevent the broader bans now under discussion.
 
+The results also bear on how assistants are priced. In a market without free assistants, fewer people would use agents to make calls, and the total burden would probably be smaller. That observation does not justify high prices as such. A costly subscription with unlimited calling leaves the marginal price at zero, whereas an inexpensive service that charges for each call beyond a modest allowance does not. Because the efficient price depends on the *recipient's* handling cost, a provider that sets prices to cover its own costs or to earn a profit will reach it only by coincidence.
+
 For governments, the analysis suggests an order of action. The first step is to require disclosure and set a cap on attempts, since a cap captures most of the available gain and is easy to explain. The right to end a call is a useful complement, but it is not enough on its own because an agent can redial. The second step is a charge or refundable deposit, levied on providers, for attempts beyond the cap. The third is a dedicated digital channel through which agents can submit requests without occupying a telephone line. At every step, people who rely on an assistant because of a disability should be exempt. Seoul's call center already makes an exception of this kind (Korea Economic Daily 2026a).
 
 Governments that fund free assistants have an additional responsibility. A program's budget records what it costs to supply the service, but not what it costs the offices that receive the calls. We recommend estimating this second cost before such a program is launched. We found no public record showing whether this was done in Korea, and we draw no conclusion about what officials considered.
@@ -322,6 +350,8 @@ The integral tends to infinity as $k\to0$, so $W(k)\to-\infty$. Since $W(k_H)$ i
 **Proof of Proposition 6.** Fix $b$ and let $m=\bar{n}(b,k_H)$ be the number of attempts the citizen is willing to make directly, with $m=0$ if the citizen does not call. By Proposition 4, welfare under the charge is $\max_n V_n(b;k_A)\ge V_m(b;k_A)$. Because $k_A\le k_H$, Equation (2) gives $V_m(b;k_A)\ge V_m(b;k_H)$, which is welfare under the ban. ∎
 
 **Proof of Proposition 7.** For any fixed stopping point, the citizen's payoff is nonincreasing in $k$, so its maximum $U(b,k)$ is as well. Hence $\hat{e}(b,k)=b-U(b,k)$ is nondecreasing in $k$ and falls, weakly, as $k$ falls. Self-help imposes no cost on the office, so the planner prefers it when $b-e\ge \bar{V}(b;k)$, where $\bar{V}(b;k)=\max_n V_n(b;k)$. With $t=c$, the citizen's payoff from contact equals $\bar{V}(b;k)$ by Proposition 4, and the two criteria coincide. Without the charge, $U(b,k)\ge \bar{V}(b;k)$ because the citizen omits $c$, so $\hat{e}(b,k)$ is no greater than the efficient cutoff. ∎
+
+**Proof of Proposition 8.** Since $U(b,k_A+t)$ is nonincreasing in $t$, $\hat{e}(b,t)$ is nondecreasing. For welfare, fix $(b,e)$ and consider each margin on which a price increase can change behavior. (i) A citizen using the agent drops attempt $n$ when $q_n b=k_A+t$. The welfare contribution of that attempt is proportional to $q_n b-k_A-c=t-c$, so dropping it raises welfare if $t<c$ and lowers it if $t>c$. Giving up contact altogether is the case $n=1$. (ii) A citizen switches from the agent to self-help when $b-e=U(b,k_A+t)$. The citizen's payoff from the agent differs from its contribution to welfare by $(c-t)E[N]$, so the switch changes welfare by $(c-t)E[N]$, which is positive if $t<c$ and negative if $t>c$. (iii) A citizen switches from the agent to direct calling when $t=k_H-k_A>c$. The private cost per attempt, and hence the number of attempts, is unchanged, but the real cost per attempt rises from $k_A+c$ to $k_H+c$, so welfare falls. Between these margins, a change in $t$ is only a transfer. Welfare is therefore nondecreasing for $t<c$ and nonincreasing for $t>c$. ∎
 
 # References
 
