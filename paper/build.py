@@ -38,7 +38,7 @@ for p in d.paragraphs:
         p.style=st["Caption2"]
         if p.text.startswith("Figure"): p.paragraph_format.keep_with_next=True
     if p._p.findall(".//"+qn("w:drawing")): p.alignment=A.CENTER;p.paragraph_format.line_spacing=1;p.paragraph_format.first_line_indent=0;p.paragraph_format.keep_with_next=True
-    if p.text=="1. Introduction" or p.text in("References","Appendix. Proofs"): p.paragraph_format.page_break_before=True
+    if p.text=="1. Introduction" or p.text=="Appendix. Proofs": p.paragraph_format.page_break_before=True
     # numbered research questions
     if p.style.name=="Compact": p.style=st["Normal"]
 TB=list(d.tables)
