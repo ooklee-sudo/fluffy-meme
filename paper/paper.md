@@ -56,6 +56,8 @@ The Korean case is useful because free voice-capable agents reached a large popu
 
 Evidence on the burden is suggestive but incomplete. Seoul's 120 Dasan Call Center recorded 616 calls from AI agents between late October and December 15 (Korea Economic Daily 2026a). In an emergency survey of 708 call center workers conducted by a labor organization, 76.3% had received a call from an AI assistant in the previous two weeks, and 41.1% received at least one a day on average (Korea Economic Daily 2026b). One user boasted online of having used an assistant to take "five hours" from public officials (Kyunghyang Shinmun 2026). We found no national count of AI-placed calls. The size of the problem has therefore not been established, and the survey, which was run by an interested party, should be read with care.
 
+The price of the telephone call itself also matters, because an agent that is free to use may still run up a bill for its user. In Korea it seldom does. Calls to the 120 center are charged at ordinary rates according to the caller's plan (120 Dasan Call Foundation n.d.), but unlimited voice calling is a common feature of Korean mobile plans, and in April 2026 the government announced that it would be extended to all users aged 65 and over (Money Today 2026). Whether Korean mobile service is cheap overall is disputed. A Japanese government survey ranked Seoul the most expensive of six major cities, whereas the Korean industry association places it in the middle once unlimited calling is taken into account (Metro Seoul 2026). For our purposes the overall level matters less than the structure: under an unlimited plan, one more call adds nothing to the bill. With the agent, the airtime, and the user's own time all costing nothing, no private cost remains to limit repetition.
+
 Two features of the case shape our argument. The first is timing. AI-placed calls were being recorded in late October, whereas the government program began in mid-December. The program therefore cannot have caused the initial rise, although it could enlarge the problem. For this reason we study free provision in general, whoever supplies it. The second is that heavy use of public channels predates AI agents. Administrative appeals over information disclosure that were filed against the police by individuals who each filed ten or more in a year climbed from 140 in the period up to 2021 to 4,767 in 2023 before falling to 525 in 2024, and no link to AI has been reported (Law Times 2026). Public channels are themselves free to use, and agents amplify a weakness that already existed.
 
 # 3. Related Literature
@@ -279,11 +281,34 @@ More effort is thus not the same as a better outcome. Beyond $t=c$, a higher pri
 
 The *form* of the price also matters. The best flat fee in this example yields welfare of 0.206, only 72% of the level achieved by the best per-attempt price, even though it reduces the share of citizens using the agent to 34%. An expensive subscription excludes many people and still leaves the remaining users with no reason to stop. A high price is therefore not a substitute for a price on the right action.
 
+## 5.7. What Would the Price Be in Korea?
+
+Proposition 8 has a practical advantage. The optimal price depends on the office's handling cost alone, provided that the agent remains cheaper to use than calling in person. A regulator does not need to know how much citizens value their requests or how quickly the chance of success declines. We therefore use public data from Seoul's 120 Dasan Call Center to approximate $c$ in Korean won (KRW).
+
+Agents at the center handled 7.9 calls per hour between January and September 2026 (Seoul Shinmun 2026a), or about 7.6 minutes of staff time per call, including after-call work and time between calls. The foundation spent KRW 21.3 billion on wages, severance, and performance pay in 2025 (Seoul Shinmun 2026b) and had 406 staff in post (120 Dasan Call Foundation 2025). This implies about KRW 52.5 million per employee per year, or KRW 349 per minute at the standard 209 paid hours per month. For calls answered by public officials and not by call center agents, we use the 2026 average monthly income of all public officials, KRW 5.95 million (Government Employees Pension Service 2026), or KRW 474 per minute.
+
+**Table 4. Approximate Handling Cost of a Call in Korea (KRW)**
+
+| | Call center agent | Average public official |
+|:--------------------------|------:|------:|
+| Staff cost per minute | 349 | 474 |
+| Typical call (7.6 minutes) | 2,650 | 3,600 |
+| Repeated questioning (20 minutes) | 6,970 | 9,490 |
+| Repeated questioning (30 minutes) | 10,460 | 14,230 |
+
+::: {custom-style="Note"}
+*Note.* Authors' calculations from the sources cited in the text, using 209 paid hours per month. The first column averages over all foundation staff, not only agents. We assume that a call to a public official takes as long as a call to the center. Officials' income excludes the employer's pension contributions and overhead.
+:::
+
+Table 4 suggests a price of roughly KRW 2,600 to 3,600 for a call of typical length. These figures cover staff time only. As a check, the foundation's entire 2024 budget divided by the 5.35 million contacts it handled outside its chatbot was about KRW 6,000 per contact. This average includes fixed costs that an additional call does not create, so we regard it as an upper reference point. Because the calls that concern officials are the long ones, a price per minute, of about KRW 350 to 470, would track the burden more closely than a uniform price per call.
+
+The same data place the problem in proportion. If the 616 AI calls recorded at the center were of typical length, they used about 78 hours of staff time, worth some KRW 1.6 million. If every one lasted 30 minutes, the total was 308 hours and KRW 6.4 million. They also made up only about 0.15% of the calls the center would normally handle over a comparable period. The recorded burden at this center was therefore small. The case for pricing rests on how contact may grow as free agents spread, and on offices that were not counted, and not on the cost observed so far.
+
 # 6. Empirical Implications
 
-The model yields predictions that could be tested as the Korean case unfolds. Table 4 lists five predictions, together with events that offer useful variation. We have not conducted these tests.
+The model yields predictions that could be tested as the Korean case unfolds. Table 5 lists six predictions, together with events that offer useful variation. We have not conducted these tests.
 
-**Table 4. Testable Predictions and Research Designs**
+**Table 5. Testable Predictions and Research Designs**
 
 | Prediction | Source of variation | Data needed |
 |:-----------------------------|:-----------------------------|:---------------------|
@@ -292,6 +317,9 @@ The model yields predictions that could be tested as the Korean case unfolds. Ta
 | P3. Attempts per request fall when users approach a binding limit | Pickle's daily usage limit, which resets at 4 a.m. (Edu-Focus 2026) | Call times and remaining allowance |
 | P4. The last attempts on a request seldom resolve it | Position of each attempt within a request | Call records linked by request |
 | P5. Free agent calling reduces self-help before contact | Same carrier comparison as in P1 | Visits to official help pages; share of calls whose answer is already published |
+| P6. Repeated contact is lower where callers pay for airtime | Metered versus unlimited voice plans, within Korea or between Korea and Japan | Call logs by plan type or country |
+
+The sixth prediction separates the price of airtime from the price of the agent. According to the Korean industry association, base plans in Japan include only a limited voice allowance (Metro Seoul 2026), which makes Japan a natural comparison.
 
 The second prediction is the most informative. If attempts per user fall sharply after a flat fee is introduced, our emphasis on the marginal price is misplaced. Because the free tier is expected to remain, researchers will need to account for selection into the paid tier. If contact grows equally among users who face different prices, technology and not price is the more likely explanation. Any such study should measure resolved requests as well as call volume. A policy that reduces calls by turning away people with real needs would otherwise be mistaken for a success.
 
@@ -325,7 +353,7 @@ Governments that fund free assistants have an additional responsibility. A progr
 
 ## 7.4. Limitations
 
-Several limitations deserve mention. The model assumes that all requests are legitimate, and Section 5.5 assumes that self-help always succeeds. Deliberate harassment would strengthen the case for limits, but it might require penalties as well as prices. We treat the handling cost as constant, although a crowded office may face rising costs and longer waits, which would make the externality larger. We do not model competition among platforms, or a provider's decision about whether to pass a charge on to users. Real services may also impose usage limits, as Pickle does, so the user's cost of another attempt is not always zero. Finally, the numerical results illustrate a mechanism. They do not measure the welfare effect of AI assistants in Korea, and the claim that free provision is a root cause of the reported surge remains a hypothesis until it is tested.
+Several limitations deserve mention. The model assumes that all requests are legitimate, and Section 5.5 assumes that self-help always succeeds. Deliberate harassment would strengthen the case for limits, but it might require penalties as well as prices. We treat the handling cost as constant, although a crowded office may face rising costs and longer waits, which would make the externality larger. We do not model competition among platforms, or a provider's decision about whether to pass a charge on to users. Real services may also impose usage limits, as Pickle does, so the user's cost of another attempt is not always zero. Finally, except for the cost estimates in Section 5.7, the numerical results illustrate a mechanism. They do not measure the welfare effect of AI assistants in Korea, and the claim that free provision is a root cause of the reported surge remains a hypothesis until it is tested.
 
 # 8. Conclusion
 
@@ -356,6 +384,10 @@ The integral tends to infinity as $k\to0$, so $W(k)\to-\infty$. Since $W(k_H)$ i
 # References
 
 ::: {custom-style="Ref"}
+120 Dasan Call Foundation (n.d.) Telephone consultation, accessed December 29, 2026, https://www.120dasan.or.kr/dsnc/main/contents.do?menuNo=200016. [In Korean.]
+
+120 Dasan Call Foundation (2025) Report on major operations, 332nd extraordinary session, Seoul Metropolitan Council (September), https://mas.smc.seoul.kr/attach/record/SEOUL/appendix/a11/A0069643.pdf. [In Korean.]
+
 Alatas V, Banerjee A, Hanna R, Olken BA, Purnamasari R, Wai-Poi M (2016) Self-targeting: Evidence from a field experiment in Indonesia. *J. Political Econom.* 124(2):371–427.
 
 Baird A, Maruping LM (2021) The next generation of research on IS use: A theoretical framework of delegation to and from agentic IS artifacts. *MIS Quart.* 45(1):315–341.
@@ -365,6 +397,8 @@ Deshpande M, Li Y (2019) Who is screened out? Application costs and the targetin
 Edu-Focus (2026) Pickle, $200 a month in the U.S. but free in Korea: When will it start charging? (November 30), https://www.edu-focus.com/news/570365. [In Korean.]
 
 Galdin A, Silbert J (2025) Making talk cheap: Generative AI and labor market signaling. Working paper, arXiv:2511.08785.
+
+Government Employees Pension Service (2026) Average standard monthly income of all public officials, 2026 (April 30), https://www.geps.or.kr/notiCommunication_notice_center/41683. [In Korean.]
 
 Hardin G (1968) The tragedy of the commons. *Science* 162(3859):1243–1248.
 
@@ -386,7 +420,11 @@ Mendelson H (1985) Pricing computer services: Queueing effects. *Comm. ACM* 28(3
 
 Mendelson H, Whang S (1990) Optimal incentive-compatible priority pricing for the M/M/1 queue. *Oper. Res.* 38(5):870–883.
 
+Metro Seoul (2026) Are Korean mobile charges the most expensive? A misunderstanding created by partial statistics (September 28), https://www.metroseoul.co.kr/article/20260928500525. [In Korean.]
+
 Moffitt R (1992) Incentive effects of the U.S. welfare system: A review. *J. Econom. Literature* 30(1):1–61.
+
+Money Today (2026) Ministry of Science and ICT guarantees basic telecommunications access for all (April 9), https://www.mt.co.kr/tech/2026/04/09/2026040814021475861. [In Korean.]
 
 Moynihan D, Herd P, Harvey H (2015) Administrative burden: Learning, psychological, and compliance costs in citizen-state interactions. *J. Public Admin. Res. Theory* 25(1):43–69.
 
@@ -407,6 +445,10 @@ Rao JM, Reiley DH (2012) The economics of spam. *J. Econom. Perspect.* 26(3):87�
 Rochet JC, Tirole J (2003) Platform competition in two-sided markets. *J. Eur. Econom. Assoc.* 1(4):990–1029.
 
 Schuetz S, Venkatesh V (2020) Research perspectives: The rise of human machines: How cognitive computing systems challenge assumptions of user-system interaction. *J. Assoc. Inform. Systems* 21(2):460–482.
+
+Seoul Shinmun (2026a) Dasan 120 reports a 96% response rate, but 3 in 10 calls never reach an agent (November 5), https://m.go.seoul.co.kr/news/2026/11/05/20261105500283. [In Korean.]
+
+Seoul Shinmun (2026b) Agent vacancies persist at 120 Dasan Call (November 5), https://m.go.seoul.co.kr/news/2026/11/05/20261105500107. [In Korean.]
 
 Shampanier K, Mazar N, Ariely D (2007) Zero as a special price: The true value of free products. *Marketing Sci.* 26(6):742–757.
 
