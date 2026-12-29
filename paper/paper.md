@@ -1,0 +1,369 @@
+::: {custom-style="Title"}
+When Free Agents Call the Government: Zero Marginal Prices, Repeated Contact, and the Hidden Cost of AI Assistants
+:::
+
+::: {custom-style="Anon"}
+Manuscript submitted for double-anonymous review
+:::
+
+::: {custom-style="AbstractHead"}
+Abstract
+:::
+
+::: {custom-style="AbstractText"}
+AI assistants can now place telephone calls for their users. In South Korea, where such assistants are offered free of charge, public officials report calls that repeat the same question for 20 to 30 minutes and resume minutes after being cut off. We ask who pays when an AI agent is free to its user. We model a citizen who contacts a public office repeatedly until a request is resolved or further attempts are no longer worth the cost. When citizens place their own calls, the time they spend limits how long they persist. A free agent removes that limit while the office continues to bear the cost of every call. We show that cheaper contact is not harmful in itself. In our numerical analysis, welfare first rises as the user's cost falls, because people with legitimate needs gain access, and then declines as that cost approaches zero, because additional calls resolve almost nothing. The source of harm is therefore the zero price of one more attempt, not the absence of a subscription fee. A flat fee reduces the number of users but leaves each remaining user's persistence unchanged. A charge per attempt equal to the office's handling cost restores the efficient outcome, a simple cap on attempts recovers most of the gain, and the charge is always at least as good as a ban. We contribute to research on agentic information systems by showing that delegation shifts costs to counterparties who never chose to interact with an agent, and we offer testable predictions and guidance for platforms and governments.
+:::
+
+::: {custom-style="AbstractText"}
+**Keywords:** AI agents; delegation; externalities; zero pricing; congestion; digital government; economics of information systems
+:::
+
+# 1. Introduction
+
+On December 29, 2026, three unions representing South Korean public officials issued a joint demand: the government should immediately block AI assistants from calling public agencies. According to the unions, an assistant will repeat the same question for 20 to 30 minutes until it receives an answer, and if the official hangs up, it calls back within minutes (Korea Economic Daily 2026b). Earlier that month, the government had said that it would issue interim guidelines by the end of the year. Public debate has centered on whether officials should be allowed to end such calls.
+
+That question matters, but it concerns what happens after the telephone rings. We ask an earlier one: why does it ring so often? Our answer begins with price. The assistants at the center of the dispute are free to their users. One popular application, Pickle, charges between $20 and $200 a month in the United States but offers its basic service in Korea at no charge (Edu-Focus 2026). A government-sponsored program launched on December 15, 2026 also provides free assistants, with no usage limit on general and public services, and is planned to run until at least 2030 (Sisun News 2026).
+
+A free assistant is not a costless one. When a person calls a public office, two parties spend time: the caller and the official. An assistant eliminates the caller's share and leaves the official's untouched. Before such agents existed, the caller's own time acted as an informal limit on demand. Few people would spend an afternoon asking the same question. An agent will, because nobody's afternoon is at stake except the official's.
+
+It is tempting to conclude that free AI is simply dangerous, or that users should be made to pay for it. Our analysis supports neither conclusion as stated. We develop a model in which a citizen contacts a public office repeatedly, each failed attempt lowers the chance that the next will succeed, and the citizen stops when another attempt is no longer worthwhile. We then let the cost of an attempt fall, as it does when an agent takes over the call. Three questions guide the analysis:
+
+1. How does delegating contact to a free AI agent change the volume of contact that an organization receives?
+2. Under what conditions does free provision reduce social welfare?
+3. Which remedies limit the harm while preserving the benefits of access?
+
+We report three main results. First, as the user's cost per attempt approaches zero, the expected number of attempts grows without bound, even though every user behaves sensibly and none intends harm. Second, the effect on welfare is not uniform. In our numerical analysis, welfare rises as contact becomes moderately cheaper and falls once it becomes almost free. Third, what matters is the price of *one more attempt*, not the price of the service. A monthly fee leaves the incentive to keep calling intact, whereas a charge per attempt, or a cap on attempts, addresses it directly.
+
+These results contribute to information systems research in three ways. Research on agentic systems has focused mainly on the relationship between a user and an agent (Baird and Maruping 2021). We draw attention to a third party, the counterparty, who bears the costs of delegation without having agreed to it. We also separate two meanings of "free" that are often confused, a zero subscription price and a zero marginal price, and show that only the second drives repeated contact. Finally, we link the economics of congestion and unsolicited communication to the design of AI agents, and we derive remedies that platforms and public agencies could implement.
+
+# 2. Empirical Context
+
+The Korean case is useful because free voice-capable agents reached a large population within weeks and because public offices are obliged to answer. Table 1 describes the two offerings most relevant to the debate. Our account relies on press reports, and we use it to motivate the theory, not to test it.
+
+**Table 1. Free AI Assistants in South Korea, December 2026**
+
+| | Pickle | "AI for Everyone" program |
+|:-----------|:---------------------|:------------------------------|
+| Provider | Private company | Ministry of Science and ICT, with consortia led by SK Telecom, KT, and Kakao |
+| Korean launch | October 14, 2026 | December 15, 2026 |
+| Price to user | Free, with a daily usage limit | Free, with no usage limit on general and public services |
+| Places calls | Yes | Yes, through SK Telecom's assistant; its own subscribers first |
+| Reported scale | More than 1 million monthly users by December 10 | Target of 15 million users |
+
+::: {custom-style="Note"}
+*Sources.* Edu-Focus (2026), Sisun News (2026), Women's News (2026).
+:::
+
+Evidence on the burden is suggestive but incomplete. Seoul's 120 Dasan Call Center recorded 616 calls from AI agents between late October and December 15 (Korea Economic Daily 2026a). In an emergency survey of 708 call center workers conducted by a labor organization, 76.3% had received a call from an AI assistant in the previous two weeks, and 41.1% received at least one a day on average (Korea Economic Daily 2026b). One user boasted online of having used an assistant to take "five hours" from public officials (Kyunghyang Shinmun 2026). We found no national count of AI-placed calls. The size of the problem has therefore not been established, and the survey, which was run by an interested party, should be read with care.
+
+Two features of the case shape our argument. The first is timing. AI-placed calls were being recorded in late October, whereas the government program began in mid-December. The program therefore cannot have caused the initial rise, although it could enlarge the problem. For this reason we study free provision in general, whoever supplies it. The second is that heavy use of public channels predates AI agents. Administrative appeals over information disclosure that were filed against the police by individuals who each filed ten or more in a year climbed from 140 in the period up to 2021 to 4,767 in 2023 before falling to 525 in 2024, and no link to AI has been reported (Law Times 2026). Public channels are themselves free to use, and agents amplify a weakness that already existed.
+
+# 3. Related Literature
+
+## 3.1. Delegation to Agentic Systems
+
+Information systems research has long treated technology as a tool that people use. Agentic systems strain that view because they can accept rights and responsibilities and act with some independence (Baird and Maruping 2021), and because they challenge basic assumptions about how users and systems interact (Schuetz and Venkatesh 2020). Much of this work asks when people should delegate and how well the partnership performs. The person on the other end of the interaction has received less attention. When an agent calls a clinic, a restaurant, or a government office, that person also spends time and effort. We bring this counterparty into the analysis.
+
+## 3.2. Congestion and Shared Resources
+
+The idea that unpriced use leads to overuse is an old one. Pigou (1920) argued that activities imposing costs on others should carry a price that reflects those costs. Naor (1969) showed that customers who decide for themselves whether to join a queue create too much congestion, and that a toll can correct the problem. Mendelson (1985) and Mendelson and Whang (1990) extended this logic to computing services. Hardin (1968) described the depletion of open-access resources, while Ostrom (1990) showed that communities can avoid that outcome through well-designed rules. An official's attention is a shared resource of this kind: one caller's use leaves less for others, and turning people away is difficult.
+
+Congestion models typically treat the cost of joining the queue as fixed, or at least as the user's own waiting time. AI agents break this link because the agent waits on the user's behalf. The queue no longer discourages those who lengthen it.
+
+## 3.3. Effort as a Screen
+
+Effort can carry information. In Spence (1973), a costly signal separates types because it costs some people more than others. Nichols and Zeckhauser (1982) applied related reasoning to public programs, arguing that a burdensome requirement may direct benefits to those who value them most. A field experiment in Indonesia found that requiring households to apply for aid improved targeting relative to automatic screening (Alatas et al. 2016). Other work is less favorable. Administrative burdens impose learning, psychological, and compliance costs on citizens (Moynihan et al. 2015), and higher application costs can screen out people whom disability programs are meant to help (Deshpande and Li 2019).
+
+Generative AI weakens effort-based screens. Galdin and Silbert (2025) study an online labor market and find that written applications lost much of their value as signals once language models made writing cheap. We examine a related change with a different consequence. In their setting, the receiver loses information. In ours, the receiver also loses time, and loses it again with every attempt.
+
+## 3.4. Zero Prices and Unsolicited Communication
+
+People respond strongly to a price of zero, and more strongly than the savings alone would predict (Shampanier et al. 2007). Platforms have good reasons to set such prices, since free access on one side of a market can create value on another (Parker and Van Alstyne 2005, Rochet and Tirole 2003). These models account for the sides that a platform serves. A public office that receives calls from a platform's agents is not a customer on any side, so the platform has little reason to consider its costs.
+
+Spam is the closest precedent. Rao and Reiley (2012) estimate that spam costs American firms and consumers almost $20 billion a year while earning spammers and their clients about $200 million worldwide. Proposed remedies include charging for e-mail (Kraut et al. 2005) and requiring senders to post a bond that recipients may claim (Loder et al. 2006). AI-placed calls differ from spam in one important respect: many are likely to serve a real need. A remedy that treats every call as unwanted would harm the people these assistants help most.
+
+# 4. Model
+
+## 4.1. Setup
+
+A citizen has a request, such as a question about a benefit, that a public office may resolve. Resolution is worth $b$ to the citizen, where $b$ is uniformly distributed on $[0,1]$ across a unit mass of citizens. The citizen contacts the office by making one or more attempts. Each attempt costs the citizen $k>0$ and costs the office $c>0$ in staff time.
+
+If attempts $1,\dots,n-1$ have failed, attempt $n$ succeeds with probability
+
+$$q_n = q\,\delta^{\,n-1}, \qquad 0<q<1,\; 0<\delta<1.$$
+
+EQNUM1
+
+The declining probability reflects what repeated failure reveals. If an office has already said no several times, the request is probably one it cannot grant, or one that another call will not advance.
+
+The citizen can make contact in two ways. A *direct* call costs $k_H$ per attempt, mostly in time spent waiting and talking. A call placed by an *agent* costs $k_A<k_H$ per attempt. When the agent is free and redials without supervision, $k_A$ is close to zero. The office's cost $c$ is the same in both cases. We relax this assumption in Section 5.4.
+
+Let $S_n=\prod_{i=1}^{n}(1-q_i)$ denote the probability that the first $n$ attempts all fail, with $S_0=1$. If a citizen with value $b$ is willing to make up to $n$ attempts, expected social welfare from the request is
+
+$$V_n(b;k)=\sum_{i=1}^{n} S_{i-1}\,\bigl(q_i b-k-c\bigr).$$
+
+EQNUM2
+
+The citizen's own payoff is the same expression without $c$. That missing term is the externality.
+
+## 4.2. How Long Does the Citizen Persist?
+
+The citizen makes attempt $n$ when its expected benefit covers its private cost, $q_n b\ge k$. Because $q_n$ falls with each failure, the citizen stops at the first attempt that fails this test. For $qb\ge k$, the maximum number of attempts, with $[x]$ denoting the integer part of $x$, is
+
+$$\bar{n}(b,k)=1+\left[ \frac{\ln (qb/k)}{\ln (1/\delta)}\right] .$$
+
+EQNUM3
+
+A planner who also counts the office's time would apply the stricter test $q_n b\ge k+c$. The citizen therefore never makes too few attempts and often makes too many.
+
+::: {custom-style="Proposition"}
+**Proposition 1 (Persistence).** *For every $b>0$, both the maximum number of attempts and the expected number of attempts increase without bound as $k\to 0$. The efficient number of attempts remains bounded.*
+:::
+
+Proofs are in the appendix. Two observations help with interpretation. First, the result does not depend on bad intentions. A considerate person with an ordinary question will let a free agent try again because, from that person's position, trying again costs nothing. Second, the *expected* number of attempts also grows without limit, not only the maximum. Some requests will never be resolved by calling, and on those requests the agent never stops.
+
+## 4.3. Is Free Contact Harmful?
+
+Let $W(k)$ denote social welfare when all citizens face cost $k$ and choose their own persistence:
+
+$$W(k)=\int_{0}^{1} V_{\bar{n}(b,k)}(b;k)\,db .$$
+
+EQNUM4
+
+::: {custom-style="Proposition"}
+**Proposition 2 (Free contact).** *For any handling cost $c>0$, there is a threshold $\underline{k}>0$ such that welfare with the agent is lower than welfare with direct calls, $W(k_A)<W(k_H)$, whenever $k_A<\underline{k}$.*
+:::
+
+The reasoning is simple. The total benefit of a request can never exceed $b$, however many times the agent calls. The office's cost has no such ceiling. As attempts become free, benefits level off while costs continue to accumulate.
+
+The proposition should not be read as a case against AI agents. It says that welfare *eventually* falls. For moderate values of $k_A$, an agent can do considerable good by allowing people to seek help who would otherwise have given up. How these forces balance depends on the parameters, which we now examine numerically.
+
+## 4.4. Numerical Illustration
+
+We set $q=0.40$, $\delta=0.70$, $c=0.05$, and $k_H=0.10$. These values were chosen to illustrate the mechanism and are not estimates. Table 2 shows what happens as the cost of an attempt falls.
+
+**Table 2. Outcomes per Request as the User's Cost Falls**
+
+| Cost per attempt | Share contacting | Expected attempts | Share resolved | Net user benefit | Office cost | Welfare |
+|:--------------|------:|------:|------:|------:|------:|------:|
+| 0.10 (direct) | 0.750 | 1.44 | 0.462 | 0.159 | 0.072 | 0.087 |
+| 0.05 | 0.875 | 2.12 | 0.600 | 0.247 | 0.106 | 0.141 |
+| 0.01 | 0.975 | 3.40 | 0.737 | 0.352 | 0.170 | 0.182 |
+| 0.001 | 0.998 | 4.88 | 0.778 | 0.387 | 0.244 | 0.143 |
+| 0.0001 | 1.000 | 6.29 | 0.784 | 0.392 | 0.315 | 0.077 |
+
+::: {custom-style="Note"}
+*Note.* Values follow from the model with $q=0.40$, $\delta=0.70$, and $c=0.05$. They are not empirical estimates.
+:::
+
+The first tenfold reduction, from 0.10 to 0.01, is good for society. More people make contact, the share of requests resolved rises from 46% to 74%, and welfare roughly doubles. The next hundredfold reduction undoes these gains. Expected attempts climb by 85%, from 3.40 to 6.29, but the share resolved rises by less than five percentage points. At a cost of 0.0001, welfare is lower than if the agent did not exist.
+
+![](figure1.png){width=6.0in}
+
+**Figure 1. Welfare as the Cost of an Attempt Approaches Zero**
+
+::: {custom-style="Note"}
+*Note.* Same parameters as Table 2. The cap and the charge are analyzed in Section 5.
+:::
+
+Figure 1 shows the full pattern. Without a remedy, welfare peaks when the cost of an attempt is about 0.011 and falls below the level under direct calling at about 0.00014. Where this threshold lies depends heavily on the office's handling cost. When $c=0.10$, the threshold is about 0.011, so even a modest reduction in the user's cost can do harm. When $c=0.02$, welfare remains above the direct-calling level at every cost we examined, down to one millionth. In offices where calls are quick to handle, a nearly free agent may be a clear improvement.
+
+# 5. Remedies
+
+## 5.1. Charging a Subscription Fee
+
+An obvious response to a problem of free service is to stop making it free. Suppose the provider charges a flat fee $F$ for access to the agent, and citizens who do not subscribe call directly.
+
+::: {custom-style="Proposition"}
+**Proposition 3 (Flat fees).** *A flat fee does not change the number of attempts made by those who subscribe. If a positive share of citizens subscribes at some cost $k_A$, welfare still falls without bound as $k_A\to 0$.*
+:::
+
+Once the fee has been paid, another call is still free. A fee can help by sending some people back to direct calling, but it does not change the behavior of those who stay. It may even select for persistence, because the people most willing to pay are those with the most at stake. In our example with $k_A=0.0001$, a fee of 0.10 reduces the share of citizens using the agent from 100% to 87%, while expected attempts per user of the agent *rise* from 6.29 to 6.47.
+
+## 5.2. Charging per Attempt
+
+Suppose instead that each attempt carries a charge $t$, collected from the provider and passed on to the user.
+
+::: {custom-style="Proposition"}
+**Proposition 4 (Per-attempt charge).** *A charge equal to the office's handling cost, $t=c$, leads every citizen to make the efficient number of attempts.*
+:::
+
+This is Pigou's remedy applied to agent-initiated contact. A plain charge, however, also falls on people whose first call succeeds, and charging citizens to speak to their government is hard to defend. A refundable version avoids much of this difficulty. Suppose a deposit $t_n$ is forfeited only if attempt $n$ fails. The citizen continues when $q_n b-(1-q_n)t_n\ge k$, and setting
+
+$$t_n=\frac{c}{1-q_n}$$
+
+EQNUM5
+
+reproduces the efficient rule exactly. The deposit resembles the attention bond of Loder et al. (2006), except that its return depends on whether the request was resolved and not on whether the recipient welcomed the message. In practice, the office should not alone decide which attempts "failed," since it could then collect deposits by refusing requests.
+
+## 5.3. Capping Attempts
+
+Charges require billing systems and legal authority. A cap on the number of attempts per request is simpler.
+
+::: {custom-style="Proposition"}
+**Proposition 5 (Caps).** *Suppose $q\ge 2c$. As $k_A\to 0$, the best uniform cap, with $[x]$ again denoting the integer part, is*
+
+$$\bar{N}=1+\left[ \frac{\ln (q/2c)}{\ln (1/\delta)}\right] .$$
+
+EQNUM6
+
+*Under any finite cap, welfare is bounded below, so the unlimited losses described in Proposition 2 cannot occur.*
+:::
+
+A cap is a blunt instrument because it treats urgent and trivial requests alike. Even so, it performs well. Table 3 compares the remedies when attempts are almost free. The best cap allows four attempts and achieves 94% of the welfare obtained under the per-attempt charge. The formula also offers practical guidance: the cap should be tighter where calls are costly to handle and looser where persistence is often rewarded.
+
+**Table 3. Remedies When Attempts Are Almost Free ($k_A=0.0001$)**
+
+| Policy | Expected attempts | Share resolved | Office cost | Welfare |
+|:-----------------------------|------:|------:|------:|------:|
+| No remedy | 6.29 | 0.784 | 0.315 | 0.077 |
+| Ban (all calls made directly) | 1.44 | 0.462 | 0.072 | 0.087 |
+| Flat fee, $F=0.10$ | 5.64 | 0.684 | 0.282 | 0.103 |
+| Cap of two attempts | 1.60 | 0.568 | 0.080 | 0.204 |
+| Cap of four attempts | 2.38 | 0.700 | 0.119 | 0.231 |
+| Per-attempt charge, $t=c$ | 2.12 | 0.600 | 0.106 | 0.247 |
+
+::: {custom-style="Note"}
+*Note.* Fees and charges are transfers and are excluded from welfare.
+:::
+
+## 5.4. Banning Agents and Automating the Office
+
+The unions have asked for AI calls to be blocked. A ban does solve the congestion problem, but it sends every citizen back to direct calling, including those for whom calling is hardest.
+
+::: {custom-style="Proposition"}
+**Proposition 6 (Charge versus ban).** *For every citizen, and for any direct calling cost $k_H\ge k_A$, welfare under the per-attempt charge $t=c$ is at least as high as welfare under a ban.*
+:::
+
+The result holds person by person, so it continues to hold when calling costs differ across citizens. The gap is widest for those with the highest $k_H$, such as people with hearing or speech impairments, older people, and those who cannot make calls during working hours. According to press reports, use of Pickle is growing quickly among people in their sixties and seventies (Women's News 2026). For such users, a ban removes a means of access, not a convenience.
+
+A different approach is to let the office answer with an AI agent of its own. Automation lowers $c$, which helps for any given number of attempts. It does not affect the user's stopping rule in Equation (3), however, and Proposition 2 holds for *any* positive handling cost. Automation therefore buys time. Without a limit on attempts, two tireless agents may simply talk to each other at public expense.
+
+# 6. Empirical Implications
+
+The model yields predictions that could be tested as the Korean case unfolds. Table 4 lists four predictions, together with events that offer useful variation. We have not conducted these tests.
+
+**Table 4. Testable Predictions and Research Designs**
+
+| Prediction | Source of variation | Data needed |
+|:-----------------------------|:-----------------------------|:---------------------|
+| P1. Access to free agent calling increases contact with public offices | Agent calling opened first to SK Telecom subscribers; compare carriers before and after | Calls to public offices by carrier |
+| P2. A subscription fee reduces the number of users but not attempts per remaining user | Pickle's planned paid tier in the first half of 2027 (Women's News 2026) | Call logs by user |
+| P3. Attempts per request fall when users approach a binding limit | Pickle's daily usage limit, which resets at 4 a.m. (Edu-Focus 2026) | Call times and remaining allowance |
+| P4. The last attempts on a request seldom resolve it | Position of each attempt within a request | Call records linked by request |
+
+The second prediction is the most informative. If attempts per user fall sharply after a flat fee is introduced, our emphasis on the marginal price is misplaced. Because the free tier is expected to remain, researchers will need to account for selection into the paid tier. If contact grows equally among users who face different prices, technology and not price is the more likely explanation. Any such study should measure resolved requests as well as call volume. A policy that reduces calls by turning away people with real needs would otherwise be mistaken for a success.
+
+# 7. Discussion
+
+## 7.1. Implications for Theory
+
+Our first contribution is to place the counterparty within the study of agentic systems. Research on delegation usually asks whether an agent serves its user well. In our model it does, and that is precisely the difficulty. An agent that is loyal, patient, and free will press its user's case past the point at which society benefits. Alignment with the user is not the same as alignment with everyone the agent contacts.
+
+The second contribution is to clarify what "free" means. Zero subscription prices attract users, whereas zero marginal prices sustain repeated contact. The two often occur together, which makes them easy to confuse, but they call for different remedies.
+
+The third is to show that lower interaction costs can have opposite effects at different levels. Earlier work tends to treat frictions as either useful screens or harmful burdens. Our analysis suggests that both views can be right. Removing most of the friction from an interaction may help people, and removing the last of it may hurt them.
+
+## 7.2. A Lesson from Public Assistance
+
+The debate over free AI in Korea recalls a much older one about public assistance in the United States. Murray (1984) argued that well-intended programs failed because their designers overlooked how people would respond to the incentives those programs created. A large literature has since examined these incentive effects (Moffitt 1992). The parallel with free AI is direct. In both cases, a government offers something of value at little or no cost to the recipient, and people adjust their behavior in reasonable ways that the program did not plan for. If Korea continues to expand free assistants without any limit on repeated contact, our model suggests that, where calls are costly to handle, the policy is likely to fail by its own standard. A program meant to improve access to public services would make those services harder to reach.
+
+The comparison also shows where a sweeping conclusion would go wrong. Whether American public assistance failed remains contested, and the record varies widely across programs. In a study of 133 policy changes, Hendren and Sprung-Keyser (2020) find that direct investments in the health and education of low-income children delivered especially high returns, and that many paid for themselves. The lesson is not that free provision fails. It is that results depend on design, and above all on whether a program anticipates how people will respond. The analogy is also imperfect in one respect. The concern about public assistance was mainly that it changed the behavior of recipients, whereas the costs we study fall on third parties. That difference makes the case for intervention stronger here, because the users of free assistants have no private reason to correct the problem.
+
+## 7.3. Implications for Practice and Policy
+
+For platforms, the results favor building restraint into the agent. Limits on repeated calls about the same request, waiting periods before redialing, and clear identification of the caller as an AI would all address the source of the problem. Such measures should cost platforms little and could prevent the broader bans now under discussion.
+
+For governments, the analysis suggests an order of action. The first step is to require disclosure and set a cap on attempts, since a cap captures most of the available gain and is easy to explain. The right to end a call is a useful complement, but it is not enough on its own because an agent can redial. The second step is a charge or refundable deposit, levied on providers, for attempts beyond the cap. The third is a dedicated digital channel through which agents can submit requests without occupying a telephone line. At every step, people who rely on an assistant because of a disability should be exempt. Seoul's call center already makes an exception of this kind (Korea Economic Daily 2026a).
+
+Governments that fund free assistants have an additional responsibility. A program's budget records what it costs to supply the service, but not what it costs the offices that receive the calls. We recommend estimating this second cost before such a program is launched. We found no public record showing whether this was done in Korea, and we draw no conclusion about what officials considered.
+
+## 7.4. Limitations
+
+Several limitations deserve mention. The model assumes that all requests are legitimate. Deliberate harassment would strengthen the case for limits, but it might require penalties as well as prices. We treat the handling cost as constant, although a crowded office may face rising costs and longer waits, which would make the externality larger. We do not model competition among platforms, or a provider's decision about whether to pass a charge on to users. Real services may also impose usage limits, as Pickle does, so the user's cost of another attempt is not always zero. Finally, the numerical results illustrate a mechanism. They do not measure the welfare effect of AI assistants in Korea, and the claim that free provision is a root cause of the reported surge remains a hypothesis until it is tested.
+
+# 8. Conclusion
+
+A telephone call to a public office once cost both parties something. AI agents have removed the cost on one side only. When assistants are free, users have no reason to stop, and the bill goes to officials and to the other citizens waiting in line. This is not an argument against free assistants. They can open doors for people whom public services have long been slow to reach. It is an argument for attaching a cost, or a limit, to the one action that burdens others: trying again. The assistant can remain free. The hundredth call should not.
+
+# Appendix. Proofs
+
+**Proof of Proposition 1.** From Equation (3), $\bar{n}(b,k)\ge \ln(qb/k)/\ln(1/\delta)$, which tends to infinity as $k\to0$. The expected number of attempts is $E[N]=\sum_{i=1}^{\bar{n}}S_{i-1}$. Because $\sum_i q\delta^{i-1}$ converges and each $q_i<1$, the product $S_\infty=\prod_{i\ge1}(1-q_i)$ is strictly positive. As $S_{i-1}\ge S_\infty$ for all $i$, we have $E[N]\ge S_\infty\, \bar{n}(b,k)\to\infty$. The planner makes attempt $n$ only if $q_n b\ge k+c$. The efficient maximum is therefore at most $1+\ln(qb/c)/\ln(1/\delta)$ when $qb\ge c$, and zero otherwise, for every $k$. ∎
+
+**Proof of Proposition 2.** The probability that a request is ever resolved is at most one, so expected gross benefit is at most $b$, and total gross benefit is at most $\int_0^1 b\,db=1/2$. Dropping the user's own cost, and using the bound from the previous proof,
+
+$$W(k)\le \frac{1}{2}-c\,S_\infty\int_{1/2}^{1} \bar{n}(b,k)\,db .$$
+
+The integral tends to infinity as $k\to0$, so $W(k)\to-\infty$. Since $W(k_H)$ is finite, there is a $\underline{k}>0$ such that $W(k)<W(k_H)$ for all $k<\underline{k}$. ∎
+
+**Proof of Proposition 3.** The fee is sunk when the citizen decides whether to make attempt $n$, so the stopping rule $q_n b\ge k_A$ does not depend on $F$. Let $U(b,k)$ denote the citizen's payoff before the fee. A citizen subscribes if $U(b,k_A)-F\ge U(b,k_H)$. Since $U$ is nonincreasing in $k$, anyone who subscribes at some cost $k_0$ also subscribes at every lower cost. If the set of subscribers $A$ has positive measure at $k_0$, then for all $k_A\le k_0$ the office's cost is at least $c\,S_\infty\int_A \bar{n}(b,k_A)\,db$, which tends to infinity as $k_A\to0$. Total gross benefit remains at most $1/2$. ∎
+
+**Proof of Proposition 4.** With charge $t=c$, the citizen makes attempt $n$ if and only if $q_n b\ge k+c$. The terms $q_i b-k-c$ in Equation (2) decrease in $i$, so $V_n(b;k)$ is maximized by including exactly those attempts for which the term is nonnegative. The two rules coincide. ∎
+
+**Proof of Proposition 5.** As $k_A\to0$, every citizen with $b>0$ uses all $N$ permitted attempts. Integrating Equation (2) over $b$ gives $W_N=\sum_{i=1}^{N}S_{i-1}(q_i/2-c)$. Raising the cap from $N-1$ to $N$ changes welfare by $S_{N-1}(q_N/2-c)$, which is nonnegative if and only if $q\delta^{N-1}\ge 2c$. Because $q_N$ is decreasing, the largest $N$ that satisfies this condition is optimal, which gives Equation (6). For any finite cap and any $k_A\le k_H$, welfare is at least $-N(k_H+c)$. ∎
+
+**Proof of Proposition 6.** Fix $b$ and let $m=\bar{n}(b,k_H)$ be the number of attempts the citizen is willing to make directly, with $m=0$ if the citizen does not call. By Proposition 4, welfare under the charge is $\max_n V_n(b;k_A)\ge V_m(b;k_A)$. Because $k_A\le k_H$, Equation (2) gives $V_m(b;k_A)\ge V_m(b;k_H)$, which is welfare under the ban. ∎
+
+# References
+
+::: {custom-style="Ref"}
+Alatas V, Banerjee A, Hanna R, Olken BA, Purnamasari R, Wai-Poi M (2016) Self-targeting: Evidence from a field experiment in Indonesia. *J. Political Econom.* 124(2):371–427.
+
+Baird A, Maruping LM (2021) The next generation of research on IS use: A theoretical framework of delegation to and from agentic IS artifacts. *MIS Quart.* 45(1):315–341.
+
+Deshpande M, Li Y (2019) Who is screened out? Application costs and the targeting of disability programs. *Amer. Econom. J. Econom. Policy* 11(4):213–248.
+
+Edu-Focus (2026) Pickle, $200 a month in the U.S. but free in Korea: When will it start charging? (November 30), https://www.edu-focus.com/news/570365. [In Korean.]
+
+Galdin A, Silbert J (2025) Making talk cheap: Generative AI and labor market signaling. Working paper, arXiv:2511.08785.
+
+Hardin G (1968) The tragedy of the commons. *Science* 162(3859):1243–1248.
+
+Hendren N, Sprung-Keyser B (2020) A unified welfare analysis of government policies. *Quart. J. Econom.* 135(3):1209–1318.
+
+Korea Economic Daily (2026a) Why public officials now miss their most difficult callers (December 19), https://www.hankyung.com/article/2026121895141. [In Korean.]
+
+Korea Economic Daily (2026b) "The same question for 30 minutes, and another call after hanging up" (December 29), https://www.hankyung.com/article/202612297855i. [In Korean.]
+
+Kraut RE, Sunder S, Telang R, Morris J (2005) Pricing electronic mail to solve the problem of spam. *Human–Comput. Interaction* 20(1–2):195–223.
+
+Kyunghyang Shinmun (2026) "Endless complaints" until the desired answer: Unions urge government to block AI assistants (December 29), https://www.khan.co.kr/article/202612291620001/. [In Korean.]
+
+Law Times (2026) Abuse of information disclosure requests grows though 8 in 10 appeals are dismissed (December 23), https://www.lawtimes.co.kr/news/articleView.html?idxno=231519. [In Korean.]
+
+Loder T, Van Alstyne M, Wash R (2006) An economic response to unsolicited communication. *Adv. Econom. Anal. Policy* 6(1).
+
+Mendelson H (1985) Pricing computer services: Queueing effects. *Comm. ACM* 28(3):312–321.
+
+Mendelson H, Whang S (1990) Optimal incentive-compatible priority pricing for the M/M/1 queue. *Oper. Res.* 38(5):870–883.
+
+Moffitt R (1992) Incentive effects of the U.S. welfare system: A review. *J. Econom. Literature* 30(1):1–61.
+
+Moynihan D, Herd P, Harvey H (2015) Administrative burden: Learning, psychological, and compliance costs in citizen-state interactions. *J. Public Admin. Res. Theory* 25(1):43–69.
+
+Murray C (1984) *Losing Ground: American Social Policy, 1950–1980* (Basic Books, New York).
+
+Naor P (1969) The regulation of queue size by levying tolls. *Econometrica* 37(1):15–24.
+
+Nichols AL, Zeckhauser RJ (1982) Targeting transfers through restrictions on recipients. *Amer. Econom. Rev.* 72(2):372–377.
+
+Ostrom E (1990) *Governing the Commons: The Evolution of Institutions for Collective Action* (Cambridge University Press, Cambridge, UK).
+
+Parker GG, Van Alstyne MW (2005) Two-sided network effects: A theory of information product design. *Management Sci.* 51(10):1494–1504.
+
+Pigou AC (1920) *The Economics of Welfare* (Macmillan, London).
+
+Rao JM, Reiley DH (2012) The economics of spam. *J. Econom. Perspect.* 26(3):87–110.
+
+Rochet JC, Tirole J (2003) Platform competition in two-sided markets. *J. Eur. Econom. Assoc.* 1(4):990–1029.
+
+Schuetz S, Venkatesh V (2020) Research perspectives: The rise of human machines: How cognitive computing systems challenge assumptions of user-system interaction. *J. Assoc. Inform. Systems* 21(2):460–482.
+
+Shampanier K, Mazar N, Ariely D (2007) Zero as a special price: The true value of free products. *Marketing Sci.* 26(6):742–757.
+
+Sisun News (2026) "AI for Everyone," a free AI assistant for all citizens, officially launches (December 15), https://www.sisunnews.co.kr/news/articleView.html?idxno=251716. [In Korean.]
+
+Spence M (1973) Job market signaling. *Quart. J. Econom.* 87(3):355–374.
+
+Women's News (2026) Pickle reaches one million users (December 15), https://www.womennews.co.kr/news/articleView.html?idxno=285735. [In Korean.]
+:::
