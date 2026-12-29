@@ -400,13 +400,15 @@ We can state the prediction in a form that evidence could reject. By failure we 
 
 ## 7.3. Voice Before Powerful Offices
 
-So far we have treated the cost of calling as time. For some offices it may also be psychological. A person who owes tax, or fears having made a mistake, may hesitate to call the tax office and give a name. An agent that speaks for that person removes the hesitation as well as the wait. In our model this is a higher $k_H$, and it changes the assessment of free agents. If hesitation raises $k_H$ from 0.10 to 0.20, only half of citizens call directly instead of three-quarters, and the share of requests resolved falls from 46% to 25%. Welfare without agents drops to .023, well below the .077 obtained when agents are free and unlimited. For citizens who are afraid to call, even an unrestricted agent is better than none, and an agent capped at four attempts is much better still (.231).
+So far we have treated the cost of calling as time. For some offices it may also be psychological. A tax office holds intimate details of a person's life, and a caller may worry about saying something careless that invites a closer look. The worry grows with each call and each minute, so it acts as a cost per attempt, just as time does. An agent that speaks for the caller removes both. In our model the worry is a higher $k_H$, and it changes the assessment of free agents. If hesitation raises $k_H$ from 0.10 to 0.20, only half of citizens call directly instead of three-quarters, and the share of requests resolved falls from 46% to 25%. Welfare without agents drops to .023, well below the .077 obtained when agents are free and unlimited. For citizens who are afraid to call, even an unrestricted agent is better than none, and an agent capped at four attempts is much better still (.231).
 
 This possibility connects our analysis to critical social theory, which has a long history in information systems research (Ngwenyama and Lee 1997). Habermas (1984, 1987) distinguished communicative action, in which people seek mutual understanding by giving reasons that others may question, from strategic action, which aims only at a result. He also warned that administrative power can displace communication in everyday life. An agent that helps an intimidated citizen ask a question, understand the answer, or contest a decision may serve the emancipatory purpose in his work, because it lowers a barrier to being heard.
 
 The same theory explains why repetition does not serve that purpose. An agent that asks one question for 30 minutes is not offering reasons or responding to them. It is applying pressure, which is strategic action in Habermas's sense. The official on the line, often a call center worker with little authority, is not the source of the power being resisted. An agent also cannot answer for the sincerity of what it says. Access to a first hearing and freedom to repeat without limit are therefore different goods, and only the first has a claim to be called emancipatory. This supports a cap over a ban. Refusing all AI calls, as tax offices have been instructed to do (Sejung Ilbo 2026), restores the barrier for those who find it hardest to call.
 
-We offer this argument as a proposition for study. We found no survey of whether Korean taxpayers are afraid to call tax offices, and the reported rise in AI calls to those offices could equally reflect lines that are hard to reach. Evidence from the United States gives reason for caution. In a field experiment with the Internal Revenue Service, Bhargava and Manoli (2015) found that receiving an additional mailing, simpler information, and clearer statements of benefits raised claims of a tax credit, whereas attempts to reduce the perceived costs of stigma, application, and audits did not. Confusion, more than fear, may be what keeps many people from acting.
+Research on American taxpayers supports parts of this argument. In a national survey of self-employed taxpayers, those who had been audited reported more fear, threat, and caution when thinking about the Internal Revenue Service (IRS) than a comparable group that had not, although average fear was modest in both groups, at 4.0 and 3.4 on a nine-point scale (Erard et al. 2018). A review of paid preparers lists fear of an audit, and the belief that a preparer reduces its risk, among the reasons people hire one (Book 2007). Preparers may therefore be a precedent for the agent as a shield. In another setting, people with a record of contact with the criminal justice system were less likely to deal with institutions that keep formal records, such as hospitals and banks (Brayne 2014). People also report less fear of disclosing information when they believe they are speaking to a computer and not to a person (Lucas et al. 2014).
+
+Other evidence counsels caution. In a field experiment with the IRS, Bhargava and Manoli (2015) found that an additional mailing, simpler information, and clearer statements of benefits raised claims of a tax credit, whereas attempts to reduce the perceived costs of stigma, application, and audits did not. Nor is the shield secure. In a reporter's test of Pickle, an agent calling a person it had been told was a stranger gave out its user's mobile number without asking for consent (EBN 2026). Finally, a shield can protect concealment as well as privacy. In experiments that included a tax reporting task, people were more willing to seek dishonest outcomes when they could give an AI system a general goal instead of explicit instructions (Köbis et al. 2025). We found no study of whether fear of disclosure leads taxpayers to send an AI agent in their place, in Korea or elsewhere, and the reported rise in AI calls to tax offices could equally reflect lines that are hard to reach. The question deserves a direct test.
 
 ## 7.4. Implications for Practice and Policy
 
@@ -463,9 +465,17 @@ Baird A, Maruping LM (2021) The next generation of research on IS use: A theoret
 
 Bhargava S, Manoli D (2015) Psychological frictions and the incomplete take-up of social benefits: Evidence from an IRS field experiment. *Amer. Econom. Rev.* 105(11):3489–3529.
 
+Book L (2007) Study of the role of preparers in relation to taxpayer compliance with internal revenue laws. *National Taxpayer Advocate 2007 Annual Report to Congress*, vol. 2 (Taxpayer Advocate Service, Washington, DC).
+
+Brayne S (2014) Surveillance and system avoidance: Criminal justice contact and institutional attachment. *Amer. Sociol. Rev.* 79(3):367–391.
+
 Deshpande M, Li Y (2019) Who is screened out? Application costs and the targeting of disability programs. *Amer. Econom. J. Econom. Policy* 11(4):213–248.
 
+EBN (2026) "It even gives out my number?" Gaps in the AI assistant Pickle (December 26), https://www.ebn.co.kr/news/articleView.html?idxno=1735149. [In Korean.]
+
 Edu-Focus (2026) Pickle, $200 a month in the U.S. but free in Korea: When will it start charging? (November 30), https://www.edu-focus.com/news/570365. [In Korean.]
+
+Erard B, Kasper M, Kirchler E, Olsen J (2018) What influence do IRS audits have on taxpayer attitudes and perceptions? Evidence from a national survey. *National Taxpayer Advocate 2018 Annual Report to Congress*, vol. 2 (Taxpayer Advocate Service, Washington, DC), 77–130.
 
 Expatax (2026) Malta offers eligible residents a free year of ChatGPT Plus or Microsoft Copilot, https://expatax.mt/malta-offers-residents-a-free-year-of-chatgpt-plus/.
 
@@ -483,6 +493,8 @@ Hendren N, Sprung-Keyser B (2020) A unified welfare analysis of government polic
 
 IT Daily (2026) AI assistants need telephone numbers too: The arrival of the "agent carrier" (November 25), https://www.itdaily.kr/news/articleView.html?idxno=243198. [In Korean.]
 
+Köbis N, Rahwan Z, Rilla R, Supriyatno BI, Bersch C, Ajaj T, Bonnefon JF, Rahwan I (2025) Delegation to artificial intelligence can increase dishonest behaviour. *Nature* 646(8083):126–134.
+
 Korea Economic Daily (2026a) Why public officials now miss their most difficult callers (December 19), https://www.hankyung.com/article/2026121895141. [In Korean.]
 
 Korea Economic Daily (2026b) "The same question for 30 minutes, and another call after hanging up" (December 29), https://www.hankyung.com/article/202612297855i. [In Korean.]
@@ -496,6 +508,8 @@ Law Times (2026) Abuse of information disclosure requests grows though 8 in 10 a
 Loder T, Van Alstyne M, Wash R (2006) An economic response to unsolicited communication. *Adv. Econom. Anal. Policy* 6(1).
 
 Loosemore T (2026) Agentic flooding: What we know, and what to do in response. Briefing note, Public Digital (December 15), https://loosemore.com/wp-content/uploads/2026/12/pd-x-agentic-flooding-15-dec-2026.pdf.
+
+Lucas GM, Gratch J, King A, Morency LP (2014) It's only a computer: Virtual humans increase willingness to disclose. *Comput. Human Behav.* 37:94–100.
 
 Mendelson H (1985) Pricing computer services: Queueing effects. *Comm. ACM* 28(3):312–321.
 
