@@ -1,4 +1,4 @@
-"""Section 5.9: fear and price as joint barriers to another call (Table 7)."""
+"""Section 5.1: fear and price as joint barriers to another call (Table 3)."""
 import numpy as np
 from model import B
 q,d,c,kA=.4,.7,.05,1e-4

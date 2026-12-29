@@ -1,4 +1,4 @@
-"""Section 5.1: free (Korean) and paid (U.S.) provision of calling agents (Table 3)."""
+"""Section 5.2: free (Korean) and paid (U.S.) provision of calling agents (Table 4)."""
 import numpy as np
 from model import B
 q,d,c,kH,kA=.4,.7,.05,.10,1e-4

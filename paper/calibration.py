@@ -1,4 +1,4 @@
-"""Section 5.7: handling cost per call from Korean public data (KRW, Table 5)."""
+"""Section 5.7: handling cost per call from Korean public data (KRW, Table 6)."""
 H=209                          # standard paid hours per month
 pers=21_302_950_000            # 2025 executed personnel spending, 120 Dasan (Seoul Shinmun 2026b)
 staff=406                      # staff in post, 2025 council report
