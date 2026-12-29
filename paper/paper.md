@@ -56,9 +56,9 @@ The Korean case is useful because free voice-capable agents reached a large popu
 *Sources.* Edu-Focus (2026), Sisun News (2026), Women's News (2026).
 :::
 
-Evidence on the burden is suggestive but incomplete. Seoul's 120 Dasan Call Center recorded 616 calls from AI agents between late October and December 15 (Korea Economic Daily 2026a). In an emergency survey of 708 call center workers conducted by a labor organization, 76.3% had received a call from an AI assistant in the previous two weeks, and 41.1% received at least one a day on average (Korea Economic Daily 2026b). One user boasted online of having used an assistant to take "five hours" from public officials (Kyunghyang Shinmun 2026). We found no national count of AI-placed calls. The size of the problem has therefore not been established, and the survey, which was run by an interested party, should be read with care.
+Evidence on the burden is suggestive but incomplete. Seoul's 120 Dasan Call Center recorded 616 calls from AI agents between late October and December 15 (Korea Economic Daily 2026a). In an emergency survey of 708 call center workers conducted by a labor organization, 76.3% had received a call from an AI assistant in the previous two weeks, and 41.1% received at least one a day on average (Korea Economic Daily 2026b). One user boasted online of having used an assistant to take "five hours" from public officials (Kyunghyang Shinmun 2026). AI-placed calls to tax offices reportedly rose from 395 to 1,475 within a month, although the report does not say which offices were counted or how AI calls were identified (Sejung Ilbo 2026). We found no national count of AI-placed calls. The size of the problem has therefore not been established, and the survey, which was run by an interested party, should be read with care.
 
-The price of the telephone call itself also matters, because an agent that is free to use may still run up a bill for its user. In Korea it seldom does. Calls to the 120 center are charged at ordinary rates according to the caller's plan (120 Dasan Call Foundation n.d.), but unlimited voice calling is a common feature of Korean mobile plans, and in April 2026 the government announced that it would be extended to all users aged 65 and over (Money Today 2026). Whether Korean mobile service is cheap overall is disputed. A Japanese government survey ranked Seoul the most expensive of six major cities, whereas the Korean industry association places it in the middle once unlimited calling is taken into account (Metro Seoul 2026). For our purposes the overall level matters less than the structure: under an unlimited plan, one more call adds nothing to the bill. With the agent, the airtime, and the user's own time all costing nothing, no private cost remains to limit repetition. Some agents, reportedly including Pickle in Japan, call from the provider's own number (AI Top Tier 2026). In that case the provider pays for airtime, and the user faces no charge whatever the plan. Section 5.8 examines how the two zero prices interact.
+The price of the telephone call itself also matters, because an agent that is free to use may still run up a bill for its user. In Korea it does not at present. Pickle calls from numbers registered to the company, over the lines of a specialized carrier (IT Daily 2026), so the user's own plan is not involved. SK Telecom's assistant displays the user's own number, but its calls are free to the carrier's subscribers for the first six months (TechM 2026). For people who place their own calls, unlimited voice plans are common, and in April 2026 the government announced that unlimited calling would be extended to all users aged 65 and over (Money Today 2026). Whether Korean mobile service is cheap overall is disputed (Metro Seoul 2026), but the overall level matters less than the structure: one more call adds nothing to the bill. With the agent, the airtime, and the user's own time all costing nothing, little remains to limit repetition except the usage limits that providers choose to set. Section 5.8 examines how the zero prices interact.
 
 Two features of the case shape our argument. The first is timing. AI-placed calls were being recorded in late October, whereas the government program began in mid-December. The program therefore cannot have caused the initial rise, although it could enlarge the problem. For this reason we study free provision in general, whoever supplies it. The second is that heavy use of public channels predates AI agents. Administrative appeals over information disclosure that were filed against the police by individuals who each filed ten or more in a year climbed from 140 in the period up to 2021 to 4,767 in 2023 before falling to 525 in 2024, and no link to AI has been reported (Law Times 2026). Public channels are themselves free to use, and agents amplify a weakness that already existed.
 
@@ -337,24 +337,24 @@ The same data place the problem in proportion. If the 616 AI calls recorded at t
 
 ## 5.8. Which Zero Price Matters?
 
-Unlimited voice plans were common in Korea before AI agents arrived, so they cannot explain the recent surge alone. Is free AI the cause, then, or the combination of the two? We use the model to separate them. Without an agent, a citizen bears the time cost $k_H=0.10$. With one, the cost falls to $k_A=0.0001$. Under a metered plan, each call also incurs airtime. At a reported Korean rate of KRW 1.98 per second (SBS News 2018), a call of 7.6 minutes costs about KRW 900, or 34% of the handling cost in Table 5. We therefore set airtime at 0.017, the same share of the handling cost, and treat it as a payment to the carrier.
+Free airtime was common in Korea before AI agents arrived, because many mobile plans include unlimited voice calling. It therefore cannot explain the recent surge alone. Is the free agent the cause, then, or the combination of the two? We use the model to separate them. Without an agent, a citizen bears the time cost $k_H=0.10$. With one, the cost falls to $k_A=0.0001$. If airtime is charged, each call costs more. At a reported Korean rate of KRW 1.98 per second (SBS News 2018), a call of 7.6 minutes costs about KRW 900, or 34% of the handling cost in Table 5. We therefore set airtime at 0.017, the same share of the handling cost, and treat it as a payment to the carrier. Airtime may be free to the user because of an unlimited plan or, as with the Korean agents described in Section 2.1, because the provider absorbs it.
 
-**Table 6. Free Agents and Unlimited Voice Plans**
+**Table 6. Free Agents and Free Airtime**
 
 | | Expected calls per request | Agency cost | Welfare |
 |:--------------------------|------:|------:|------:|
-| No agent, metered voice | 1.28 | .064 | .094 |
-| No agent, unlimited voice | 1.44 | .072 | .087 |
-| Free agent, metered voice | 3.00 | .150 | .230 |
-| Free agent, unlimited voice | 6.29 | .315 | .077 |
+| No agent, airtime charged | 1.28 | .064 | .094 |
+| No agent, airtime free | 1.44 | .072 | .087 |
+| Free agent, airtime charged | 3.00 | .150 | .230 |
+| Free agent, airtime free | 6.29 | .315 | .077 |
 
 ::: {custom-style="Note"}
-*Note.* Same parameters as Table 3. Airtime is 0.017 per call under metered voice and zero under unlimited voice.
+*Note.* Same parameters as Table 3. Airtime is 0.017 per call when charged and zero when free.
 :::
 
-Unlimited calling alone adds only 0.16 calls per request, because people still have to spend their own time. A free agent alone adds 1.72. Together they add 5.01, far more than the sum of the two. The agent is thus the larger factor, and unlimited calling turns a tolerable increase into a harmful one. In the model, then, no surge occurs without AI agents, even though unlimited plans prepare the ground for one.
+Free airtime alone adds only 0.16 calls per request, because people still have to spend their own time. A free agent alone adds 1.72. Together they add 5.01, far more than the sum of the two. The agent is thus the larger factor, and free airtime turns a tolerable increase into a harmful one. In the model, then, no surge occurs without AI agents. The result also points to a practical lever. Providers now absorb the airtime of agent calls, and passing it on to users would restore part of the missing price without any new charge by the government.
 
-Two qualifications follow. First, what matters is that another call by the agent is free, not that the agent is free to obtain. An agent sold for a flat monthly fee would leave each user's persistence unchanged under an unlimited plan (Proposition 3), although fewer people would have one. Second, removing the agent is not the best response. Doing so would raise welfare only from .077 to .087, because many people with legitimate needs would no longer call. Keeping the agent and restoring a modest price on each call would raise it to .230.
+Two qualifications follow. First, what matters is that another call by the agent is free, not that the agent is free to obtain. An agent sold for a flat monthly fee would leave each user's persistence unchanged as long as airtime is free (Proposition 3), although fewer people would have one. Second, removing the agent is not the best response. Doing so would raise welfare only from .077 to .087, because many people with legitimate needs would no longer call. Keeping the agent and restoring a modest price on each call would raise it to .230.
 
 # 6. Empirical Implications
 
@@ -364,15 +364,17 @@ The model yields predictions that could be tested as the Korean case unfolds. Ta
 
 | Prediction | Source of variation | Data needed |
 |:-----------------------------|:-----------------------------|:---------------------|
-| P1. Access to free agent calling increases contact with public offices | Agent calling opened first to SK Telecom subscribers; compare carriers before and after | Calls to public offices by carrier |
+| P1. Access to free agent calling increases contact with public offices | Local offices adopted restrictions on AI calls on different dates; compare offices before and after. SK Telecom subscribers received the government program's calling feature first | Daily calls by office, with caller numbers |
 | P2. A subscription fee reduces the number of users but not attempts per remaining user | Pickle's planned paid tier in the first half of 2027 (Women's News 2026) | Call logs by user |
 | P3. Attempts per request fall when users approach a binding limit | Pickle's daily usage limit, which resets at 4 a.m. (Edu-Focus 2026) | Call times and remaining allowance |
 | P4. The last attempts on a request seldom resolve it | Position of each attempt within a request | Call records linked by request |
-| P5. Free agent calling reduces self-help before contact | Same carrier comparison as in P1 | Visits to official help pages; share of calls whose answer is already published |
-| P6. Repeated contact is lower where callers pay for airtime | Metered versus unlimited voice plans, within Korea or between Korea and Japan | Call logs by plan type or country |
+| P5. Free agent calling reduces self-help before contact | Same comparisons as in P1 | Visits to official help pages; share of calls whose answer is already published |
+| P6. Repeated contact is lower where callers pay for airtime | End of SK Telecom's six months of free agent calls | Agent calls per user before and after |
 | P7. Paying a subscription lowers the number of users but not persistence, for the same product | Pickle, free in Korea and Japan and paid in the United States | Attempts per request by country |
 
-The seventh prediction holds the product constant while its price varies, although the countries differ in many other respects. The sixth prediction separates the price of airtime from the price of the agent. According to the Korean industry association, base plans in Japan include only a limited voice allowance (Metro Seoul 2026), which makes Japan a natural comparison.
+The seventh prediction holds the product constant while its price varies, although the countries differ in many other respects. The sixth prediction separates the price of airtime from the price of the agent, and it can be tested only if SK Telecom begins to charge when the free period ends.
+
+Three features of the setting affect measurement. Calls from Pickle carry the company's registered numbers (IT Daily 2026), so offices could identify them from their own call logs. Calls from SK Telecom's assistant carry the user's number and cannot be identified in this way. That assistant also cannot dial special numbers or the nationwide numbers that many call centers use (TechM 2026), so a comparison across carriers is informative only for offices reached through ordinary local numbers. Restrictions on AI calls offer a further source of variation. Twelve of Seoul's 25 districts had adopted them by late December 2026 (Urban Talk 2026), and Jungnang District did so on November 30, ahead of the others (Korea Economic Daily 2026a). Because districts may have acted in response to rising calls, a study would need to examine trends before adoption.
 
 The second prediction is the most informative. If attempts per user fall sharply after a flat fee is introduced, our emphasis on the marginal price is misplaced. Because the free tier is expected to remain, researchers will need to account for selection into the paid tier. If contact grows equally among users who face different prices, technology and not price is the more likely explanation. Any such study should measure resolved requests as well as call volume. A policy that reduces calls by turning away people with real needs would otherwise be mistaken for a success.
 
@@ -412,7 +414,7 @@ Several limitations deserve mention. The model assumes that all requests are leg
 
 # 8. Conclusion
 
-A telephone call to a public office once cost both parties something. AI agents have removed the cost on one side only. When assistants are free, users have no reason to stop, and the bill goes to officials and to the other citizens waiting in line. This is not an argument against free assistants. They can open doors for people whom public services have long been slow to reach. It is an argument for attaching a cost, or a limit, to the one action that burdens others: trying again. The agent did not create unlimited calling or free public services, but it brought them together in a way that no human caller could. The assistant can remain free. The hundredth call should not.
+A telephone call to a public office once cost both parties something. AI agents have removed the cost on one side only. When assistants are free, users have no reason to stop, and the bill goes to officials and to the other citizens waiting in line. This is not an argument against free assistants. They can open doors for people whom public services have long been slow to reach. It is an argument for attaching a cost, or a limit, to the one action that burdens others: trying again. Neither free calling nor free public services began with the agent, but the agent brings them together in a way that no human caller could. The assistant can remain free. The hundredth call should not.
 
 # Appendix. Proofs
 
@@ -439,13 +441,9 @@ The integral tends to infinity as $k\to0$, so $W(k)\to-\infty$. Since $W(k_H)$ i
 # References
 
 ::: {custom-style="Ref"}
-120 Dasan Call Foundation (n.d.) Telephone consultation, accessed December 29, 2026, https://www.120dasan.or.kr/dsnc/main/contents.do?menuNo=200016. [In Korean.]
-
 120 Dasan Call Foundation (2025) Report on major operations, 332nd extraordinary session, Seoul Metropolitan Council (September), https://mas.smc.seoul.kr/attach/record/SEOUL/appendix/a11/A0069643.pdf. [In Korean.]
 
 AI Leap (2026) Factsheet: AI Leap (April 1), https://e-estonia.com/wp-content/uploads/factsheet_ai_leap_1_04_26.pdf.
-
-AI Top Tier (2026) Pickle: How to use it and conditions for free use in Japan (information confirmed November 27), https://www.ai-toptier.com/ai-tools/pickle. [In Japanese.]
 
 Al Jazeera (2026) What is 'AI for All', South Korea's free alternative to ChatGPT? (December 17), https://www.aljazeera.com/news/2026/12/17/what-is-ai-for-all-south-koreas-free-alternative-to-chatgpt.
 
@@ -466,6 +464,8 @@ Government Employees Pension Service (2026) Average standard monthly income of a
 Hardin G (1968) The tragedy of the commons. *Science* 162(3859):1243–1248.
 
 Hendren N, Sprung-Keyser B (2020) A unified welfare analysis of government policies. *Quart. J. Econom.* 135(3):1209–1318.
+
+IT Daily (2026) AI assistants need telephone numbers too: The arrival of the "agent carrier" (November 25), https://www.itdaily.kr/news/articleView.html?idxno=243198. [In Korean.]
 
 Korea Economic Daily (2026a) Why public officials now miss their most difficult callers (December 19), https://www.hankyung.com/article/2026121895141. [In Korean.]
 
@@ -521,6 +521,8 @@ Schmitz C, Hammond L, Chan A (2026) Characterizing agentic flooding of governmen
 
 Schuetz S, Venkatesh V (2020) Research perspectives: The rise of human machines: How cognitive computing systems challenge assumptions of user-system interaction. *J. Assoc. Inform. Systems* 21(2):460–482.
 
+Sejung Ilbo (2026) National Tax Service troubled by AI proxy calls, up from 395 to 1,475 in a month (December 21), https://www.sejungilbo.com/news/articleView.html?idxno=61631. [In Korean.]
+
 Seoul Shinmun (2026a) Dasan 120 reports a 96% response rate, but 3 in 10 calls never reach an agent (November 5), https://m.go.seoul.co.kr/news/2026/11/05/20261105500283. [In Korean.]
 
 Seoul Shinmun (2026b) Agent vacancies persist at 120 Dasan Call (November 5), https://m.go.seoul.co.kr/news/2026/11/05/20261105500107. [In Korean.]
@@ -530,6 +532,10 @@ Shampanier K, Mazar N, Ariely D (2007) Zero as a special price: The true value o
 Sisun News (2026) "AI for Everyone," a free AI assistant for all citizens, officially launches (December 15), https://www.sisunnews.co.kr/news/articleView.html?idxno=251716. [In Korean.]
 
 Spence M (1973) Job market signaling. *Quart. J. Econom.* 87(3):355–374.
+
+TechM (2026) Hands-on: Can SK Telecom's A.ll replace Pickle and Muse? (December 16), https://www.techm.kr/news/articleView.html?idxno=158371. [In Korean.]
+
+Urban Talk (2026) "Call us yourself, not through AI": Public offices struggle with AI assistants (December 26), https://urban-talk.com/View.aspx?No=4374934. [In Korean.]
 
 Women's News (2026) Pickle reaches one million users (December 15), https://www.womennews.co.kr/news/articleView.html?idxno=285735. [In Korean.]
 :::
