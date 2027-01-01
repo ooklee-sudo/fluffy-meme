@@ -4,11 +4,16 @@
     python run.py --conditions rtn4 rtn3   # add more conditions later
     python run.py --main                   # main study: every question not used in the pilot
 
-Finished files are skipped, so an interrupted run can simply be restarted.
+Finished batches are saved as they complete, so an interrupted run can simply be
+restarted. With --auto-restart a batch that hangs is logged (Python stack), the
+process is ended and a new one continues from the last finished batch.
 """
 import argparse
+import faulthandler
 import gc
 import json
+import subprocess
+import sys
 import time
 from pathlib import Path
 
@@ -48,15 +53,36 @@ def make_batches(lengths, max_tokens, max_batch):
     return batches + [cur] if cur else batches
 
 
+def read_partial(path):
+    """Rows from finished batches, {item position: values}; drops a torn last line."""
+    rows, good = {}, []
+    if path and path.exists():
+        for line in path.read_text().splitlines():
+            try:
+                rows.update((int(i), v) for i, v in json.loads(line).items())
+                good.append(line + "\n")
+            except ValueError:
+                break
+        path.write_text("".join(good))
+    return rows
+
+
 @torch.inference_mode()
-def score(model, tok, items, lang, max_tokens, max_batch):
+def score(model, tok, items, lang, max_tokens, max_batch, partial=None, stall=0):
     device = model.get_input_embeddings().weight.device
     opts = torch.tensor(option_ids(tok, lang), device=device)
     enc = [tok(p).input_ids for p in items["prompt"]]
     batches = make_batches([len(e) for e in enc], max_tokens, max_batch)
-    rows = [None] * len(enc)
+    rows = read_partial(partial)
     start, done = time.time(), 0
+    if rows:
+        print(f"    이어서 진행: {len(rows)}/{len(enc)} 완료됨", flush=True)
     for n, batch in enumerate(batches):
+        if all(i in rows for i in batch):  # batches are the same on every run
+            done += len(batch)
+            continue
+        if stall:
+            faulthandler.dump_traceback_later(stall, exit=True, file=sys.__stderr__)
         width = max(len(enc[i]) for i in batch)
         ids = torch.zeros(len(batch), width, dtype=torch.long)
         mask = torch.zeros_like(ids)
@@ -73,12 +99,37 @@ def score(model, tok, items, lang, max_tokens, max_batch):
         mass = logits.softmax(-1)[:, opts].sum(-1).tolist()
         for i, p, m in zip(batch, probs, mass):
             rows[i] = p + [m, len(enc[i])]
+        if partial:
+            with partial.open("a") as f:
+                f.write(json.dumps({i: rows[i] for i in batch}) + "\n")
         done += len(batch)
         if n % 20 == 0 or done == len(enc):
             print(f"    {done}/{len(enc)}  {time.time() - start:.0f}s", flush=True)
+    if stall:
+        faulthandler.cancel_dump_traceback_later()
     cols = [f"p_{o}" for o in data.OPTIONS] + ["option_mass", "n_tokens"]
     return pd.concat([items.drop(columns="prompt").reset_index(drop=True),
-                      pd.DataFrame(rows, columns=cols)], axis=1)
+                      pd.DataFrame([rows[i] for i in range(len(enc))], columns=cols)], axis=1)
+
+
+def supervise(out):
+    """Rerun this command until it succeeds; give up after 3 tries without progress."""
+    def progress():
+        return sum(f.stat().st_size for f in out.glob("*@*@*") if f.suffix in (".csv", ".partial"))
+
+    cmd = [sys.executable] + [a for a in sys.argv if a != "--auto-restart"]
+    failures = 0
+    while True:
+        before = progress()
+        code = subprocess.run(cmd).returncode
+        if code == 0:
+            return 0
+        failures = 0 if progress() > before else failures + 1
+        if failures == 3:
+            print("[중단] 세 번 연속 진행이 없었습니다. 위의 오류를 확인하세요.", flush=True)
+            return code
+        print(f"[재시작] {time.strftime('%H:%M:%S')} 종료 코드 {code}", flush=True)
+        time.sleep(5)
 
 
 def main():
@@ -93,6 +144,8 @@ def main():
     ap.add_argument("--max-batch", type=int, default=16)
     ap.add_argument("--device", default="cuda", help="cuda or cpu")
     ap.add_argument("--out", help="default results/pilot, or results/main with --main")
+    ap.add_argument("--auto-restart", action="store_true", help="restart and continue after a hang or crash")
+    ap.add_argument("--stall", type=int, default=120, help="seconds without a finished batch that count as a hang (GPU only)")
     args = ap.parse_args()
     if not args.main and args.n is None:
         args.n = 1000
@@ -100,6 +153,8 @@ def main():
 
     for c in args.conditions:
         parse_condition(c)
+    if args.auto_restart:
+        sys.exit(supervise(Path(args.out)))
     if args.device.startswith("cuda") and not torch.cuda.is_available():
         raise SystemExit("PyTorch가 GPU를 찾지 못했습니다. README의 설치 단계를 확인하세요. (--device cpu로 CPU 실행 가능)")
 
@@ -135,10 +190,12 @@ def main():
             model = load_model(name, cond, args.device, rev)
             for lang in todo:
                 print(f"  {lang}", flush=True)
-                df = score(model, tok, items[lang], lang, args.max_tokens, args.max_batch)
+                df = score(model, tok, items[lang], lang, args.max_tokens, args.max_batch,
+                           out / f"{stem}@{lang}.partial", args.stall if args.device.startswith("cuda") else 0)
                 tmp = out / f"{stem}@{lang}.tmp"
                 df.to_csv(tmp, index=False)
                 tmp.replace(out / f"{stem}@{lang}.csv")
+                (out / f"{stem}@{lang}.partial").unlink(missing_ok=True)
             if args.device.startswith("cuda"):
                 print(f"  peak GPU memory {torch.cuda.max_memory_allocated() / 2**30:.1f} GiB")
             del model

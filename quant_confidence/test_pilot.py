@@ -129,3 +129,11 @@ def test_transfer_contrast(extra):
         assert abs(row["gap_did"]) < 1e-9
     else:
         assert row["gap_lo"] > .02 and abs(row["en_change"]) < 1e-9
+
+
+def test_partial_drops_torn_line(tmp_path):
+    f = tmp_path / "x.partial"
+    f.write_text('{"3": [0.1, 7]}\n{"5": [0.')
+    assert run.read_partial(f) == {3: [0.1, 7]}
+    assert f.read_text() == '{"3": [0.1, 7]}\n'
+    assert run.read_partial(tmp_path / "none") == {}

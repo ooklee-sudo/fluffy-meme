@@ -35,7 +35,8 @@ python run.py --conditions rtn4 rtn3
 python analyze.py
 ```
 
-중단되면 같은 명령을 다시 실행하세요. 끝난 파일은 건너뜁니다.
+중단되면 같은 명령을 다시 실행하세요. 끝난 배치 다음부터 이어집니다.
+`--auto-restart`를 붙이면 2분 넘게 멈추거나 오류로 끝났을 때 원인을 출력하고 자동으로 이어서 실행합니다.
 메모리가 부족하면 `--max-tokens 4096`과 새 `--out` 폴더를 지정하세요.
 
 ## 결과 읽기
@@ -60,7 +61,7 @@ Kanana −1.1%p [−4.2, +2.0]로 둘 다 판단 불가. 두 모델 모두 양�
 그래서 본 실험의 질문은 **원본에서 맞춘 확신도 보정이 양자화 후에도 두 언어에서 똑같이 통하는가**로 바꾼다.
 
 ```bash
-python run.py --main             # 예비실험에 쓰지 않은 12,926문항
+python run.py --main --auto-restart   # 예비실험에 쓰지 않은 12,926문항
 python analyze.py results/main
 python recalibrate.py results/main
 ```
