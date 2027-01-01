@@ -12,6 +12,8 @@ import argparse
 import faulthandler
 import gc
 import json
+import os
+import signal
 import subprocess
 import sys
 import time
@@ -68,7 +70,7 @@ def read_partial(path):
 
 
 @torch.inference_mode()
-def score(model, tok, items, lang, max_tokens, max_batch, partial=None, stall=0):
+def score(model, tok, items, lang, max_tokens, max_batch, partial=None, stall=0, heartbeat=None):
     device = model.get_input_embeddings().weight.device
     opts = torch.tensor(option_ids(tok, lang), device=device)
     enc = [tok(p).input_ids for p in items["prompt"]]
@@ -82,7 +84,9 @@ def score(model, tok, items, lang, max_tokens, max_batch, partial=None, stall=0)
             done += len(batch)
             continue
         if stall:
-            faulthandler.dump_traceback_later(stall, exit=True, file=sys.__stderr__)
+            faulthandler.dump_traceback_later(stall, file=sys.__stderr__)
+            if heartbeat:
+                heartbeat.write_text(str(os.getpid()))
         width = max(len(enc[i]) for i in batch)
         ids = torch.zeros(len(batch), width, dtype=torch.long)
         mask = torch.zeros_like(ids)
@@ -107,28 +111,58 @@ def score(model, tok, items, lang, max_tokens, max_batch, partial=None, stall=0)
             print(f"    {done}/{len(enc)}  {time.time() - start:.0f}s", flush=True)
     if stall:
         faulthandler.cancel_dump_traceback_later()
+        if heartbeat:
+            heartbeat.unlink(missing_ok=True)
     cols = [f"p_{o}" for o in data.OPTIONS] + ["option_mass", "n_tokens"]
     return pd.concat([items.drop(columns="prompt").reset_index(drop=True),
                       pd.DataFrame([rows[i] for i in range(len(enc))], columns=cols)], axis=1)
 
 
-def supervise(out):
-    """Rerun this command until it succeeds; give up after 3 tries without progress."""
+def supervise(out, stall):
+    """Rerun this command until it succeeds; give up after 3 tries without progress.
+
+    The worker rewrites a heartbeat file (its pid) before every batch. When that
+    file gets old the worker is killed from here: a process stuck in the GPU
+    driver cannot end itself.
+    """
     def progress():
         return sum(f.stat().st_size for f in out.glob("*@*@*") if f.suffix in (".csv", ".partial"))
 
+    def heartbeat_age():
+        try:
+            return time.time() - heartbeat.stat().st_mtime
+        except FileNotFoundError:  # loading a model or between languages
+            return 0
+
+    def log(text):
+        print(f"{text} {time.strftime('%H:%M:%S')}", flush=True)
+
+    heartbeat = out / "heartbeat"
     cmd = [sys.executable] + [a for a in sys.argv if a != "--auto-restart"]
     failures = 0
     while True:
+        heartbeat.unlink(missing_ok=True)
         before = progress()
-        code = subprocess.run(cmd).returncode
-        if code == 0:
+        proc = subprocess.Popen(cmd)
+        while proc.poll() is None:
+            time.sleep(1)
+            if stall and heartbeat_age() > stall + 10:  # the worker logs its stack first
+                log("[강제 종료] GPU 응답 없음")
+                try:  # the pid matters: on Windows proc is only the venv launcher
+                    os.kill(int(heartbeat.read_text()), getattr(signal, "SIGKILL", signal.SIGTERM))
+                    proc.wait(60)
+                except (OSError, ValueError):
+                    proc.kill()
+                except subprocess.TimeoutExpired:
+                    log("[중단] 멈춘 프로그램이 종료되지 않습니다. 노트북을 재부팅한 뒤 같은 명령을 실행하세요.")
+                    return 1
+        if proc.returncode == 0:
             return 0
         failures = 0 if progress() > before else failures + 1
         if failures == 3:
-            print("[중단] 세 번 연속 진행이 없었습니다. 위의 오류를 확인하세요.", flush=True)
-            return code
-        print(f"[재시작] {time.strftime('%H:%M:%S')} 종료 코드 {code}", flush=True)
+            log("[중단] 세 번 연속 진행이 없었습니다. 위의 오류를 확인하세요.")
+            return 1
+        log(f"[재시작] 종료 코드 {proc.returncode}")
         time.sleep(5)
 
 
@@ -154,7 +188,7 @@ def main():
     for c in args.conditions:
         parse_condition(c)
     if args.auto_restart:
-        sys.exit(supervise(Path(args.out)))
+        sys.exit(supervise(Path(args.out), args.stall))
     if args.device.startswith("cuda") and not torch.cuda.is_available():
         raise SystemExit("PyTorch가 GPU를 찾지 못했습니다. README의 설치 단계를 확인하세요. (--device cpu로 CPU 실행 가능)")
 
@@ -191,7 +225,8 @@ def main():
             for lang in todo:
                 print(f"  {lang}", flush=True)
                 df = score(model, tok, items[lang], lang, args.max_tokens, args.max_batch,
-                           out / f"{stem}@{lang}.partial", args.stall if args.device.startswith("cuda") else 0)
+                           out / f"{stem}@{lang}.partial", args.stall if args.device.startswith("cuda") else 0,
+                           out / "heartbeat")
                 tmp = out / f"{stem}@{lang}.tmp"
                 df.to_csv(tmp, index=False)
                 tmp.replace(out / f"{stem}@{lang}.csv")
