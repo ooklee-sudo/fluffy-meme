@@ -1,0 +1,92 @@
+import numpy as np
+import pandas as pd
+import pytest
+import torch
+
+import analyze
+import data
+import quantize
+import run
+
+
+def test_rtn_error_bound_and_monotone():
+    w = torch.randn(8, 300)
+    err = [(quantize.rtn(w, b) - w).abs().max().item() for b in (8, 4, 3, 2)]
+    assert err == sorted(err)
+    step = (w.amax() - w.amin()).item() / 15
+    assert err[1] <= step
+    assert all(len(row.unique()) <= 8 for row in quantize.rtn(w[:, :128], 3))
+
+
+def test_bad_condition():
+    with pytest.raises(ValueError):
+        quantize.parse_condition("rtn9")
+
+
+def test_batches_cover_all_and_fit():
+    lengths = [5, 100, 7, 50, 50, 3]
+    b = run.make_batches(lengths, 120, 3)
+    assert sorted(i for x in b for i in x) == list(range(6))
+    assert all(max(lengths[i] for i in x) * len(x) <= 120 for x in b)
+
+
+def test_sampling_drops_mismatched_answers():
+    en = pd.DataFrame(dict(sample_id=list("abcd"), answer=list("ABCD")))
+    ko = pd.DataFrame(dict(sample_id=list("dcba"), answer=list("DCAA")))
+    s = data.sample_parallel({"en": en, "ko": ko}, 3, 0)
+    assert list(s["en"].sample_id) == list(s["ko"].sample_id)
+    assert set(s["en"].sample_id) == set("acd")
+
+
+def test_metrics_known_values():
+    conf = np.array([.9, .9, .6, .6])
+    ok = np.array([True, True, False, True])
+    assert analyze.ece(conf, ok, 2) == pytest.approx(.1)
+    assert analyze.auroc(conf, ok) == pytest.approx((1 + 1 + .5) / 3)
+    assert analyze.holm(np.array([.01, .04, .03])) == pytest.approx([.03, .06, .06])
+
+
+def fake(rng, n, acc, conf):
+    """Answers 'A' always keyed; predictions right with prob acc at mean confidence conf."""
+    ok = rng.random(n) < acc
+    c = np.clip(conf + rng.normal(0, .05, n), .3, .99)
+    p = np.repeat(((1 - c) / 3)[:, None], 4, 1)
+    p[np.arange(n), np.where(ok, 0, 1)] = c
+    return pd.DataFrame(p, columns=analyze.P).assign(
+        sample_id=[f"q{i:05d}" for i in range(n)], answer="A", option_mass=1.)
+
+
+@pytest.mark.parametrize("shift", [0.0, 0.15])
+def test_recovers_injected_effect(tmp_path, shift):
+    rng = np.random.default_rng(1)
+    for cond in ("bf16", "nf4"):
+        for lang in ("en", "ko"):
+            extra = shift if (cond, lang) == ("nf4", "ko") else 0
+            fake(rng, 4000, .6, .6 + extra).to_csv(tmp_path / f"o__m@{cond}@{lang}.csv", index=False)
+    (row,) = analyze.contrasts("o/m", analyze.load(tmp_path)["o/m"], 50)
+    assert row["gap_lo"] < shift < row["gap_hi"]
+    assert row["did_from_confidence"] == pytest.approx(shift, abs=.01)
+    assert row["did_from_confidence"] + row["did_from_accuracy"] == pytest.approx(row["gap_did"])
+
+
+def test_float32_head_and_padding_invariance():
+    from transformers import LlamaConfig, LlamaForCausalLM
+    torch.manual_seed(0)
+    m = LlamaForCausalLM(LlamaConfig(vocab_size=64, hidden_size=32, intermediate_size=64, num_hidden_layers=2,
+                                     num_attention_heads=4, tie_word_embeddings=True)).eval()
+    x = torch.randint(1, 64, (1, 9))
+    before = m(x).logits[:, -1]
+    quantize.float32_head(m.to(torch.bfloat16))
+    assert m.get_input_embeddings().weight.dtype == torch.bfloat16
+    assert m(x).logits.dtype == torch.float32
+    assert torch.allclose(m(x).logits[:, -1], before, atol=.05)
+
+    class Tok:  # one id per character; the option follows "Answer:" as one token
+        def __call__(self, s, add_special_tokens=True):
+            ids = [ord(c) % 60 + 1 for c in s.replace(" ", "")]
+            return type("E", (), {"input_ids": ids})
+    items = pd.DataFrame(dict(sample_id=["a", "b"], subject="s", answer="A", prompt=["Answer:", "longer text Answer:"]))
+    m = m.float()
+    one = run.score(m, Tok(), items, "en", 1000, 1)
+    two = run.score(m, Tok(), items, "en", 1000, 2)
+    assert np.allclose(one[analyze.P], two[analyze.P], atol=1e-5)
