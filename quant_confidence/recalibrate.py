@@ -144,6 +144,8 @@ def main():
         a = arrays({k: d for k, d in r.items() if k[0] in conds})
         mask = tune_mask(len(next(iter(r.values()))))
         cal, ev = np.flatnonzero(mask), np.flatnonzero(~mask)
+        if len(cal) < min(SIZES):
+            raise SystemExit(f"문항이 너무 적습니다: 언어당 {2 * min(SIZES)}문항 이상 필요합니다.")
         methods += methods_table(model, a, cal, ev)
         sizes += size_table(model, a, cal, ev, args.draws, np.random.default_rng(0))
         cons += [transfer_contrast(model, a, c, cal, ev, args.boot, np.random.default_rng(0))
