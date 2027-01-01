@@ -28,7 +28,11 @@ from quantize import load_model, parse_condition
 MODELS = {  # pinned so that a rerun months later uses the same weights
     "Qwen/Qwen3-1.7B": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
     "kakaocorp/kanana-1.5-2.1b-instruct-2505": "7df4bc35ccd610e451809d7106e1c3cf82bfd44c",
+    # 8B models need about 24 GB of GPU memory in bf16
+    "Qwen/Qwen3-8B": "b968826d9c46dd6066d109eabc6255188de91218",
+    "kakaocorp/kanana-1.5-8b-instruct-2505": "c963a5f4f6496c749f94064a20b33028b0db9f19",
 }
+SMALL = list(MODELS)[:2]
 
 
 def option_ids(tok, lang):
@@ -168,7 +172,7 @@ def supervise(out, stall):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--models", nargs="+", default=list(MODELS))
+    ap.add_argument("--models", nargs="+", default=SMALL)
     ap.add_argument("--conditions", nargs="+", default=["bf16", "nf4"])
     ap.add_argument("--main", action="store_true", help="main study: all non-pilot questions, saved to results/main")
     ap.add_argument("--n", type=int, help="questions per language (default 1000, or all with --main)")
