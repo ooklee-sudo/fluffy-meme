@@ -6,6 +6,7 @@ import torch
 import analyze
 import data
 import quantize
+import recalibrate
 import run
 
 
@@ -90,3 +91,41 @@ def test_float32_head_and_padding_invariance():
     one = run.score(m, Tok(), items, "en", 1000, 1)
     two = run.score(m, Tok(), items, "en", 1000, 2)
     assert np.allclose(one[analyze.P], two[analyze.P], atol=1e-5)
+
+
+def test_exclusion_leaves_no_overlap():
+    t = pd.DataFrame(dict(sample_id=[f"q{i}" for i in range(50)], answer="A"))
+    tables = {"en": t, "ko": t}
+    pilot = data.sample_parallel(tables, 10, 0)["en"].sample_id
+    rest = data.sample_parallel(tables, None, 0, pilot)
+    assert len(rest["ko"]) == 40 and not set(rest["ko"].sample_id) & set(pilot)
+    assert list(rest["ko"].sample_id) == list(rest["en"].sample_id)
+
+
+def synthetic(rng, n, sharpness):
+    """True probabilities softmax(z); the model reports them over-sharpened."""
+    z = rng.normal(0, 1, (n, 4))
+    y = (rng.random((n, 1)) > recalibrate.softmax(z).cumsum(1)).sum(1).clip(max=3)
+    return z * sharpness, y
+
+
+def test_temperature_recovered():
+    z, y = synthetic(np.random.default_rng(0), 40000, 2.5)
+    beta = recalibrate.fit_beta(z, y)
+    assert 1 / beta == pytest.approx(2.5, rel=.05)
+    assert abs(recalibrate.gap(z, y, beta)) < .01 < recalibrate.gap(z, y, 1)
+
+
+@pytest.mark.parametrize("extra", [1.0, 1.6])
+def test_transfer_contrast(extra):
+    rng = np.random.default_rng(2)
+    a = {}
+    for lang in ("en", "ko"):
+        z, y = synthetic(rng, 6000, 2)
+        a["bf16", lang] = z, y
+        a["nf4", lang] = z * (extra if lang == "ko" else 1), y
+    row = recalibrate.transfer_contrast("m", a, "nf4", np.arange(3000), np.arange(3000, 6000), 40, rng)
+    if extra == 1:
+        assert abs(row["gap_did"]) < 1e-9
+    else:
+        assert row["gap_lo"] > .02 and abs(row["en_change"]) < 1e-9

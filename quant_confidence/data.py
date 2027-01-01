@@ -14,8 +14,8 @@ def _load(lang, split):
     return pd.read_parquet(path)
 
 
-def sample_parallel(tables, n, seed):
-    """Pick the same n questions in every language.
+def sample_parallel(tables, n, seed, exclude=()):
+    """Pick the same n questions in every language (n=None: all of them).
 
     Questions whose answer key differs between languages are excluded: the two
     versions are then not the same item.
@@ -26,7 +26,8 @@ def sample_parallel(tables, n, seed):
     for lang in langs[1:]:
         ids = ids.intersection(tables[lang].index)
     keys = pd.DataFrame({lang: tables[lang].loc[ids, "answer"] for lang in langs})
-    ids = sorted(keys.index[keys.nunique(axis=1) == 1])
+    ids = sorted(set(keys.index[keys.nunique(axis=1) == 1]) - set(exclude))
+    n = len(ids) if n is None else n
     if n > len(ids):
         raise ValueError(f"asked for {n} questions, only {len(ids)} usable")
     chosen = pd.Series(ids).sample(n=n, random_state=seed).tolist()
@@ -41,9 +42,14 @@ def format_item(row, lang, with_answer):
     return "\n".join(lines)
 
 
-def load_items(n, seed, shots, langs=("en", "ko")):
+PILOT = dict(n=1000, seed=0)  # the questions already looked at in the pilot
+
+
+def load_items(n, seed, shots, langs=("en", "ko"), exclude_pilot=False):
     """Return {lang: DataFrame[sample_id, subject, answer, prompt]}."""
-    tests = sample_parallel({lang: _load(lang, "test") for lang in langs}, n, seed)
+    tables = {lang: _load(lang, "test") for lang in langs}
+    seen = sample_parallel(tables, **PILOT)[langs[0]]["sample_id"] if exclude_pilot else ()
+    tests = sample_parallel(tables, n, seed, seen)
     out = {}
     for lang, test in tests.items():
         dev = {s: g.sort_values("sample_id").head(shots)

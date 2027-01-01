@@ -2,6 +2,7 @@
 
     python run.py                          # 2 models x {bf16, nf4} x {en, ko}
     python run.py --conditions rtn4 rtn3   # add more conditions later
+    python run.py --main                   # main study: every question not used in the pilot
 
 Finished files are skipped, so an interrupted run can simply be restarted.
 """
@@ -84,14 +85,18 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--models", nargs="+", default=list(MODELS))
     ap.add_argument("--conditions", nargs="+", default=["bf16", "nf4"])
-    ap.add_argument("--n", type=int, default=1000, help="questions per language")
+    ap.add_argument("--main", action="store_true", help="main study: all non-pilot questions, saved to results/main")
+    ap.add_argument("--n", type=int, help="questions per language (default 1000, or all with --main)")
     ap.add_argument("--shots", type=int, default=5)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--max-tokens", type=int, default=8192, help="padded tokens per batch; lower if out of memory")
     ap.add_argument("--max-batch", type=int, default=16)
     ap.add_argument("--device", default="cuda", help="cuda or cpu")
-    ap.add_argument("--out", default="results/pilot")
+    ap.add_argument("--out", help="default results/pilot, or results/main with --main")
     args = ap.parse_args()
+    if not args.main and args.n is None:
+        args.n = 1000
+    args.out = args.out or ("results/main" if args.main else "results/pilot")
 
     for c in args.conditions:
         parse_condition(c)
@@ -102,6 +107,8 @@ def main():
     config = dict(dataset=data.REPO, dataset_revision=data.REVISION, n=args.n, shots=args.shots,
                   seed=args.seed, max_tokens=args.max_tokens, max_batch=args.max_batch,
                   device=args.device.split(":")[0])
+    if args.main:
+        config["exclude_pilot"] = True
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     cfg_path = out / "config.json"
@@ -113,7 +120,8 @@ def main():
         cfg_path.write_text(json.dumps(config, indent=2))
 
     from transformers import AutoTokenizer
-    items = data.load_items(args.n, args.seed, args.shots)
+    items = data.load_items(args.n, args.seed, args.shots, exclude_pilot=args.main)
+    print(f"언어당 {len(items['en'])}문항")
     for name in args.models:
         rev = MODELS.get(name)
         tok = AutoTokenizer.from_pretrained(name, revision=rev)
