@@ -111,6 +111,13 @@ def compress(model, tok, kind, samples=128, length=2048):
         recipe = [AWQModifier(), QuantizationModifier(targets=["Linear"], scheme="W4A16_ASYM", ignore=ignore)]
     ids = [tok(t, truncation=True, max_length=length).input_ids for t in c4_texts(samples)]
     ds = Dataset.from_dict({"input_ids": ids, "attention_mask": [[1] * len(i) for i in ids]})
+    # Phi's rotary embedding swaps in other frequencies beyond 4096 tokens, and the
+    # tracer breaks that swap. Calibration texts are shorter, so switch it off here.
+    for m in model.modules():
+        if getattr(m, "rope_type", None) == "longrope":
+            assert length <= m.config.rope_parameters["original_max_position_embeddings"]
+            m.inv_freq.copy_(m.original_inv_freq)
+            m.rope_type = "longrope-short"
     oneshot(model=model, dataset=ds, recipe=recipe, max_seq_length=length,
             num_calibration_samples=samples, shuffle_calibration_samples=False)
     print(f"  {kind}: {bake(model)} layers", flush=True)
