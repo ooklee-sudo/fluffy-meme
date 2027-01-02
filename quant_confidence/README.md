@@ -1,3 +1,33 @@
+# Confidence calibration of quantized multilingual language models
+
+Code, analysis plans, and per-question outputs for the paper. The Korean notes below were written during the work.
+
+| Paper | Files |
+| --- | --- |
+| Main study (4 models, English and Korean, NF4) | `run.py`, `analyze.py`, `recalibrate.py`, `results/main/` |
+| Exploratory method comparison | `exploratory_soft_labels.py` |
+| Confirmatory study (4 models, 5 languages, NF4/GPTQ/AWQ) | `quantize.py`, `extension.py`, `results/ext/` |
+| Plan and success criterion, fixed before the confirmatory data | `EXTENSION_PLAN.md` (Korean; see the commit history for dates) |
+| Post hoc split analysis, added after the results were known | `posthoc_stage1.py` |
+
+Success criterion of the confirmatory study: the mean absolute gap improves on temperature transfer by at least
+0.5 points over 60 combinations, the 95% bootstrap interval is above zero, and every model improves. It was **not met**
+(-0.22 points, interval -0.84 to 0.60; `results/ext/ext_primary.csv`).
+
+Reproduce the analyses from the stored outputs:
+
+```bash
+pip install -r requirements.txt
+python analyze.py results/main
+python extension.py results/ext
+python posthoc_stage1.py results/ext
+```
+
+Each CSV in `results/` holds one model, precision, and language: item id, subject, answer key, and the probabilities of A-D.
+Questions come from Global-MMLU and are not redistributed here.
+
+---
+
 # 예비실험: 양자화 후에도 확신도를 믿을 수 있는가
 
 질문: 4bit 양자화가 모델의 확신도를 **한국어와 영어에서 다르게** 망가뜨리는가?
