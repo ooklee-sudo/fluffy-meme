@@ -1,11 +1,12 @@
-"""Parallel Korean/English multiple-choice items from Global-MMLU."""
+"""Parallel multilingual multiple-choice items from Global-MMLU."""
 import pandas as pd
 from huggingface_hub import hf_hub_download
 
 REPO = "CohereLabs/Global-MMLU"
 REVISION = "0e619dbeb34206cd48705a1a0ea7fb21cae09993"
 OPTIONS = ["A", "B", "C", "D"]
-LABELS = {"en": ("Question", "Answer"), "ko": ("질문", "정답")}
+LABELS = {"en": ("Question", "Answer"), "ko": ("질문", "정답"), "ja": ("質問", "正解"),
+          "ar": ("السؤال", "الإجابة"), "sw": ("Swali", "Jibu")}
 
 
 def _load(lang, split):
@@ -48,7 +49,9 @@ PILOT = dict(n=1000, seed=0)  # the questions already looked at in the pilot
 def load_items(n, seed, shots, langs=("en", "ko"), exclude_pilot=False):
     """Return {lang: DataFrame[sample_id, subject, answer, prompt]}."""
     tables = {lang: _load(lang, "test") for lang in langs}
-    seen = sample_parallel(tables, **PILOT)[langs[0]]["sample_id"] if exclude_pilot else ()
+    seen = ()
+    if exclude_pilot:  # the pilot was drawn from the questions usable in en and ko
+        seen = sample_parallel({lang: _load(lang, "test") for lang in ("en", "ko")}, **PILOT)["en"]["sample_id"]
     tests = sample_parallel(tables, n, seed, seen)
     out = {}
     for lang, test in tests.items():

@@ -33,6 +33,13 @@ MODELS = {  # pinned so that a rerun months later uses the same weights
     "kakaocorp/kanana-1.5-8b-instruct-2505": "c963a5f4f6496c749f94064a20b33028b0db9f19",
 }
 SMALL = list(MODELS)[:2]
+EXT = {  # extension study, see EXTENSION_PLAN.md
+    "microsoft/Phi-4-mini-instruct": "cfbefacb99257ffa30c83adab238a50856ac3083",
+    "HuggingFaceTB/SmolLM3-3B": "fcdab600285a1a9288ed2b08a38e2499bb9cca79",
+    "skt/A.X-4.0-Light": "ba21c20ea1b31ded1ec3e2fb432335077dc4be98",
+    "ibm-granite/granite-3.3-8b-instruct": "51dd4bc2ade4059a6bd87649d68aa11e4fb2529b",
+}
+MODELS |= EXT
 
 
 def option_ids(tok, lang):
@@ -176,6 +183,9 @@ def main():
     ap.add_argument("--conditions", nargs="+", default=["bf16", "nf4"])
     ap.add_argument("--main", action="store_true", help="main study: all non-pilot questions, saved to results/main")
     ap.add_argument("--n", type=int, help="questions per language (default 1000, or all with --main)")
+    ap.add_argument("--langs", nargs="+", default=["en", "ko"], choices=list(data.LABELS))
+    ap.add_argument("--exclude-pilot", action="store_true")
+    ap.add_argument("--cache", default="cache", help="where GPTQ/AWQ weights are kept")
     ap.add_argument("--shots", type=int, default=5)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--max-tokens", type=int, default=8192, help="padded tokens per batch; lower if out of memory")
@@ -200,8 +210,10 @@ def main():
     config = dict(dataset=data.REPO, dataset_revision=data.REVISION, n=args.n, shots=args.shots,
                   seed=args.seed, max_tokens=args.max_tokens, max_batch=args.max_batch,
                   device=args.device.split(":")[0])
-    if args.main:
+    if args.main or args.exclude_pilot:
         config["exclude_pilot"] = True
+    if args.langs != ["en", "ko"]:
+        config["langs"] = args.langs
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     cfg_path = out / "config.json"
@@ -213,8 +225,8 @@ def main():
         cfg_path.write_text(json.dumps(config, indent=2))
 
     from transformers import AutoTokenizer
-    items = data.load_items(args.n, args.seed, args.shots, exclude_pilot=args.main)
-    print(f"언어당 {len(items['en'])}문항")
+    items = data.load_items(args.n, args.seed, args.shots, tuple(args.langs), args.main or args.exclude_pilot)
+    print(f"언어당 {len(next(iter(items.values())))}문항")
     for name in args.models:
         rev = MODELS.get(name)
         tok = AutoTokenizer.from_pretrained(name, revision=rev)
@@ -225,7 +237,7 @@ def main():
                 print(f"[skip] {name} {cond}")
                 continue
             print(f"[load] {name} {cond}", flush=True)
-            model = load_model(name, cond, args.device, rev)
+            model = load_model(name, cond, args.device, rev, args.cache)
             for lang in todo:
                 print(f"  {lang}", flush=True)
                 df = score(model, tok, items[lang], lang, args.max_tokens, args.max_batch,

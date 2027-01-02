@@ -5,6 +5,7 @@ import torch
 
 import analyze
 import data
+import extension
 import quantize
 import recalibrate
 import run
@@ -137,3 +138,23 @@ def test_partial_drops_torn_line(tmp_path):
     assert run.read_partial(f) == {3: [0.1, 7]}
     assert f.read_text() == '{"3": [0.1, 7]}\n'
     assert run.read_partial(tmp_path / "none") == {}
+
+
+def test_soft_labels_recover_quantized_temperature():
+    rng = np.random.default_rng(4)
+    z, y = synthetic(rng, 20000, 2.0)
+    zq = z * 1.5  # quantization only sharpens: the right temperature is 2 * 1.5
+    b = extension.betas(z, zq, y)
+    assert 1 / b["soft"] == pytest.approx(3.0, rel=.05) and 1 / b["labels"] == pytest.approx(3.0, rel=.05)
+    assert 1 / b["transfer"] == pytest.approx(2.0, rel=.05)
+
+
+@pytest.mark.parametrize("sharpen", [1.0, 1.5])
+def test_primary_endpoint(sharpen):
+    rng = np.random.default_rng(5)
+    a = {}
+    for m in "ab":
+        z, y = synthetic(rng, 3000, 2.0)
+        a[m] = {("bf16", "en"): (z, y), ("nf4", "en"): (z * sharpen, y)}
+    r = extension.primary(extension.cells(a), np.arange(1500), np.arange(1500, 3000), 50)
+    assert r["success"] == (sharpen > 1)
